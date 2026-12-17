@@ -1,7 +1,7 @@
-import React, { useCallback, FormEvent } from 'react';
+import React, { useCallback, FormEvent, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect from '../DirectorySelect';
+import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import parseLabels from '../../tools/parseLabels';
@@ -52,6 +52,8 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   const client = rootStore?.client;
   const handleClose = useDialogClose(dialogStore);
   const canAddLabels = Boolean(client?.settings?.features.addLabels);
+  // Memoised: a fresh [] per render would rebuild the handlers below each time
+  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -71,16 +73,16 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
 
       const urls = [url];
 
-      let directory: Folder | undefined = undefined;
+      // Default, or a configured folder gone from under the dialog: the
+      // daemon's default directory
+      let directory: string | undefined = undefined;
       const directorySelect = form.elements.namedItem('directory') as HTMLSelectElement | null;
       if (directorySelect) {
-        const directoryIndex = parseInt(directorySelect.value, 10);
-        if (directoryIndex > -1 && config?.folders) {
-          directory = config.folders[directoryIndex] as Folder;
-        }
+        const choice = readDirectoryChoice(directorySelect.value, folders);
+        if (choice.kind === 'path') directory = choice.path;
       }
 
-      client?.sendFiles(urls, directory?.path ?? undefined, readOptions(form)).catch((err) => {
+      client?.sendFiles(urls, directory, readOptions(form)).catch((err) => {
         // The background already notified this one
         if (err?.code === TORRENT_ADD_FAILED) return;
         showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
@@ -88,10 +90,8 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
 
       dialogStore.close();
     },
-    [client, config, dialogStore]
+    [client, folders, dialogStore]
   );
-
-  const folders = (config?.folders as Folder[] | undefined) || [];
 
   return (
     <Dialog onClose={handleClose}>
@@ -101,7 +101,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
             <label>{chrome.i18n.getMessage('Paste_a_torrent_URL')}</label>
             <input type="text" name="url" autoFocus required />
           </div>
-          <DirectorySelect folders={folders} />
+          <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
           <div className="nf-subItem">
             <label>{chrome.i18n.getMessage('addStartMode')}</label>
             <select name="startMode" defaultValue="">

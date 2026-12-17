@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Predefinito del server"
+    },
+    "knownDirectories": {
+        "message": "Usate dai torrent"
     }
 }

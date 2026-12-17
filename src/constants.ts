@@ -74,3 +74,8 @@ export const FILE_PRIORITY_CHUNK_SIZE = 250;
 // Error code of a torrent add that failed after the background already showed
 // its own notification: callers surface the failure but must not notify again
 export const TORRENT_ADD_FAILED = 'TORRENT_ADD_FAILED';
+
+// Directory select: destinations already used by torrents, offered next to
+// the configured folders. Capped, keeping the most used: a setup that gives
+// every torrent its own folder would otherwise list hundreds of them
+export const MAX_KNOWN_DIRECTORIES = 30;

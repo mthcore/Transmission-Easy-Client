@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Výchozí nastavení serveru"
+    },
+    "knownDirectories": {
+        "message": "Používané torrenty"
     }
 }

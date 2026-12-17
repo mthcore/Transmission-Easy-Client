@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Типово для сервера"
+    },
+    "knownDirectories": {
+        "message": "Використовуються торентами"
     }
 }

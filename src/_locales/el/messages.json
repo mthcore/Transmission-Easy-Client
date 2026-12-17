@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Προεπιλογή διακομιστή"
+    },
+    "knownDirectories": {
+        "message": "Σε χρήση από torrent"
     }
 }

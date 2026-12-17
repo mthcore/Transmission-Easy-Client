@@ -993,5 +993,8 @@
     },
     "serverDefault": {
         "message": "По умолчанию сервера"
+    },
+    "knownDirectories": {
+        "message": "Используются торрентами"
     }
 }

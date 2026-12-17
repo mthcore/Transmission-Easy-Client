@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "ברירת המחדל של השרת"
+    },
+    "knownDirectories": {
+        "message": "בשימוש טורנטים"
     }
 }

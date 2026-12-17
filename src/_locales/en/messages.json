@@ -983,5 +983,9 @@
     "serverDefault": {
         "message": "Server default",
         "description": "Option that leaves the choice to the Transmission server's own setting"
+    },
+    "knownDirectories": {
+        "message": "Used by torrents",
+        "description": "Directory select: group of destinations that existing torrents already download into"
     }
 }

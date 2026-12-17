@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "ค่าเริ่มต้นของเซิร์ฟเวอร์"
+    },
+    "knownDirectories": {
+        "message": "ใช้โดยทอร์เรนต์"
     }
 }

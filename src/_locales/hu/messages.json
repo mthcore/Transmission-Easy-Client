@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Szerver alapértelmezése"
+    },
+    "knownDirectories": {
+        "message": "Torrentek által használt"
     }
 }

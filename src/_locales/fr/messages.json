@@ -980,5 +980,8 @@
     },
     "serverDefault": {
         "message": "Réglage du serveur"
+    },
+    "knownDirectories": {
+        "message": "Utilisés par les torrents"
     }
 }

@@ -9,6 +9,8 @@ import { getRpcFeatures, type RpcFeatures } from '../tools/rpcCompat';
 import type { PeerData, TorrentDetailData } from '../bg/TorrentService';
 import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
 import type { SendFilesOptions } from '../types/messages';
+import normalizeDirectory from '../tools/normalizeDirectory';
+import { MAX_KNOWN_DIRECTORIES } from '../constants';
 
 const logger = getLogger('ClientStore');
 
@@ -239,6 +241,27 @@ const ClientStore = types
           if (torrent.statusCode === 4) count += 1;
         }
         return count;
+      },
+      /**
+       * Destinations torrents already use, besides the daemon's default one:
+       * the folders a user actually downloads into, even if never configured
+       * here. The most used ones when there are too many, sorted for display.
+       */
+      get knownDirectories(): string[] {
+        const defaultDir = self.settings?.downloadDir;
+        const skip = defaultDir ? normalizeDirectory(defaultDir) : undefined;
+        const counts = new Map<string, number>();
+        for (const torrent of self.torrents.values()) {
+          if (!torrent.directory) continue;
+          const directory = normalizeDirectory(torrent.directory);
+          if (directory === skip) continue;
+          counts.set(directory, (counts.get(directory) ?? 0) + 1);
+        }
+        return Array.from(counts)
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .slice(0, MAX_KNOWN_DIRECTORIES)
+          .map(([directory]) => directory)
+          .sort((a, b) => a.localeCompare(b));
       },
       get pausedCount(): number {
         let count = 0;

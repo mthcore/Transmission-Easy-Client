@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Serverstandaard"
+    },
+    "knownDirectories": {
+        "message": "Gebruikt door torrents"
     }
 }

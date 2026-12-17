@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "Kontrol sırasında"
+    },
+    "addStartMode": {
+        "message": "Eklendiğinde"
+    },
+    "serverDefault": {
+        "message": "Sunucu varsayılanı"
     }
 }

@@ -6,6 +6,7 @@
  */
 
 import type { TorrentId } from './index';
+import type { TorrentAddOptions } from '../bg/TorrentService';
 
 // Discriminated union of all message types
 export type BgMessage =
@@ -191,7 +192,11 @@ export interface SendFilesMessage {
   // A plain path string — this is what the dialogs actually send; typing it
   // as Folder once hid a bug where the service read `.path` off a string
   directory?: string;
+  options?: SendFilesOptions;
 }
+
+/** What the add dialog lets the user choose; anything left out is the daemon's default */
+export type SendFilesOptions = Pick<TorrentAddOptions, 'paused' | 'bandwidthPriority' | 'labels'>;
 
 export interface GetFreeSpaceMessage {
   action: 'getFreeSpace';

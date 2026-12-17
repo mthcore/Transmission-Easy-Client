@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "排隊檢查"
+    },
+    "addStartMode": {
+        "message": "加入時"
+    },
+    "serverDefault": {
+        "message": "伺服器預設"
     }
 }

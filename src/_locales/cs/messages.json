@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "Ve frontě ke kontrole"
+    },
+    "addStartMode": {
+        "message": "Po přidání"
+    },
+    "serverDefault": {
+        "message": "Výchozí nastavení serveru"
     }
 }

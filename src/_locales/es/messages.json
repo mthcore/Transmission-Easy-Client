@@ -974,5 +974,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "En cola para comprobar"
+    },
+    "addStartMode": {
+        "message": "Al añadir"
+    },
+    "serverDefault": {
+        "message": "Predeterminado del servidor"
     }
 }

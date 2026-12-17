@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "I kø for sjekk"
+    },
+    "addStartMode": {
+        "message": "Når lagt til"
+    },
+    "serverDefault": {
+        "message": "Serverens standard"
     }
 }

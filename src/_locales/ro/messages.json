@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "În coadă pentru verificare"
+    },
+    "addStartMode": {
+        "message": "La adăugare"
+    },
+    "serverDefault": {
+        "message": "Implicit server"
     }
 }

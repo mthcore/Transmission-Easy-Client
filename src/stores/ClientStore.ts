@@ -8,6 +8,7 @@ import getLogger from '../tools/getLogger';
 import { getRpcFeatures, type RpcFeatures } from '../tools/rpcCompat';
 import type { PeerData, TorrentDetailData } from '../bg/TorrentService';
 import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
+import type { SendFilesOptions } from '../types/messages';
 
 const logger = getLogger('ClientStore');
 
@@ -517,8 +518,8 @@ const ClientStore = types
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      sendFiles(urls: string[], directory?: string): Promise<unknown> {
-        return callApi({ action: 'sendFiles', urls, directory })
+      sendFiles(urls: string[], directory?: string, options?: SendFilesOptions): Promise<unknown> {
+        return callApi({ action: 'sendFiles', urls, directory, options })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },

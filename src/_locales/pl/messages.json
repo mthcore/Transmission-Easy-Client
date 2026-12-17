@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "W kolejce do sprawdzenia"
+    },
+    "addStartMode": {
+        "message": "Po dodaniu"
+    },
+    "serverDefault": {
+        "message": "Domyślne ustawienie serwera"
     }
 }

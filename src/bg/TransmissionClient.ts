@@ -200,8 +200,12 @@ class TransmissionClient {
   queueBottom(ids: TorrentId[]): Promise<TransmissionResponse> {
     return this.torrentService.queueBottom(ids);
   }
-  sendFiles(urls: string[], directory?: string): Promise<TransmissionResponse> {
-    return this.torrentService.sendFiles(urls, directory);
+  sendFiles(
+    urls: string[],
+    directory?: string,
+    options?: TorrentAddOptions
+  ): Promise<TransmissionResponse> {
+    return this.torrentService.sendFiles(urls, directory, options);
   }
   putTorrent(
     data: { blob?: Blob; url?: string },

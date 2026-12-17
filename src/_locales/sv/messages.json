@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "I kö för kontroll"
+    },
+    "addStartMode": {
+        "message": "När den läggs till"
+    },
+    "serverDefault": {
+        "message": "Serverns standard"
     }
 }

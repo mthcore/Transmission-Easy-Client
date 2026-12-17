@@ -1,5 +1,6 @@
 import ConfigStore, { configKeys } from './ConfigStore';
 import { getSnapshot } from 'mobx-state-tree';
+import { isSeedTimeRule } from '../tools/seedTimeRules';
 
 /**
  * Transient/local-only keys that never belong in a backup blob.
@@ -78,9 +79,19 @@ export function sanitizeRestoreConfig(config: Record<string, unknown>): {
       droppedKeys.push(key);
       continue;
     }
-    result[key] = value;
+    result[key] = key === 'seedTimeLimits' ? restoreSeedTimeRules(value as unknown[]) : value;
   }
   return { config: result, droppedKeys };
+}
+
+/**
+ * Seed time rules come back switched off. Each one stops torrents, and a
+ * backup may be restored next to another server, or long after it was made:
+ * the user turns them on again from the options page, which says first how
+ * many torrents that would stop. Malformed entries are dropped.
+ */
+function restoreSeedTimeRules(rules: unknown[]): unknown[] {
+  return rules.filter(isSeedTimeRule).map((rule) => ({ ...rule, enabled: false }));
 }
 
 /**

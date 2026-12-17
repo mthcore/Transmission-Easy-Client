@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Condivisione"
+    },
+    "seedTimeTitle": {
+        "message": "Interrompi la condivisione dopo un tempo, per tracker"
+    },
+    "seedTimeHint": {
+        "message": "Un torrent completato viene fermato quando ha condiviso per questo numero di ore. Ogni torrent viene fermato una sola volta: riavvialo e non viene più toccato. Controllato ogni pochi minuti mentre il browser è aperto. Le regole ripristinate da un backup ripartono disattivate."
+    },
+    "seedTimeTracker": {
+        "message": "Host del tracker o URL di annuncio"
+    },
+    "seedTimeHours": {
+        "message": "Ore di condivisione"
+    },
+    "seedTimeNone": {
+        "message": "Ancora nessuna regola."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Inserisci l'host di un tracker, ad esempio tracker.example.org, o il suo URL di annuncio."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Inserisci un numero intero di ore, da 1 a $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Esiste già una regola per questo tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "I torrent che hanno già condiviso così a lungo verranno fermati ora: $count$. Continuare?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Impossibile contattare il server per contarli, ma i torrent che hanno già condiviso così a lungo verranno fermati. Continuare?"
+    },
+    "seedTimeRuleHours": {
+        "message": "dopo $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Condivisione fermata: limite di tempo raggiunto"
+    },
+    "andMore": {
+        "message": "e altri $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

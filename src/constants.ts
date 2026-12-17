@@ -79,3 +79,7 @@ export const TORRENT_ADD_FAILED = 'TORRENT_ADD_FAILED';
 // the configured folders. Capped, keeping the most used: a setup that gives
 // every torrent its own folder would otherwise list hundreds of them
 export const MAX_KNOWN_DIRECTORIES = 30;
+
+// Seed time limits: how often the background compares seeding times with the
+// rules. The check rides on the poll, so this only spaces it out
+export const SEED_TIME_CHECK_INTERVAL = 5 * 60 * 1000;

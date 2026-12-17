@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Deling"
+    },
+    "seedTimeTitle": {
+        "message": "Stopp deling etter en tid, per tracker"
+    },
+    "seedTimeHint": {
+        "message": "En ferdig torrent stoppes når den har delt i så mange timer. Hver torrent stoppes bare én gang: start den igjen, så får den være. Sjekkes med noen minutters mellomrom mens nettleseren er åpen. Regler gjenopprettet fra en sikkerhetskopi starter avslått."
+    },
+    "seedTimeTracker": {
+        "message": "Trackerens vert eller announce-URL"
+    },
+    "seedTimeHours": {
+        "message": "Timer med deling"
+    },
+    "seedTimeNone": {
+        "message": "Ingen regler ennå."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Skriv inn en trackers vert, for eksempel tracker.example.org, eller dens announce-URL."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Skriv inn et helt antall timer, fra 1 til $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Det finnes allerede en regel for denne trackeren."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrenter som allerede har delt så lenge, stoppes nå: $count$. Fortsette?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Serveren kunne ikke nås for å telle dem, men torrenter som allerede har delt så lenge, stoppes. Fortsette?"
+    },
+    "seedTimeRuleHours": {
+        "message": "etter $hours$ t",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Deling stoppet: tidsgrensen er nådd"
+    },
+    "andMore": {
+        "message": "og $count$ til",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

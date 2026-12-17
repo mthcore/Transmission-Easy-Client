@@ -2,6 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { getConnectionChanges, sanitizeRestoreConfig } from '../backupSanitize';
 
 describe('sanitizeRestoreConfig', () => {
+  it('restores seed time rules switched off, and drops malformed ones', () => {
+    // Each rule stops torrents: a backup restored next to another server, or
+    // long after it was made, must not start doing that unasked
+    const { config } = sanitizeRestoreConfig({
+      seedTimeLimits: [
+        { tracker: 'example.org', hours: 48, enabled: true },
+        { tracker: 'example.org', hours: -1, enabled: true },
+        'garbage',
+      ],
+    });
+
+    expect(config.seedTimeLimits).toEqual([{ tracker: 'example.org', hours: 48, enabled: false }]);
+  });
+
+  it('drops seed time rules that are not a list', () => {
+    const { config, droppedKeys } = sanitizeRestoreConfig({ seedTimeLimits: { a: 1 } });
+
+    expect(config).toEqual({});
+    expect(droppedKeys).toEqual(['seedTimeLimits']);
+  });
+
   it('keeps known config keys, including credentials (cloud backup is intentional)', () => {
     const { config, droppedKeys } = sanitizeRestoreConfig({
       hostname: 'nas.local',

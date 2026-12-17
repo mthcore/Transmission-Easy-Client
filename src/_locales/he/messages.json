@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "שיתוף"
+    },
+    "seedTimeTitle": {
+        "message": "עצירת שיתוף לאחר זמן, לפי טרקר"
+    },
+    "seedTimeHint": {
+        "message": "טורנט שהסתיים נעצר לאחר ששיתף מספר שעות זה. כל טורנט נעצר פעם אחת בלבד: הפעילו אותו שוב והוא יישאר כך. נבדק כל כמה דקות כל עוד הדפדפן פתוח. כללים ששוחזרו מגיבוי מתחילים כבויים."
+    },
+    "seedTimeTracker": {
+        "message": "מארח הטרקר או כתובת announce"
+    },
+    "seedTimeHours": {
+        "message": "שעות שיתוף"
+    },
+    "seedTimeNone": {
+        "message": "אין עדיין כללים."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "הזינו מארח של טרקר, למשל tracker.example.org, או את כתובת ה-announce שלו."
+    },
+    "seedTimeInvalidHours": {
+        "message": "הזינו מספר שלם של שעות, מ-1 עד $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "כבר קיים כלל עבור טרקר זה."
+    },
+    "seedTimeConfirmStop": {
+        "message": "טורנטים ששיתפו כבר זמן כזה ייעצרו עכשיו: $count$. להמשיך?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "לא ניתן היה להתחבר לשרת כדי לספור אותם, אך טורנטים ששיתפו כבר זמן כזה ייעצרו. להמשיך?"
+    },
+    "seedTimeRuleHours": {
+        "message": "לאחר $hours$ שעות",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "השיתוף נעצר: הושגה מגבלת הזמן"
+    },
+    "andMore": {
+        "message": "ועוד $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

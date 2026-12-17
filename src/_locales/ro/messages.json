@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Partajare"
+    },
+    "seedTimeTitle": {
+        "message": "Oprește partajarea după un timp, pe tracker"
+    },
+    "seedTimeHint": {
+        "message": "Un torent terminat este oprit după ce a partajat atâtea ore. Fiecare torent este oprit o singură dată: porniți-l din nou și este lăsat în pace. Verificat la câteva minute cât timp browserul este deschis. Regulile restaurate dintr-o copie de rezervă pornesc dezactivate."
+    },
+    "seedTimeTracker": {
+        "message": "Gazda trackerului sau URL-ul de anunț"
+    },
+    "seedTimeHours": {
+        "message": "Ore de partajare"
+    },
+    "seedTimeNone": {
+        "message": "Încă nicio regulă."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Introduceți gazda unui tracker, de exemplu tracker.example.org, sau URL-ul său de anunț."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Introduceți un număr întreg de ore, de la 1 la $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Există deja o regulă pentru acest tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torentele care au partajat deja atât timp vor fi oprite acum: $count$. Continuați?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Serverul nu a putut fi contactat pentru a le număra, dar torentele care au partajat deja atât timp vor fi oprite. Continuați?"
+    },
+    "seedTimeRuleHours": {
+        "message": "după $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Partajare oprită: limita de timp atinsă"
+    },
+    "andMore": {
+        "message": "și încă $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

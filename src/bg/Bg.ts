@@ -424,6 +424,16 @@ class Bg {
         );
         break;
       }
+      case 'getSeedTimeTrackers': {
+        promise = this.whenReady().then(() => this.requireClient().getSeedTimeTrackers());
+        break;
+      }
+      case 'previewSeedTimeRule': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().previewSeedTimeRule(message.rule)
+        );
+        break;
+      }
       default: {
         // Exhaustive check - TypeScript will error if a case is missing
         const _exhaustiveCheck: never = message;
@@ -514,6 +524,18 @@ class Bg {
     // OS notifications render the raw title: a bidi override in the torrent
     // name spoofs the displayed extension right on the user's desktop
     showNotification('complete-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
+  }
+
+  seedTimeLimitNotify(names: string[]): void {
+    const icon = notificationIcons.complete;
+    const title = chrome.i18n.getMessage('seedTimeLimitReached');
+    const list = names.map((name) => stripBidiControls(name));
+    const shown = list.slice(0, 3).join('\n');
+    const message =
+      list.length > 3
+        ? `${shown}\n${chrome.i18n.getMessage('andMore', String(list.length - 3))}`
+        : shown;
+    showNotification('seedtime-' + Date.now(), icon, title, message);
   }
 
   torrentErrorNotify(message: string): void {

@@ -1105,5 +1105,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Compartición"
+    },
+    "seedTimeTitle": {
+        "message": "Dejar de compartir tras un tiempo, por tracker"
+    },
+    "seedTimeHint": {
+        "message": "Un torrent terminado se detiene en cuanto ha compartido este número de horas. Cada torrent se detiene una sola vez: vuelva a iniciarlo y no se toca más. Se comprueba cada pocos minutos mientras el navegador está abierto. Las reglas restauradas desde una copia de seguridad vuelven desactivadas."
+    },
+    "seedTimeTracker": {
+        "message": "Host del tracker o URL de anuncio"
+    },
+    "seedTimeHours": {
+        "message": "Horas compartiendo"
+    },
+    "seedTimeNone": {
+        "message": "Aún no hay reglas."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Introduzca el host de un tracker, como tracker.example.org, o su URL de anuncio."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Introduzca un número entero de horas, de 1 a $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Ya existe una regla para este tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Los torrents que ya han compartido tanto tiempo se detendrán ahora: $count$. ¿Continuar?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "No se pudo contactar con el servidor para contarlos, pero los torrents que ya han compartido tanto tiempo se detendrán. ¿Continuar?"
+    },
+    "seedTimeRuleHours": {
+        "message": "tras $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Compartición detenida: límite de tiempo alcanzado"
+    },
+    "andMore": {
+        "message": "y $count$ más",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

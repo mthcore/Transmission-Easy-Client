@@ -15,6 +15,8 @@ import SettingsService, {
   type NormalizedSettings,
   type NormalizedBandwidthGroup,
 } from './SettingsService';
+import SeedTimeLimitService, { type SeedTimeNotifier } from './SeedTimeLimitService';
+import type { SeedTimeRule } from '../types/seedTimeLimit';
 
 const logger = getLogger('TransmissionClient');
 
@@ -33,6 +35,7 @@ interface BgStore {
     password: string;
     showDownloadCompleteNotifications: boolean;
     needsTrackerStats: boolean;
+    seedTimeLimits: readonly SeedTimeRule[];
   };
   /**
    * Derived from the services' own contracts rather than restated. This class
@@ -57,6 +60,7 @@ interface Bg {
   torrentAddedNotify: TorrentNotifier['torrentAddedNotify'];
   torrentIsExistsNotify: TorrentNotifier['torrentIsExistsNotify'];
   torrentErrorNotify: TorrentNotifier['torrentErrorNotify'];
+  seedTimeLimitNotify: SeedTimeNotifier['seedTimeLimitNotify'];
 }
 
 class TransmissionClient {
@@ -64,6 +68,7 @@ class TransmissionClient {
   private torrentService: TorrentService;
   private fileService: FileService;
   private settingsService: SettingsService;
+  private seedTimeLimitService: SeedTimeLimitService;
 
   constructor(bg: Bg) {
     const bgStore = bg.bgStore;
@@ -104,6 +109,12 @@ class TransmissionClient {
 
     this.settingsService = new SettingsService(this.transport, (settings) =>
       bgStore.client.setSettings(settings)
+    );
+
+    this.seedTimeLimitService = new SeedTimeLimitService(
+      this.transport,
+      () => bgStore.requireConfig().seedTimeLimits.slice(),
+      bg
     );
   }
 
@@ -147,7 +158,22 @@ class TransmissionClient {
 
   // Torrent operations
   updateTorrents(force?: boolean): Promise<TransmissionResponse> {
-    return this.ensureVersion().then(() => this.torrentService.updateTorrents(force));
+    return this.ensureVersion()
+      .then(() => this.torrentService.updateTorrents(force))
+      .then((response) => {
+        // After a poll that reached the daemon, and not awaited: the rules
+        // must never slow the list down or make a good poll look failed
+        this.seedTimeLimitService.check().catch((err) => {
+          logger.error('Seed time limit check failed', err);
+        });
+        return response;
+      });
+  }
+  getSeedTimeTrackers(): Promise<string[]> {
+    return this.seedTimeLimitService.getTrackerHosts();
+  }
+  previewSeedTimeRule(rule: SeedTimeRule): Promise<number> {
+    return this.seedTimeLimitService.preview(rule);
   }
   start(ids: TorrentId[]): Promise<TransmissionResponse> {
     return this.torrentService.start(ids);

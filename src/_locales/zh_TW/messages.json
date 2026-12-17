@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "做種"
+    },
+    "seedTimeTitle": {
+        "message": "依 Tracker 設定做種時長後停止"
+    },
+    "seedTimeHint": {
+        "message": "已完成的種子做種達到此小時數後即被停止。每個種子只會被停止一次：再次啟動後便不再處理。瀏覽器開啟期間每隔幾分鐘檢查一次。從備份還原的規則預設為關閉。"
+    },
+    "seedTimeTracker": {
+        "message": "Tracker 主機名稱或 announce 網址"
+    },
+    "seedTimeHours": {
+        "message": "做種小時數"
+    },
+    "seedTimeNone": {
+        "message": "尚無規則。"
+    },
+    "seedTimeInvalidTracker": {
+        "message": "請輸入 Tracker 主機名稱（如 tracker.example.org）或其 announce 網址。"
+    },
+    "seedTimeInvalidHours": {
+        "message": "請輸入 1 到 $max$ 之間的整數小時數。",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "此 Tracker 已有規則。"
+    },
+    "seedTimeConfirmStop": {
+        "message": "已做種達到此時長的種子將立即停止：$count$ 個。是否繼續？",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "無法連線伺服器進行統計，但已做種達到此時長的種子將被停止。是否繼續？"
+    },
+    "seedTimeRuleHours": {
+        "message": "$hours$ 小時後",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "已停止做種：達到時長限制"
+    },
+    "andMore": {
+        "message": "以及其他 $count$ 個",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

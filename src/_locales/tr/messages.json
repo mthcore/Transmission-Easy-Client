@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Paylaşım"
+    },
+    "seedTimeTitle": {
+        "message": "Belirli bir süre sonra paylaşımı durdur, izleyiciye göre"
+    },
+    "seedTimeHint": {
+        "message": "Tamamlanan bir torrent bu kadar saat paylaşım yaptığında durdurulur. Her torrent yalnızca bir kez durdurulur: yeniden başlatırsanız ona dokunulmaz. Tarayıcı açıkken birkaç dakikada bir denetlenir. Yedekten geri yüklenen kurallar kapalı başlar."
+    },
+    "seedTimeTracker": {
+        "message": "İzleyici sunucusu veya duyuru URL'si"
+    },
+    "seedTimeHours": {
+        "message": "Paylaşım saati"
+    },
+    "seedTimeNone": {
+        "message": "Henüz kural yok."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "tracker.example.org gibi bir izleyici sunucusu veya duyuru URL'si girin."
+    },
+    "seedTimeInvalidHours": {
+        "message": "1 ile $max$ arasında tam sayı olarak saat girin.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Bu izleyici için zaten bir kural var."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Zaten bu kadar süre paylaşım yapmış torrentler şimdi durdurulacak: $count$. Devam edilsin mi?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Saymak için sunucuya ulaşılamadı, ancak zaten bu kadar süre paylaşım yapmış torrentler durdurulacak. Devam edilsin mi?"
+    },
+    "seedTimeRuleHours": {
+        "message": "$hours$ sa sonra",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Paylaşım durduruldu: süre sınırına ulaşıldı"
+    },
+    "andMore": {
+        "message": "ve $count$ tane daha",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

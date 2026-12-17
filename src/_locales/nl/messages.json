@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Seeden"
+    },
+    "seedTimeTitle": {
+        "message": "Seeden stoppen na een tijd, per tracker"
+    },
+    "seedTimeHint": {
+        "message": "Een voltooide torrent wordt gestopt zodra hij zoveel uur heeft geseed. Elke torrent wordt maar één keer gestopt: start hem opnieuw en hij blijft verder met rust. Elke paar minuten gecontroleerd zolang de browser open is. Regels die uit een back-up zijn hersteld, staan eerst uit."
+    },
+    "seedTimeTracker": {
+        "message": "Trackerhost of announce-URL"
+    },
+    "seedTimeHours": {
+        "message": "Uren seeden"
+    },
+    "seedTimeNone": {
+        "message": "Nog geen regels."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Voer een trackerhost in, zoals tracker.example.org, of de announce-URL ervan."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Voer een geheel aantal uren in, van 1 tot $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Er bestaat al een regel voor deze tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents die al zo lang hebben geseed, worden nu gestopt: $count$. Doorgaan?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "De server was niet bereikbaar om ze te tellen, maar torrents die al zo lang hebben geseed, worden gestopt. Doorgaan?"
+    },
+    "seedTimeRuleHours": {
+        "message": "na $hours$ u",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Seeden gestopt: tijdslimiet bereikt"
+    },
+    "andMore": {
+        "message": "en nog $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

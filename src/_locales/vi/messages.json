@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Chia sẻ"
+    },
+    "seedTimeTitle": {
+        "message": "Dừng chia sẻ sau một khoảng thời gian, theo tracker"
+    },
+    "seedTimeHint": {
+        "message": "Torrent đã hoàn tất sẽ bị dừng khi đã chia sẻ đủ số giờ này. Mỗi torrent chỉ bị dừng một lần: khởi động lại thì nó sẽ được để yên. Kiểm tra vài phút một lần khi trình duyệt đang mở. Các quy tắc khôi phục từ bản sao lưu sẽ bắt đầu ở trạng thái tắt."
+    },
+    "seedTimeTracker": {
+        "message": "Máy chủ tracker hoặc URL announce"
+    },
+    "seedTimeHours": {
+        "message": "Số giờ chia sẻ"
+    },
+    "seedTimeNone": {
+        "message": "Chưa có quy tắc nào."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Nhập máy chủ tracker, ví dụ tracker.example.org, hoặc URL announce của nó."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Nhập số giờ là số nguyên, từ 1 đến $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Đã có quy tắc cho tracker này."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Các torrent đã chia sẻ đủ lâu sẽ bị dừng ngay: $count$. Tiếp tục?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Không thể kết nối máy chủ để đếm, nhưng các torrent đã chia sẻ đủ lâu sẽ bị dừng. Tiếp tục?"
+    },
+    "seedTimeRuleHours": {
+        "message": "sau $hours$ giờ",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Đã dừng chia sẻ: đạt giới hạn thời gian"
+    },
+    "andMore": {
+        "message": "và $count$ mục khác",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

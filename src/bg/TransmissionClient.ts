@@ -1,4 +1,5 @@
 import TransmissionTransport from './TransmissionTransport';
+import getLogger from '../tools/getLogger';
 import type { TorrentId } from '../types';
 import type { TransmissionResponse } from './TransmissionTransport';
 import TorrentService, {
@@ -14,6 +15,8 @@ import SettingsService, {
   type NormalizedSettings,
   type NormalizedBandwidthGroup,
 } from './SettingsService';
+
+const logger = getLogger('TransmissionClient');
 
 interface BgStore {
   /**
@@ -75,8 +78,16 @@ class TransmissionClient {
           bg.daemon.start();
         }
       },
-      onTokenRefresh: () => {
+      onTokenRefresh: (method) => {
         this.torrentService.resetResponseTime();
+        // A new session id from a daemon we already knew means it restarted,
+        // possibly as another version: the cached rpc-version would keep
+        // gating features on what it used to be. Re-read it, unless the
+        // request that met the new id is that very read, or the version is
+        // not known yet (ensureVersion fetches it then).
+        if (method !== 'session-get' && this.transport.rpcVersion > 0) {
+          this.refreshVersion();
+        }
       },
     });
 
@@ -112,6 +123,26 @@ class TransmissionClient {
       });
     }
     return this.versionPromise;
+  }
+
+  private refreshPromise: Promise<void> | null = null;
+
+  /**
+   * Re-read the session after a daemon restart. One at a time: a restart is
+   * met by every request in flight, each of them refreshing the token. Not
+   * awaited by anyone, so a failure is only logged; the next restart or a
+   * settings refresh tries again.
+   */
+  private refreshVersion(): void {
+    if (this.refreshPromise) return;
+    this.refreshPromise = this.settingsService
+      .updateSettings()
+      .catch((err) => {
+        logger.error('refreshVersion: session-get after a daemon restart failed', err);
+      })
+      .finally(() => {
+        this.refreshPromise = null;
+      });
   }
 
   // Torrent operations

@@ -175,8 +175,9 @@ const TorrentStore = types
       },
       get stateText(): string {
         // Metadata progress for magnets, but only while the torrent is
-        // actually running — a stopped magnet used to read "Downloading"
-        if (self.metadataPercentComplete < 1 && self.statusCode !== 0) {
+        // actually downloading: a stopped, queued or verify-waiting magnet
+        // used to read "Downloading" although nothing was being fetched
+        if (self.metadataPercentComplete < 1 && self.statusCode === 4) {
           const pct = (self.metadataPercentComplete * 100).toFixed(0);
           return `${chrome.i18n.getMessage('OV_FL_DOWNLOADING')} (${chrome.i18n.getMessage('DT_METADATA')} ${pct}%)`;
         }
@@ -188,7 +189,11 @@ const TorrentStore = types
               return chrome.i18n.getMessage('OV_FL_STOPPED');
             }
           }
-          case 1:
+          case 1: {
+            // Waiting for a verify slot, not for a download slot: both read
+            // "Queued" and the user could not tell why nothing moved
+            return chrome.i18n.getMessage('OV_FL_QUEUED_CHECK');
+          }
           case 3: {
             return chrome.i18n.getMessage('OV_FL_QUEUED');
           }

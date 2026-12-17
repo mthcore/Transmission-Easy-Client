@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Wyczyść dziennik"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "W kolejce do sprawdzenia"
     }
 }

@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Εκκαθάριση αρχείου"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Σε ουρά ελέγχου"
     }
 }

@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "ล้างบันทึก"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "รอคิวตรวจสอบ"
     }
 }

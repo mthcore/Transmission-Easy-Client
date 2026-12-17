@@ -971,5 +971,8 @@
     },
     "diagnosticClear": {
         "message": "Borrar registro"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "En cola para comprobar"
     }
 }

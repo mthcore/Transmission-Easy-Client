@@ -971,5 +971,8 @@
     },
     "diagnosticClear": {
         "message": "清除日志"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "排队校验"
     }
 }

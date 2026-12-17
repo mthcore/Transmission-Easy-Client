@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Ryd log"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "I kø til kontrol"
     }
 }

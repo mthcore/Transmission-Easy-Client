@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Rensa logg"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "I kö för kontroll"
     }
 }

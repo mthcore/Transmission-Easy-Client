@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Tøm logg"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "I kø for sjekk"
     }
 }

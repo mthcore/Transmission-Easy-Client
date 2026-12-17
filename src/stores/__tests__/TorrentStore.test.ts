@@ -136,8 +136,13 @@ describe('TorrentStore computed views', () => {
       expect(t.stateText).toBe('OV_FL_STOPPED');
     });
 
-    it('returns OV_FL_QUEUED for status 1 (queue to check)', () => {
+    it('returns OV_FL_QUEUED_CHECK for status 1 (queued for verification)', () => {
       const t = createTorrent({ statusCode: 1 });
+      expect(t.stateText).toBe('OV_FL_QUEUED_CHECK');
+    });
+
+    it('returns OV_FL_QUEUED for status 3 (queued for download)', () => {
+      const t = createTorrent({ statusCode: 3 });
       expect(t.stateText).toBe('OV_FL_QUEUED');
     });
 
@@ -362,5 +367,15 @@ describe('TorrentStore — display sentinels', () => {
   it('reports a STOPPED magnet as stopped, not as downloading', () => {
     const torrent = createTorrent({ metadataPercentComplete: 0.3, statusCode: 0 });
     expect(torrent.stateText).not.toContain('30%');
+  });
+
+  it.each([
+    [1, 'OV_FL_QUEUED_CHECK'],
+    [2, 'OV_FL_CHECKED'],
+    [3, 'OV_FL_QUEUED'],
+  ])('reports a magnet with status %i by its queue state, not as downloading', (code, key) => {
+    const torrent = createTorrent({ metadataPercentComplete: 0.3, statusCode: code });
+    expect(torrent.stateText).not.toContain('30%');
+    expect(torrent.stateText).toContain(key);
   });
 });

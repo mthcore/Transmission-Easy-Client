@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Logboek wissen"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "In wachtrij voor controle"
     }
 }

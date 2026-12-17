@@ -984,5 +984,8 @@
     },
     "diagnosticClear": {
         "message": "Очистить журнал"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Ожидает проверки"
     }
 }

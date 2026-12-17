@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Șterge jurnalul"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "În coadă pentru verificare"
     }
 }

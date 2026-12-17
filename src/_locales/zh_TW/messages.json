@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "清除日誌"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "排隊檢查"
     }
 }

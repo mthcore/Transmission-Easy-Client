@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Napló törlése"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Ellenőrzésre vár"
     }
 }

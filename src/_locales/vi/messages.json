@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Xóa nhật ký"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Chờ kiểm tra"
     }
 }

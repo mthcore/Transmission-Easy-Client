@@ -944,5 +944,8 @@
     },
     "diagnosticClear": {
         "message": "Hapus log"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Antrian Periksa"
     }
 }

@@ -971,5 +971,9 @@
     },
     "diagnosticClear": {
         "message": "Clear log"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Queued for verification",
+        "description": "Torrent status 1: waiting for a verification slot (distinct from waiting to download)"
     }
 }

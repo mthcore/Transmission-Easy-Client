@@ -971,5 +971,8 @@
     },
     "diagnosticClear": {
         "message": "Effacer le journal"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "En attente de vérification"
     }
 }

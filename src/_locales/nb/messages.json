@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Pauset"
+    },
+    "torrentErrorNoData": {
+        "message": "Fant ingen data. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving sjekk på nytt». Start torrenten etter kontrollen for å laste ned på nytt."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Satt på pause fordi ingen data ble funnet. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving sjekk på nytt» igjen. Start torrenten for å laste ned på nytt."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Del nr. $piece$ er skadet: bruk «Tving sjekk på nytt».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Kunne ikke lagre «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Kunne ikke flytte «$from$» til «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Kunne ikke bruke metadata fra «$path$» for «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Kunne ikke lagre gjenopptakelsesfilen: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Tilgang nektet"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Filen eller mappen finnes ikke"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Ingen ledig plass på enheten"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Skrivebeskyttet filsystem"
+    },
+    "torrentErrorIo": {
+        "message": "Inn-/utdatafeil"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "For mange åpne filer"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Filen er for stor"
+    },
+    "torrentErrorQuota": {
+        "message": "Diskkvoten er overskredet"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Trackeren svarte ikke"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Kunne ikke koble til trackeren"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-svar fra trackeren: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrenten er ikke registrert hos trackeren: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

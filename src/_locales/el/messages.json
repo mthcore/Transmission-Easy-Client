@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Σε παύση"
+    },
+    "torrentErrorNoData": {
+        "message": "Δεν βρέθηκαν δεδομένα. Βεβαιωθείτε ότι ο δίσκος με τα αρχεία είναι συνδεδεμένος και, στη συνέχεια, χρησιμοποιήστε το «Αναγκαστικός επανέλεγχος». Για νέα λήψη, ξεκινήστε το torrent μετά τον έλεγχο."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Σε παύση επειδή δεν βρέθηκαν δεδομένα. Βεβαιωθείτε ότι ο δίσκος με τα αρχεία είναι συνδεδεμένος και χρησιμοποιήστε ξανά το «Αναγκαστικός επανέλεγχος». Για νέα λήψη, ξεκινήστε το torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Το κομμάτι αρ. $piece$ είναι κατεστραμμένο: χρησιμοποιήστε το «Αναγκαστικός επανέλεγχος».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Αδυναμία αποθήκευσης του «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Αδυναμία μετακίνησης του «$from$» στο «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Αδυναμία χρήσης των μεταδεδομένων από το «$path$» για το «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Αδυναμία αποθήκευσης του αρχείου συνέχισης: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Δεν επιτρέπεται η πρόσβαση"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Δεν υπάρχει τέτοιο αρχείο ή κατάλογος"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Δεν υπάρχει ελεύθερος χώρος στη συσκευή"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Σύστημα αρχείων μόνο για ανάγνωση"
+    },
+    "torrentErrorIo": {
+        "message": "Σφάλμα εισόδου/εξόδου"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Πάρα πολλά ανοιχτά αρχεία"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Πολύ μεγάλο αρχείο"
+    },
+    "torrentErrorQuota": {
+        "message": "Υπέρβαση ορίου χώρου δίσκου"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Ο tracker δεν απάντησε"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Αδυναμία σύνδεσης με τον tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Απόκριση HTTP του tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Το torrent δεν είναι καταχωρισμένο στον tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

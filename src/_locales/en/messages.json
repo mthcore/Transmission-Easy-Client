@@ -991,5 +991,143 @@
     "OV_CAT_PAUSED": {
         "message": "Paused",
         "description": "Torrent list filter: stopped torrents"
+    },
+    "torrentErrorNoData": {
+        "message": "No data found. Make sure the drive holding the files is connected, then use \"Force Re-Check\". To download again, start the torrent after the check.",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Force Re-Check\" again. To download again, start the torrent.",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Piece #$piece$ is corrupt: use \"Force Re-Check\".",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Couldn't save '$path$': $error$ ($code$)",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Couldn't save the resume file: $error$",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Permission denied",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "No such file or directory",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorNoSpace": {
+        "message": "No space left on device",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Read-only file system",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorIo": {
+        "message": "Input/output error",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Too many open files",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "File too large",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorQuota": {
+        "message": "Disk quota exceeded",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker did not respond",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Could not connect to tracker",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)"
+    },
+    "torrentErrorHttp": {
+        "message": "Tracker HTTP response $status$ ($text$)",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent not registered with the tracker: $message$",
+        "description": "Translation of a Transmission daemon error string (libtransmission wording)",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

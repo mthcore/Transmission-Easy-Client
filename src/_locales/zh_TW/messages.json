@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "已暫停"
+    },
+    "torrentErrorNoData": {
+        "message": "找不到資料。請確認存放檔案的磁碟機已連接，然後使用「強制重新檢查」。如需重新下載，請在檢查後啟動種子。"
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "因找不到資料已暫停。請確認存放檔案的磁碟機已連接，然後再次使用「強制重新檢查」。如需重新下載，請啟動種子。"
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "第 $piece$ 塊已損毀：請使用「強制重新檢查」。",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "無法儲存「$path$」：$error$（$code$）",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "無法將「$from$」移動到「$to$」：$error$（$code$）",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "無法將「$path$」中的中繼資料用於「$magnet$」：$error$（$code$）",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "無法儲存續傳檔案：$error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "權限不足"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "沒有此檔案或目錄"
+    },
+    "torrentErrorNoSpace": {
+        "message": "裝置上已無空間"
+    },
+    "torrentErrorReadOnly": {
+        "message": "唯讀檔案系統"
+    },
+    "torrentErrorIo": {
+        "message": "輸入/輸出錯誤"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "開啟的檔案過多"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "檔案過大"
+    },
+    "torrentErrorQuota": {
+        "message": "超出磁碟配額"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker 沒有回應"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "無法連線到 Tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Tracker HTTP 回應：$status$（$text$）",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "種子未在 Tracker 註冊：$message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

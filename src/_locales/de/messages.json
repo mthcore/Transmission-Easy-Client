@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Pausiert"
+    },
+    "torrentErrorNoData": {
+        "message": "Keine Daten gefunden. Prüfen Sie, ob das Laufwerk mit den Dateien verbunden ist, und verwenden Sie dann „Erneut prüfen“. Zum erneuten Herunterladen starten Sie den Torrent nach der Prüfung."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Angehalten, da keine Daten gefunden wurden. Prüfen Sie, ob das Laufwerk mit den Dateien verbunden ist, und verwenden Sie dann erneut „Erneut prüfen“. Zum erneuten Herunterladen starten Sie den Torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Teil Nr. $piece$ ist beschädigt: Verwenden Sie „Erneut prüfen“.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "„$path$“ konnte nicht gespeichert werden: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "„$from$“ konnte nicht nach „$to$“ verschoben werden: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Die Metadaten aus „$path$“ konnten nicht für „$magnet$“ verwendet werden: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Die Fortsetzungsdatei konnte nicht gespeichert werden: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Zugriff verweigert"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Datei oder Verzeichnis nicht gefunden"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Kein Speicherplatz mehr auf dem Gerät"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Schreibgeschütztes Dateisystem"
+    },
+    "torrentErrorIo": {
+        "message": "Ein-/Ausgabefehler"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Zu viele offene Dateien"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Datei zu groß"
+    },
+    "torrentErrorQuota": {
+        "message": "Speicherkontingent überschritten"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker hat nicht geantwortet"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Verbindung zum Tracker fehlgeschlagen"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-Antwort des Trackers: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent beim Tracker nicht registriert: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Gepauzeerd"
+    },
+    "torrentErrorNoData": {
+        "message": "Geen gegevens gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna \"Opnieuw controleren\". Start de torrent na de controle om opnieuw te downloaden."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Gepauzeerd omdat er geen gegevens zijn gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna opnieuw \"Opnieuw controleren\". Start de torrent om opnieuw te downloaden."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Stuk nr. $piece$ is beschadigd: gebruik \"Opnieuw controleren\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Kan '$path$' niet opslaan: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Kan '$from$' niet verplaatsen naar '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Kan de metagegevens uit '$path$' niet gebruiken voor '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Kan het hervattingsbestand niet opslaan: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Toegang geweigerd"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Bestand of map bestaat niet"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Geen ruimte meer op het apparaat"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Alleen-lezen bestandssysteem"
+    },
+    "torrentErrorIo": {
+        "message": "Invoer-/uitvoerfout"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Te veel geopende bestanden"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Bestand te groot"
+    },
+    "torrentErrorQuota": {
+        "message": "Schijfquotum overschreden"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker reageerde niet"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Kan geen verbinding maken met de tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-antwoord van de tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent niet geregistreerd bij de tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

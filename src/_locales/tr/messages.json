@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Duraklatıldı"
+    },
+    "torrentErrorNoData": {
+        "message": "Veri bulunamadı. Dosyaların bulunduğu sürücünün bağlı olduğundan emin olun, ardından \"Yeniden kontrol et\" komutunu kullanın. Yeniden indirmek için denetimden sonra torrenti başlatın."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Veri bulunamadığı için duraklatıldı. Dosyaların bulunduğu sürücünün bağlı olduğundan emin olun, ardından \"Yeniden kontrol et\" komutunu yeniden kullanın. Yeniden indirmek için torrenti başlatın."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "$piece$ numaralı parça bozuk: \"Yeniden kontrol et\" komutunu kullanın.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "'$path$' kaydedilemedi: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "'$from$', '$to$' konumuna taşınamadı: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "'$path$' içindeki üst veriler '$magnet$' için kullanılamadı: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Devam dosyası kaydedilemedi: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "İzin reddedildi"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Böyle bir dosya ya da dizin yok"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Aygıtta boş alan kalmadı"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Salt okunur dosya sistemi"
+    },
+    "torrentErrorIo": {
+        "message": "Girdi/çıktı hatası"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Çok fazla açık dosya"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Dosya çok büyük"
+    },
+    "torrentErrorQuota": {
+        "message": "Disk kotası aşıldı"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker yanıt vermedi"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Tracker'a bağlanılamadı"
+    },
+    "torrentErrorHttp": {
+        "message": "Tracker HTTP yanıtı: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent tracker'da kayıtlı değil: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

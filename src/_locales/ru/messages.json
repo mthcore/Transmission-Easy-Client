@@ -999,5 +999,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Пауза"
+    },
+    "torrentErrorNoData": {
+        "message": "Данные не найдены. Убедитесь, что диск с файлами подключён, затем выберите «Перехешировать». Чтобы скачать заново, запустите торрент после проверки."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Приостановлено: данные не найдены. Убедитесь, что диск с файлами подключён, затем снова выберите «Перехешировать». Чтобы скачать заново, запустите торрент."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Часть № $piece$ повреждена: выберите «Перехешировать».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Не удалось сохранить «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Не удалось переместить «$from$» в «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Не удалось использовать метаданные из «$path$» для «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Не удалось сохранить файл возобновления: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Доступ запрещён"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Нет такого файла или каталога"
+    },
+    "torrentErrorNoSpace": {
+        "message": "На устройстве не осталось места"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Файловая система доступна только для чтения"
+    },
+    "torrentErrorIo": {
+        "message": "Ошибка ввода-вывода"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Слишком много открытых файлов"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Файл слишком большой"
+    },
+    "torrentErrorQuota": {
+        "message": "Превышена дисковая квота"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Трекер не ответил"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Не удалось подключиться к трекеру"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-ответ трекера: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Торрент не зарегистрирован на трекере: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

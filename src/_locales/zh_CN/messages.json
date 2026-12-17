@@ -986,5 +986,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "已暂停"
+    },
+    "torrentErrorNoData": {
+        "message": "未找到数据。请确认存放文件的驱动器已连接，然后使用“强制校验”。如需重新下载，请在校验后启动种子。"
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "因未找到数据已暂停。请确认存放文件的驱动器已连接，然后再次使用“强制校验”。如需重新下载，请启动种子。"
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "第 $piece$ 块已损坏：请使用“强制校验”。",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "无法保存“$path$”：$error$（$code$）",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "无法将“$from$”移动到“$to$”：$error$（$code$）",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "无法将“$path$”中的元数据用于“$magnet$”：$error$（$code$）",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "无法保存续传文件：$error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "权限不够"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "没有那个文件或目录"
+    },
+    "torrentErrorNoSpace": {
+        "message": "设备上没有空间"
+    },
+    "torrentErrorReadOnly": {
+        "message": "只读文件系统"
+    },
+    "torrentErrorIo": {
+        "message": "输入/输出错误"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "打开的文件过多"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "文件过大"
+    },
+    "torrentErrorQuota": {
+        "message": "超出磁盘配额"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker 没有响应"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "无法连接到 Tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Tracker HTTP 响应：$status$（$text$）",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "种子未在 Tracker 注册：$message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

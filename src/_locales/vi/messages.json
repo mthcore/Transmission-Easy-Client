@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Tạm dừng"
+    },
+    "torrentErrorNoData": {
+        "message": "Không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng \"Bắt buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent sau khi kiểm tra."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Đã tạm dừng vì không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng lại \"Bắt buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Mảnh số $piece$ bị hỏng: hãy dùng \"Bắt buộc kiểm tra lại\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Không thể lưu '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Không thể di chuyển '$from$' đến '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Không thể dùng siêu dữ liệu từ '$path$' cho '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Không thể lưu tệp tiếp tục: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Quyền truy cập bị từ chối"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Không có tệp hoặc thư mục như vậy"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Thiết bị đã hết dung lượng"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Hệ thống tệp chỉ đọc"
+    },
+    "torrentErrorIo": {
+        "message": "Lỗi nhập/xuất"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Quá nhiều tệp đang mở"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Tệp quá lớn"
+    },
+    "torrentErrorQuota": {
+        "message": "Vượt quá hạn mức đĩa"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker không phản hồi"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Không thể kết nối tới tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Phản hồi HTTP của tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent chưa được đăng ký với tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

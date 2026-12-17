@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Pausad"
+    },
+    "torrentErrorNoData": {
+        "message": "Inga data hittades. Kontrollera att enheten med filerna är ansluten och använd sedan \"Tvinga omkontroll\". Starta torrenten efter kontrollen för att ladda ner igen."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Pausad eftersom inga data hittades. Kontrollera att enheten med filerna är ansluten och använd sedan \"Tvinga omkontroll\" igen. Starta torrenten för att ladda ner igen."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Del nr $piece$ är skadad: använd \"Tvinga omkontroll\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Kunde inte spara '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Kunde inte flytta '$from$' till '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Kunde inte använda metadata från '$path$' för '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Kunde inte spara återupptagningsfilen: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Åtkomst nekad"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Filen eller katalogen finns inte"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Inget utrymme kvar på enheten"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Skrivskyddat filsystem"
+    },
+    "torrentErrorIo": {
+        "message": "In-/utmatningsfel"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "För många öppna filer"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Filen är för stor"
+    },
+    "torrentErrorQuota": {
+        "message": "Diskkvoten har överskridits"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Trackern svarade inte"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Kunde inte ansluta till trackern"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-svar från trackern: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrenten är inte registrerad hos trackern: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -114,6 +114,40 @@ describe('TorrentService.sendFiles', () => {
     expect(notifier.torrentErrorNotify).toHaveBeenCalledTimes(1);
   });
 
+  it('passes the add options chosen in the dialog to torrent-add', async () => {
+    (transport as unknown as { rpcVersion: number }).rpcVersion = 17;
+    const magnet = 'magnet:?xt=urn:btih:ABCDEF1234567890ABCDEF1234567890ABCDEF12&dn=Test';
+
+    await service.sendFiles([magnet], undefined, {
+      paused: true,
+      bandwidthPriority: 1,
+      labels: ['films'],
+    });
+
+    const addCall = transport.sendAction.mock.calls.find(
+      ([query]) => (query as { method: string }).method === 'torrent-add'
+    );
+    expect((addCall?.[0] as { arguments: Record<string, unknown> }).arguments).toMatchObject({
+      paused: true,
+      bandwidthPriority: 1,
+      labels: ['films'],
+    });
+  });
+
+  it('refuses labels on a daemon whose torrent-add does not take them yet (3.00)', async () => {
+    (transport as unknown as { rpcVersion: number }).rpcVersion = 16;
+    const magnet = 'magnet:?xt=urn:btih:ABCDEF1234567890ABCDEF1234567890ABCDEF12&dn=Test';
+
+    await expect(
+      service.sendFiles([magnet], undefined, { labels: ['films'] })
+    ).rejects.toMatchObject({ code: 'TORRENT_ADD_FAILED' });
+
+    const addCall = transport.sendAction.mock.calls.find(
+      ([query]) => (query as { method: string }).method === 'torrent-add'
+    );
+    expect(addCall).toBeUndefined();
+  });
+
   it('rejects a failed add, marked as already notified, instead of resolving as a success', async () => {
     transport.sendAction.mockImplementation((query: { method: string }) => {
       if (query.method === 'torrent-add') {

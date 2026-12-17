@@ -721,7 +721,12 @@ class TorrentService {
         if (options.priorityHigh) query.arguments['priority-high'] = options.priorityHigh;
         if (options.priorityLow) query.arguments['priority-low'] = options.priorityLow;
         if (options.priorityNormal) query.arguments['priority-normal'] = options.priorityNormal;
-        if (options.labels) query.arguments['labels'] = options.labels;
+        // torrent-add took labels only in 4.0 (rpc 17), a version after
+        // torrent-set did; an empty list is the daemon's default anyway
+        if (options.labels?.length) {
+          assertRpcVersion(transport.rpcVersion, RPC_VERSION_4, 'torrent-add labels');
+          query.arguments['labels'] = options.labels;
+        }
         // sequential download exists since Transmission 4.1 (rpc 18); the key
         // was born in the snake_case era, so snake is its canonical name
         if (options.sequentialDownload !== undefined && transport.rpcVersion >= RPC_VERSION_4_1) {
@@ -752,7 +757,11 @@ class TorrentService {
     });
   }
 
-  sendFiles(urls: string[], directory?: string): Promise<TransmissionResponse> {
+  sendFiles(
+    urls: string[],
+    directory?: string,
+    options?: TorrentAddOptions
+  ): Promise<TransmissionResponse> {
     return Promise.all(
       urls.map((url) => {
         return downloadFileFromUrl(url)
@@ -773,7 +782,7 @@ class TorrentService {
             return { url };
           })
           .then((data) => {
-            return this.putTorrent(data, directory);
+            return this.putTorrent(data, directory, options);
           })
           .then(
             (): { error?: Error } => ({}),

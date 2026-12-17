@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "In wachtrij voor controle"
+    },
+    "addStartMode": {
+        "message": "Bij toevoegen"
+    },
+    "serverDefault": {
+        "message": "Serverstandaard"
     }
 }

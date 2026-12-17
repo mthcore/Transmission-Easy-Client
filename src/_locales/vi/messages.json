@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "Chờ kiểm tra"
+    },
+    "addStartMode": {
+        "message": "Khi thêm"
+    },
+    "serverDefault": {
+        "message": "Mặc định của máy chủ"
     }
 }

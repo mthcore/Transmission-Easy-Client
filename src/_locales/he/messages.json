@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "בתור לבדיקה"
+    },
+    "addStartMode": {
+        "message": "בעת ההוספה"
+    },
+    "serverDefault": {
+        "message": "ברירת המחדל של השרת"
     }
 }

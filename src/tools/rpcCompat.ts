@@ -19,6 +19,8 @@ export const RPC_VERSION_4_1 = 18;
 
 export interface RpcFeatures {
   labels: boolean;
+  /** torrent-add accepts labels one version after torrent-set did */
+  addLabels: boolean;
   groups: boolean;
   defaultTrackers: boolean;
   trackerList: boolean;
@@ -32,6 +34,7 @@ export interface RpcFeatures {
 export function getRpcFeatures(rpcVersion: number): RpcFeatures {
   return {
     labels: rpcVersion >= RPC_VERSION_3,
+    addLabels: rpcVersion >= RPC_VERSION_4,
     groups: rpcVersion >= RPC_VERSION_4,
     defaultTrackers: rpcVersion >= RPC_VERSION_4,
     trackerList: rpcVersion >= RPC_VERSION_4,

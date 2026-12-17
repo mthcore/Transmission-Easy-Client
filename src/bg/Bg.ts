@@ -332,7 +332,7 @@ class Bg {
       }
       case 'sendFiles': {
         promise = this.whenReady().then(() => {
-          return this.requireClient().sendFiles(message.urls, message.directory);
+          return this.requireClient().sendFiles(message.urls, message.directory, message.options);
         });
         break;
       }

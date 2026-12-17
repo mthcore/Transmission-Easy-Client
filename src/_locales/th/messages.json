@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "รอคิวตรวจสอบ"
+    },
+    "addStartMode": {
+        "message": "เมื่อเพิ่ม"
+    },
+    "serverDefault": {
+        "message": "ค่าเริ่มต้นของเซิร์ฟเวอร์"
     }
 }

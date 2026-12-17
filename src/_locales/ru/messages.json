@@ -987,5 +987,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "Ожидает проверки"
+    },
+    "addStartMode": {
+        "message": "При добавлении"
+    },
+    "serverDefault": {
+        "message": "По умолчанию сервера"
     }
 }

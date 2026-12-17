@@ -4,8 +4,10 @@ import Dialog from './Dialog';
 import DirectorySelect from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
+import parseLabels from '../../tools/parseLabels';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
+import type { SendFilesOptions } from '../../types/messages';
 
 interface Folder {
   name?: string;
@@ -20,11 +22,36 @@ interface PutUrlDialogProps {
   dialogStore: PutUrlDialogStore;
 }
 
+/**
+ * Read the add options off the form. Only a choice the user actually made is
+ * sent: an untouched field leaves the daemon's own default in charge (its
+ * "start added torrents" setting, normal priority, no labels).
+ */
+function readOptions(form: HTMLFormElement): SendFilesOptions | undefined {
+  const options: SendFilesOptions = {};
+
+  const startMode = (form.elements.namedItem('startMode') as HTMLSelectElement | null)?.value;
+  if (startMode === 'start') options.paused = false;
+  else if (startMode === 'paused') options.paused = true;
+
+  const priority = Number(
+    (form.elements.namedItem('bandwidthPriority') as HTMLSelectElement | null)?.value
+  );
+  if (priority === 1 || priority === -1) options.bandwidthPriority = priority;
+
+  const labelsInput = form.elements.namedItem('labels') as HTMLInputElement | null;
+  const labels = labelsInput ? parseLabels(labelsInput.value) : [];
+  if (labels.length) options.labels = labels;
+
+  return Object.keys(options).length ? options : undefined;
+}
+
 const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   const rootStore = useRootStore();
   const config = rootStore?.config;
   const client = rootStore?.client;
   const handleClose = useDialogClose(dialogStore);
+  const canAddLabels = Boolean(client?.settings?.features.addLabels);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -53,7 +80,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         }
       }
 
-      client?.sendFiles(urls, directory?.path ?? undefined).catch((err) => {
+      client?.sendFiles(urls, directory?.path ?? undefined, readOptions(form)).catch((err) => {
         // The background already notified this one
         if (err?.code === TORRENT_ADD_FAILED) return;
         showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
@@ -75,6 +102,28 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
             <input type="text" name="url" autoFocus required />
           </div>
           <DirectorySelect folders={folders} />
+          <div className="nf-subItem">
+            <label>{chrome.i18n.getMessage('addStartMode')}</label>
+            <select name="startMode" defaultValue="">
+              <option value="">{chrome.i18n.getMessage('serverDefault')}</option>
+              <option value="start">{chrome.i18n.getMessage('startNow')}</option>
+              <option value="paused">{chrome.i18n.getMessage('OV_FL_PAUSED')}</option>
+            </select>
+          </div>
+          <div className="nf-subItem">
+            <label>{chrome.i18n.getMessage('FI_COL_PRIO')}</label>
+            <select name="bandwidthPriority" defaultValue="0">
+              <option value="1">{chrome.i18n.getMessage('MF_HIGH')}</option>
+              <option value="0">{chrome.i18n.getMessage('MF_NORMAL')}</option>
+              <option value="-1">{chrome.i18n.getMessage('MF_LOW')}</option>
+            </select>
+          </div>
+          {canAddLabels && (
+            <div className="nf-subItem">
+              <label>{chrome.i18n.getMessage('OV_COL_LABEL')}</label>
+              <input type="text" name="labels" />
+            </div>
+          )}
           <div className="nf-subItem">
             <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_OK')} />
             <input

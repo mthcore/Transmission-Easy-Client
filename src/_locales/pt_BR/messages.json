@@ -974,5 +974,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "Na Fila para Verificação"
+    },
+    "addStartMode": {
+        "message": "Ao adicionar"
+    },
+    "serverDefault": {
+        "message": "Padrão do servidor"
     }
 }

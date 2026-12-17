@@ -974,5 +974,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "排队校验"
+    },
+    "addStartMode": {
+        "message": "添加时"
+    },
+    "serverDefault": {
+        "message": "服务器默认"
     }
 }

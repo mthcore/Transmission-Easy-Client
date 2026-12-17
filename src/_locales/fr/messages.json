@@ -974,5 +974,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "En attente de vérification"
+    },
+    "addStartMode": {
+        "message": "À l'ajout"
+    },
+    "serverDefault": {
+        "message": "Réglage du serveur"
     }
 }

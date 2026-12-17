@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "Ellenőrzésre vár"
+    },
+    "addStartMode": {
+        "message": "Hozzáadáskor"
+    },
+    "serverDefault": {
+        "message": "Szerver alapértelmezése"
     }
 }

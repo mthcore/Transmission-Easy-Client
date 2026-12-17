@@ -947,5 +947,11 @@
     },
     "OV_FL_QUEUED_CHECK": {
         "message": "In coda per la verifica"
+    },
+    "addStartMode": {
+        "message": "All'aggiunta"
+    },
+    "serverDefault": {
+        "message": "Predefinito del server"
     }
 }

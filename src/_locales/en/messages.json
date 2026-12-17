@@ -975,5 +975,13 @@
     "OV_FL_QUEUED_CHECK": {
         "message": "Queued for verification",
         "description": "Torrent status 1: waiting for a verification slot (distinct from waiting to download)"
+    },
+    "addStartMode": {
+        "message": "When added",
+        "description": "Add dialog: whether the added torrent starts right away or paused"
+    },
+    "serverDefault": {
+        "message": "Server default",
+        "description": "Option that leaves the choice to the Transmission server's own setting"
     }
 }

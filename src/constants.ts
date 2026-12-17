@@ -70,3 +70,7 @@ export const MIN_COLUMN_WIDTH = 24;
 // TransmissionClient
 export const RECENTLY_ACTIVE_THRESHOLD = 60; // seconds
 export const FILE_PRIORITY_CHUNK_SIZE = 250;
+
+// Error code of a torrent add that failed after the background already showed
+// its own notification: callers surface the failure but must not notify again
+export const TORRENT_ADD_FAILED = 'TORRENT_ADD_FAILED';

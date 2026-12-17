@@ -89,6 +89,18 @@ describe('PutUrlDialog — sending a URL', () => {
 
     expect(showError).toHaveBeenCalled();
   });
+
+  it('does not notify again a failed add the background already notified', async () => {
+    client.sendFiles.mockRejectedValueOnce(
+      Object.assign(new Error('invalid torrent'), { code: 'TORRENT_ADD_FAILED' })
+    );
+    open();
+    type('https://example.org/a.torrent');
+    submit();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(showError).not.toHaveBeenCalled();
+  });
 });
 
 describe('PutUrlDialog — refusing an empty URL', () => {

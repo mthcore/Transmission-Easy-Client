@@ -137,6 +137,17 @@ describe('PutFilesDialog — waiting for the transfer', () => {
     expect(dialogStore.close).toHaveBeenCalled();
   });
 
+  it('does not notify again a failed add the background already notified', async () => {
+    open();
+    await act(async () => {
+      rejectSend(Object.assign(new Error('invalid torrent'), { code: 'TORRENT_ADD_FAILED' }));
+    });
+
+    expect(revoked).toEqual(created);
+    expect(showError).not.toHaveBeenCalled();
+    expect(dialogStore.close).toHaveBeenCalled();
+  });
+
   it('leaves Cancel usable while sending', () => {
     // Disabling every control dropped focus to <body>, and the tab trap then
     // walked the page behind the modal.

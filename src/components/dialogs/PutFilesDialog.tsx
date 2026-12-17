@@ -5,7 +5,7 @@ import DirectorySelect from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
-import { MAX_FETCH_SIZE } from '../../constants';
+import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
 
 interface PutFilesDialogStore {
@@ -95,7 +95,10 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           },
           (err) => {
             revokeAll();
-            showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to send files', err);
+            // The background already notified a failed add
+            if (err?.code !== TORRENT_ADD_FAILED) {
+              showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to send files', err);
+            }
             dialogStore.close();
           }
         )

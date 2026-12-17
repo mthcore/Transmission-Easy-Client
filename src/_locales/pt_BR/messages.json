@@ -1171,5 +1171,17 @@
                 "example": "4"
             }
         }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Não foi possível conectar ao tracker via $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Erro desconhecido"
     }
 }

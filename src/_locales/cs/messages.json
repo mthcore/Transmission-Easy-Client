@@ -1144,5 +1144,17 @@
                 "example": "4"
             }
         }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Nelze se připojit k trackeru přes $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Neznámá chyba"
     }
 }

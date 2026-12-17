@@ -1209,5 +1209,19 @@
                 "example": "4"
             }
         }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Could not connect to the tracker over $protocol$",
+        "description": "Tracker error: a UDP tracker refused the connection without a reason. $protocol$ is IPv4 or IPv6",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Unknown error",
+        "description": "Tracker error: the tracker reported an error without a text"
     }
 }

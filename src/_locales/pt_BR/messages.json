@@ -983,5 +983,8 @@
     },
     "knownDirectories": {
         "message": "Usadas por torrents"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pausado"
     }
 }

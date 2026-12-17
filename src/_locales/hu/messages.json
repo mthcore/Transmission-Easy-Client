@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Torrentek által használt"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Szüneteltetve"
     }
 }

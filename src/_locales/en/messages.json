@@ -987,5 +987,9 @@
     "knownDirectories": {
         "message": "Used by torrents",
         "description": "Directory select: group of destinations that existing torrents already download into"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Paused",
+        "description": "Torrent list filter: stopped torrents"
     }
 }

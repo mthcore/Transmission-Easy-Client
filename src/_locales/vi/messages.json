@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Đang được torrent dùng"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Tạm dừng"
     }
 }

@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Dipakai oleh torrent"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Dijeda"
     }
 }

@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Brukt av torrenter"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pauset"
     }
 }

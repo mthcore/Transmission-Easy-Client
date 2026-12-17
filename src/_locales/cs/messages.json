@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Používané torrenty"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pozastaveno"
     }
 }

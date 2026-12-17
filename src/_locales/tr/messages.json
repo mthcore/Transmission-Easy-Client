@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Torrentlerin kullandıkları"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Duraklatıldı"
     }
 }

@@ -1,7 +1,7 @@
-import React, { useCallback, useState, FormEvent, ChangeEvent } from 'react';
+import React, { useCallback, useState, FormEvent, ChangeEvent, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect from '../DirectorySelect';
+import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
@@ -25,6 +25,8 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
   const client = rootStore?.client;
   const config = rootStore?.config;
   const targetIds = useCapturedTorrentIds(dialogStore.torrentIds);
+  // Memoised: a fresh [] per render would rebuild the handlers below each time
+  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -35,14 +37,10 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
 
       const directorySelect = form.elements.namedItem('directory') as HTMLSelectElement | null;
       if (directorySelect) {
-        const directoryIndex = parseInt(directorySelect.value, 10);
-        if (directoryIndex > -2) {
-          if (directoryIndex === -1) {
-            location = client?.settings?.downloadDir ?? null;
-          } else {
-            location = (config?.folders as Folder[] | undefined)?.[directoryIndex]?.path ?? null;
-          }
-        }
+        const choice = readDirectoryChoice(directorySelect.value, folders);
+        if (choice.kind === 'default') location = client?.settings?.downloadDir ?? null;
+        else if (choice.kind === 'path') location = choice.path;
+        // custom, or a folder gone from under the dialog: the typed path
       }
 
       if (location === null) {
@@ -67,15 +65,15 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
 
       dialogStore.close();
     },
-    [client, config, dialogStore, targetIds]
+    [client, folders, dialogStore, targetIds]
   );
 
-  const handleChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
-    const directoryIndex = parseInt(e.currentTarget.value, 10);
-    setShowCustomLocation(directoryIndex === -2);
-  }, []);
-
-  const folders = (config?.folders as Folder[] | undefined) || [];
+  const handleChange = useCallback(
+    (e: ChangeEvent<HTMLSelectElement>) => {
+      setShowCustomLocation(readDirectoryChoice(e.currentTarget.value, folders).kind === 'custom');
+    },
+    [folders]
+  );
 
   let customLocation: React.ReactNode = null;
   if (showCustomLocation) {
@@ -94,6 +92,7 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
           {customLocation}
           <DirectorySelect
             folders={folders}
+            knownDirectories={client?.knownDirectories}
             showCustomOption={true}
             defaultValue={-2}
             onChange={handleChange}

@@ -980,5 +980,8 @@
     },
     "serverDefault": {
         "message": "服务器默认"
+    },
+    "knownDirectories": {
+        "message": "种子已使用"
     }
 }

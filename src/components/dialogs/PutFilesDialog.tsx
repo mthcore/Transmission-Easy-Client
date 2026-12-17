@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState, FormEvent } from 'react';
+import React, { useCallback, useEffect, useRef, useState, FormEvent, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect from '../DirectorySelect';
+import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
@@ -23,7 +23,10 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const rootStore = useRootStore();
   const config = rootStore?.config;
   const client = rootStore?.client;
-  const folders = (config?.folders as Folder[] | undefined) ?? [];
+  // Memoised: a fresh [] per render would rebuild the handlers below each time
+  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
+  // Only configured folders decide whether to ask: a drop with none sends at
+  // once, and the destinations torrents use are offered when the dialog shows
   const hasDirectorySelect = folders.length > 0;
   const autoSubmittedRef = useRef(false);
   const [sending, setSending] = useState(false);
@@ -31,17 +34,15 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
 
   const handleSubmit = useCallback(
     (e?: FormEvent<HTMLFormElement>) => {
-      let directory: Folder | undefined = undefined;
+      let directory: string | undefined = undefined;
       if (e) {
         e.preventDefault();
         const form = e.currentTarget;
 
         const directorySelect = form.elements.namedItem('directory') as HTMLSelectElement | null;
         if (directorySelect) {
-          const directoryIndex = parseInt(directorySelect.value, 10);
-          if (directoryIndex > -1 && config?.folders) {
-            directory = config.folders[directoryIndex] as Folder;
-          }
+          const choice = readDirectoryChoice(directorySelect.value, folders);
+          if (choice.kind === 'path') directory = choice.path;
         }
       }
 
@@ -87,7 +88,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
       // silently loses the add
       setSending(true);
       client
-        .sendFiles(urls, directory?.path ?? undefined)
+        .sendFiles(urls, directory)
         .then(
           () => {
             revokeAll();
@@ -106,7 +107,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           /* close() on a destroyed store */
         });
     },
-    [client, config, dialogStore]
+    [client, folders, dialogStore]
   );
 
   // Auto-submit when there is no directory to choose. The ref, not the empty
@@ -121,7 +122,9 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const directorySelect = hasDirectorySelect ? <DirectorySelect folders={folders} /> : null;
+  const directorySelect = hasDirectorySelect ? (
+    <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
+  ) : null;
 
   return (
     <Dialog onClose={handleClose}>

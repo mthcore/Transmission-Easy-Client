@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Serverstandard"
+    },
+    "knownDirectories": {
+        "message": "Von Torrents verwendet"
     }
 }

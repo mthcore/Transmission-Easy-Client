@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Serverens standard"
+    },
+    "knownDirectories": {
+        "message": "Brugt af torrents"
     }
 }

@@ -32,7 +32,11 @@ const FOLDERS = [
   { name: 'Séries', path: '/mnt/series' },
 ];
 
-let client: { torrentSetLocation: ReturnType<typeof vi.fn>; settings: { downloadDir: string } };
+let client: {
+  torrentSetLocation: ReturnType<typeof vi.fn>;
+  settings: { downloadDir: string };
+  knownDirectories?: string[];
+};
 let dialogStore: { close: ReturnType<typeof vi.fn>; directory: string; torrentIds: number[] };
 
 beforeEach(() => {
@@ -227,5 +231,24 @@ describe('after a daemon restart while open', () => {
     fireEvent.change(locationField()!, { target: { value: '/mnt/new' } });
     submit();
     expect(client.torrentSetLocation).toHaveBeenCalledWith(['aaa4', 'aaa5'], '/mnt/new');
+  });
+});
+
+describe('MoveDialog — destinations torrents already use', () => {
+  it('moves to a destination another torrent uses, without typing it', () => {
+    client.knownDirectories = ['/mnt/archive'];
+    open();
+    fireEvent.change(select(), { target: { value: 'path:/mnt/archive' } });
+    submit();
+
+    expect(client.torrentSetLocation).toHaveBeenCalledWith([4, 5], '/mnt/archive');
+  });
+
+  it('hides the typed path once a known destination is chosen', () => {
+    client.knownDirectories = ['/mnt/archive'];
+    open();
+    fireEvent.change(select(), { target: { value: 'path:/mnt/archive' } });
+
+    expect(locationField()).toBeNull();
   });
 });

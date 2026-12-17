@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "伺服器預設"
+    },
+    "knownDirectories": {
+        "message": "種子已使用"
     }
 }

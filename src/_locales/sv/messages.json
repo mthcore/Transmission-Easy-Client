@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Serverns standard"
+    },
+    "knownDirectories": {
+        "message": "Används av torrenter"
     }
 }

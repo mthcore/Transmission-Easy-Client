@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Implicit server"
+    },
+    "knownDirectories": {
+        "message": "Folosite de torrente"
     }
 }

@@ -13,6 +13,7 @@ const store = vi.hoisted(() => ({
 type Client = {
   sendFiles: ReturnType<typeof vi.fn>;
   settings?: { features: { addLabels: boolean } };
+  knownDirectories?: string[];
 };
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
 
@@ -250,5 +251,19 @@ describe('PutUrlDialog — add options', () => {
     open();
 
     expect(document.querySelector('input[name="labels"]')).toBeNull();
+  });
+});
+
+describe('PutUrlDialog — destinations torrents already use', () => {
+  it('sends to a destination another torrent uses', () => {
+    client.knownDirectories = ['/mnt/archive'];
+    open();
+    type('https://example.org/a.torrent');
+    fireEvent.change(document.querySelector('select[name="directory"]') as HTMLSelectElement, {
+      target: { value: 'path:/mnt/archive' },
+    });
+    submit();
+
+    expect(client.sendFiles).toHaveBeenCalledWith(expect.any(Array), '/mnt/archive', undefined);
   });
 });

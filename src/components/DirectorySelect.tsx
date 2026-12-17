@@ -1,9 +1,12 @@
 import React, { ChangeEvent } from 'react';
 import { CUSTOM_PATH_INDEX, DEFAULT_PATH_INDEX } from '../constants';
+import normalizeDirectory from '../tools/normalizeDirectory';
 import type { Folder } from '../types/bg';
 
 interface DirectorySelectProps {
   folders: Folder[];
+  /** Destinations torrents already use (ClientStore.knownDirectories) */
+  knownDirectories?: string[];
   name?: string;
   defaultValue?: number;
   showCustomOption?: boolean;
@@ -11,15 +14,48 @@ interface DirectorySelectProps {
   label?: string;
 }
 
+/**
+ * Configured folders keep their index as value, which is what the dialogs
+ * always read; a known directory carries its path behind this prefix, which
+ * no index can start with.
+ */
+const KNOWN_PREFIX = 'path:';
+
+export type DirectoryChoice =
+  | { kind: 'default' }
+  | { kind: 'custom' }
+  | { kind: 'path'; path: string }
+  /** A configured folder that is gone: the list changed under the dialog */
+  | { kind: 'missing' };
+
+/** What the user picked in a DirectorySelect, given the folders it listed */
+export function readDirectoryChoice(value: string, folders: Folder[]): DirectoryChoice {
+  if (value.startsWith(KNOWN_PREFIX)) {
+    return { kind: 'path', path: value.slice(KNOWN_PREFIX.length) };
+  }
+  const index = parseInt(value, 10);
+  if (index === CUSTOM_PATH_INDEX) return { kind: 'custom' };
+  if (index === DEFAULT_PATH_INDEX) return { kind: 'default' };
+  // An empty value (no option selected) is not a choice of the default: the
+  // Move dialog would then move torrents somewhere the user never picked
+  const folder = Number.isNaN(index) ? undefined : folders[index];
+  return folder ? { kind: 'path', path: folder.path } : { kind: 'missing' };
+}
+
 const DirectorySelect = ({
   folders,
+  knownDirectories = [],
   name = 'directory',
   defaultValue = DEFAULT_PATH_INDEX,
   showCustomOption = false,
   onChange,
   label,
 }: DirectorySelectProps) => {
-  if (!folders.length) {
+  // A configured folder already offers its path, under the name the user gave it
+  const configured = new Set(folders.map((folder) => normalizeDirectory(folder.path)));
+  const known = knownDirectories.filter((directory) => !configured.has(directory));
+
+  if (!folders.length && !known.length) {
     return null;
   }
 
@@ -39,6 +75,15 @@ const DirectorySelect = ({
             {folder.name || folder.path}
           </option>
         ))}
+        {known.length > 0 && (
+          <optgroup label={chrome.i18n.getMessage('knownDirectories')}>
+            {known.map((directory) => (
+              <option key={directory} value={KNOWN_PREFIX + directory}>
+                {directory}
+              </option>
+            ))}
+          </optgroup>
+        )}
       </select>
     </div>
   );

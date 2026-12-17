@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Mặc định của máy chủ"
+    },
+    "knownDirectories": {
+        "message": "Đang được torrent dùng"
     }
 }

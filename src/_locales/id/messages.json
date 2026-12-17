@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Bawaan server"
+    },
+    "knownDirectories": {
+        "message": "Dipakai oleh torrent"
     }
 }

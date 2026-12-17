@@ -980,5 +980,8 @@
     },
     "serverDefault": {
         "message": "Padrão do servidor"
+    },
+    "knownDirectories": {
+        "message": "Usadas por torrents"
     }
 }

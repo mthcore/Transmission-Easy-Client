@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Domyślne ustawienie serwera"
+    },
+    "knownDirectories": {
+        "message": "Używane przez torrenty"
     }
 }

@@ -953,5 +953,8 @@
     },
     "serverDefault": {
         "message": "Sunucu varsayılanı"
+    },
+    "knownDirectories": {
+        "message": "Torrentlerin kullandıkları"
     }
 }

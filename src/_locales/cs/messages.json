@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Pozastaveno"
+    },
+    "torrentErrorNoData": {
+        "message": "Nenalezena žádná data. Ověřte, že je disk se soubory připojen, a pak použijte „Vynutit kontrolu“. Pro nové stažení torrent po kontrole spusťte."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Pozastaveno, protože nebyla nalezena žádná data. Ověřte, že je disk se soubory připojen, a pak znovu použijte „Vynutit kontrolu“. Pro nové stažení torrent spusťte."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Část č. $piece$ je poškozená: použijte „Vynutit kontrolu“.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Nelze uložit „$path$“: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Nelze přesunout „$from$“ do „$to$“: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Nelze použít metadata z „$path$“ pro „$magnet$“: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Nelze uložit soubor pro obnovení: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Přístup odepřen"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Soubor nebo adresář neexistuje"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Na zařízení nezbývá místo"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Systém souborů jen pro čtení"
+    },
+    "torrentErrorIo": {
+        "message": "Chyba vstupu/výstupu"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Příliš mnoho otevřených souborů"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Soubor je příliš velký"
+    },
+    "torrentErrorQuota": {
+        "message": "Překročena disková kvóta"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker neodpověděl"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Nelze se připojit k trackeru"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP odpověď trackeru: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent není u trackeru registrován: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

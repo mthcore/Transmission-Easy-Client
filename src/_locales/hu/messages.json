@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Szüneteltetve"
+    },
+    "torrentErrorNoData": {
+        "message": "Nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez az ellenőrzés után indítsd el a torrentet."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Szüneteltetve, mert nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd újra a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez indítsd el a torrentet."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "A(z) $piece$. darab sérült: használd a(z) „Kényszerített újraellenőrzés” parancsot.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Nem sikerült menteni: „$path$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Nem sikerült áthelyezni: „$from$” → „$to$”: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Nem sikerült a(z) „$path$” metaadatait használni ehhez: „$magnet$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Nem sikerült menteni a folytatási fájlt: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Hozzáférés megtagadva"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Nincs ilyen fájl vagy könyvtár"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Nincs több hely az eszközön"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Csak olvasható fájlrendszer"
+    },
+    "torrentErrorIo": {
+        "message": "Bemeneti/kimeneti hiba"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Túl sok megnyitott fájl"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "A fájl túl nagy"
+    },
+    "torrentErrorQuota": {
+        "message": "Lemezkvóta túllépve"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "A tracker nem válaszolt"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Nem sikerült csatlakozni a trackerhez"
+    },
+    "torrentErrorHttp": {
+        "message": "A tracker HTTP-válasza: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "A torrent nincs regisztrálva a trackernél: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

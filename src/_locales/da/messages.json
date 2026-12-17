@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Pauset"
+    },
+    "torrentErrorNoData": {
+        "message": "Ingen data fundet. Kontrollér, at drevet med filerne er tilsluttet, og brug derefter \"Tving genkontrol\". Start torrenten efter kontrollen for at downloade igen."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Sat på pause, fordi der ikke blev fundet data. Kontrollér, at drevet med filerne er tilsluttet, og brug derefter \"Tving genkontrol\" igen. Start torrenten for at downloade igen."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Stykke nr. $piece$ er beskadiget: brug \"Tving genkontrol\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Kunne ikke gemme '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Kunne ikke flytte '$from$' til '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Kunne ikke bruge metadata fra '$path$' til '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Kunne ikke gemme genoptagelsesfilen: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Adgang nægtet"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Filen eller mappen findes ikke"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Ingen ledig plads på enheden"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Skrivebeskyttet filsystem"
+    },
+    "torrentErrorIo": {
+        "message": "Input/output-fejl"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "For mange åbne filer"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Filen er for stor"
+    },
+    "torrentErrorQuota": {
+        "message": "Diskkvote overskredet"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Trackeren svarede ikke"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Kunne ikke forbinde til trackeren"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-svar fra trackeren: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent ikke registreret hos trackeren: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -1,6 +1,7 @@
 import { getRoot, types, Instance } from 'mobx-state-tree';
 import { speedToStr, formatBytes } from '../tools/format';
 import getEta from '../tools/getEta';
+import translateTorrentError from '../tools/torrentError';
 
 const TorrentStore = types
   .model('TorrentStore', {
@@ -221,14 +222,17 @@ const TorrentStore = types
         // tracker merely said something. Painting it with the red error icon
         // and an "Error:" prefix made it indistinguishable from a real
         // tracker/local error (codes 2/3).
+        // The daemon writes errorString in English: known texts are shown in
+        // the UI language, anything else as received
         if (self.errorCode === 1) {
-          return self.errorString;
+          return translateTorrentError(self.errorString);
         }
         if (self.errorCode > 1) {
           let errorString = self.errorString;
           if (/^Error: /.test(errorString)) {
             errorString = errorString.substring(7);
           }
+          errorString = translateTorrentError(errorString);
           if (errorString) {
             return chrome.i18n.getMessage('OV_FL_ERROR') + ': ' + errorString;
           }

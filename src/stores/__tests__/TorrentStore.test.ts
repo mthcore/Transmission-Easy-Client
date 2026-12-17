@@ -250,6 +250,16 @@ describe('TorrentStore computed views', () => {
       expect(t.errorMessage).toBe('rate limited');
       expect(t.hasError).toBe(false);
     });
+
+    it('shows a known daemon error in the UI language, for an error and a warning', () => {
+      // The shared mock answers with the key: what matters is that the
+      // daemon's English text went through the translation
+      const error = createTorrent({ errorCode: 3, errorString: 'Input/output error' });
+      expect(error.errorMessage).toBe('OV_FL_ERROR: torrentErrorIo');
+
+      const warning = createTorrent({ errorCode: 1, errorString: 'Tracker did not respond' });
+      expect(warning.errorMessage).toBe('torrentErrorTrackerTimeout');
+    });
   });
 
   describe('hash', () => {

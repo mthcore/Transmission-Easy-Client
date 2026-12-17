@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Призупинено"
+    },
+    "torrentErrorNoData": {
+        "message": "Дані не знайдено. Переконайтеся, що диск із файлами підключено, потім виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент після перевірки."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Призупинено: дані не знайдено. Переконайтеся, що диск із файлами підключено, потім знову виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Частина № $piece$ пошкоджена: виберіть «Перевірити знову».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Не вдалося зберегти «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Не вдалося перемістити «$from$» до «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Не вдалося використати метадані з «$path$» для «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Не вдалося зберегти файл відновлення: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Доступ заборонено"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Немає такого файлу або каталогу"
+    },
+    "torrentErrorNoSpace": {
+        "message": "На пристрої не залишилося місця"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Файлова система лише для читання"
+    },
+    "torrentErrorIo": {
+        "message": "Помилка введення-виведення"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Забагато відкритих файлів"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Файл завеликий"
+    },
+    "torrentErrorQuota": {
+        "message": "Перевищено дискову квоту"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Трекер не відповів"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Не вдалося підключитися до трекера"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-відповідь трекера: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Торент не зареєстровано на трекері: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

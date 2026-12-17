@@ -986,5 +986,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Suspendu"
+    },
+    "torrentErrorNoData": {
+        "message": "Aucune donnée trouvée. Vérifiez que le disque contenant les fichiers est connecté, puis utilisez « Vérification forcée ». Pour retélécharger, démarrez le torrent après la vérification."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Mis en pause faute de données. Vérifiez que le disque contenant les fichiers est connecté, puis relancez « Vérification forcée ». Pour retélécharger, démarrez le torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Le morceau n° $piece$ est corrompu : utilisez « Vérification forcée ».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Impossible d'enregistrer « $path$ » : $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Impossible de déplacer « $from$ » vers « $to$ » : $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Impossible d'utiliser les métadonnées de « $path$ » pour « $magnet$ » : $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Impossible d'enregistrer le fichier de reprise : $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Permission refusée"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Fichier ou dossier introuvable"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Plus d'espace disponible sur le disque"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Système de fichiers en lecture seule"
+    },
+    "torrentErrorIo": {
+        "message": "Erreur d'entrée/sortie"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Trop de fichiers ouverts"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Fichier trop volumineux"
+    },
+    "torrentErrorQuota": {
+        "message": "Quota de disque dépassé"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Le tracker n'a pas répondu"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Connexion au tracker impossible"
+    },
+    "torrentErrorHttp": {
+        "message": "Réponse HTTP du tracker : $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent non enregistré auprès du tracker : $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

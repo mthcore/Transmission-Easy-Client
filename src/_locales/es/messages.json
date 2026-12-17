@@ -986,5 +986,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Pausado"
+    },
+    "torrentErrorNoData": {
+        "message": "No se encontraron datos. Comprueba que la unidad con los archivos está conectada y usa «Forzar comprobación». Para volver a descargar, inicia el torrent después de la comprobación."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "En pausa porque no se encontraron datos. Comprueba que la unidad con los archivos está conectada y vuelve a usar «Forzar comprobación». Para volver a descargar, inicia el torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "La pieza n.º $piece$ está dañada: usa «Forzar comprobación».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "No se pudo guardar «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "No se pudo mover «$from$» a «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "No se pudieron usar los metadatos de «$path$» para «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "No se pudo guardar el archivo de reanudación: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Permiso denegado"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "No existe el archivo o el directorio"
+    },
+    "torrentErrorNoSpace": {
+        "message": "No queda espacio en el dispositivo"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Sistema de archivos de solo lectura"
+    },
+    "torrentErrorIo": {
+        "message": "Error de entrada/salida"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Demasiados archivos abiertos"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Archivo demasiado grande"
+    },
+    "torrentErrorQuota": {
+        "message": "Cuota de disco excedida"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "El tracker no respondió"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "No se pudo conectar con el tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Respuesta HTTP del tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent no registrado en el tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

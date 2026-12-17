@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "מושהה"
+    },
+    "torrentErrorNoData": {
+        "message": "לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש ב\"בדיקה מחדש מאולצת\". כדי להוריד מחדש, הפעל את הטורנט לאחר הבדיקה."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "הושהה כי לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש שוב ב\"בדיקה מחדש מאולצת\". כדי להוריד מחדש, הפעל את הטורנט."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "החלק מס' $piece$ פגום: השתמש ב\"בדיקה מחדש מאולצת\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "לא ניתן לשמור את '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "לא ניתן להעביר את '$from$' אל '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "לא ניתן להשתמש במטא־נתונים מ'$path$' עבור '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "לא ניתן לשמור את קובץ ההמשך: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "ההרשאה נדחתה"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "אין קובץ או תיקייה כאלה"
+    },
+    "torrentErrorNoSpace": {
+        "message": "לא נותר מקום בהתקן"
+    },
+    "torrentErrorReadOnly": {
+        "message": "מערכת קבצים לקריאה בלבד"
+    },
+    "torrentErrorIo": {
+        "message": "שגיאת קלט/פלט"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "יותר מדי קבצים פתוחים"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "הקובץ גדול מדי"
+    },
+    "torrentErrorQuota": {
+        "message": "חריגה ממכסת הדיסק"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "הטרקר לא הגיב"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "לא ניתן להתחבר לטרקר"
+    },
+    "torrentErrorHttp": {
+        "message": "תגובת HTTP של הטרקר: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "הטורנט אינו רשום בטרקר: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

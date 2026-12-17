@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "Dijeda"
+    },
+    "torrentErrorNoData": {
+        "message": "Data tidak ditemukan. Pastikan drive berisi berkas tersambung, lalu gunakan \"Paksa Periksa Ulang\". Untuk mengunduh ulang, mulai torrent setelah pemeriksaan."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Dijeda karena data tidak ditemukan. Pastikan drive berisi berkas tersambung, lalu gunakan \"Paksa Periksa Ulang\" lagi. Untuk mengunduh ulang, mulai torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Bagian #$piece$ rusak: gunakan \"Paksa Periksa Ulang\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Tidak dapat menyimpan '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Tidak dapat memindahkan '$from$' ke '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Tidak dapat memakai metadata dari '$path$' untuk '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Tidak dapat menyimpan berkas lanjutan: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Izin ditolak"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Tidak ada berkas atau direktori tersebut"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Tidak ada ruang tersisa di perangkat"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Sistem berkas hanya-baca"
+    },
+    "torrentErrorIo": {
+        "message": "Kesalahan masukan/keluaran"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Terlalu banyak berkas terbuka"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Berkas terlalu besar"
+    },
+    "torrentErrorQuota": {
+        "message": "Kuota disk terlampaui"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker tidak merespons"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Tidak dapat terhubung ke tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Respons HTTP tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent tidak terdaftar di tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -959,5 +959,124 @@
     },
     "OV_CAT_PAUSED": {
         "message": "หยุดชั่วคราว"
+    },
+    "torrentErrorNoData": {
+        "message": "ไม่พบข้อมูล ตรวจสอบว่าไดรฟ์ที่มีไฟล์เชื่อมต่ออยู่ แล้วใช้ \"บังคับตรวจสอบใหม่\" หากต้องการดาวน์โหลดใหม่ ให้เริ่มทอร์เรนต์หลังการตรวจสอบ"
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "หยุดชั่วคราวเนื่องจากไม่พบข้อมูล ตรวจสอบว่าไดรฟ์ที่มีไฟล์เชื่อมต่ออยู่ แล้วใช้ \"บังคับตรวจสอบใหม่\" อีกครั้ง หากต้องการดาวน์โหลดใหม่ ให้เริ่มทอร์เรนต์"
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "ชิ้นส่วนที่ $piece$ เสียหาย: ใช้ \"บังคับตรวจสอบใหม่\"",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "ไม่สามารถบันทึก '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "ไม่สามารถย้าย '$from$' ไปยัง '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "ไม่สามารถใช้เมทาดาทาจาก '$path$' สำหรับ '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "ไม่สามารถบันทึกไฟล์สำหรับดำเนินการต่อ: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "ไม่ได้รับอนุญาต"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "ไม่มีไฟล์หรือไดเรกทอรีดังกล่าว"
+    },
+    "torrentErrorNoSpace": {
+        "message": "ไม่มีพื้นที่เหลือบนอุปกรณ์"
+    },
+    "torrentErrorReadOnly": {
+        "message": "ระบบไฟล์แบบอ่านอย่างเดียว"
+    },
+    "torrentErrorIo": {
+        "message": "ข้อผิดพลาดอินพุต/เอาต์พุต"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "เปิดไฟล์ไว้มากเกินไป"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "ไฟล์มีขนาดใหญ่เกินไป"
+    },
+    "torrentErrorQuota": {
+        "message": "เกินโควตาดิสก์"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "แทร็กเกอร์ไม่ตอบสนอง"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "ไม่สามารถเชื่อมต่อกับแทร็กเกอร์"
+    },
+    "torrentErrorHttp": {
+        "message": "การตอบกลับ HTTP ของแทร็กเกอร์: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "ทอร์เรนต์ไม่ได้ลงทะเบียนกับแทร็กเกอร์: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
     }
 }

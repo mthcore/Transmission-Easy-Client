@@ -1144,5 +1144,17 @@
                 "example": "4"
             }
         }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Không thể kết nối tới tracker qua $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Lỗi không xác định"
     }
 }

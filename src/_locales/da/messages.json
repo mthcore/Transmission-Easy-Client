@@ -1144,5 +1144,17 @@
                 "example": "4"
             }
         }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Kunne ikke forbinde til trackeren via $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Ukendt fejl"
     }
 }

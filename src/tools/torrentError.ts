@@ -8,8 +8,8 @@
  * text nothing here recognises is shown verbatim.
  *
  * Sources (libtransmission): torrent.cc and inout.cc for local errors,
- * peer-msgs.cc for a corrupt piece, resume.cc, announcer.cc and
- * announcer-http.cc for tracker errors.
+ * peer-msgs.cc for a corrupt piece, resume.cc, announcer.cc,
+ * announcer-http.cc and announcer-udp.cc for tracker errors.
  */
 
 /** strerror() texts, as the daemon passes them on (Linux/glibc wording) */
@@ -78,6 +78,12 @@ const rules: Rule[] = [
     /^Could not connect to tracker$/,
     (_m, text) => message('torrentErrorTrackerConnect', undefined, text),
   ],
+  [
+    // A UDP tracker that answered with an error but no text of its own
+    /^(IPv4|IPv6) connection failed$/,
+    (m, text) => message('torrentErrorTrackerProtocol', [m[1]], text),
+  ],
+  [/^Unknown error$/, (_m, text) => message('torrentErrorUnknown', undefined, text)],
   [
     /^Tracker HTTP response (\d{3}) \((.*)\)$/,
     (m, text) => message('torrentErrorHttp', [m[1], m[2]], text),

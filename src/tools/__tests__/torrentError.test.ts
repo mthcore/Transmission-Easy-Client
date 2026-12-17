@@ -7,7 +7,7 @@ import translateTorrentError from '../torrentError';
  * point here, so this suite resolves them the way Chrome does, against the
  * real English table, and the inputs are the daemon's texts verbatim
  * (libtransmission torrent.cc, inout.cc, peer-msgs.cc, resume.cc,
- * announcer.cc, announcer-http.cc).
+ * announcer.cc, announcer-http.cc, announcer-udp.cc).
  */
 type Entry = { message: string; placeholders?: Record<string, { content: string }> };
 const table = enMessages as unknown as Record<string, Entry>;
@@ -88,6 +88,22 @@ describe('translateTorrentError — tracker errors', () => {
     expect(spy).toHaveBeenCalledWith('torrentErrorTrackerTimeout', undefined);
     translateTorrentError('Could not connect to tracker');
     expect(spy).toHaveBeenCalledWith('torrentErrorTrackerConnect', undefined);
+  });
+
+  it('keeps the protocol of a failed UDP tracker connection', () => {
+    // What Transmission 4.1 shows for a UDP tracker that answered with an
+    // error and no text, as seen on a real daemon
+    expect(translateTorrentError('IPv4 connection failed')).toBe(
+      'Could not connect to the tracker over IPv4'
+    );
+    expect(translateTorrentError('IPv6 connection failed')).toBe(
+      'Could not connect to the tracker over IPv6'
+    );
+  });
+
+  it('translates the unknown error a UDP tracker leaves without a text', () => {
+    expect(translateTorrentError('Unknown error')).toBe('Unknown error');
+    expect(spy).toHaveBeenCalledWith('torrentErrorUnknown', undefined);
   });
 
   it('keeps the status code and reason of an HTTP error', () => {

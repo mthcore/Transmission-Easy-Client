@@ -5,6 +5,7 @@ import DirectorySelect from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
+import { TORRENT_ADD_FAILED } from '../../constants';
 
 interface Folder {
   name?: string;
@@ -53,6 +54,8 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
       }
 
       client?.sendFiles(urls, directory?.path ?? undefined).catch((err) => {
+        // The background already notified this one
+        if (err?.code === TORRENT_ADD_FAILED) return;
         showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
       });
 

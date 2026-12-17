@@ -983,5 +983,8 @@
     },
     "knownDirectories": {
         "message": "Utilisés par les torrents"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Suspendu"
     }
 }

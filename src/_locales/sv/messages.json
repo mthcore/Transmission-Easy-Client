@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Används av torrenter"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pausad"
     }
 }

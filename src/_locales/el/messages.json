@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Σε χρήση από torrent"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Σε παύση"
     }
 }

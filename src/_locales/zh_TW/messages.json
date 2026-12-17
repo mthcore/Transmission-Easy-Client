@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "種子已使用"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "已暫停"
     }
 }

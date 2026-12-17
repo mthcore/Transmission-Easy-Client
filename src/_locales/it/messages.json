@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Usate dai torrent"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "In pausa"
     }
 }

@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Folosite de torrente"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pauză"
     }
 }

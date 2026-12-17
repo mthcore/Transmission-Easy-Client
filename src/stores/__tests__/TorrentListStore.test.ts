@@ -94,6 +94,7 @@ describe('TorrentListStore', () => {
         'COMPL',
         'ACTIVE',
         'INACTIVE',
+        'PAUSED',
       ]);
       expect(filters.every((f) => f.custom)).toBe(true);
     });
@@ -176,6 +177,15 @@ describe('TorrentListStore', () => {
       ]);
       expect(r.torrentList.filteredTorrents).toHaveLength(1);
       expect(r.torrentList.filteredTorrents[0].id).toBe(2);
+    });
+
+    it('filters by PAUSED (stopped), which INACTIVE does not separate from idle running ones', () => {
+      const r = createRoot({ selectedLabel: { label: 'PAUSED', custom: true } }, [
+        makeTorrent({ id: 1, statusCode: 0, downloadSpeed: 0, uploadSpeed: 0 }),
+        makeTorrent({ id: 2, statusCode: 6, downloadSpeed: 0, uploadSpeed: 0 }),
+        makeTorrent({ id: 3, statusCode: 4, downloadSpeed: 100 }),
+      ]);
+      expect(r.torrentList.filteredTorrents.map((t) => t.id)).toEqual([1]);
     });
 
     it('filters by NO_LABEL (torrents without labels)', () => {

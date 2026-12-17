@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "ใช้โดยทอร์เรนต์"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "หยุดชั่วคราว"
     }
 }

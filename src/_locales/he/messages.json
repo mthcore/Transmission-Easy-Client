@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "בשימוש טורנטים"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "מושהה"
     }
 }

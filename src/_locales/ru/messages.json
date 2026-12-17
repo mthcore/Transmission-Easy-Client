@@ -996,5 +996,8 @@
     },
     "knownDirectories": {
         "message": "Используются торрентами"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Пауза"
     }
 }

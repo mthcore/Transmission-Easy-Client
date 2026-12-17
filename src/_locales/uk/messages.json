@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Використовуються торентами"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Призупинено"
     }
 }

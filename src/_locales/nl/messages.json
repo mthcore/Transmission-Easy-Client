@@ -956,5 +956,8 @@
     },
     "knownDirectories": {
         "message": "Gebruikt door torrents"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Gepauzeerd"
     }
 }

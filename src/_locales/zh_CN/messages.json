@@ -983,5 +983,8 @@
     },
     "knownDirectories": {
         "message": "种子已使用"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "已暂停"
     }
 }

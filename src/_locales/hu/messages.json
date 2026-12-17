@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Seedelés"
+    },
+    "seedTimeTitle": {
+        "message": "Seedelés leállítása adott idő után, trackerenként"
+    },
+    "seedTimeHint": {
+        "message": "A kész torrent leáll, amint ennyi órát seedelt. Minden torrent csak egyszer áll le: indítsa újra, és többé nem nyúl hozzá. Néhány percenként ellenőrizve, amíg a böngésző nyitva van. A biztonsági mentésből visszaállított szabályok kikapcsolva indulnak."
+    },
+    "seedTimeTracker": {
+        "message": "Tracker gazdagépe vagy announce URL"
+    },
+    "seedTimeHours": {
+        "message": "Seedelési órák"
+    },
+    "seedTimeNone": {
+        "message": "Még nincs szabály."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Adja meg a tracker gazdagépét, például tracker.example.org, vagy az announce URL-jét."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Adjon meg egész számú órát 1 és $max$ között.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Ehhez a trackerhez már van szabály."
+    },
+    "seedTimeConfirmStop": {
+        "message": "A már ennyi ideje seedelő torrentek most leállnak: $count$. Folytatja?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "A szerver nem volt elérhető a megszámolásukhoz, de a már ennyi ideje seedelő torrentek leállnak. Folytatja?"
+    },
+    "seedTimeRuleHours": {
+        "message": "$hours$ óra után",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Seedelés leállítva: elérte az időkorlátot"
+    },
+    "andMore": {
+        "message": "és még $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

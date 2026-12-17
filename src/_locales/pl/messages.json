@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Udostępnianie"
+    },
+    "seedTimeTitle": {
+        "message": "Zatrzymaj udostępnianie po czasie, według trackera"
+    },
+    "seedTimeHint": {
+        "message": "Ukończony torrent jest zatrzymywany, gdy udostępniał przez tyle godzin. Każdy torrent jest zatrzymywany tylko raz: uruchom go ponownie, a nie zostanie ruszony. Sprawdzane co kilka minut, gdy przeglądarka jest otwarta. Reguły przywrócone z kopii zapasowej są początkowo wyłączone."
+    },
+    "seedTimeTracker": {
+        "message": "Host trackera lub adres URL announce"
+    },
+    "seedTimeHours": {
+        "message": "Godziny udostępniania"
+    },
+    "seedTimeNone": {
+        "message": "Brak reguł."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Wpisz host trackera, np. tracker.example.org, lub jego adres URL announce."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Wpisz całkowitą liczbę godzin, od 1 do $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Dla tego trackera istnieje już reguła."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrenty, które już udostępniały tak długo, zostaną teraz zatrzymane: $count$. Kontynuować?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Nie udało się połączyć z serwerem, aby je policzyć, ale torrenty, które już udostępniały tak długo, zostaną zatrzymane. Kontynuować?"
+    },
+    "seedTimeRuleHours": {
+        "message": "po $hours$ godz.",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Udostępnianie zatrzymane: osiągnięto limit czasu"
+    },
+    "andMore": {
+        "message": "i jeszcze $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

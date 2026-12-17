@@ -15,6 +15,7 @@ import CtxOptions from './CtxOptions';
 import BackupRestoreOptions from './BackupRestoreOptions';
 import DiagnosticOptions from './DiagnosticOptions';
 import ServerOptions from './ServerOptions';
+import SeedingOptions from './SeedingOptions';
 
 // Before React renders, so an explicit theme doesn't flash the OS one first
 applyStoredTheme();
@@ -74,6 +75,9 @@ const Options = observer(() => {
             <NavLink to="/server" className={({ isActive }) => (isActive ? 'active' : '')}>
               {chrome.i18n.getMessage('optServer')}
             </NavLink>
+            <NavLink to="/seeding" className={({ isActive }) => (isActive ? 'active' : '')}>
+              {chrome.i18n.getMessage('optSeeding')}
+            </NavLink>
             <NavLink to="/backup" className={({ isActive }) => (isActive ? 'active' : '')}>
               {chrome.i18n.getMessage('backupRestore')}
             </NavLink>
@@ -88,6 +92,7 @@ const Options = observer(() => {
               <Route path="/notify" element={<NotifyOptions />} />
               <Route path="/ctx" element={<CtxOptions />} />
               <Route path="/server" element={<ServerOptions />} />
+              <Route path="/seeding" element={<SeedingOptions />} />
               <Route path="/backup" element={<BackupRestoreOptions />} />
               <Route path="/diagnostic" element={<DiagnosticOptions />} />
               <Route path="*" element={<Navigate to="/" />} />

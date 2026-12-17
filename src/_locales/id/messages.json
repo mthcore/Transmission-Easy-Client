@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Berbagi"
+    },
+    "seedTimeTitle": {
+        "message": "Hentikan berbagi setelah waktu tertentu, per tracker"
+    },
+    "seedTimeHint": {
+        "message": "Torrent yang selesai dihentikan setelah berbagi selama jumlah jam ini. Setiap torrent hanya dihentikan sekali: jalankan lagi dan torrent itu dibiarkan. Diperiksa setiap beberapa menit selama peramban terbuka. Aturan yang dipulihkan dari cadangan dimulai dalam keadaan nonaktif."
+    },
+    "seedTimeTracker": {
+        "message": "Host tracker atau URL announce"
+    },
+    "seedTimeHours": {
+        "message": "Jam berbagi"
+    },
+    "seedTimeNone": {
+        "message": "Belum ada aturan."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Masukkan host tracker, misalnya tracker.example.org, atau URL announce-nya."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Masukkan jumlah jam bilangan bulat, dari 1 sampai $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Sudah ada aturan untuk tracker ini."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrent yang sudah berbagi selama ini akan dihentikan sekarang: $count$. Lanjutkan?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Server tidak dapat dihubungi untuk menghitungnya, tetapi torrent yang sudah berbagi selama ini akan dihentikan. Lanjutkan?"
+    },
+    "seedTimeRuleHours": {
+        "message": "setelah $hours$ jam",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Berbagi dihentikan: batas waktu tercapai"
+    },
+    "andMore": {
+        "message": "dan $count$ lainnya",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

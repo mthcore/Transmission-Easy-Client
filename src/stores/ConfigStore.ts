@@ -132,6 +132,13 @@ const FolderStore = types.model('FolderStore', {
   path: types.string,
 });
 
+/** Stop a torrent once it has seeded this long on this tracker */
+const SeedTimeRuleStore = types.model('SeedTimeRuleStore', {
+  tracker: types.string,
+  hours: types.number,
+  enabled: types.boolean,
+});
+
 const SelectedLabelStore = types
   .model('SelectedLabelStore', {
     label: types.string,
@@ -181,6 +188,8 @@ const ConfigStore = types
     theme: types.optional(types.enumeration(['light', 'dark', 'system']), 'system'),
 
     folders: types.array(FolderStore),
+
+    seedTimeLimits: types.array(SeedTimeRuleStore),
 
     isPopupMode: types.optional(types.boolean, false),
 

@@ -1129,5 +1129,85 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Seeding",
+        "description": "Options menu entry and page title: rules applied to seeding torrents"
+    },
+    "seedTimeTitle": {
+        "message": "Stop seeding after a time, by tracker",
+        "description": "Heading of the per-tracker seed time rules"
+    },
+    "seedTimeHint": {
+        "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off.",
+        "description": "Explains the seed time rules under their heading"
+    },
+    "seedTimeTracker": {
+        "message": "Tracker host or announce URL",
+        "description": "Placeholder of the tracker field of a seed time rule"
+    },
+    "seedTimeHours": {
+        "message": "Hours of seeding",
+        "description": "Label of the hours field of a seed time rule"
+    },
+    "seedTimeNone": {
+        "message": "No rule yet.",
+        "description": "Shown when there is no seed time rule"
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Enter a tracker host, such as tracker.example.org, or its announce URL.",
+        "description": "Error when the tracker of a seed time rule cannot be read"
+    },
+    "seedTimeInvalidHours": {
+        "message": "Enter a whole number of hours, from 1 to $max$.",
+        "description": "Error when the hours of a seed time rule are out of range",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "There is already a rule for this tracker.",
+        "description": "Error when a seed time rule already exists for the tracker"
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+        "description": "Confirmation before a seed time rule that stops torrents at once is switched on",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?",
+        "description": "Confirmation before a seed time rule is switched on, when the server could not be asked how many torrents it stops at once"
+    },
+    "seedTimeRuleHours": {
+        "message": "after $hours$ h",
+        "description": "Length of a seed time rule in the list of rules",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Seeding stopped: time limit reached",
+        "description": "Title of the notification listing torrents stopped by a seed time rule"
+    },
+    "andMore": {
+        "message": "and $count$ more",
+        "description": "Last line of a shortened list in a notification",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

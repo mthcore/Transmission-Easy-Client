@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "การปล่อย"
+    },
+    "seedTimeTitle": {
+        "message": "หยุดปล่อยหลังจากเวลาที่กำหนด ตามแทร็กเกอร์"
+    },
+    "seedTimeHint": {
+        "message": "ทอร์เรนต์ที่เสร็จแล้วจะถูกหยุดเมื่อปล่อยครบจำนวนชั่วโมงนี้ แต่ละทอร์เรนต์จะถูกหยุดเพียงครั้งเดียว: เริ่มใหม่แล้วจะไม่ถูกแตะต้องอีก ตรวจสอบทุกไม่กี่นาทีขณะที่เบราว์เซอร์เปิดอยู่ กฎที่กู้คืนจากข้อมูลสำรองจะเริ่มต้นในสถานะปิด"
+    },
+    "seedTimeTracker": {
+        "message": "โฮสต์ของแทร็กเกอร์หรือ URL ประกาศ"
+    },
+    "seedTimeHours": {
+        "message": "จำนวนชั่วโมงที่ปล่อย"
+    },
+    "seedTimeNone": {
+        "message": "ยังไม่มีกฎ"
+    },
+    "seedTimeInvalidTracker": {
+        "message": "ป้อนโฮสต์ของแทร็กเกอร์ เช่น tracker.example.org หรือ URL ประกาศของมัน"
+    },
+    "seedTimeInvalidHours": {
+        "message": "ป้อนจำนวนชั่วโมงเป็นจำนวนเต็ม ตั้งแต่ 1 ถึง $max$",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "มีกฎสำหรับแทร็กเกอร์นี้อยู่แล้ว"
+    },
+    "seedTimeConfirmStop": {
+        "message": "ทอร์เรนต์ที่ปล่อยมานานเท่านี้แล้วจะถูกหยุดทันที: $count$ ดำเนินการต่อหรือไม่?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "ไม่สามารถติดต่อเซิร์ฟเวอร์เพื่อนับจำนวนได้ แต่ทอร์เรนต์ที่ปล่อยมานานเท่านี้แล้วจะถูกหยุด ดำเนินการต่อหรือไม่?"
+    },
+    "seedTimeRuleHours": {
+        "message": "หลัง $hours$ ชม.",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "หยุดการปล่อยแล้ว: ถึงเวลาที่กำหนด"
+    },
+    "andMore": {
+        "message": "และอีก $count$ รายการ",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

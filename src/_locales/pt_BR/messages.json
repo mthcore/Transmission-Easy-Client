@@ -1105,5 +1105,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Semeadura"
+    },
+    "seedTimeTitle": {
+        "message": "Parar de semear após um tempo, por tracker"
+    },
+    "seedTimeHint": {
+        "message": "Um torrent concluído é parado assim que tiver semeado por esse número de horas. Cada torrent é parado só uma vez: inicie-o de novo e ele não é mais tocado. Verificado a cada poucos minutos enquanto o navegador está aberto. Regras restauradas de um backup voltam desativadas."
+    },
+    "seedTimeTracker": {
+        "message": "Host do tracker ou URL de anúncio"
+    },
+    "seedTimeHours": {
+        "message": "Horas semeando"
+    },
+    "seedTimeNone": {
+        "message": "Nenhuma regra ainda."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Informe o host de um tracker, como tracker.example.org, ou sua URL de anúncio."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Informe um número inteiro de horas, de 1 a $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Já existe uma regra para este tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents que já semearam por esse tempo serão parados agora: $count$. Continuar?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Não foi possível contatar o servidor para contá-los, mas torrents que já semearam por esse tempo serão parados. Continuar?"
+    },
+    "seedTimeRuleHours": {
+        "message": "após $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Semeadura parada: limite de tempo atingido"
+    },
+    "andMore": {
+        "message": "e mais $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Διαμοιρασμός"
+    },
+    "seedTimeTitle": {
+        "message": "Διακοπή διαμοιρασμού μετά από χρόνο, ανά tracker"
+    },
+    "seedTimeHint": {
+        "message": "Ένα ολοκληρωμένο torrent σταματά μόλις διαμοιραστεί για τόσες ώρες. Κάθε torrent σταματά μόνο μία φορά: αν το ξεκινήσετε ξανά, δεν αγγίζεται. Ελέγχεται κάθε λίγα λεπτά όσο ο περιηγητής είναι ανοιχτός. Οι κανόνες που επαναφέρονται από αντίγραφο ασφαλείας ξεκινούν απενεργοποιημένοι."
+    },
+    "seedTimeTracker": {
+        "message": "Διακομιστής tracker ή URL ανακοίνωσης"
+    },
+    "seedTimeHours": {
+        "message": "Ώρες διαμοιρασμού"
+    },
+    "seedTimeNone": {
+        "message": "Δεν υπάρχει ακόμη κανόνας."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Εισαγάγετε τον διακομιστή ενός tracker, π.χ. tracker.example.org, ή το URL ανακοίνωσής του."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Εισαγάγετε ακέραιο αριθμό ωρών, από 1 έως $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Υπάρχει ήδη κανόνας για αυτόν τον tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Τα torrent που έχουν ήδη διαμοιραστεί τόσο καιρό θα σταματήσουν τώρα: $count$. Συνέχεια;",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Ο διακομιστής δεν ήταν διαθέσιμος για καταμέτρηση, αλλά τα torrent που έχουν ήδη διαμοιραστεί τόσο καιρό θα σταματήσουν. Συνέχεια;"
+    },
+    "seedTimeRuleHours": {
+        "message": "μετά από $hours$ ώ",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Ο διαμοιρασμός σταμάτησε: συμπληρώθηκε το χρονικό όριο"
+    },
+    "andMore": {
+        "message": "και $count$ ακόμη",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

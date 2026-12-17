@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Sdílení"
+    },
+    "seedTimeTitle": {
+        "message": "Zastavit sdílení po určité době, podle trackeru"
+    },
+    "seedTimeHint": {
+        "message": "Dokončený torrent se zastaví, jakmile sdílí tolik hodin. Každý torrent se zastaví jen jednou: spusťte jej znovu a zůstane být. Kontroluje se každých pár minut, dokud je prohlížeč otevřený. Pravidla obnovená ze zálohy začínají vypnutá."
+    },
+    "seedTimeTracker": {
+        "message": "Hostitel trackeru nebo URL oznámení"
+    },
+    "seedTimeHours": {
+        "message": "Hodiny sdílení"
+    },
+    "seedTimeNone": {
+        "message": "Zatím žádné pravidlo."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Zadejte hostitele trackeru, například tracker.example.org, nebo jeho URL oznámení."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Zadejte celý počet hodin, od 1 do $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Pro tento tracker už pravidlo existuje."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrenty, které už sdílely tak dlouho, budou nyní zastaveny: $count$. Pokračovat?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Server se nepodařilo kontaktovat, aby je spočítal, ale torrenty, které už sdílely tak dlouho, budou zastaveny. Pokračovat?"
+    },
+    "seedTimeRuleHours": {
+        "message": "po $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Sdílení zastaveno: dosažen časový limit"
+    },
+    "andMore": {
+        "message": "a další: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

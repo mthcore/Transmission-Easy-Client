@@ -1118,5 +1118,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Раздача"
+    },
+    "seedTimeTitle": {
+        "message": "Останавливать раздачу через заданное время, по трекеру"
+    },
+    "seedTimeHint": {
+        "message": "Завершённый торрент останавливается, когда раздаёт столько часов. Каждый торрент останавливается только один раз: запустите его снова, и он больше не трогается. Проверяется каждые несколько минут, пока браузер открыт. Правила, восстановленные из резервной копии, сначала выключены."
+    },
+    "seedTimeTracker": {
+        "message": "Хост трекера или URL анонса"
+    },
+    "seedTimeHours": {
+        "message": "Часы раздачи"
+    },
+    "seedTimeNone": {
+        "message": "Правил пока нет."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Введите хост трекера, например tracker.example.org, или его URL анонса."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Введите целое число часов от 1 до $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Для этого трекера уже есть правило."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Торренты, которые уже раздавали столько времени, будут остановлены сейчас: $count$. Продолжить?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Не удалось связаться с сервером, чтобы их посчитать, но торренты, которые уже раздавали столько времени, будут остановлены. Продолжить?"
+    },
+    "seedTimeRuleHours": {
+        "message": "через $hours$ ч",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Раздача остановлена: достигнут лимит времени"
+    },
+    "andMore": {
+        "message": "и ещё $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

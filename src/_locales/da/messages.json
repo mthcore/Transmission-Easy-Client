@@ -1078,5 +1078,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Deling"
+    },
+    "seedTimeTitle": {
+        "message": "Stop deling efter en tid, pr. tracker"
+    },
+    "seedTimeHint": {
+        "message": "En færdig torrent stoppes, når den har delt i så mange timer. Hver torrent stoppes kun én gang: start den igen, og den får lov at køre. Kontrolleres med få minutters mellemrum, mens browseren er åben. Regler gendannet fra en sikkerhedskopi starter slået fra."
+    },
+    "seedTimeTracker": {
+        "message": "Trackerens vært eller announce-URL"
+    },
+    "seedTimeHours": {
+        "message": "Timers deling"
+    },
+    "seedTimeNone": {
+        "message": "Ingen regler endnu."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Angiv en trackers vært, f.eks. tracker.example.org, eller dens announce-URL."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Angiv et helt antal timer, fra 1 til $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Der findes allerede en regel for denne tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents, der allerede har delt så længe, stoppes nu: $count$. Fortsæt?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Serveren kunne ikke nås for at tælle dem, men torrents, der allerede har delt så længe, stoppes. Fortsæt?"
+    },
+    "seedTimeRuleHours": {
+        "message": "efter $hours$ t",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Deling stoppet: tidsgrænse nået"
+    },
+    "andMore": {
+        "message": "og $count$ mere",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

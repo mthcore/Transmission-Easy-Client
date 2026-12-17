@@ -1105,5 +1105,71 @@
                 "content": "$1"
             }
         }
+    },
+    "optSeeding": {
+        "message": "Partage"
+    },
+    "seedTimeTitle": {
+        "message": "Arrêter le partage après une durée, par tracker"
+    },
+    "seedTimeHint": {
+        "message": "Un torrent terminé est arrêté dès qu'il a été partagé ce nombre d'heures. Chaque torrent n'est arrêté qu'une fois : relancez-le et il n'est plus touché. Vérifié toutes les quelques minutes tant que le navigateur est ouvert. Les règles restaurées depuis une sauvegarde reviennent désactivées."
+    },
+    "seedTimeTracker": {
+        "message": "Hôte du tracker ou URL d'annonce"
+    },
+    "seedTimeHours": {
+        "message": "Heures de partage"
+    },
+    "seedTimeNone": {
+        "message": "Aucune règle pour l'instant."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Saisissez l'hôte d'un tracker, par exemple tracker.example.org, ou son URL d'annonce."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Saisissez un nombre entier d'heures, de 1 à $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Une règle existe déjà pour ce tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Les torrents déjà partagés aussi longtemps seront arrêtés maintenant : $count$. Continuer ?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Le serveur n'a pas pu être joint pour les compter, mais les torrents déjà partagés aussi longtemps seront arrêtés. Continuer ?"
+    },
+    "seedTimeRuleHours": {
+        "message": "après $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Partage arrêté : durée atteinte"
+    },
+    "andMore": {
+        "message": "et $count$ autres",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

@@ -167,7 +167,7 @@ describe('TransmissionTransport', () => {
     const result = await transport.sendAction({ method: 'torrent-get' });
     expect(result.result).toBe('success');
     expect(transport.token).toBe('new-token-123');
-    expect(onTokenRefresh).toHaveBeenCalled();
+    expect(onTokenRefresh).toHaveBeenCalledWith('torrent-get');
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 

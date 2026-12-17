@@ -24,7 +24,7 @@ interface TransportOptions {
   url: string;
   getConfig: () => Record<string, unknown>;
   onConnected: () => void;
-  onTokenRefresh: () => void;
+  onTokenRefresh: (method: string) => void;
 }
 
 const captured = vi.hoisted(() => ({
@@ -267,9 +267,63 @@ describe('TransmissionClient — what it hands the transport', () => {
     // delta window is measured against a clock the old session set.
     new TransmissionClient(createBg());
 
-    captured.transport!.onTokenRefresh();
+    captured.transport!.onTokenRefresh('torrent-get');
 
     expect(spies.resetResponseTime).toHaveBeenCalled();
+  });
+});
+
+describe('TransmissionClient — a daemon restarting under a known version', () => {
+  // A restart can be an upgrade. The rpc-version read before it went on gating
+  // every feature until the service worker itself restarted.
+
+  it('re-reads the session when a known daemon hands out a new session id', () => {
+    new TransmissionClient(createBg());
+    captured.transport!.rpcVersion = 17;
+
+    captured.transport!.onTokenRefresh('torrent-get');
+
+    expect(spies.updateSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not re-read when the request that met the new id is the session read', () => {
+    new TransmissionClient(createBg());
+    captured.transport!.rpcVersion = 17;
+
+    captured.transport!.onTokenRefresh('session-get');
+
+    expect(spies.updateSettings).not.toHaveBeenCalled();
+  });
+
+  it('leaves an unknown version to the gate before the first poll', () => {
+    new TransmissionClient(createBg());
+
+    captured.transport!.onTokenRefresh('torrent-get');
+
+    expect(spies.updateSettings).not.toHaveBeenCalled();
+  });
+
+  it('re-reads once for every request that meets the same restart', () => {
+    spies.updateSettings.mockReturnValue(new Promise(() => {}));
+    new TransmissionClient(createBg());
+    captured.transport!.rpcVersion = 17;
+
+    captured.transport!.onTokenRefresh('torrent-get');
+    captured.transport!.onTokenRefresh('torrent-set');
+
+    expect(spies.updateSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('can re-read again after a failed attempt', async () => {
+    spies.updateSettings.mockRejectedValueOnce(new Error('offline'));
+    new TransmissionClient(createBg());
+    captured.transport!.rpcVersion = 17;
+
+    captured.transport!.onTokenRefresh('torrent-get');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    captured.transport!.onTokenRefresh('torrent-get');
+
+    expect(spies.updateSettings).toHaveBeenCalledTimes(2);
   });
 });
 

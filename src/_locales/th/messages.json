@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "ไม่มีทอร์เรนต์ที่ตรงกัน"
+    },
+    "startListed": {
+        "message": "ดำเนินการต่อทอร์เรนต์ที่แสดง: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "หยุดชั่วคราวทอร์เรนต์ที่แสดง: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Ingen torrent samsvarer"
+    },
+    "startListed": {
+        "message": "Gjenoppta de viste torrentene: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pause de viste torrentene: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

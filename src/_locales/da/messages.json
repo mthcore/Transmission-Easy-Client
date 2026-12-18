@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Ingen torrent matcher"
+    },
+    "startListed": {
+        "message": "Genoptag de viste torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pause de viste torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

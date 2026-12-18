@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Κανένα torrent δεν ταιριάζει"
+    },
+    "startListed": {
+        "message": "Συνέχιση των εμφανιζόμενων torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Παύση των εμφανιζόμενων torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

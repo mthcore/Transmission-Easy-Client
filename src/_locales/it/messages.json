@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Nessun torrent corrisponde"
+    },
+    "startListed": {
+        "message": "Riprendi i torrent mostrati: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Metti in pausa i torrent mostrati: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

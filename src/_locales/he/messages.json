@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "אין טורנט מתאים"
+    },
+    "startListed": {
+        "message": "המשך את הטורנטים המוצגים: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "השהה את הטורנטים המוצגים: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

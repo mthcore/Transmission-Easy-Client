@@ -145,19 +145,26 @@ const Menu = observer(() => {
   // was an unhandled rejection and the toolbar simply did nothing — the same
   // defect the context menus were fixed for, missed here because this file
   // already imported showError for its refresh handler.
+  //
+  // Under a category or a search they act on what is listed, no more. Without
+  // one, "all" means all: also the torrents the settings keep out of the list.
+  const listedIds = rootStore?.torrentList.isNarrowed
+    ? rootStore.torrentList.sortedTorrentIds
+    : null;
+
   const handleStartAll = useCallback(() => {
-    const ids = client?.torrentIds;
+    const ids = listedIds ?? client?.torrentIds;
     if (ids && client) {
       report(client.torrentsStart(ids));
     }
-  }, [client]);
+  }, [client, listedIds]);
 
   const handleStopAll = useCallback(() => {
-    const ids = client?.torrentIds;
+    const ids = listedIds ?? client?.torrentIds;
     if (ids && client) {
       report(client.torrentsStop(ids));
     }
-  }, [client]);
+  }, [client, listedIds]);
 
   const handleToggleAltSpeed = useCallback(() => {
     if (client?.settings) {
@@ -196,6 +203,14 @@ const Menu = observer(() => {
   }
 
   const isModern = config.layout === 'modern';
+
+  const listedCount = [String(listedIds?.length ?? 0)];
+  const startAllText = listedIds
+    ? getMessage('startListed', listedCount)
+    : getMessage('STM_TORRENTS_RESUMEALL');
+  const stopAllText = listedIds
+    ? getMessage('stopListed', listedCount)
+    : getMessage('STM_TORRENTS_PAUSEALL');
 
   const altSpeedClassList = ['btn alt_speed'];
   if (client && client.settings) {
@@ -277,8 +292,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleStartAll}
-            title={getMessage('STM_TORRENTS_RESUMEALL')}
-            aria-label={getMessage('STM_TORRENTS_RESUMEALL')}
+            title={startAllText}
+            aria-label={startAllText}
+            disabled={listedIds?.length === 0}
             className="btn start_all"
             type="button"
           />
@@ -286,8 +302,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleStopAll}
-            title={getMessage('STM_TORRENTS_PAUSEALL')}
-            aria-label={getMessage('STM_TORRENTS_PAUSEALL')}
+            title={stopAllText}
+            aria-label={stopAllText}
+            disabled={listedIds?.length === 0}
             className="btn pause_all"
             type="button"
           />

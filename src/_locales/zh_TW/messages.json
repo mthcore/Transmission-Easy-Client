@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "沒有符合的種子"
+    },
+    "startListed": {
+        "message": "繼續顯示的種子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "暫停顯示的種子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

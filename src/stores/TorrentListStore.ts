@@ -176,6 +176,15 @@ const TorrentListStore = types
       get sortedTorrentIds(): number[] {
         return this.sortedTorrents.map((torrent) => torrent.id);
       },
+      /** Whether a category or a search, both in sight, leaves torrents out */
+      get isNarrowed(): boolean {
+        const { config } = getRoot<{
+          config?: { selectedLabel: { label: string; custom: boolean }; searchQuery: string };
+        }>(self);
+        if (!config) return false;
+        const { label, custom } = config.selectedLabel;
+        return !!config.searchQuery || !custom || label !== 'ALL';
+      },
       get _sortedIds(): number[] {
         return this.sortedTorrentIds;
       },

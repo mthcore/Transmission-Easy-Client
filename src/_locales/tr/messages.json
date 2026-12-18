@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Eşleşen torrent yok"
+    },
+    "startListed": {
+        "message": "Gösterilen torrentleri devam ettir: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Gösterilen torrentleri duraklat: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

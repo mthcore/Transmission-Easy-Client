@@ -1470,5 +1470,21 @@
     },
     "noMatchingTorrents": {
         "message": "没有匹配的种子"
+    },
+    "startListed": {
+        "message": "继续显示的种子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "暂停显示的种子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

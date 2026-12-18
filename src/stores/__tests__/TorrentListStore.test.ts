@@ -301,3 +301,19 @@ describe('TorrentListStore', () => {
     });
   });
 });
+
+describe('TorrentListStore — isNarrowed', () => {
+  it.each([
+    ['everything', {}, false],
+    ['a category', { selectedLabel: { label: 'PAUSED', custom: true } }, true],
+    [
+      'a label that happens to be called ALL',
+      { selectedLabel: { label: 'ALL', custom: false } },
+      true,
+    ],
+    ['a search', { searchQuery: 'iso' }, true],
+    ['what the settings hide', { hideSeedingTorrents: true, hideFinishedTorrents: true }, false],
+  ])('with %s', (_name, config, expected) => {
+    expect(createRoot(config).torrentList.isNarrowed).toBe(expected);
+  });
+});

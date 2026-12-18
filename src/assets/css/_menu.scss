@@ -63,6 +63,11 @@
       background-color: var(--hover-bg);
     }
 
+    &:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
     &.active,
     &[aria-expanded='true'] {
       background-color: var(--selected-bg);

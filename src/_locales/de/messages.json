@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Kein passender Torrent"
+    },
+    "startListed": {
+        "message": "Angezeigte Torrents fortsetzen: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Angezeigte Torrents pausieren: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

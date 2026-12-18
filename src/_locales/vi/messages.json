@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Không có torrent nào phù hợp"
+    },
+    "startListed": {
+        "message": "Tiếp tục các torrent đang hiển thị: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Tạm dừng các torrent đang hiển thị: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

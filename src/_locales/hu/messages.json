@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Nincs megfelelő torrent"
+    },
+    "startListed": {
+        "message": "Megjelenített torrentek folytatása: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Megjelenített torrentek szüneteltetése: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

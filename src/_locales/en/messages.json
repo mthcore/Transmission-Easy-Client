@@ -1510,5 +1510,21 @@
     },
     "noMatchingTorrents": {
         "message": "No torrent matches"
+    },
+    "startListed": {
+        "message": "Resume the torrents shown: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pause the torrents shown: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

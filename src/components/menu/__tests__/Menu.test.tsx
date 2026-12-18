@@ -22,6 +22,7 @@ const store = vi.hoisted(() => ({
   dialogs: new Map<string, unknown>(),
   config: { showSpeedGraph: false } as unknown,
   client: undefined as unknown,
+  torrentList: { isNarrowed: false, sortedTorrentIds: [] as number[] },
 }));
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
 
@@ -71,6 +72,7 @@ beforeEach(() => {
   store.isRefreshing = false;
   store.dialogs = new Map();
   store.config = { showSpeedGraph: false };
+  store.torrentList = { isNarrowed: false, sortedTorrentIds: [3] };
   client = makeClient();
   store.client = client;
 });
@@ -292,6 +294,26 @@ describe('Menu — the whole-list actions', () => {
     fireEvent.click(button('STM_TORRENTS_PAUSEALL'));
 
     expect(client.torrentsStop).toHaveBeenCalledWith([1, 2, 3]);
+  });
+
+  it('acts on the listed torrents only, and says so, once the list is narrowed', () => {
+    store.torrentList = { isNarrowed: true, sortedTorrentIds: [2, 3] };
+    draw();
+    fireEvent.click(button('startListed'));
+    fireEvent.click(button('stopListed'));
+
+    expect(client.torrentsStart).toHaveBeenCalledExactlyOnceWith([2, 3]);
+    expect(client.torrentsStop).toHaveBeenCalledExactlyOnceWith([2, 3]);
+  });
+
+  it('sends nothing when no torrent is listed', () => {
+    store.torrentList = { isNarrowed: true, sortedTorrentIds: [] };
+    draw();
+    fireEvent.click(button('startListed'));
+    fireEvent.click(button('stopListed'));
+
+    expect(client.torrentsStart).not.toHaveBeenCalled();
+    expect(client.torrentsStop).not.toHaveBeenCalled();
   });
 
   it.each([

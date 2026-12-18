@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Немає відповідних торентів"
+    },
+    "startListed": {
+        "message": "Відновити показані торенти: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Призупинити показані торенти: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

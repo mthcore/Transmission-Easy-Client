@@ -1483,5 +1483,21 @@
     },
     "noMatchingTorrents": {
         "message": "Нет подходящих торрентов"
+    },
+    "startListed": {
+        "message": "Продолжить показанные торренты: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Приостановить показанные торренты: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

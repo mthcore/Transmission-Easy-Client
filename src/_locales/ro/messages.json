@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Niciun torrent nu corespunde"
+    },
+    "startListed": {
+        "message": "Reia torrentele afișate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pauză torrentele afișate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

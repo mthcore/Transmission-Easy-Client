@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Tidak ada torrent yang cocok"
+    },
+    "startListed": {
+        "message": "Lanjutkan torrent yang ditampilkan: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Jeda torrent yang ditampilkan: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

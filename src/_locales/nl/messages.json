@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Geen torrent gevonden"
+    },
+    "startListed": {
+        "message": "Getoonde torrents hervatten: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Getoonde torrents pauzeren: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

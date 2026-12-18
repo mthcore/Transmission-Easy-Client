@@ -1445,5 +1445,21 @@
     },
     "noMatchingTorrents": {
         "message": "Žádný torrent neodpovídá"
+    },
+    "startListed": {
+        "message": "Obnovit zobrazené torrenty: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pozastavit zobrazené torrenty: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

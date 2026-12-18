@@ -1538,5 +1538,23 @@
     },
     "portNotTested": {
         "message": "Could not be tested"
+    },
+    "preferredTransports": {
+        "message": "Transport protocol"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP gives way to your other uses of the connection, TCP does not"
+    },
+    "transportUtpFirst": {
+        "message": "uTP first"
+    },
+    "transportTcpFirst": {
+        "message": "TCP first"
+    },
+    "transportUtpOnly": {
+        "message": "uTP only"
+    },
+    "transportTcpOnly": {
+        "message": "TCP only"
     }
 }

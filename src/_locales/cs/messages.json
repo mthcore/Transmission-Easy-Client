@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Nelze otestovat"
+    },
+    "preferredTransports": {
+        "message": "Přenosový protokol"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP dává přednost ostatnímu využití připojení, TCP ne"
+    },
+    "transportUtpFirst": {
+        "message": "Nejdřív uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Nejdřív TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Jen uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Jen TCP"
     }
 }

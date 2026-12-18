@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "無法測試"
+    },
+    "preferredTransports": {
+        "message": "傳輸協定"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP 會優先讓給您的其他網路用途，TCP 不會"
+    },
+    "transportUtpFirst": {
+        "message": "優先 uTP"
+    },
+    "transportTcpFirst": {
+        "message": "優先 TCP"
+    },
+    "transportUtpOnly": {
+        "message": "僅 uTP"
+    },
+    "transportTcpOnly": {
+        "message": "僅 TCP"
     }
 }

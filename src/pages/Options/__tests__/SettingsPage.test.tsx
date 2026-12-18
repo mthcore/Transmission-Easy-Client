@@ -275,6 +275,7 @@ describe('settings page — while the server is away', () => {
       groups: false,
       sequentialDownload: false,
       portTestIpProtocol: false,
+      preferredTransports: false,
     };
     const { client } = await draw('/speed', { settings: { features } });
     expect(screen.queryByText('bandwidthGroups')).toBeNull();
@@ -285,6 +286,9 @@ describe('settings page — while the server is away', () => {
     await click(screen.getByRole('link', { name: 'navDownloads' }));
     expect(screen.queryByText('defaultTrackers')).toBeNull();
     expect(screen.queryByText('sequentialDownload')).toBeNull();
+    await click(screen.getByRole('link', { name: 'networkSettings' }));
+    expect(toggle('utpEnabled')).toBeInTheDocument();
+    expect(screen.queryByText('preferredTransports')).toBeNull();
   });
 });
 
@@ -330,12 +334,23 @@ describe('settings page — the server tools', () => {
       groups: true,
       sequentialDownload: false,
       portTestIpProtocol: false,
+      preferredTransports: false,
     };
     const { client } = await draw('/network', { settings: { features } });
     await click(button('portTest'));
 
     expect(client.portTest.mock.calls).toEqual([[undefined]]);
     expect(screen.getByText('✓ portOpen')).toBeInTheDocument();
+  });
+
+  it('orders uTP and TCP instead of the switch the daemon deprecated', async () => {
+    const { sent } = await draw('/network');
+    expect(screen.queryByText('utpEnabled')).toBeNull();
+    expect(screen.getByRole('radio', { name: 'transportUtpFirst' })).toBeChecked();
+    await click(screen.getByRole('radio', { name: 'transportTcpFirst' }));
+    await save();
+
+    expect(sent).toEqual([['preferredTransports', 'tcp,utp']]);
   });
 
   it('sets the download order of new torrents', async () => {

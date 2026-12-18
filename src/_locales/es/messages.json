@@ -1498,5 +1498,23 @@
     },
     "portNotTested": {
         "message": "No se pudo probar"
+    },
+    "preferredTransports": {
+        "message": "Protocolo de transporte"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP da prioridad a los demás usos de la conexión, TCP no"
+    },
+    "transportUtpFirst": {
+        "message": "uTP primero"
+    },
+    "transportTcpFirst": {
+        "message": "TCP primero"
+    },
+    "transportUtpOnly": {
+        "message": "Solo uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Solo TCP"
     }
 }

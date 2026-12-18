@@ -1511,5 +1511,23 @@
     },
     "portNotTested": {
         "message": "Не удалось проверить"
+    },
+    "preferredTransports": {
+        "message": "Транспортный протокол"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP уступает соединение другим вашим задачам, TCP — нет"
+    },
+    "transportUtpFirst": {
+        "message": "Сначала uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Сначала TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Только uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Только TCP"
     }
 }

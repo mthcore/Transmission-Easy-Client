@@ -170,6 +170,16 @@ const RPC4_1_GATED: Case[] = [
     args: [true],
     expected: { sequential_download: true },
   },
+  {
+    method: 'setPreferredTransports',
+    args: ['tcp,utp'],
+    expected: { preferred_transports: ['tcp', 'utp'] },
+  },
+  {
+    method: 'setPreferredTransports',
+    args: ['tcp'],
+    expected: { preferred_transports: ['tcp'] },
+  },
 ];
 
 const RPC4_GATED: Case[] = [

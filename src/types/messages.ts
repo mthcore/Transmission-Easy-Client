@@ -47,6 +47,7 @@ export type BgMessage =
   | ScriptTorrentAddedFilenameMessage
   | ScriptTorrentDoneSeedingFilenameMessage
   | PortTestMessage
+  | PreferredTransportsMessage
   | GetTorrentDetailsMessage
   | SetTrackerListMessage
   // Bandwidth groups
@@ -178,6 +179,12 @@ type SessionNumberAction =
 export interface SessionNumberMessage {
   action: SessionNumberAction;
   value: number;
+}
+
+/** The protocols in order of preference, joined by commas: 'utp,tcp' */
+export interface PreferredTransportsMessage {
+  action: 'setPreferredTransports';
+  value: string;
 }
 
 export interface EncryptionMessage {

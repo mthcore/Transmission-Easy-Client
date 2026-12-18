@@ -33,7 +33,8 @@ import { RPC_VERSION_4, RPC_VERSION_4_1 } from '../tools/rpcCompat';
 export interface SettingDescriptor {
   /** Key inside the session-set arguments object */
   rpcKey: string;
-  type: 'boolean' | 'number' | 'string';
+  /** A 'list' travels as text joined by commas and is split for the daemon */
+  type: 'boolean' | 'number' | 'string' | 'list';
   /** Field of the message that carries the value; absent when not dispatched */
   arg?: 'enabled' | 'speed' | 'value' | 'mode' | 'dir' | 'url' | 'filename' | 'trackers';
   /** Companion flag forced true alongside the value. Deliberately not uniform */
@@ -107,6 +108,12 @@ export const SETTING_DESCRIPTORS = {
   setPeerPort: { rpcKey: 'peer-port', type: 'number', arg: 'value' },
   setPexEnabled: { rpcKey: 'pex-enabled', type: 'boolean', arg: 'enabled' },
   setPortForwardingEnabled: { rpcKey: 'port-forwarding-enabled', type: 'boolean', arg: 'enabled' },
+  setPreferredTransports: {
+    rpcKey: 'preferred_transports',
+    type: 'list',
+    arg: 'value',
+    rpcVersionMin: RPC_VERSION_4_1,
+  },
   setQueueStalledEnabled: { rpcKey: 'queue-stalled-enabled', type: 'boolean', arg: 'enabled' },
   setQueueStalledMinutes: {
     rpcKey: 'queue-stalled-minutes',

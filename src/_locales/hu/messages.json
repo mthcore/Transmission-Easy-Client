@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Nem sikerült tesztelni"
+    },
+    "preferredTransports": {
+        "message": "Átviteli protokoll"
+    },
+    "preferredTransportsHint": {
+        "message": "Az uTP elsőbbséget ad a kapcsolat többi használatának, a TCP nem"
+    },
+    "transportUtpFirst": {
+        "message": "Előbb uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Előbb TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Csak uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Csak TCP"
     }
 }

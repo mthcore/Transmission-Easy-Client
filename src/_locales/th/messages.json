@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "ทดสอบไม่ได้"
+    },
+    "preferredTransports": {
+        "message": "โปรโตคอลการส่งข้อมูล"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP ให้การใช้งานอื่นของคุณมาก่อน แต่ TCP ไม่ทำเช่นนั้น"
+    },
+    "transportUtpFirst": {
+        "message": "uTP ก่อน"
+    },
+    "transportTcpFirst": {
+        "message": "TCP ก่อน"
+    },
+    "transportUtpOnly": {
+        "message": "uTP เท่านั้น"
+    },
+    "transportTcpOnly": {
+        "message": "TCP เท่านั้น"
     }
 }

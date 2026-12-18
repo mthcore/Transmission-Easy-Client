@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Không thể kiểm tra"
+    },
+    "preferredTransports": {
+        "message": "Giao thức truyền tải"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP nhường ưu tiên cho các nhu cầu mạng khác của bạn, TCP thì không"
+    },
+    "transportUtpFirst": {
+        "message": "uTP trước"
+    },
+    "transportTcpFirst": {
+        "message": "TCP trước"
+    },
+    "transportUtpOnly": {
+        "message": "Chỉ uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Chỉ TCP"
     }
 }

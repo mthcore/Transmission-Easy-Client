@@ -47,6 +47,7 @@ describe('getRpcFeatures', () => {
     expect(features.extendedFileInfo).toBe(true);
     expect(features.sequentialDownload).toBe(false);
     expect(features.portTestIpProtocol).toBe(false);
+    expect(features.preferredTransports).toBe(false);
   });
 
   it('lets torrent-add carry labels only from rpc 17, a version after torrent-set', () => {

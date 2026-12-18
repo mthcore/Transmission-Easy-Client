@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Kunne ikke testes"
+    },
+    "preferredTransports": {
+        "message": "Transportprotokol"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP giver plads til din øvrige brug af forbindelsen, det gør TCP ikke"
+    },
+    "transportUtpFirst": {
+        "message": "uTP først"
+    },
+    "transportTcpFirst": {
+        "message": "TCP først"
+    },
+    "transportUtpOnly": {
+        "message": "Kun uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Kun TCP"
     }
 }

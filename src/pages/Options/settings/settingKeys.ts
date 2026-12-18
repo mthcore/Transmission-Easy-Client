@@ -63,6 +63,7 @@ export interface DaemonValues {
   peerPort: number;
   portForwardingEnabled: boolean;
   utpEnabled: boolean;
+  preferredTransports: string;
   peerLimitGlobal: number;
   peerLimitPerTorrent: number;
   encryption: string;
@@ -132,6 +133,7 @@ export const DAEMON_KEYS: readonly DaemonKey[] = [
   'peerPort',
   'portForwardingEnabled',
   'utpEnabled',
+  'preferredTransports',
   'peerLimitGlobal',
   'peerLimitPerTorrent',
   'encryption',

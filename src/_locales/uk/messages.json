@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Не вдалося перевірити"
+    },
+    "preferredTransports": {
+        "message": "Транспортний протокол"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP поступається іншому використанню з'єднання, TCP — ні"
+    },
+    "transportUtpFirst": {
+        "message": "Спершу uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Спершу TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Лише uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Лише TCP"
     }
 }

@@ -66,6 +66,8 @@ export interface NormalizedSettings {
   defaultTrackers?: string;
   // v4.1.0+ fields
   sequentialDownloadDefault?: boolean;
+  /** In order of preference, joined by commas: 'utp,tcp' */
+  preferredTransports?: string;
   rpcVersion: number;
   rpcVersionSemver?: string;
   version?: string;
@@ -266,7 +268,7 @@ class SettingsService {
     }
     const args: Record<string, unknown> = {};
     if (descriptor.enables) args[descriptor.enables] = true;
-    args[descriptor.rpcKey] = value;
+    args[descriptor.rpcKey] = descriptor.type === 'list' ? String(value).split(',') : value;
 
     const send = () => this.setSessionSetting(args);
     return descriptor.rpcVersionMin
@@ -395,6 +397,11 @@ class SettingsService {
       // v4.1.0+ fields (optional, undefined on older versions)
       sequentialDownloadDefault:
         readKey<boolean | undefined>(settings, 'sequential-download', undefined) ?? undefined,
+      preferredTransports: readKey<string[] | undefined>(
+        settings,
+        'preferred-transports',
+        undefined
+      )?.join(','),
       rpcVersion: readKey<number>(settings, 'rpc-version', 0),
       rpcVersionSemver:
         readKey<string | undefined>(settings, 'rpc-version-semver', undefined) ?? undefined,

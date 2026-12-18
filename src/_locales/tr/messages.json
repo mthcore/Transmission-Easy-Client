@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Test edilemedi"
+    },
+    "preferredTransports": {
+        "message": "Aktarım protokolü"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP önceliği bağlantının diğer kullanımlarına bırakır, TCP bırakmaz"
+    },
+    "transportUtpFirst": {
+        "message": "Önce uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Önce TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Yalnızca uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Yalnızca TCP"
     }
 }

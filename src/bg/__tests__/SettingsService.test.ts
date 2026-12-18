@@ -38,6 +38,7 @@ const MODERN_SESSION = {
   seed_ratio_limit: 2,
   seed_ratio_limited: true,
   sequential_download: true,
+  preferred_transports: ['utp', 'tcp'],
 };
 
 describe('SettingsService.updateSettings', () => {
@@ -76,6 +77,7 @@ describe('SettingsService.updateSettings', () => {
     expect(normalized.downloadDir).toBe('/downloads');
     expect(normalized.seedRatioLimit).toBe(2);
     expect(normalized.sequentialDownloadDefault).toBe(true);
+    expect(normalized.preferredTransports).toBe('utp,tcp');
   });
 });
 

@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Tidak dapat diuji"
+    },
+    "preferredTransports": {
+        "message": "Protokol transport"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP mendahulukan penggunaan koneksi Anda yang lain, TCP tidak"
+    },
+    "transportUtpFirst": {
+        "message": "uTP dulu"
+    },
+    "transportTcpFirst": {
+        "message": "TCP dulu"
+    },
+    "transportUtpOnly": {
+        "message": "Hanya uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Hanya TCP"
     }
 }

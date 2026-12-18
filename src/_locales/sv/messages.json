@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Kunde inte testas"
+    },
+    "preferredTransports": {
+        "message": "Transportprotokoll"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP ger företräde åt din övriga användning av anslutningen, det gör inte TCP"
+    },
+    "transportUtpFirst": {
+        "message": "uTP först"
+    },
+    "transportTcpFirst": {
+        "message": "TCP först"
+    },
+    "transportUtpOnly": {
+        "message": "Endast uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Endast TCP"
     }
 }

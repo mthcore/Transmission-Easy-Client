@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "לא ניתן היה לבדוק"
+    },
+    "preferredTransports": {
+        "message": "פרוטוקול תעבורה"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP נותן קדימות לשאר השימושים בחיבור, TCP לא"
+    },
+    "transportUtpFirst": {
+        "message": "קודם uTP"
+    },
+    "transportTcpFirst": {
+        "message": "קודם TCP"
+    },
+    "transportUtpOnly": {
+        "message": "רק uTP"
+    },
+    "transportTcpOnly": {
+        "message": "רק TCP"
     }
 }

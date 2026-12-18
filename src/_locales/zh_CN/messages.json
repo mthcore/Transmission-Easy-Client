@@ -1498,5 +1498,23 @@
     },
     "portNotTested": {
         "message": "无法测试"
+    },
+    "preferredTransports": {
+        "message": "传输协议"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP 会优先让给您的其他网络用途，TCP 不会"
+    },
+    "transportUtpFirst": {
+        "message": "优先 uTP"
+    },
+    "transportTcpFirst": {
+        "message": "优先 TCP"
+    },
+    "transportUtpOnly": {
+        "message": "仅 uTP"
+    },
+    "transportTcpOnly": {
+        "message": "仅 TCP"
     }
 }

@@ -26,6 +26,8 @@ does.
   to restore has a field of its own instead of replacing the current one
 - **The port is tested over IPv4 and IPv6** - with a result for each
   (Transmission 4.1+)
+- **uTP first, TCP first, or only one of them** - in place of the uTP switch,
+  which Transmission 4.1 deprecated
 - **Light, dark and phone-width layouts**, with the font shipped in the
   extension: nothing is loaded from the Internet
 

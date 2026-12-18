@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Ο έλεγχος δεν ήταν δυνατός"
+    },
+    "preferredTransports": {
+        "message": "Πρωτόκολλο μεταφοράς"
+    },
+    "preferredTransportsHint": {
+        "message": "Το uTP δίνει προτεραιότητα στις άλλες χρήσεις της σύνδεσης, το TCP όχι"
+    },
+    "transportUtpFirst": {
+        "message": "Πρώτα uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Πρώτα TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Μόνο uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Μόνο TCP"
     }
 }

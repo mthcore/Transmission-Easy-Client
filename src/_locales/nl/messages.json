@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Kon niet worden getest"
+    },
+    "preferredTransports": {
+        "message": "Transportprotocol"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP geeft voorrang aan je andere gebruik van de verbinding, TCP niet"
+    },
+    "transportUtpFirst": {
+        "message": "Eerst uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Eerst TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Alleen uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Alleen TCP"
     }
 }

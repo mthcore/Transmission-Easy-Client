@@ -114,6 +114,28 @@ const number = (name: NumberKey, label: string, hint: string, unit?: string): Ro
   control: <NumberField name={name} unit={unit} />,
 });
 
+/** Transmission 4.1 (rpc 18) orders both protocols; before it, uTP is on or off */
+const transports = (draft: SettingsDraft): RowDef =>
+  draft.settings?.features.preferredTransports
+    ? {
+        label: 'preferredTransports',
+        hint: 'preferredTransportsHint',
+        keys: ['preferredTransports'],
+        grouped: true,
+        control: (
+          <ChoiceField
+            name="preferredTransports"
+            options={[
+              { value: 'utp,tcp', label: 'transportUtpFirst' },
+              { value: 'tcp,utp', label: 'transportTcpFirst' },
+              { value: 'utp', label: 'transportUtpOnly' },
+              { value: 'tcp', label: 'transportTcpOnly' },
+            ]}
+          />
+        ),
+      }
+    : toggle('utpEnabled', 'utpEnabled', 'utpHint');
+
 type ScriptEvent = 'scriptTorrentAdded' | 'scriptTorrentDone' | 'scriptTorrentDoneSeeding';
 
 const script = (draft: SettingsDraft, event: ScriptEvent): RowDef =>
@@ -423,7 +445,7 @@ export const SECTIONS: SectionDef[] = [
     group: 'optServer',
     title: 'networkSettings',
     daemon: true,
-    panels: () => [
+    panels: (draft) => [
       {
         title: 'panelPort',
         icon: 'plug',
@@ -435,7 +457,7 @@ export const SECTIONS: SectionDef[] = [
             control: <PeerPortField />,
           },
           toggle('portForwardingEnabled', 'portForwardingEnabled', 'upnpHint'),
-          toggle('utpEnabled', 'utpEnabled', 'utpHint'),
+          transports(draft),
         ],
       },
       {

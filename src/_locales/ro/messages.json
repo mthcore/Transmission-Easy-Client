@@ -1473,5 +1473,23 @@
     },
     "portNotTested": {
         "message": "Nu a putut fi testat"
+    },
+    "preferredTransports": {
+        "message": "Protocol de transport"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP lasă prioritate celorlalte utilizări ale conexiunii, TCP nu"
+    },
+    "transportUtpFirst": {
+        "message": "Întâi uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Întâi TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Doar uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Doar TCP"
     }
 }

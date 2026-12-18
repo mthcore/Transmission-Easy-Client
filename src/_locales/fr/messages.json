@@ -83,7 +83,7 @@
         "message": "Étiquette"
     },
     "OV_COL_DATE_ADDED": {
-        "message": "Ajouté le..."
+        "message": "Date d'ajout"
     },
     "OV_COL_DATE_COMPLETED": {
         "message": "Terminé le..."
@@ -122,7 +122,7 @@
         "message": "Sans étiquette"
     },
     "OV_FL_CHECKED": {
-        "message": "Vérifié",
+        "message": "Vérif.",
         "modifed": 1
     },
     "OV_FL_DOWNLOADING": {
@@ -136,7 +136,7 @@
         "message": "Terminé"
     },
     "OV_FL_PAUSED": {
-        "message": "Suspendu"
+        "message": "Arrêté"
     },
     "OV_FL_QUEUED": {
         "message": "En attente"
@@ -175,10 +175,10 @@
         "message": "Vérification forcée"
     },
     "ML_REMOVE": {
-        "message": "Annuler"
+        "message": "Supprimer"
     },
     "ML_REMOVE_AND": {
-        "message": "Annuler et..."
+        "message": "Supprimer et..."
     },
     "ML_DELETE_TORRENT": {
         "message": "Supprimer .torrent"
@@ -203,19 +203,19 @@
         "message": "Ajouter un torrent par URL..."
     },
     "STM_TORRENTS_RESUMEALL": {
-        "message": "Reprendre tous les torrents"
+        "message": "Démarrer tous les torrents"
     },
     "STM_TORRENTS_PAUSEALL": {
-        "message": "Suspendre tous les torrents"
+        "message": "Arrêter tous les torrents"
     },
     "DLG_BTN_CLOSE": {
         "message": "Fermer"
     },
     "OV_CONFIRM_DELETE_ONE": {
-        "message": "Souhaitez-vous vraiment annuler le torrent sélectionné ?"
+        "message": "Souhaitez-vous vraiment supprimer le torrent sélectionné ?"
     },
     "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Souhaitez-vous vraiment annuler les %d torrents sélectionnés ?"
+        "message": "Souhaitez-vous vraiment supprimer les %d torrents sélectionnés ?"
     },
     "OV_CONFIRM_DELETE_DATA_ONE": {
         "message": "Souhaitez-vous vraiment supprimer le torrent sélectionné ET effacer toutes les données téléchargées ?"
@@ -826,7 +826,7 @@
         "message": "Délai d'inactivité"
     },
     "sessionStats": {
-        "message": "$active$ actifs, $paused$ en pause",
+        "message": "$active$ actifs, $paused$ arrêtés",
         "placeholders": {
             "active": {
                 "content": "$1"
@@ -944,7 +944,7 @@
         "message": "Utilisés par les torrents"
     },
     "OV_CAT_PAUSED": {
-        "message": "Suspendu"
+        "message": "Arrêté"
     },
     "torrentErrorNoData": {
         "message": "Aucune donnée trouvée. Vérifiez que le disque contenant les fichiers est connecté, puis utilisez « Vérification forcée ». Pour retélécharger, démarrez le torrent après la vérification."

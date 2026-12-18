@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Limba browserului"
     },
+    "layout": {
+        "message": "Aspect"
+    },
+    "layoutHint": {
+        "message": "Un tabel sau două rânduri per torrent, cu vitezele"
+    },
+    "layoutClassic": {
+        "message": "Clasic"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
     "sortBy": {
         "message": "Sortează după"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Progres"
+    },
+    "selectedCount": {
+        "message": "Selectate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Niciun torrent nu corespunde"

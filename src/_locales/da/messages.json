@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Browserens sprog"
     },
+    "layout": {
+        "message": "Layout"
+    },
+    "layoutHint": {
+        "message": "En tabel eller to linjer pr. torrent med hastigheder"
+    },
+    "layoutClassic": {
+        "message": "Klassisk"
+    },
+    "layoutModern": {
+        "message": "Moderne"
+    },
     "sortBy": {
         "message": "Sortér efter"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Fremskridt"
+    },
+    "selectedCount": {
+        "message": "Valgt: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Ingen torrent matcher"

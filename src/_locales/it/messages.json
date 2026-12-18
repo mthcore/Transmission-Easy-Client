@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Lingua del browser"
     },
+    "layout": {
+        "message": "Disposizione"
+    },
+    "layoutHint": {
+        "message": "Una tabella, o due righe per torrent con le velocità"
+    },
+    "layoutClassic": {
+        "message": "Classica"
+    },
+    "layoutModern": {
+        "message": "Moderna"
+    },
     "sortBy": {
         "message": "Ordina per"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Avanzamento"
+    },
+    "selectedCount": {
+        "message": "Selezionati: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Nessun torrent corrisponde"

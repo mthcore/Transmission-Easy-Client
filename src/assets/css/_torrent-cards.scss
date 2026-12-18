@@ -1,0 +1,214 @@
+// ===========================================
+// Torrent cards - Modern layout of the list
+// ===========================================
+
+@use "variables" as *;
+@use "mixins" as *;
+
+.list-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--bar-bg);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .sort-menu {
+    margin-inline-start: auto;
+  }
+
+  .selection {
+    display: flex;
+    gap: 4px;
+
+    button {
+      @include button-base;
+      height: 26px;
+      padding: 0 10px;
+      border: 1px solid var(--edge-color);
+      border-radius: $radius-sm;
+      background: var(--card-bg);
+      color: var(--text-color);
+      font: inherit;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: var(--hover-bg);
+      }
+
+      &.remove {
+        color: var(--error-color);
+      }
+    }
+  }
+}
+
+.list-bar,
+.torrent-card {
+  input[type='checkbox'] {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--text-color);
+  }
+}
+
+.torrent-cards {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  // Same reason as in the table: the spacers move with the window
+  overflow-anchor: none;
+  background: var(--card-bg);
+}
+
+.torrent-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  // Windowing counts on every card being as tall as the next
+  height: 58px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-color);
+
+  &:hover {
+    background-color: var(--hover-bg);
+  }
+
+  &.selected {
+    background-color: var(--selected-bg);
+  }
+
+  .torrent-card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .name {
+    @include text-ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bar {
+    height: 4px;
+    margin: 3px 0;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--progress-bg);
+
+    div {
+      height: 100%;
+      background: var(--text-secondary);
+      transition: width 0.3s ease;
+    }
+  }
+
+  .facts {
+    height: 18px;
+    color: var(--text-secondary);
+    font-size: $font-size-base;
+    font-weight: 400;
+  }
+
+  .state {
+    flex: none;
+    color: var(--text-color);
+  }
+
+  .details {
+    @include text-ellipsis;
+    flex: 1;
+    min-width: 0;
+
+    bdi + bdi {
+      margin-inline-start: 16px;
+    }
+  }
+
+  .rate {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    &.down::before {
+      @include icon('../img/arrowDown.svg', 12px);
+    }
+
+    &.up::before {
+      @include icon('../img/arrowUp.svg', 12px);
+      background-color: var(--success-color);
+    }
+  }
+
+  &.seeding,
+  &.complete {
+    .bar div {
+      background: #2f9e57;
+    }
+
+    .state {
+      color: var(--success-color);
+    }
+  }
+
+  &.error {
+    .bar div {
+      background: #d6473d;
+    }
+
+    .state {
+      color: var(--error-color);
+      font-weight: 600;
+    }
+  }
+
+  .toggle {
+    @include button-base;
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--edge-color);
+    border-radius: $radius-sm;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background-color: var(--progress-bg);
+    }
+
+    &.start::before {
+      @include icon('../img/play.svg', 12px);
+    }
+
+    &.pause::before {
+      @include icon('../img/pause.svg', 12px);
+    }
+  }
+}

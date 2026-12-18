@@ -1449,6 +1449,18 @@
     "languageBrowser": {
         "message": "Язык браузера"
     },
+    "layout": {
+        "message": "Вид"
+    },
+    "layoutHint": {
+        "message": "Таблица или две строки на торрент со скоростями"
+    },
+    "layoutClassic": {
+        "message": "Классический"
+    },
+    "layoutModern": {
+        "message": "Современный"
+    },
     "sortBy": {
         "message": "Сортировать по"
     },
@@ -1460,6 +1472,14 @@
     },
     "sortProgress": {
         "message": "Прогресс"
+    },
+    "selectedCount": {
+        "message": "Выбрано: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Нет подходящих торрентов"

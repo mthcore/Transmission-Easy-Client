@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "A böngésző nyelve"
     },
+    "layout": {
+        "message": "Elrendezés"
+    },
+    "layoutHint": {
+        "message": "Táblázat, vagy torrentenként két sor a sebességekkel"
+    },
+    "layoutClassic": {
+        "message": "Klasszikus"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
     "sortBy": {
         "message": "Rendezés"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Folyamat"
+    },
+    "selectedCount": {
+        "message": "Kijelölve: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Nincs megfelelő torrent"

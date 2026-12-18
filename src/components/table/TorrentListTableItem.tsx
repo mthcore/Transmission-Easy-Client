@@ -1,9 +1,9 @@
 import { observer } from 'mobx-react';
-import React, { useCallback, ChangeEvent } from 'react';
+import React from 'react';
 import useRootStore from '../../hooks/useRootStore';
 import TorrentContextMenu from '../menu/TorrentContextMenu';
 import torrentColumnRenderers, { TorrentColumnCtx } from './torrentColumns';
-import { useLoading } from '../../hooks/useLoading';
+import { useTorrentRow } from '../../hooks/useTorrentRow';
 import type { Torrent } from '../../types/stores';
 
 interface TorrentListTableItemProps {
@@ -14,49 +14,10 @@ interface TorrentListTableItemProps {
   rowIndex?: number;
 }
 
-interface TorrentListStore {
-  addMultipleSelectedId: (id: number) => void;
-  addSelectedId: (id: number) => void;
-  removeSelectedId: (id: number) => void;
-}
-
 const TorrentListTableItem = observer(({ torrent, even, rowIndex }: TorrentListTableItemProps) => {
   const rootStore = useRootStore();
-  const torrentListStore = rootStore?.torrentList as TorrentListStore | undefined;
   const config = rootStore?.config;
-  const { isLoading: isStarting, withLoading: withStartLoading } = useLoading();
-  const { isLoading: isStopping, withLoading: withStopLoading } = useLoading();
-
-  const handleSelect = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      if (!torrent.selected) {
-        if (e.nativeEvent instanceof MouseEvent && (e.nativeEvent as MouseEvent).shiftKey) {
-          torrentListStore?.addMultipleSelectedId(torrent.id);
-        } else {
-          torrentListStore?.addSelectedId(torrent.id);
-        }
-      } else {
-        torrentListStore?.removeSelectedId(torrent.id);
-      }
-    },
-    [torrent, torrentListStore]
-  );
-
-  const handleStart = useCallback(() => {
-    withStartLoading(() => torrent.start());
-  }, [torrent, withStartLoading]);
-
-  const handleStop = useCallback(() => {
-    withStopLoading(() => torrent.stop());
-  }, [torrent, withStopLoading]);
-
-  const handleDblClick = useCallback(
-    (e: React.MouseEvent<HTMLTableRowElement>) => {
-      e.preventDefault();
-      rootStore?.createFileList(torrent.id);
-    },
-    [rootStore, torrent.id]
-  );
+  const { handleDoubleClick, ...actions } = useTorrentRow(torrent);
 
   if (!config) return null;
 
@@ -65,14 +26,7 @@ const TorrentListTableItem = observer(({ torrent, even, rowIndex }: TorrentListT
     width: number;
   }>;
 
-  const ctx: TorrentColumnCtx = {
-    torrent,
-    handleSelect,
-    handleStart,
-    handleStop,
-    isStarting,
-    isStopping,
-  };
+  const ctx: TorrentColumnCtx = { torrent, ...actions };
 
   const columns = visibleTorrentColumns.map((column) => {
     const name = column.column;
@@ -94,22 +48,13 @@ const TorrentListTableItem = observer(({ torrent, even, rowIndex }: TorrentListT
     classList.push('even');
   }
 
-  // Double-clicks bubbling from interactive cells must not open the file
-  // list: double-clicking a row checkbox (or a start/stop button that
-  // re-enabled between clicks) unexpectedly popped the file panel
-  const handleRowDblClick = (e: React.MouseEvent<HTMLTableRowElement>) => {
-    const target = e.target as HTMLElement;
-    if (target.closest('input, button, a, select, label')) return;
-    handleDblClick(e);
-  };
-
   return (
     <TorrentContextMenu torrentId={torrent.id}>
       <tr
         className={classList.join(' ')}
         id={String(torrent.id)}
         aria-rowindex={rowIndex}
-        onDoubleClick={handleRowDblClick}
+        onDoubleClick={handleDoubleClick}
       >
         {columns}
       </tr>

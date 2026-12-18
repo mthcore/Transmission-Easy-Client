@@ -9,6 +9,7 @@ import isTextEntry from '../../tools/isTextEntry';
 import SearchBox from '../SearchBox';
 import SortMenu from '../SortMenu';
 import LabelSelect from '../LabelSelect';
+import logo from '../../assets/icons/icon_128.png';
 import { getMessage } from '../../tools/i18n';
 
 const Menu = observer(() => {
@@ -194,6 +195,8 @@ const Menu = observer(() => {
     );
   }
 
+  const isModern = config.layout === 'modern';
+
   const altSpeedClassList = ['btn alt_speed'];
   if (client && client.settings) {
     if (client.settings.altSpeedEnabled) {
@@ -203,7 +206,12 @@ const Menu = observer(() => {
 
   return (
     <>
-      <ul className="menu">
+      <ul className={isModern ? 'menu modern' : 'menu'}>
+        {isModern && (
+          <li className="logo">
+            <img src={logo} alt="" />
+          </li>
+        )}
         <li>
           <button
             onClick={handleRefresh}
@@ -285,10 +293,13 @@ const Menu = observer(() => {
           />
         </li>
         <li className="graph">{graph}</li>
-        <SearchBox />
-        <li>
-          <SortMenu />
-        </li>
+        {/* Keyed: the field folds in one layout and not in the other */}
+        <SearchBox key={config.layout} pinned={isModern} />
+        {!isModern && (
+          <li>
+            <SortMenu />
+          </li>
+        )}
         <LabelSelect />
       </ul>
 

@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Język przeglądarki"
     },
+    "layout": {
+        "message": "Układ"
+    },
+    "layoutHint": {
+        "message": "Tabela albo dwa wiersze na torrent z prędkościami"
+    },
+    "layoutClassic": {
+        "message": "Klasyczny"
+    },
+    "layoutModern": {
+        "message": "Nowoczesny"
+    },
     "sortBy": {
         "message": "Sortuj według"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Postęp"
+    },
+    "selectedCount": {
+        "message": "Zaznaczono: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Brak pasujących torrentów"

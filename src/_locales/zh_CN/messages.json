@@ -1436,6 +1436,18 @@
     "languageBrowser": {
         "message": "浏览器语言"
     },
+    "layout": {
+        "message": "布局"
+    },
+    "layoutHint": {
+        "message": "表格，或每个种子两行并显示速度"
+    },
+    "layoutClassic": {
+        "message": "经典"
+    },
+    "layoutModern": {
+        "message": "现代"
+    },
     "sortBy": {
         "message": "排序方式"
     },
@@ -1447,6 +1459,14 @@
     },
     "sortProgress": {
         "message": "进度"
+    },
+    "selectedCount": {
+        "message": "已选择：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "没有匹配的种子"

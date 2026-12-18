@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Мова браузера"
     },
+    "layout": {
+        "message": "Вигляд"
+    },
+    "layoutHint": {
+        "message": "Таблиця або два рядки на торент зі швидкостями"
+    },
+    "layoutClassic": {
+        "message": "Класичний"
+    },
+    "layoutModern": {
+        "message": "Сучасний"
+    },
     "sortBy": {
         "message": "Сортувати за"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Прогрес"
+    },
+    "selectedCount": {
+        "message": "Вибрано: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Немає відповідних торентів"

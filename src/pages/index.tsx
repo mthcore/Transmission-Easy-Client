@@ -7,6 +7,7 @@ import { autorun, reaction } from 'mobx';
 import { createRoot } from 'react-dom/client';
 import RootStore from '../stores/RootStore';
 import TorrentListTable from '../components/table/TorrentListTable';
+import TorrentCards from '../components/cards/TorrentCards';
 import FileListTable from '../components/table/FileListTable';
 import Footer from '../components/Footer';
 import Interval from '../components/Interval';
@@ -289,7 +290,7 @@ const Index = observer(() => {
         <Interval onFire={onIntervalFire} interval={uiUpdateInterval} />
       </VisiblePage>
       <Menu />
-      <TorrentListTable />
+      {config.layout === 'modern' ? <TorrentCards /> : <TorrentListTable />}
       <Footer />
       {fileList}
       <Dialogs />

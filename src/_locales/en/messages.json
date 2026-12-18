@@ -1476,6 +1476,18 @@
     "languageBrowser": {
         "message": "Browser language"
     },
+    "layout": {
+        "message": "Layout"
+    },
+    "layoutHint": {
+        "message": "A table, or two lines per torrent with its speeds"
+    },
+    "layoutClassic": {
+        "message": "Classic"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
     "sortBy": {
         "message": "Sort by"
     },
@@ -1487,6 +1499,14 @@
     },
     "sortProgress": {
         "message": "Progress"
+    },
+    "selectedCount": {
+        "message": "Selected: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "No torrent matches"

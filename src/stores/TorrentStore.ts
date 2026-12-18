@@ -74,6 +74,10 @@ const TorrentStore = types
       get remainingStr(): string {
         return formatBytes(this.remaining);
       },
+      get haveStr(): string {
+        const base = self.sizeWhenDone > 0 ? self.sizeWhenDone : self.size;
+        return formatBytes(base - this.remaining);
+      },
       get isCompleted(): boolean {
         return self.percentDone === 1;
       },

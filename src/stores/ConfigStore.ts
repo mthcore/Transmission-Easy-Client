@@ -188,6 +188,8 @@ const ConfigStore = types
     /** A folder of _locales, or '' to follow the browser */
     language: types.optional(types.string, ''),
     theme: types.optional(types.enumeration(['light', 'dark', 'system']), 'system'),
+    /** How the torrent list is drawn: the table, or two lines per torrent */
+    layout: types.optional(types.enumeration(['classic', 'modern']), 'classic'),
 
     folders: types.array(FolderStore),
 

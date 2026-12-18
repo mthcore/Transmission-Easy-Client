@@ -208,6 +208,21 @@ export const SECTIONS: SectionDef[] = [
         icon: 'sun',
         rows: [
           {
+            label: 'layout',
+            hint: 'layoutHint',
+            keys: ['layout'],
+            grouped: true,
+            control: (
+              <ChoiceField
+                name="layout"
+                options={[
+                  { value: 'classic', label: 'layoutClassic' },
+                  { value: 'modern', label: 'layoutModern' },
+                ]}
+              />
+            ),
+          },
+          {
             label: 'theme',
             hint: 'themeHint',
             keys: ['theme'],

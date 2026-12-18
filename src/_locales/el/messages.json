@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Γλώσσα του προγράμματος περιήγησης"
     },
+    "layout": {
+        "message": "Διάταξη"
+    },
+    "layoutHint": {
+        "message": "Πίνακας ή δύο γραμμές ανά torrent με τις ταχύτητες"
+    },
+    "layoutClassic": {
+        "message": "Κλασική"
+    },
+    "layoutModern": {
+        "message": "Μοντέρνα"
+    },
     "sortBy": {
         "message": "Ταξινόμηση κατά"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Πρόοδος"
+    },
+    "selectedCount": {
+        "message": "Επιλεγμένα: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Κανένα torrent δεν ταιριάζει"

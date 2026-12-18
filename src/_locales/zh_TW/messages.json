@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "瀏覽器語言"
     },
+    "layout": {
+        "message": "版面配置"
+    },
+    "layoutHint": {
+        "message": "表格，或每個種子兩行並顯示速度"
+    },
+    "layoutClassic": {
+        "message": "經典"
+    },
+    "layoutModern": {
+        "message": "現代"
+    },
     "sortBy": {
         "message": "排序方式"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "進度"
+    },
+    "selectedCount": {
+        "message": "已選取：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "沒有符合的種子"

@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "ภาษาของเบราว์เซอร์"
     },
+    "layout": {
+        "message": "เค้าโครง"
+    },
+    "layoutHint": {
+        "message": "ตาราง หรือสองบรรทัดต่อทอร์เรนต์พร้อมความเร็ว"
+    },
+    "layoutClassic": {
+        "message": "คลาสสิก"
+    },
+    "layoutModern": {
+        "message": "ทันสมัย"
+    },
     "sortBy": {
         "message": "เรียงตาม"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "ความคืบหน้า"
+    },
+    "selectedCount": {
+        "message": "เลือกแล้ว: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "ไม่มีทอร์เรนต์ที่ตรงกัน"

@@ -1411,6 +1411,18 @@
     "languageBrowser": {
         "message": "Ngôn ngữ trình duyệt"
     },
+    "layout": {
+        "message": "Bố cục"
+    },
+    "layoutHint": {
+        "message": "Dạng bảng, hoặc hai dòng mỗi torrent kèm tốc độ"
+    },
+    "layoutClassic": {
+        "message": "Cổ điển"
+    },
+    "layoutModern": {
+        "message": "Hiện đại"
+    },
     "sortBy": {
         "message": "Sắp xếp theo"
     },
@@ -1422,6 +1434,14 @@
     },
     "sortProgress": {
         "message": "Tiến độ"
+    },
+    "selectedCount": {
+        "message": "Đã chọn: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     },
     "noMatchingTorrents": {
         "message": "Không có torrent nào phù hợp"

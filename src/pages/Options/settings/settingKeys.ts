@@ -24,6 +24,7 @@ export interface ConfigValues {
   login: string;
   password: string;
   theme: string;
+  layout: string;
   showSpeedGraph: boolean;
   showFreeSpace: boolean;
   hideSeedingTorrents: boolean;

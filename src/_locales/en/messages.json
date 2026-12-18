@@ -1535,5 +1535,8 @@
     },
     "optionNo": {
         "message": "No"
+    },
+    "portNotTested": {
+        "message": "Could not be tested"
     }
 }

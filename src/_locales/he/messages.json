@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "לא"
+    },
+    "portNotTested": {
+        "message": "לא ניתן היה לבדוק"
     }
 }

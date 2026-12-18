@@ -1495,5 +1495,8 @@
     },
     "optionNo": {
         "message": "否"
+    },
+    "portNotTested": {
+        "message": "无法测试"
     }
 }

@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Nee"
+    },
+    "portNotTested": {
+        "message": "Kon niet worden getest"
     }
 }

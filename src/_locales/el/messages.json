@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Όχι"
+    },
+    "portNotTested": {
+        "message": "Ο έλεγχος δεν ήταν δυνατός"
     }
 }

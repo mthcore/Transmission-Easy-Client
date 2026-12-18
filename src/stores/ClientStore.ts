@@ -445,8 +445,10 @@ const ClientStore = types
       setScriptTorrentDoneSeedingFilename: createSetting<string>(
         'setScriptTorrentDoneSeedingFilename'
       ),
-      portTest(): Promise<boolean> {
-        return callApi<boolean>({ action: 'portTest' }).then(...exceptionLog()) as Promise<boolean>;
+      portTest(ipProtocol?: 'ipv4' | 'ipv6'): Promise<boolean> {
+        return callApi<boolean>({ action: 'portTest', ipProtocol }).then(
+          ...exceptionLog()
+        ) as Promise<boolean>;
       },
       setPeerLimitGlobal: createSetting<number>('setPeerLimitGlobal'),
       setPeerLimitPerTorrent: createSetting<number>('setPeerLimitPerTorrent'),

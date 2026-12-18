@@ -41,6 +41,7 @@ const SETTINGS = {
     scriptTorrentAdded: true,
     groups: true,
     sequentialDownload: true,
+    portTestIpProtocol: true,
   },
   blocklistSize: 12,
   startAddedTorrents: true,
@@ -127,7 +128,7 @@ export default function fakeStore({ config = {}, settings = {} }: Overrides = {}
   });
   const client = Object.assign(setters, {
     updateSettings: vi.fn(() => Promise.resolve()),
-    portTest: vi.fn(() => Promise.resolve(true)),
+    portTest: vi.fn((_ipProtocol?: 'ipv4' | 'ipv6') => Promise.resolve(true)),
     blocklistUpdate: vi.fn(() => Promise.resolve({ blocklistSize: 12 })),
     getGroups: vi.fn(() => Promise.resolve(groups.map((group) => ({ ...group })))),
     setSessionGroup: vi.fn((name: string, options: object) => {

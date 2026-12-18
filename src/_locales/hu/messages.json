@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Nem"
+    },
+    "portNotTested": {
+        "message": "Nem sikerült tesztelni"
     }
 }

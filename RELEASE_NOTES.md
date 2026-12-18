@@ -24,6 +24,8 @@ does.
 - **Clearer tools** - the port test and the blocklist update sit beside the
   setting they are about, bandwidth groups are edited in place, and the backup
   to restore has a field of its own instead of replacing the current one
+- **The port is tested over IPv4 and IPv6** - with a result for each
+  (Transmission 4.1+)
 - **Light, dark and phone-width layouts**, with the font shipped in the
   extension: nothing is loaded from the Internet
 

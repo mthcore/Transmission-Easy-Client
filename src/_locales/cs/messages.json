@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Ne"
+    },
+    "portNotTested": {
+        "message": "Nelze otestovat"
     }
 }

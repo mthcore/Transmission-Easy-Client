@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Nu"
+    },
+    "portNotTested": {
+        "message": "Nu a putut fi testat"
     }
 }

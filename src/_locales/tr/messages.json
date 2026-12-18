@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Hayır"
+    },
+    "portNotTested": {
+        "message": "Test edilemedi"
     }
 }

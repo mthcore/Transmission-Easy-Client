@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Tidak"
+    },
+    "portNotTested": {
+        "message": "Tidak dapat diuji"
     }
 }

@@ -926,6 +926,16 @@ main {
   }
 }
 
+.port-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &:empty {
+    display: none;
+  }
+}
+
 // Lists and the form that adds to them
 
 .add-form {

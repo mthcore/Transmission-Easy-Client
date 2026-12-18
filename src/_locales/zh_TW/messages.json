@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "否"
+    },
+    "portNotTested": {
+        "message": "無法測試"
     }
 }

@@ -274,6 +274,7 @@ describe('settings page — while the server is away', () => {
       scriptTorrentAdded: false,
       groups: false,
       sequentialDownload: false,
+      portTestIpProtocol: false,
     };
     const { client } = await draw('/speed', { settings: { features } });
     expect(screen.queryByText('bandwidthGroups')).toBeNull();
@@ -291,8 +292,9 @@ describe('settings page — the server tools', () => {
   it('tests the saved port, not the one being typed', async () => {
     const { client } = await draw('/network');
     await click(button('portTest'));
-    expect(client.portTest).toHaveBeenCalled();
-    expect(screen.getByText(/portOpen/)).toBeInTheDocument();
+    expect(client.portTest.mock.calls).toEqual([['ipv4'], ['ipv6']]);
+    expect(screen.getByText(/^IPv4: ✓ portOpen/)).toBeInTheDocument();
+    expect(screen.getByText(/^IPv6: ✓ portOpen/)).toBeInTheDocument();
 
     type('peerPort', '6000');
     expect(button('portTest')).toBeDisabled();
@@ -301,11 +303,39 @@ describe('settings page — the server tools', () => {
 
   it('does not call a failed test a closed port', async () => {
     const { client } = await draw('/network');
-    client.portTest.mockRejectedValueOnce(new Error('timeout'));
+    client.portTest.mockRejectedValue(new Error('timeout'));
     await click(button('portTest'));
 
     expect(screen.getByText('Error: timeout')).toBeInTheDocument();
     expect(screen.queryByText(/portClosed/)).toBeNull();
+  });
+
+  it('tells the protocol that failed from the one that answered', async () => {
+    const { client } = await draw('/network');
+    client.portTest.mockImplementation((ip?: string) =>
+      ip === 'ipv4' ? Promise.resolve(false) : Promise.reject(new Error('no route'))
+    );
+    await click(button('portTest'));
+
+    expect(screen.getByText('IPv4: ✗ portClosed')).toHaveClass('bad');
+    const skipped = screen.getByText('IPv6: portNotTested');
+    expect(skipped).not.toHaveClass('bad');
+    expect(skipped).toHaveAttribute('title', 'Error: no route');
+  });
+
+  it('tests once on a daemon that cannot choose the protocol', async () => {
+    const features = {
+      defaultTrackers: true,
+      scriptTorrentAdded: true,
+      groups: true,
+      sequentialDownload: false,
+      portTestIpProtocol: false,
+    };
+    const { client } = await draw('/network', { settings: { features } });
+    await click(button('portTest'));
+
+    expect(client.portTest.mock.calls).toEqual([[undefined]]);
+    expect(screen.getByText('✓ portOpen')).toBeInTheDocument();
   });
 
   it('sets the download order of new torrents', async () => {

@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Ні"
+    },
+    "portNotTested": {
+        "message": "Не вдалося перевірити"
     }
 }

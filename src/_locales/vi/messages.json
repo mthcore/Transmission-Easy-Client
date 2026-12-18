@@ -1470,5 +1470,8 @@
     },
     "optionNo": {
         "message": "Không"
+    },
+    "portNotTested": {
+        "message": "Không thể kiểm tra"
     }
 }

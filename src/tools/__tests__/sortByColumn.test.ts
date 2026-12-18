@@ -147,6 +147,15 @@ describe('createColumnSorter with column mapping', () => {
     ).toEqual(['A', 'C']);
   });
 
+  it('keeps torrents without an estimate last in both directions', () => {
+    const items = [
+      { name: 'A', eta: -1 },
+      { name: 'B', eta: 100 },
+      { name: 'C', eta: 50 },
+    ];
+    expect(sorter(items, 'eta', -1).map((i) => i.name)).toEqual(['B', 'C', 'A']);
+  });
+
   it('applies date handler (0 treated as Infinity)', () => {
     const items = [
       { name: 'A', addedTime: 0 },

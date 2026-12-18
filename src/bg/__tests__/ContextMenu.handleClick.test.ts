@@ -42,8 +42,6 @@ function createMenu(): ContextMenu {
         treeViewContextMenu: true,
         putDefaultPathInContextMenu: false,
         selectDownloadCategoryAfterPutTorrentFromContextMenu: false,
-        hasFolder: vi.fn(),
-        addFolder: vi.fn(),
         setSelectedLabel: vi.fn(),
       }),
     },

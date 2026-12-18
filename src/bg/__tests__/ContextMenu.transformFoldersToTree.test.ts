@@ -38,8 +38,6 @@ function createMenu(folders: Folder[], options: Options = {}): ContextMenu {
         treeViewContextMenu: options.treeView ?? true,
         putDefaultPathInContextMenu: options.putDefaultPath ?? false,
         selectDownloadCategoryAfterPutTorrentFromContextMenu: false,
-        hasFolder: vi.fn(),
-        addFolder: vi.fn(),
         setSelectedLabel: vi.fn(),
       }),
     },

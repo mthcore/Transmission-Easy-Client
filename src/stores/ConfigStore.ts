@@ -241,15 +241,6 @@ const ConfigStore = types
       setPopupMode(isPopup: boolean) {
         self.isPopupMode = isPopup;
       },
-      addFolder(path: string, name = '') {
-        self.folders.push({ path, name });
-        return storageSet({
-          folders: self.folders.toJSON(),
-        });
-      },
-      hasFolder(path: string): boolean {
-        return self.folders.some((folder) => folder.path === path);
-      },
       moveTorrentsColumn(from: string, to: string) {
         const sourceColumns = self.isPopupMode ? self.torrentColumnsPopup : self.torrentColumns;
         const column = sourceColumns.find((c) => c.column === from);
@@ -340,28 +331,8 @@ const ConfigStore = types
         Object.assign(self, obj);
         return storageSet(obj);
       },
-      removeFolders(selectedFolders: Instance<typeof FolderStore>[]) {
-        // Compute with live nodes (identity matching), assign snapshots: the
-        // same live-node-vs-snapshot pitfall as moveTorrentsColumn above
-        const remaining = removeItems(self.folders.slice(0), selectedFolders);
-        self.folders = cast(remaining.map((folder) => getSnapshot(folder)));
-        return storageSet({
-          folders: self.folders.toJSON(),
-        });
-      },
-      moveFolders(selectedFolders: Instance<typeof FolderStore>[], index: number) {
-        const reordered = moveItems(self.folders.slice(0), selectedFolders, index);
-        self.folders = cast(reordered.map((folder) => getSnapshot(folder)));
-        return storageSet({
-          folders: self.folders.toJSON(),
-        });
-      },
       setSearchQuery(query: string) {
         self.searchQuery = query;
-      },
-      setTheme(theme: 'light' | 'dark' | 'system') {
-        self.theme = theme;
-        return storageSet({ theme });
       },
       setDetailPeerWidths(widths: Record<string, number>) {
         self.detailPeerWidths = widths;
@@ -450,42 +421,6 @@ function moveColumn<T>(columns: T[], column: T, columnTarget: T): T[] {
   }
 
   return columns;
-}
-
-function removeItems<T>(array: T[], items: T[]): T[] {
-  items.forEach((folder) => {
-    const pos = array.indexOf(folder);
-    if (pos !== -1) {
-      array.splice(pos, 1);
-    }
-  });
-  return array;
-}
-
-/**
- * Move the selected entries one step up (index < 0) or down. Each selected
- * entry moves by one position, so a non-contiguous selection keeps its
- * relative order — collapsing everything to a single insertion point used to
- * teleport later entries past unrelated ones.
- */
-function moveItems<T>(array: T[], items: T[], index: number): T[] {
-  const selected = new Set(items);
-  const up = index < 0;
-  // Walk from the edge the items move toward, so an already-moved neighbour
-  // blocks the next one instead of being leapfrogged
-  const positions = array
-    .map((item, pos) => (selected.has(item) ? pos : -1))
-    .filter((pos) => pos !== -1);
-  if (!up) positions.reverse();
-
-  for (const pos of positions) {
-    const target = up ? pos - 1 : pos + 1;
-    if (target < 0 || target >= array.length) continue;
-    if (selected.has(array[target])) continue;
-    [array[pos], array[target]] = [array[target], array[pos]];
-  }
-
-  return array;
 }
 
 const configKeys = Object.keys(getPropertyMembers(ConfigStore).properties);

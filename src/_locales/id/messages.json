@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Hanya TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Selesai"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Kontak terakhir"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Kontak berikutnya"
     }
 }

@@ -1516,5 +1516,14 @@
     },
     "transportTcpOnly": {
         "message": "Solo TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Completados"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Último contacto"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Próximo contacto"
     }
 }

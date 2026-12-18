@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Μόνο TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Ολοκληρώθηκαν"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Τελευταία επαφή"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Επόμενη επαφή"
     }
 }

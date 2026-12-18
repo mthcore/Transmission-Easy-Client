@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Chỉ TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Hoàn tất"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Liên hệ gần nhất"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Liên hệ tiếp theo"
     }
 }

@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "רק TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "הושלמו"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "קשר אחרון"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "הקשר הבא"
     }
 }

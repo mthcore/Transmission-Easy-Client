@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "TCP เท่านั้น"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "เสร็จแล้ว"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "ติดต่อล่าสุด"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "ติดต่อครั้งถัดไป"
     }
 }

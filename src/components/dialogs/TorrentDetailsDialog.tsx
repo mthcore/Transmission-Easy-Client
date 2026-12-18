@@ -122,7 +122,16 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     []
   );
   const defaultTrackerWidths = useMemo(
-    () => ({ url: 160, tier: 40, seeds: 50, peers: 50, status: 80 }),
+    () => ({
+      url: 130,
+      tier: 58,
+      seeds: 50,
+      peers: 52,
+      completed: 84,
+      last: 94,
+      next: 98,
+      status: 100,
+    }),
     []
   );
   const peerResize = useResizableColumns({

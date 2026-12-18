@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Bare TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Fullført"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Siste kontakt"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Neste kontakt"
     }
 }

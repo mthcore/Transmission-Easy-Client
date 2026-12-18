@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Лише TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Завершили"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Останній запит"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Наступний запит"
     }
 }

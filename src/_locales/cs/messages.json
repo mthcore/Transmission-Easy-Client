@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Jen TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Dokončeno"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Poslední kontakt"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Další kontakt"
     }
 }

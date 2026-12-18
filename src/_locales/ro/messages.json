@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Doar TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Finalizate"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Ultimul contact"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Următorul contact"
     }
 }

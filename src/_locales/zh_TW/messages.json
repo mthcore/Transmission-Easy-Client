@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "僅 TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "完成數"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "上次連線"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "下次連線"
     }
 }

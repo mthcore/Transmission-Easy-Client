@@ -1529,5 +1529,14 @@
     },
     "transportTcpOnly": {
         "message": "Только TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Завершили"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Последний запрос"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Следующий запрос"
     }
 }

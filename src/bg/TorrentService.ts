@@ -70,6 +70,9 @@ export interface TorrentAddOptions {
   sequentialDownload?: boolean;
 }
 
+/** tr_tracker_state: the next announce has a date */
+const ANNOUNCE_WAITING = 1;
+
 export interface TrackerStat {
   id: number;
   announce: string;
@@ -78,6 +81,12 @@ export interface TrackerStat {
   leecherCount: number;
   lastAnnounceResult: string;
   isBackup: boolean;
+  /** How many peers finished the torrent; -1 when the tracker does not say */
+  downloadCount: number;
+  /** Unix seconds; 0 when the tracker was never contacted */
+  lastAnnounceTime: number;
+  /** Unix seconds; 0 when no contact is planned */
+  nextAnnounceTime: number;
 }
 
 export interface PeersFromData {
@@ -903,6 +912,11 @@ class TorrentService {
           leecherCount: number;
           lastAnnounceResult: string;
           isBackup: boolean;
+          downloadCount?: number;
+          hasAnnounced?: boolean;
+          lastAnnounceTime?: number;
+          announceState?: number;
+          nextAnnounceTime?: number;
         };
         type RawPeersFrom = {
           fromCache: number;
@@ -964,6 +978,12 @@ class TorrentService {
             leecherCount: ts.leecherCount,
             lastAnnounceResult: ts.lastAnnounceResult || '',
             isBackup: ts.isBackup,
+            downloadCount: ts.downloadCount ?? -1,
+            lastAnnounceTime: ts.hasAnnounced ? (ts.lastAnnounceTime ?? 0) : 0,
+            // Any state but waiting leaves an old date behind: a stopped torrent
+            // would show a contact that is not coming
+            nextAnnounceTime:
+              ts.announceState === ANNOUNCE_WAITING ? (ts.nextAnnounceTime ?? 0) : 0,
           })),
           seedRatioLimit: torrent.seedRatioLimit ?? 0,
           seedRatioMode: torrent.seedRatioMode ?? 0,

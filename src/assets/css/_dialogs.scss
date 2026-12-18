@@ -179,7 +179,7 @@ div.loading {
 // Torrent details dialog
 .torrent-details-dialog {
   .nf-notifi {
-    width: 550px;
+    width: 700px;
     max-width: 95%;
     max-height: calc(100vh - 16px);
     display: flex;
@@ -323,6 +323,12 @@ div.loading {
       font-weight: 500;
       color: var(--text-secondary);
       border-bottom: 1px solid var(--border-color);
+      vertical-align: bottom;
+
+      // Two words over a narrow column: cut, they would not say which contact
+      div {
+        white-space: normal;
+      }
     }
 
     td {

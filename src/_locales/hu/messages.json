@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Csak TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Befejezve"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Utolsó kapcsolat"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Következő kapcsolat"
     }
 }

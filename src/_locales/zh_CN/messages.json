@@ -1516,5 +1516,14 @@
     },
     "transportTcpOnly": {
         "message": "仅 TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "完成数"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "上次连接"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "下次连接"
     }
 }

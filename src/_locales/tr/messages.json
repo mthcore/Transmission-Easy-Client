@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Yalnızca TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Tamamlayan"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Son bağlantı"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Sonraki bağlantı"
     }
 }

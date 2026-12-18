@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Endast TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Slutförda"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Senaste kontakt"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Nästa kontakt"
     }
 }

@@ -1491,5 +1491,14 @@
     },
     "transportTcpOnly": {
         "message": "Alleen TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Voltooid"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Laatste contact"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Volgend contact"
     }
 }

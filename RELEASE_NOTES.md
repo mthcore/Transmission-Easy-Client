@@ -41,6 +41,8 @@ does.
   (Transmission 4.1+)
 - **Known destinations** - the folder menu also offers the ones your torrents
   already use
+- **Trackers** - the details of a torrent say when each one was last contacted,
+  when it will be next, and how many peers finished the download
 - **Paused filter** in the torrent list
 - **Waiting to verify and waiting to download** are now told apart
 

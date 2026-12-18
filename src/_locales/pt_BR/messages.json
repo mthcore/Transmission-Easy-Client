@@ -1531,5 +1531,23 @@
     },
     "peerPortRandomHint": {
         "message": "A porta muda a cada início do servidor, então não dá para abri-la manualmente no roteador"
+    },
+    "severalTorrents": {
+        "message": "Esta página oferece vários torrents. Abra-a e escolha o certo"
+    },
+    "torrentLoginNeeded": {
+        "message": "O site parece pedir login. Entre na sua conta e tente de novo"
+    },
+    "torrentRefused": {
+        "message": "O site se recusou a entregar o torrent (erro $status$). Abra o link uma vez em uma aba e tente de novo",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Recarregue a página e tente de novo"
     }
 }

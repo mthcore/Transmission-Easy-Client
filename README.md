@@ -7,8 +7,9 @@ A browser extension that adds a Transmission WebUI directly in your web browser.
 ## Features
 
 - Add torrents via URL, magnet links, or torrent files
-- Context menu integration for quick torrent adding — works on plain links AND on the
-  JavaScript download buttons of modern trackers
+- Context menu integration for quick torrent adding — works on links that do not
+  end in `.torrent`, sites you are signed in to, selected magnets, AND on the JavaScript
+  download buttons of modern trackers
 - Real-time torrent status monitoring
 - Speed graphs and statistics
 - File priority management, with search and actions that apply to a whole folder

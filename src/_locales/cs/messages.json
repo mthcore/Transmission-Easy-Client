@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Port se změní při každém startu serveru, proto se neotevírá na routeru ručně"
+    },
+    "severalTorrents": {
+        "message": "Tato stránka nabízí několik torrentů. Otevřete ji a vyberte ten správný"
+    },
+    "torrentLoginNeeded": {
+        "message": "Web zřejmě vyžaduje přihlášení. Přihlaste se na něm a zkuste to znovu"
+    },
+    "torrentRefused": {
+        "message": "Web odmítl torrent vydat (chyba $status$). Otevřete odkaz jednou v panelu a zkuste to znovu",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Načtěte stránku znovu a zkuste to ještě jednou"
     }
 }

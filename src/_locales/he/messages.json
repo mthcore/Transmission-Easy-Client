@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "הפורט משתנה בכל הפעלה של השרת, ולכן אי אפשר לפתוח אותו ידנית בנתב"
+    },
+    "severalTorrents": {
+        "message": "הדף הזה מציע כמה טורנטים. פתחו אותו ובחרו את הנכון"
+    },
+    "torrentLoginNeeded": {
+        "message": "נראה שהאתר דורש התחברות. התחברו אליו ונסו שוב"
+    },
+    "torrentRefused": {
+        "message": "האתר סירב למסור את הטורנט (שגיאה $status$). פתחו את הקישור פעם אחת בלשונית ונסו שוב",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "טענו את הדף מחדש ונסו שוב"
     }
 }

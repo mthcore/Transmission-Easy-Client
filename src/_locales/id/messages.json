@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Port berubah setiap kali server dimulai, jadi tidak bisa dibuka manual di router"
+    },
+    "severalTorrents": {
+        "message": "Halaman ini menawarkan beberapa torrent. Buka lalu pilih yang benar"
+    },
+    "torrentLoginNeeded": {
+        "message": "Situs ini tampaknya meminta login. Masuk di sana, lalu coba lagi"
+    },
+    "torrentRefused": {
+        "message": "Situs menolak memberikan torrent (galat $status$). Buka tautan sekali di tab, lalu coba lagi",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Muat ulang halaman, lalu coba lagi"
     }
 }

@@ -4,6 +4,12 @@ import type { TorrentId } from '../types';
 import readBlobAsArrayBuffer from '../tools/readBlobAsArrayBuffer';
 import { arrayBufferToBase64 } from '../tools/binaryConversion';
 import downloadFileFromUrl from '../tools/downloadFileFromUrl';
+import { findTorrentLinksInText } from '../tools/magnet';
+import resolveTorrent, {
+  describeTorrentError,
+  isNotTorrentAnswer,
+  type TorrentSource,
+} from '../tools/resolveTorrent';
 import { parseTransmissionResponse } from '../tools/safeJsonParse';
 import { storageGet, storageSet, storageRemove } from '../tools/chromeStorage';
 import {
@@ -774,21 +780,23 @@ class TorrentService {
   ): Promise<TransmissionResponse> {
     return Promise.all(
       urls.map((url) => {
-        return downloadFileFromUrl(url)
-          .catch((err) => {
-            if (err.code === 'FILE_SIZE_EXCEEDED') {
-              this.notifier.torrentErrorNotify(getMessage('fileSizeError'));
+        // A hash alone is enough to find a torrent
+        const [link = url] = /^[0-9a-f]{40}$/i.test(url) ? findTorrentLinksInText(url) : [];
+        return resolveTorrent({ url: link }, (request, foundOn) =>
+          downloadFileFromUrl(request, { pageUrl: foundOn })
+        )
+          .catch((err): TorrentSource => {
+            const { code } = err as { code?: string };
+            if (code === 'FILE_SIZE_EXCEEDED' || isNotTorrentAnswer(err)) {
+              this.notifier.torrentErrorNotify(describeTorrentError(err));
               throw err;
             }
-            // Magnet links can't be downloaded; pass the URI straight to
-            // Transmission's torrent-add (filename) like the context-menu flow does.
-            if (!/^(https?|magnet):/i.test(url)) {
+            if (!/^https?:/i.test(url)) {
               this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
               throw err;
             }
-            if (err.code !== 'LINK_IS_NOT_SUPPORTED') {
-              logger.error('sendFiles: downloadFileFromUrl error, fallback to url', err);
-            }
+            // The daemon may reach what this browser cannot
+            logger.error('sendFiles: download error, fallback to url', err);
             return { url };
           })
           .then((data) => {

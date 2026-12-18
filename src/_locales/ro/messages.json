@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Portul se schimbă la fiecare pornire a serverului, deci nu poate fi deschis manual pe router"
+    },
+    "severalTorrents": {
+        "message": "Această pagină oferă mai multe torrente. Deschideți-o și alegeți-l pe cel potrivit"
+    },
+    "torrentLoginNeeded": {
+        "message": "Site-ul pare să ceară autentificare. Autentificați-vă și încercați din nou"
+    },
+    "torrentRefused": {
+        "message": "Site-ul a refuzat să ofere torrentul (eroare $status$). Deschideți linkul o dată într-o filă, apoi încercați din nou",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Reîncărcați pagina, apoi încercați din nou"
     }
 }

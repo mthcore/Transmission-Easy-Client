@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "A port a szerver minden indításakor változik, ezért kézzel nem nyitható meg a routeren"
+    },
+    "severalTorrents": {
+        "message": "Ez az oldal több torrentet kínál. Nyissa meg, és válassza ki a megfelelőt"
+    },
+    "torrentLoginNeeded": {
+        "message": "Úgy tűnik, az oldal bejelentkezést kér. Jelentkezzen be, majd próbálja újra"
+    },
+    "torrentRefused": {
+        "message": "Az oldal nem adta ki a torrentet ($status$ hiba). Nyissa meg egyszer a hivatkozást egy lapon, majd próbálja újra",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Töltse újra az oldalt, majd próbálja újra"
     }
 }

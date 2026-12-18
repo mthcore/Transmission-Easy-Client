@@ -1,13 +1,12 @@
 import ErrorWithCode from './ErrorWithCode';
 import { base64ToArrayBuffer } from './binaryConversion';
-
-interface DownloadResult {
-  blob: Blob;
-}
+import type { PageRequest } from './pageRequest';
+import type { Download } from './resolveTorrent';
 
 interface FetchResponse {
   result?: {
     response: {
+      url?: string;
       headers: [string, string][];
     };
     base64: string;
@@ -24,10 +23,12 @@ interface ExtendedError extends Error {
 }
 
 async function downloadFileFromTab(
-  url: string,
+  request: string | PageRequest,
   tabId: number,
   frameId?: number
-): Promise<DownloadResult> {
+): Promise<Download> {
+  const target: PageRequest = typeof request === 'string' ? { url: request } : request;
+  const { url } = target;
   if (!/^https?:/i.test(url)) {
     throw new ErrorWithCode('Link is not supported', 'LINK_IS_NOT_SUPPORTED');
   }
@@ -41,7 +42,7 @@ async function downloadFileFromTab(
     tabId,
     {
       action: 'fetchUrl',
-      url: url,
+      ...target,
     },
     {
       frameId: frameId,
@@ -66,11 +67,11 @@ async function downloadFileFromTab(
       const arrayBuffer = base64ToArrayBuffer(base64);
       const headers = new Headers(response.headers);
 
-      return new Blob([arrayBuffer], {
+      const blob = new Blob([arrayBuffer], {
         type: headers.get('Content-type') || undefined,
       });
-    })
-    .then((blob) => ({ blob }));
+      return { blob, finalUrl: response.url || url };
+    });
 }
 
 interface ScriptOptions {

@@ -1571,5 +1571,23 @@
     },
     "peerPortRandomHint": {
         "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+    },
+    "severalTorrents": {
+        "message": "This page offers several torrents. Open it and choose the right one"
+    },
+    "torrentLoginNeeded": {
+        "message": "This site seems to ask for a login. Sign in there, then try again"
+    },
+    "torrentRefused": {
+        "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Reload the page, then try again"
     }
 }

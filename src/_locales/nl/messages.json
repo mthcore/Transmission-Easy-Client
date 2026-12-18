@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "De poort verandert bij elke start van de server en is dus niet handmatig op de router te openen"
+    },
+    "severalTorrents": {
+        "message": "Deze pagina biedt meerdere torrents aan. Open de pagina en kies de juiste"
+    },
+    "torrentLoginNeeded": {
+        "message": "Deze site lijkt om een login te vragen. Log daar in en probeer het opnieuw"
+    },
+    "torrentRefused": {
+        "message": "De site weigerde de torrent te geven (fout $status$). Open de link één keer in een tabblad en probeer het opnieuw",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Laad de pagina opnieuw en probeer het nog eens"
     }
 }

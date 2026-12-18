@@ -32,6 +32,21 @@ does.
 - **Light, dark and phone-width layouts**, with the font shipped in the
   extension: nothing is loaded from the Internet
 
+**Adding from a web page**
+
+- **Links that do not end in .torrent** - "Add to Transmission" judges the file,
+  not the address. It follows redirects, "your download will start" pages, and
+  the page of a torrent down to its file or magnet
+- **Your session on the site is used** - the request carries the cookies and the
+  page it comes from, also when the files are on another address. In a private
+  window, the cookies of your normal windows are never sent
+- **More buttons work** - forms, new windows, hidden frames, web components and
+  "copy the magnet" buttons, without leaving the page or saving a file
+- **Selected text** - a magnet, a link or a hash
+- **Clearer refusals** - sign in first, several torrents on the page, or refused
+  by the site
+- Adding by URL in the popup follows links the same way, and accepts a hash
+
 **Torrents**
 
 - **Stop after a seeding time, by tracker** - under Seeding. Adding a rule says

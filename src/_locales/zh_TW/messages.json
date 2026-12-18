@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "伺服器每次啟動都會更換連接埠，因此無法在路由器上手動開放"
+    },
+    "severalTorrents": {
+        "message": "此頁面提供多個種子。請開啟頁面並選擇正確的種子"
+    },
+    "torrentLoginNeeded": {
+        "message": "該網站似乎需要登入。請先登入，然後重試"
+    },
+    "torrentRefused": {
+        "message": "網站拒絕提供種子（錯誤 $status$）。請先在分頁中開啟一次連結，然後重試",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "請重新載入頁面，然後重試"
     }
 }

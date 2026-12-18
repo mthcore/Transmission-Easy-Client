@@ -1531,5 +1531,23 @@
     },
     "peerPortRandomHint": {
         "message": "服务器每次启动都会更换端口，因此无法在路由器上手动开放"
+    },
+    "severalTorrents": {
+        "message": "此页面提供多个种子。请打开页面并选择正确的种子"
+    },
+    "torrentLoginNeeded": {
+        "message": "该网站似乎需要登录。请先登录，然后重试"
+    },
+    "torrentRefused": {
+        "message": "网站拒绝提供种子（错误 $status$）。请先在标签页中打开一次链接，然后重试",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "请重新加载页面，然后重试"
     }
 }

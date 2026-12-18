@@ -16,10 +16,15 @@ const TORRENT =
 
 vi.mock('../../tools/downloadFileFromTab', () => ({ default: vi.fn() }));
 vi.mock('../../tools/downloadFileFromUrl', () => ({ default: vi.fn() }));
+vi.mock('../../tools/captureTorrentFromTab', () => ({
+  default: vi.fn().mockRejectedValue(new Error('nothing captured')),
+}));
 
 import downloadFileFromTab from '../../tools/downloadFileFromTab';
 
 const downloadMock = downloadFileFromTab as unknown as ReturnType<typeof vi.fn>;
+
+const PLACE = { tabId: 1, frameId: undefined, pageUrl: undefined, isolated: false };
 
 let putTorrent: ReturnType<typeof vi.fn>;
 let torrentErrorNotify: ReturnType<typeof vi.fn>;
@@ -78,7 +83,7 @@ describe('ContextMenu — addData torrent gate', () => {
       blob: new Blob(['<html>login page</html>'], { type: 'text/html' }),
     });
 
-    await menu.onSendLink('https://tracker.example/torrent/42', 7, undefined);
+    await menu.onSendLink({ url: 'https://tracker.example/torrent/42' }, PLACE);
 
     expect(putTorrent).not.toHaveBeenCalled();
     expect(torrentErrorNotify).toHaveBeenCalledWith('notATorrentFile');
@@ -90,7 +95,7 @@ describe('ContextMenu — addData torrent gate', () => {
       blob: new Blob([TORRENT], { type: 'application/x-bittorrent' }),
     });
 
-    await menu.onSendLink('https://tracker.example/get/42', 7, undefined);
+    await menu.onSendLink({ url: 'https://tracker.example/get/42' }, PLACE);
 
     expect(putTorrent).toHaveBeenCalledTimes(1);
     expect(torrentErrorNotify).not.toHaveBeenCalled();
@@ -103,7 +108,7 @@ describe('ContextMenu — addData torrent gate', () => {
     });
     downloadMock.mockRejectedValue(err);
 
-    await menu.onSendLink('magnet:?xt=urn:btih:abc', 7, undefined);
+    await menu.onSendLink({ url: 'magnet:?xt=urn:btih:abc' }, PLACE);
 
     expect(putTorrent).toHaveBeenCalledWith({ url: 'magnet:?xt=urn:btih:abc' }, undefined);
   });
@@ -115,7 +120,7 @@ describe('ContextMenu — addData torrent gate', () => {
     });
     downloadMock.mockRejectedValue(err);
 
-    await menu.onSendLink('javascript:void(0)', 7, undefined);
+    await menu.onSendLink({ url: 'javascript:void(0)' }, PLACE);
 
     expect(putTorrent).not.toHaveBeenCalled();
     expect(torrentErrorNotify).toHaveBeenCalledWith('notATorrentFile');

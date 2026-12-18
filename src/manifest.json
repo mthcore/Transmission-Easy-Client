@@ -24,7 +24,8 @@
         "contextMenus",
         "scripting",
         "alarms",
-        "declarativeNetRequestWithHostAccess"
+        "declarativeNetRequestWithHostAccess",
+        "webRequest"
     ],
     "host_permissions": [
         "http://*/*",

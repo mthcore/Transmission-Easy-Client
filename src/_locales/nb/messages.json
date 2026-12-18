@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Porten endres hver gang serveren starter, så den kan ikke åpnes manuelt på ruteren"
+    },
+    "severalTorrents": {
+        "message": "Siden tilbyr flere torrenter. Åpne den og velg den riktige"
+    },
+    "torrentLoginNeeded": {
+        "message": "Nettstedet ser ut til å kreve innlogging. Logg inn der, og prøv igjen"
+    },
+    "torrentRefused": {
+        "message": "Nettstedet nektet å gi fra seg torrenten (feil $status$). Åpne lenken én gang i en fane, og prøv igjen",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Last inn siden på nytt, og prøv igjen"
     }
 }

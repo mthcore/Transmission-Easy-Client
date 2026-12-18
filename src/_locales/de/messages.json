@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Der Port wechselt bei jedem Serverstart und lässt sich daher nicht fest im Router öffnen"
+    },
+    "severalTorrents": {
+        "message": "Diese Seite bietet mehrere Torrents an. Öffnen Sie sie und wählen Sie den richtigen"
+    },
+    "torrentLoginNeeded": {
+        "message": "Die Website verlangt anscheinend eine Anmeldung. Melden Sie sich dort an und versuchen Sie es erneut"
+    },
+    "torrentRefused": {
+        "message": "Die Website hat den Torrent verweigert (Fehler $status$). Öffnen Sie den Link einmal in einem Tab und versuchen Sie es erneut",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Laden Sie die Seite neu und versuchen Sie es erneut"
     }
 }

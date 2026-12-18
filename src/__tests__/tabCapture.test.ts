@@ -27,9 +27,11 @@ function wireDownloadButton(button: HTMLElement, body: string, name = 'black-box
   });
 }
 
-function capture(): Promise<{ result?: unknown; error?: { code?: string; message?: string } }> {
+function capture(
+  linkFailed = false
+): Promise<{ result?: unknown; error?: { code?: string; message?: string } }> {
   return new Promise((resolve) => {
-    listener({ action: 'captureTorrent' }, {}, resolve);
+    listener({ action: 'captureTorrent', linkFailed }, {}, resolve);
   });
 }
 
@@ -135,5 +137,79 @@ describe('tabCapture relay', () => {
 
     const response = await capture();
     expect(response.error?.code).toBe('NO_TARGET');
+  });
+
+  describe('a button that opens an address', () => {
+    const on = (html: string, act?: () => void) => {
+      document.body.innerHTML = html;
+      const target = document.querySelector('#x') as HTMLElement;
+      if (act) target.addEventListener('click', act);
+      window.__tecContextTarget = target;
+    };
+    const at = (path: string) => new URL(path, location.href).href;
+
+    it('hands over a form sent by POST, with the fields of the button', async () => {
+      on(
+        '<form method="post" action="/dl"><input name="id" value="7">' +
+          '<button id="x" name="kind" value="file">go</button></form>'
+      );
+      expect((await capture()).result).toMatchObject({
+        url: at('/dl'),
+        fields: [
+          ['id', '7'],
+          ['kind', 'file'],
+        ],
+      });
+    });
+
+    it('hands over a form sent by GET as an address', async () => {
+      on('<form action="/dl?old=1"><input name="id" value="7"><button id="x">go</button></form>');
+      expect((await capture()).result).toMatchObject({ url: at('/dl?id=7') });
+    });
+
+    it('hands over what window.open was given, and gives window.open back', async () => {
+      // The capture before this one takes its hooks back after it answered
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      const { open } = window;
+      on('<button id="x">go</button>', () => window.open('/dl?id=7'));
+      expect((await capture()).result).toMatchObject({ url: at('/dl?id=7') });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(window.open).toBe(open);
+    });
+
+    it('prefers the file to the advert opened first', async () => {
+      on('<button id="x">go</button>', () => {
+        window.open('https://ads.example/');
+        setTimeout(() => window.open('/dl?id=7'), 50);
+      });
+      expect((await capture()).result).toMatchObject({ url: at('/dl?id=7') });
+    });
+
+    it('takes another site when nothing better comes', async () => {
+      on('<button id="x">go</button>', () => window.open('https://cdn.example/7'));
+      expect((await capture()).result).toMatchObject({ url: 'https://cdn.example/7' });
+    });
+
+    it('hands over a hidden frame of the same site', async () => {
+      on('<button id="x">go</button>', () => {
+        document.createElement('iframe').src = '/dl?id=7';
+      });
+      expect((await capture()).result).toMatchObject({ url: at('/dl?id=7') });
+    });
+
+    it('reads the magnet a copy button holds, without clicking it', async () => {
+      const magnet = `magnet:?xt=urn:btih:${'a'.repeat(40)}`;
+      let clicked = false;
+      on(`<button id="x" data-clipboard-text="${magnet}">copy</button>`, () => (clicked = true));
+      expect((await capture()).result).toEqual({ url: magnet });
+      expect(clicked).toBe(false);
+    });
+
+    it('never clicks a plain link again once its page was read', async () => {
+      let clicked = false;
+      on('<a id="x" href="/page">title</a>', () => (clicked = true));
+      expect((await capture(true)).error?.code).toBe('NO_TORRENT_CAPTURED');
+      expect(clicked).toBe(false);
+    });
   });
 });

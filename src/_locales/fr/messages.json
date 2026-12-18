@@ -1531,5 +1531,23 @@
     },
     "peerPortRandomHint": {
         "message": "Le port change à chaque démarrage du serveur : impossible de l'ouvrir à la main sur le routeur"
+    },
+    "severalTorrents": {
+        "message": "Cette page propose plusieurs torrents. Ouvrez-la et choisissez le bon"
+    },
+    "torrentLoginNeeded": {
+        "message": "Ce site semble demander une connexion. Connectez-vous, puis réessayez"
+    },
+    "torrentRefused": {
+        "message": "Le site a refusé de donner le torrent (erreur $status$). Ouvrez le lien une fois dans un onglet, puis réessayez",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Rechargez la page, puis réessayez"
     }
 }

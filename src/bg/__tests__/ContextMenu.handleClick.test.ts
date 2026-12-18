@@ -7,6 +7,7 @@ vi.mock('../../tools/captureTorrentFromTab', () => ({ default: vi.fn() }));
 
 import ContextMenu from '../ContextMenu';
 import downloadFileFromTab from '../../tools/downloadFileFromTab';
+import downloadFileFromUrl from '../../tools/downloadFileFromUrl';
 import captureTorrentFromTab from '../../tools/captureTorrentFromTab';
 
 /**
@@ -25,6 +26,8 @@ import captureTorrentFromTab from '../../tools/captureTorrentFromTab';
 const fetchLink = downloadFileFromTab as unknown as ReturnType<typeof vi.fn>;
 /** A right-clicked page is captured from the tab's own download. */
 const capture = captureTorrentFromTab as unknown as ReturnType<typeof vi.fn>;
+
+const TORRENT = 'd8:announce9:http://a/4:infod6:lengthi1e4:name1:aee';
 
 let putTorrent: ReturnType<typeof vi.fn>;
 let torrentErrorNotify: ReturnType<typeof vi.fn>;
@@ -66,10 +69,8 @@ beforeEach(() => {
     { name: 'Films', path: '/mnt/films' },
     { name: 'Séries', path: '/mnt/series' },
   ] as Folder[];
-  // A URL rather than a blob: addData's "is this a torrent" check is covered
-  // in its own file, and it is the directory that matters here.
-  fetchLink.mockResolvedValue({ url: 'https://x/a.torrent' });
-  capture.mockResolvedValue({ url: 'https://x/captured.torrent' });
+  fetchLink.mockResolvedValue({ blob: new Blob([TORRENT]), finalUrl: 'https://x/a.torrent' });
+  capture.mockResolvedValue({ request: { url: 'https://x/captured.torrent' } });
 });
 
 afterEach(() => vi.clearAllMocks());
@@ -83,7 +84,7 @@ describe('ContextMenu.handleClick — the default entry', () => {
       TAB
     );
 
-    expect(fetchLink).toHaveBeenCalledWith('https://x/a.torrent', 12, undefined);
+    expect(fetchLink).toHaveBeenCalledWith({ url: 'https://x/a.torrent' }, 12, undefined);
     expect(capture).not.toHaveBeenCalled();
   });
 
@@ -219,5 +220,58 @@ describe('ContextMenu.handleClick — ids and failures', () => {
     createMenu();
 
     expect(addListener.mock.calls.length).toBe(before);
+  });
+});
+
+describe('ContextMenu.handleClick — where the request is made from', () => {
+  const fetchHere = downloadFileFromUrl as unknown as ReturnType<typeof vi.fn>;
+  const menuItemId = id({ type: 'action', name: 'default' });
+  const pageUrl = 'https://t.example/list';
+  const file = () => ({ blob: new Blob([TORRENT]) });
+
+  it('asks another site from the background, with its cookies and the page as referer', async () => {
+    fetchHere.mockResolvedValue(file());
+    const linkUrl = 'https://dl.t.example/1';
+    await click(createMenu(), { menuItemId, linkUrl, pageUrl }, TAB);
+
+    expect(fetchHere).toHaveBeenCalledWith({ url: linkUrl }, { pageUrl, credentials: 'include' });
+    expect(fetchLink).not.toHaveBeenCalled();
+    expect(putTorrent).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([{ incognito: true }, { cookieStoreId: 'firefox-container-1' }])(
+    'never sends the ordinary cookies for %o',
+    async (kind) => {
+      fetchLink.mockRejectedValue(new Error('Failed to fetch'));
+      fetchHere.mockResolvedValue(file());
+      const linkUrl = 'https://dl.t.example/1';
+      await click(createMenu(), { menuItemId, linkUrl, pageUrl }, {
+        ...TAB,
+        ...kind,
+      } as chrome.tabs.Tab);
+
+      expect(fetchLink).toHaveBeenCalled();
+      expect(fetchHere).toHaveBeenCalledWith({ url: linkUrl }, { pageUrl, credentials: 'omit' });
+    }
+  );
+
+  it('clicks a link that is only a button', async () => {
+    await click(createMenu(), { menuItemId, linkUrl: `${pageUrl}#`, pageUrl }, TAB);
+    expect(capture).toHaveBeenCalledWith(12, undefined);
+  });
+
+  it('adds every magnet of a selection', async () => {
+    const magnets = ['1', '2'].map((digit) => `magnet:?xt=urn:btih:${digit.repeat(40)}`);
+    await click(createMenu(), { menuItemId, selectionText: magnets.join(' '), pageUrl }, TAB);
+    expect(putTorrent.mock.calls.map(([data]) => data.url)).toEqual(magnets);
+    expect(capture).not.toHaveBeenCalled();
+  });
+
+  it('says the site wants a login, instead of sending its page', async () => {
+    fetchLink.mockResolvedValue({ blob: new Blob(['<input type="password">']) });
+    capture.mockRejectedValue(new Error('Plain link'));
+    await click(createMenu(), { menuItemId, linkUrl: 'https://t.example/1', pageUrl }, TAB);
+    expect(putTorrent).not.toHaveBeenCalled();
+    expect(torrentErrorNotify).toHaveBeenCalledWith('torrentLoginNeeded');
   });
 });

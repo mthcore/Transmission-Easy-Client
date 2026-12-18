@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Porten ändras varje gång servern startar, så den kan inte öppnas manuellt i routern"
+    },
+    "severalTorrents": {
+        "message": "Sidan erbjuder flera torrenter. Öppna den och välj rätt"
+    },
+    "torrentLoginNeeded": {
+        "message": "Webbplatsen verkar kräva inloggning. Logga in där och försök igen"
+    },
+    "torrentRefused": {
+        "message": "Webbplatsen vägrade lämna ut torrenten (fel $status$). Öppna länken en gång i en flik och försök igen",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Ladda om sidan och försök igen"
     }
 }

@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Cổng thay đổi mỗi khi máy chủ khởi động, nên không thể mở thủ công trên bộ định tuyến"
+    },
+    "severalTorrents": {
+        "message": "Trang này có nhiều torrent. Hãy mở trang và chọn đúng torrent"
+    },
+    "torrentLoginNeeded": {
+        "message": "Trang này có vẻ yêu cầu đăng nhập. Hãy đăng nhập rồi thử lại"
+    },
+    "torrentRefused": {
+        "message": "Trang web từ chối cung cấp torrent (lỗi $status$). Hãy mở liên kết một lần trong thẻ rồi thử lại",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Tải lại trang rồi thử lại"
     }
 }

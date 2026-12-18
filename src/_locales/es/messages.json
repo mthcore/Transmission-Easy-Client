@@ -1531,5 +1531,23 @@
     },
     "peerPortRandomHint": {
         "message": "El puerto cambia cada vez que arranca el servidor: no se puede abrir a mano en el router"
+    },
+    "severalTorrents": {
+        "message": "Esta página ofrece varios torrents. Ábrala y elija el correcto"
+    },
+    "torrentLoginNeeded": {
+        "message": "Parece que el sitio pide iniciar sesión. Inicie sesión en él y vuelva a intentarlo"
+    },
+    "torrentRefused": {
+        "message": "El sitio se negó a entregar el torrent (error $status$). Abra el enlace una vez en una pestaña y vuelva a intentarlo",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Recargue la página y vuelva a intentarlo"
     }
 }

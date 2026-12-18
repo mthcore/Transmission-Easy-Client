@@ -1,8 +1,9 @@
 import ErrorWithCode from './ErrorWithCode';
 import { base64ToArrayBuffer } from './binaryConversion';
+import type { PageRequest } from './pageRequest';
 
 interface CaptureResponse {
-  result?: { url: string } | { base64: string; name: string; mime: string };
+  result?: PageRequest | { base64: string; name: string; mime: string };
   error?: { message: string; code?: string; name?: string };
 }
 
@@ -18,8 +19,9 @@ interface ExtendedError extends Error {
  */
 async function captureTorrentFromTab(
   tabId: number,
-  frameId?: number
-): Promise<{ blob?: Blob; url?: string }> {
+  frameId?: number,
+  linkFailed = false
+): Promise<{ blob: Blob } | { request: PageRequest }> {
   const target: chrome.scripting.InjectionTarget = { tabId };
   if (frameId !== undefined) {
     (target as { frameIds?: number[] }).frameIds = [frameId];
@@ -33,7 +35,7 @@ async function captureTorrentFromTab(
 
   const response = await tabsSendMessage<CaptureResponse | undefined>(
     tabId,
-    { action: 'captureTorrent' },
+    { action: 'captureTorrent', linkFailed },
     { frameId }
   );
   if (!response) throw new Error('Response is empty');
@@ -44,7 +46,7 @@ async function captureTorrentFromTab(
   }
   const result = response.result;
   if (!result) throw new Error('Response result is empty');
-  if ('url' in result) return { url: result.url };
+  if ('url' in result) return { request: result };
   const buffer = base64ToArrayBuffer(result.base64);
   return { blob: new Blob([buffer], { type: result.mime || 'application/x-bittorrent' }) };
 }

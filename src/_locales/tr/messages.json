@@ -1506,5 +1506,23 @@
     },
     "peerPortRandomHint": {
         "message": "Port sunucu her başladığında değişir, bu yüzden yönlendiricide elle açılamaz"
+    },
+    "severalTorrents": {
+        "message": "Bu sayfada birden çok torrent var. Sayfayı açıp doğru olanı seçin"
+    },
+    "torrentLoginNeeded": {
+        "message": "Site oturum açmanızı istiyor gibi görünüyor. Oturum açıp yeniden deneyin"
+    },
+    "torrentRefused": {
+        "message": "Site torrenti vermeyi reddetti (hata $status$). Bağlantıyı bir kez sekmede açıp yeniden deneyin",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Sayfayı yenileyip yeniden deneyin"
     }
 }

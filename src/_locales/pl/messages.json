@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Następny kontakt"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Losowy port przy uruchomieniu"
+    },
+    "peerPortRandomHint": {
+        "message": "Port zmienia się przy każdym starcie serwera, więc nie da się go otworzyć ręcznie na routerze"
     }
 }

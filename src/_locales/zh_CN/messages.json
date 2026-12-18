@@ -1525,5 +1525,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "下次连接"
+    },
+    "peerPortRandomOnStart": {
+        "message": "启动时使用随机端口"
+    },
+    "peerPortRandomHint": {
+        "message": "服务器每次启动都会更换端口，因此无法在路由器上手动开放"
     }
 }

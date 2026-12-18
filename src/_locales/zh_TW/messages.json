@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "下次連線"
+    },
+    "peerPortRandomOnStart": {
+        "message": "啟動時使用隨機連接埠"
+    },
+    "peerPortRandomHint": {
+        "message": "伺服器每次啟動都會更換連接埠，因此無法在路由器上手動開放"
     }
 }

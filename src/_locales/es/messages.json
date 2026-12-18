@@ -1525,5 +1525,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Próximo contacto"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Puerto aleatorio al iniciar"
+    },
+    "peerPortRandomHint": {
+        "message": "El puerto cambia cada vez que arranca el servidor: no se puede abrir a mano en el router"
     }
 }

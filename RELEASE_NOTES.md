@@ -28,6 +28,7 @@ does.
   (Transmission 4.1+)
 - **uTP first, TCP first, or only one of them** - in place of the uTP switch,
   which Transmission 4.1 deprecated
+- **Random port at startup** - the server picks a new listening port each time
 - **Light, dark and phone-width layouts**, with the font shipped in the
   extension: nothing is loaded from the Internet
 

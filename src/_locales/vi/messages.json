@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Liên hệ tiếp theo"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Cổng ngẫu nhiên khi khởi động"
+    },
+    "peerPortRandomHint": {
+        "message": "Cổng thay đổi mỗi khi máy chủ khởi động, nên không thể mở thủ công trên bộ định tuyến"
     }
 }

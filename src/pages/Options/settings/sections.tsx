@@ -456,6 +456,7 @@ export const SECTIONS: SectionDef[] = [
             keys: ['peerPort'],
             control: <PeerPortField />,
           },
+          toggle('peerPortRandomOnStart', 'peerPortRandomOnStart', 'peerPortRandomHint'),
           toggle('portForwardingEnabled', 'portForwardingEnabled', 'upnpHint'),
           transports(draft),
         ],

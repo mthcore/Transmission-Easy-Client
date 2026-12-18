@@ -61,6 +61,7 @@ export interface DaemonValues {
   idleSeedingLimit: number;
   idleSeedingLimitEnabled: boolean;
   peerPort: number;
+  peerPortRandomOnStart: boolean;
   portForwardingEnabled: boolean;
   utpEnabled: boolean;
   preferredTransports: string;
@@ -131,6 +132,7 @@ export const DAEMON_KEYS: readonly DaemonKey[] = [
   'idleSeedingLimit',
   'idleSeedingLimitEnabled',
   'peerPort',
+  'peerPortRandomOnStart',
   'portForwardingEnabled',
   'utpEnabled',
   'preferredTransports',

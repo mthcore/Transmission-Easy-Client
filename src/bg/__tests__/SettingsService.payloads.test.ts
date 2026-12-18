@@ -87,6 +87,11 @@ const SIMPLE: Case[] = [
   { method: 'setDhtEnabled', args: [false], expected: { 'dht-enabled': false } },
   { method: 'setPexEnabled', args: [false], expected: { 'pex-enabled': false } },
   { method: 'setLpdEnabled', args: [true], expected: { 'lpd-enabled': true } },
+  {
+    method: 'setPeerPortRandomOnStart',
+    args: [true],
+    expected: { 'peer-port-random-on-start': true },
+  },
   { method: 'setUtpEnabled', args: [true], expected: { 'utp-enabled': true } },
   { method: 'setIncompleteDirEnabled', args: [true], expected: { 'incomplete-dir-enabled': true } },
   { method: 'setIncompleteDir', args: ['/tmp/x'], expected: { 'incomplete-dir': '/tmp/x' } },

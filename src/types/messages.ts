@@ -129,6 +129,7 @@ type SpeedEnabledAction =
   | 'setBlocklistEnabled'
   | 'setSeedRatioLimited'
   | 'setIdleSeedingLimitEnabled'
+  | 'setPeerPortRandomOnStart'
   | 'setPortForwardingEnabled'
   | 'setDhtEnabled'
   | 'setPexEnabled'

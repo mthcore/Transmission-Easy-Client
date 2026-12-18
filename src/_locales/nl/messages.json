@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Volgend contact"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Willekeurige poort bij het starten"
+    },
+    "peerPortRandomHint": {
+        "message": "De poort verandert bij elke start van de server en is dus niet handmatig op de router te openen"
     }
 }

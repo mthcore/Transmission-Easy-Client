@@ -35,6 +35,7 @@ export interface NormalizedSettings {
   idleSeedingLimit: number;
   idleSeedingLimitEnabled: boolean;
   peerPort: number;
+  peerPortRandomOnStart: boolean;
   portForwardingEnabled: boolean;
   encryption: string;
   dhtEnabled: boolean;
@@ -356,6 +357,7 @@ class SettingsService {
       idleSeedingLimit: readKey<number>(settings, 'idle-seeding-limit', 30),
       idleSeedingLimitEnabled: readKey<boolean>(settings, 'idle-seeding-limit-enabled', false),
       peerPort: readKey<number>(settings, 'peer-port', 51413),
+      peerPortRandomOnStart: readKey<boolean>(settings, 'peer-port-random-on-start', false),
       portForwardingEnabled: readKey<boolean>(settings, 'port-forwarding-enabled', false),
       encryption: (settings['encryption'] as string) ?? 'preferred',
       dhtEnabled: readKey<boolean>(settings, 'dht-enabled', true),

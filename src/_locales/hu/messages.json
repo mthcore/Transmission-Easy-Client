@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Következő kapcsolat"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Véletlenszerű port indításkor"
+    },
+    "peerPortRandomHint": {
+        "message": "A port a szerver minden indításakor változik, ezért kézzel nem nyitható meg a routeren"
     }
 }

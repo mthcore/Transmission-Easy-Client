@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "הקשר הבא"
+    },
+    "peerPortRandomOnStart": {
+        "message": "פורט אקראי בהפעלה"
+    },
+    "peerPortRandomHint": {
+        "message": "הפורט משתנה בכל הפעלה של השרת, ולכן אי אפשר לפתוח אותו ידנית בנתב"
     }
 }

@@ -1525,5 +1525,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Próximo contato"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Porta aleatória ao iniciar"
+    },
+    "peerPortRandomHint": {
+        "message": "A porta muda a cada início do servidor, então não dá para abri-la manualmente no roteador"
     }
 }

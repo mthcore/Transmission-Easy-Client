@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Næste kontakt"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Tilfældig port ved start"
+    },
+    "peerPortRandomHint": {
+        "message": "Porten skifter, hver gang serveren starter, så den kan ikke åbnes manuelt på routeren"
     }
 }

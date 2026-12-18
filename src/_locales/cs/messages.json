@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Další kontakt"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Náhodný port při spuštění"
+    },
+    "peerPortRandomHint": {
+        "message": "Port se změní při každém startu serveru, proto se neotevírá na routeru ručně"
     }
 }

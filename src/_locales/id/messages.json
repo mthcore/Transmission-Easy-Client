@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Kontak berikutnya"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Port acak saat mulai"
+    },
+    "peerPortRandomHint": {
+        "message": "Port berubah setiap kali server dimulai, jadi tidak bisa dibuka manual di router"
     }
 }

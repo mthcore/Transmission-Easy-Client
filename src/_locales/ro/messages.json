@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Următorul contact"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Port aleatoriu la pornire"
+    },
+    "peerPortRandomHint": {
+        "message": "Portul se schimbă la fiecare pornire a serverului, deci nu poate fi deschis manual pe router"
     }
 }

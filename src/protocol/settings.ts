@@ -106,6 +106,11 @@ export const SETTING_DESCRIPTORS = {
   setPeerLimitGlobal: { rpcKey: 'peer-limit-global', type: 'number', arg: 'value' },
   setPeerLimitPerTorrent: { rpcKey: 'peer-limit-per-torrent', type: 'number', arg: 'value' },
   setPeerPort: { rpcKey: 'peer-port', type: 'number', arg: 'value' },
+  setPeerPortRandomOnStart: {
+    rpcKey: 'peer-port-random-on-start',
+    type: 'boolean',
+    arg: 'enabled',
+  },
   setPexEnabled: { rpcKey: 'pex-enabled', type: 'boolean', arg: 'enabled' },
   setPortForwardingEnabled: { rpcKey: 'port-forwarding-enabled', type: 'boolean', arg: 'enabled' },
   setPreferredTransports: {

@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Prossimo contatto"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Porta casuale all'avvio"
+    },
+    "peerPortRandomHint": {
+        "message": "La porta cambia a ogni avvio del server: non si può aprire a mano sul router"
     }
 }

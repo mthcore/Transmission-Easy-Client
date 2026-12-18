@@ -353,6 +353,14 @@ describe('settings page — the server tools', () => {
     expect(sent).toEqual([['preferredTransports', 'tcp,utp']]);
   });
 
+  it('picks a new port at each start of the server', async () => {
+    const { sent } = await draw('/network');
+    await click(toggle('peerPortRandomOnStart'));
+    await save();
+
+    expect(sent).toEqual([['peerPortRandomOnStart', true]]);
+  });
+
   it('sets the download order of new torrents', async () => {
     const { sent } = await draw('/downloads');
     await click(toggle('sequentialDownload'));

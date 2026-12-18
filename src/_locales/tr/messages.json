@@ -1500,5 +1500,11 @@
     },
     "DT_TRACKER_NEXT": {
         "message": "Sonraki bağlantı"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Başlangıçta rastgele port"
+    },
+    "peerPortRandomHint": {
+        "message": "Port sunucu her başladığında değişir, bu yüzden yönlendiricide elle açılamaz"
     }
 }

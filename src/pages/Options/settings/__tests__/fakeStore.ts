@@ -63,6 +63,7 @@ const SETTINGS = {
   idleSeedingLimit: 30,
   idleSeedingLimitEnabled: false,
   peerPort: 51413,
+  peerPortRandomOnStart: false,
   portForwardingEnabled: true,
   utpEnabled: true,
   preferredTransports: 'utp,tcp',

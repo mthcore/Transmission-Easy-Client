@@ -7,7 +7,7 @@
 
 .status-panel {
   border-top: 1px solid var(--border-color);
-  background: var(--card-bg);
+  background: var(--bar-bg);
   padding: 6px 10px;
   font-size: $font-size-sm;
   display: flex;
@@ -17,17 +17,15 @@
   overflow: hidden;
 
   .space {
-    padding-left: 18px;
-    background-repeat: no-repeat;
-    background-position: 0 center;
-    background-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     color: var(--text-secondary);
     cursor: pointer;
     white-space: nowrap;
 
-    &.disk {
-      background-image: url(../img/free_space.svg);
-      filter: var(--icon-filter);
+    &.disk::before {
+      @include icon('../img/free_space.svg', 14px);
     }
   }
 
@@ -35,47 +33,34 @@
     display: flex;
     gap: 12px;
     color: var(--text-secondary);
-    border-right: 1px solid var(--border-color);
-    padding-right: 16px;
-
-    .total-dl,
-    .total-up {
-      white-space: nowrap;
-      padding-left: 16px;
-      background-repeat: no-repeat;
-      background-position: 0 center;
-      background-size: 12px;
-      filter: var(--icon-filter);
-    }
-
-    .total-dl {
-      background-image: url(../img/arrowDown.svg);
-    }
-
-    .total-up {
-      background-image: url(../img/arrowUp.svg);
-    }
+    border-inline-end: 1px solid var(--edge-color);
+    padding-inline-end: 16px;
   }
 
+  .total-dl,
+  .total-up,
   .speed {
     display: flex;
     align-items: center;
-    padding-left: 16px;
-    background-repeat: no-repeat;
-    background-position: 0 center;
-    background-size: 12px;
+    gap: 5px;
     white-space: nowrap;
-    filter: var(--icon-filter);
   }
 
-  .download {
-    background-image: url(../img/arrowDown.svg);
-    color: var(--text-secondary);
+  .total-dl::before,
+  .download::before {
+    @include icon('../img/arrowDown.svg', 12px);
   }
 
-  .upload {
-    background-image: url(../img/arrowUp.svg);
-    color: var(--text-secondary);
+  .total-up::before,
+  .upload::before {
+    @include icon('../img/arrowUp.svg', 12px);
+    background-color: var(--success-color);
+  }
+
+  // Right now, against the totals before it
+  .speed {
+    color: var(--text-color);
+    font-weight: 600;
   }
 
   .status {
@@ -87,7 +72,7 @@
 
   .openInTab {
     flex-shrink: 0;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
@@ -100,18 +85,10 @@
 // Speed limit badges
 .speed .limit {
   padding: 1px 5px;
-  border-radius: 8px;
-  margin-left: 4px;
+  border-radius: 3px;
   cursor: pointer;
   color: #fff;
   font-size: $font-size-xs;
-  font-weight: 500;
-
-  &.dl {
-    background-color: var(--primary-color);
-  }
-
-  &.up {
-    background-color: var(--success-color);
-  }
+  font-weight: 400;
+  background-color: var(--primary-color);
 }

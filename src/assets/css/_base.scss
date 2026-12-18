@@ -22,6 +22,7 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   transition: background-color $transition-base, color $transition-base;
 }
 
@@ -32,6 +33,14 @@ body {
   flex-direction: column;
 }
 
+// Browsers give these a font of their own
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+}
+
 ul {
   padding: 0;
   margin: 0;
@@ -39,12 +48,12 @@ ul {
 }
 
 a {
-  color: var(--primary-color);
+  color: var(--text-color);
   text-decoration: none;
   transition: color $transition-slow;
 
   &:hover {
-    color: var(--primary-hover);
+    text-decoration: underline;
   }
 }
 

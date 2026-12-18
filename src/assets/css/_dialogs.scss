@@ -296,8 +296,8 @@ div.loading {
       }
 
       &.active {
-        color: var(--primary-color);
-        border-bottom-color: var(--primary-color);
+        color: var(--text-color);
+        border-bottom-color: var(--text-color);
       }
     }
   }

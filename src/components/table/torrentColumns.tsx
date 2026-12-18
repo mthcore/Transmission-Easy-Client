@@ -1,6 +1,7 @@
 import React, { ChangeEvent } from 'react';
 import TorrentName from '../TorrentName';
 import ProgressBar from '../ProgressBar';
+import progressClass from '../../tools/progressClass';
 import type { Torrent } from '../../types/stores';
 import { getMessage } from '../../tools/i18n';
 
@@ -102,10 +103,9 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
   ),
 
   done: ({ torrent }) => {
-    const progressClass = torrent.isSeeding ? 'seeding' : 'downloading';
     return (
       <td key="done" className="done">
-        <ProgressBar progressStr={torrent.progressStr} progressClass={progressClass} />
+        <ProgressBar progressStr={torrent.progressStr} progressClass={progressClass(torrent)} />
       </td>
     );
   },
@@ -236,14 +236,15 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     </td>
   ),
 
-  actions: ({ handleStart, handleStop, isStarting, isStopping }) => (
+  // Both stay usable; the one with nothing to do is only dimmed
+  actions: ({ torrent, handleStart, handleStop, isStarting, isStopping }) => (
     <td key="actions" className="actions">
       <div className="btns">
         <button
           onClick={handleStart}
           title={getMessage('ML_START')}
           aria-label={getMessage('ML_START')}
-          className={`start${isStarting ? ' btn-loading' : ''}`}
+          className={`start${torrent.isStopped ? '' : ' idle'}${isStarting ? ' btn-loading' : ''}`}
           type="button"
           disabled={isStarting}
         />
@@ -251,7 +252,7 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
           onClick={handleStop}
           title={getMessage('ML_STOP')}
           aria-label={getMessage('ML_STOP')}
-          className={`stop${isStopping ? ' btn-loading' : ''}`}
+          className={`stop${torrent.isStopped ? ' idle' : ''}${isStopping ? ' btn-loading' : ''}`}
           type="button"
           disabled={isStopping}
         />

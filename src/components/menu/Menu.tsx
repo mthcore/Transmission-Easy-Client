@@ -7,6 +7,7 @@ import VisiblePage from '../VisiblePage';
 import useRootStore from '../../hooks/useRootStore';
 import isTextEntry from '../../tools/isTextEntry';
 import SearchBox from '../SearchBox';
+import SortMenu from '../SortMenu';
 import LabelSelect from '../LabelSelect';
 import { getMessage } from '../../tools/i18n';
 
@@ -259,6 +260,7 @@ const Menu = observer(() => {
             onClick={handleToggleAltSpeed}
             title={getMessage('altSpeedEnable')}
             aria-label={getMessage('altSpeedEnable')}
+            aria-pressed={!!client?.settings?.altSpeedEnabled}
             className={altSpeedClassList.join(' ')}
             type="button"
           />
@@ -284,6 +286,9 @@ const Menu = observer(() => {
         </li>
         <li className="graph">{graph}</li>
         <SearchBox />
+        <li>
+          <SortMenu />
+        </li>
         <LabelSelect />
       </ul>
 

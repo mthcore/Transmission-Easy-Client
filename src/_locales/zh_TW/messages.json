@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "瀏覽器語言"
+    },
+    "sortBy": {
+        "message": "排序方式"
+    },
+    "sortAscending": {
+        "message": "遞增"
+    },
+    "sortDescending": {
+        "message": "遞減"
+    },
+    "sortProgress": {
+        "message": "進度"
+    },
+    "noMatchingTorrents": {
+        "message": "沒有符合的種子"
     }
 }

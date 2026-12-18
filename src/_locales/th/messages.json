@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "ภาษาของเบราว์เซอร์"
+    },
+    "sortBy": {
+        "message": "เรียงตาม"
+    },
+    "sortAscending": {
+        "message": "น้อยไปมาก"
+    },
+    "sortDescending": {
+        "message": "มากไปน้อย"
+    },
+    "sortProgress": {
+        "message": "ความคืบหน้า"
+    },
+    "noMatchingTorrents": {
+        "message": "ไม่มีทอร์เรนต์ที่ตรงกัน"
     }
 }

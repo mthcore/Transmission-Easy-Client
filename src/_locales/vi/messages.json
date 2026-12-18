@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Ngôn ngữ trình duyệt"
+    },
+    "sortBy": {
+        "message": "Sắp xếp theo"
+    },
+    "sortAscending": {
+        "message": "Tăng dần"
+    },
+    "sortDescending": {
+        "message": "Giảm dần"
+    },
+    "sortProgress": {
+        "message": "Tiến độ"
+    },
+    "noMatchingTorrents": {
+        "message": "Không có torrent nào phù hợp"
     }
 }

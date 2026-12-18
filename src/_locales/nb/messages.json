@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Nettleserens språk"
+    },
+    "sortBy": {
+        "message": "Sorter etter"
+    },
+    "sortAscending": {
+        "message": "Stigende"
+    },
+    "sortDescending": {
+        "message": "Synkende"
+    },
+    "sortProgress": {
+        "message": "Fremdrift"
+    },
+    "noMatchingTorrents": {
+        "message": "Ingen torrent samsvarer"
     }
 }

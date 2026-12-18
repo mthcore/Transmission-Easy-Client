@@ -8,6 +8,7 @@ vi.mock('../../../tools/showError', () => ({ default: showError }));
 // Focused on the menu's own behaviour: these children each pull in their own
 // slice of the store and none of them takes part in what is tested here.
 vi.mock('../../SearchBox', () => ({ default: () => <div data-testid="search" /> }));
+vi.mock('../../SortMenu', () => ({ default: () => <div data-testid="sort" /> }));
 vi.mock('../../LabelSelect', () => ({ default: () => <div data-testid="labels" /> }));
 vi.mock('../../ComponentLoader', () => ({ default: () => <div data-testid="graph" /> }));
 vi.mock('../../VisiblePage', () => ({

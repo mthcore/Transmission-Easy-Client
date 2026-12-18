@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Browsertaal"
+    },
+    "sortBy": {
+        "message": "Sorteren op"
+    },
+    "sortAscending": {
+        "message": "Oplopend"
+    },
+    "sortDescending": {
+        "message": "Aflopend"
+    },
+    "sortProgress": {
+        "message": "Voortgang"
+    },
+    "noMatchingTorrents": {
+        "message": "Geen torrent gevonden"
     }
 }

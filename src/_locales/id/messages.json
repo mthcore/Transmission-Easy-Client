@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Bahasa peramban"
+    },
+    "sortBy": {
+        "message": "Urutkan menurut"
+    },
+    "sortAscending": {
+        "message": "Naik"
+    },
+    "sortDescending": {
+        "message": "Turun"
+    },
+    "sortProgress": {
+        "message": "Kemajuan"
+    },
+    "noMatchingTorrents": {
+        "message": "Tidak ada torrent yang cocok"
     }
 }

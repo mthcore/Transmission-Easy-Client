@@ -1475,5 +1475,20 @@
     },
     "languageBrowser": {
         "message": "Browser language"
+    },
+    "sortBy": {
+        "message": "Sort by"
+    },
+    "sortAscending": {
+        "message": "Ascending"
+    },
+    "sortDescending": {
+        "message": "Descending"
+    },
+    "sortProgress": {
+        "message": "Progress"
+    },
+    "noMatchingTorrents": {
+        "message": "No torrent matches"
     }
 }

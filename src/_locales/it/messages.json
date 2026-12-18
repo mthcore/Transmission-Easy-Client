@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Lingua del browser"
+    },
+    "sortBy": {
+        "message": "Ordina per"
+    },
+    "sortAscending": {
+        "message": "Crescente"
+    },
+    "sortDescending": {
+        "message": "Decrescente"
+    },
+    "sortProgress": {
+        "message": "Avanzamento"
+    },
+    "noMatchingTorrents": {
+        "message": "Nessun torrent corrisponde"
     }
 }

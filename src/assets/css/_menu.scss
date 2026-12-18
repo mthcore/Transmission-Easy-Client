@@ -76,7 +76,8 @@
     'pause_all': 'pause_all',
     'add_file': 'add',
     'add_magnet': 'magnet',
-    'alt_speed': 'alt_speed'
+    'alt_speed': 'alt_speed',
+    'sort': 'sort'
   );
 
   @each $button, $file in $icons {

@@ -1435,5 +1435,20 @@
     },
     "languageBrowser": {
         "message": "浏览器语言"
+    },
+    "sortBy": {
+        "message": "排序方式"
+    },
+    "sortAscending": {
+        "message": "升序"
+    },
+    "sortDescending": {
+        "message": "降序"
+    },
+    "sortProgress": {
+        "message": "进度"
+    },
+    "noMatchingTorrents": {
+        "message": "没有匹配的种子"
     }
 }

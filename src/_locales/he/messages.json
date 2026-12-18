@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "שפת הדפדפן"
+    },
+    "sortBy": {
+        "message": "מיון לפי"
+    },
+    "sortAscending": {
+        "message": "סדר עולה"
+    },
+    "sortDescending": {
+        "message": "סדר יורד"
+    },
+    "sortProgress": {
+        "message": "התקדמות"
+    },
+    "noMatchingTorrents": {
+        "message": "אין טורנט מתאים"
     }
 }

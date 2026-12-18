@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Tarayıcı dili"
+    },
+    "sortBy": {
+        "message": "Sıralama"
+    },
+    "sortAscending": {
+        "message": "Artan"
+    },
+    "sortDescending": {
+        "message": "Azalan"
+    },
+    "sortProgress": {
+        "message": "İlerleme"
+    },
+    "noMatchingTorrents": {
+        "message": "Eşleşen torrent yok"
     }
 }

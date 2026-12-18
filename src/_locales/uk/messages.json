@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Мова браузера"
+    },
+    "sortBy": {
+        "message": "Сортувати за"
+    },
+    "sortAscending": {
+        "message": "За зростанням"
+    },
+    "sortDescending": {
+        "message": "За спаданням"
+    },
+    "sortProgress": {
+        "message": "Прогрес"
+    },
+    "noMatchingTorrents": {
+        "message": "Немає відповідних торентів"
     }
 }

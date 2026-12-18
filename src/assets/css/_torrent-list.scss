@@ -229,6 +229,12 @@ div.torrent-list-layer table tbody tr:not(.selected):hover td.actions {
   background-color: var(--hover-bg);
 }
 
+.no-match {
+  margin: 24px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 // Torrent name badges (metadata loading, etc.)
 .torrent-badge {
   display: inline-block;

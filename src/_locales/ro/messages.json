@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Limba browserului"
+    },
+    "sortBy": {
+        "message": "Sortează după"
+    },
+    "sortAscending": {
+        "message": "Crescător"
+    },
+    "sortDescending": {
+        "message": "Descrescător"
+    },
+    "sortProgress": {
+        "message": "Progres"
+    },
+    "noMatchingTorrents": {
+        "message": "Niciun torrent nu corespunde"
     }
 }

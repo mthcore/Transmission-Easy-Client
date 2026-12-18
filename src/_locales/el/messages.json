@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Γλώσσα του προγράμματος περιήγησης"
+    },
+    "sortBy": {
+        "message": "Ταξινόμηση κατά"
+    },
+    "sortAscending": {
+        "message": "Αύξουσα"
+    },
+    "sortDescending": {
+        "message": "Φθίνουσα"
+    },
+    "sortProgress": {
+        "message": "Πρόοδος"
+    },
+    "noMatchingTorrents": {
+        "message": "Κανένα torrent δεν ταιριάζει"
     }
 }

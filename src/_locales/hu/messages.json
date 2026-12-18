@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "A böngésző nyelve"
+    },
+    "sortBy": {
+        "message": "Rendezés"
+    },
+    "sortAscending": {
+        "message": "Növekvő"
+    },
+    "sortDescending": {
+        "message": "Csökkenő"
+    },
+    "sortProgress": {
+        "message": "Folyamat"
+    },
+    "noMatchingTorrents": {
+        "message": "Nincs megfelelő torrent"
     }
 }

@@ -1448,5 +1448,20 @@
     },
     "languageBrowser": {
         "message": "Язык браузера"
+    },
+    "sortBy": {
+        "message": "Сортировать по"
+    },
+    "sortAscending": {
+        "message": "По возрастанию"
+    },
+    "sortDescending": {
+        "message": "По убыванию"
+    },
+    "sortProgress": {
+        "message": "Прогресс"
+    },
+    "noMatchingTorrents": {
+        "message": "Нет подходящих торрентов"
     }
 }

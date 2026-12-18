@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Jazyk prohlížeče"
+    },
+    "sortBy": {
+        "message": "Řadit podle"
+    },
+    "sortAscending": {
+        "message": "Vzestupně"
+    },
+    "sortDescending": {
+        "message": "Sestupně"
+    },
+    "sortProgress": {
+        "message": "Průběh"
+    },
+    "noMatchingTorrents": {
+        "message": "Žádný torrent neodpovídá"
     }
 }

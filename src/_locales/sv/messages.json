@@ -1410,5 +1410,20 @@
     },
     "languageBrowser": {
         "message": "Webbläsarens språk"
+    },
+    "sortBy": {
+        "message": "Sortera efter"
+    },
+    "sortAscending": {
+        "message": "Stigande"
+    },
+    "sortDescending": {
+        "message": "Fallande"
+    },
+    "sortProgress": {
+        "message": "Förlopp"
+    },
+    "noMatchingTorrents": {
+        "message": "Ingen torrent matchar"
     }
 }

@@ -69,7 +69,7 @@ const Footer = observer(() => {
         : settings.downloadSpeedLimitStr;
       downloadLimit = (
         <span onClick={handleResetDownloadSpeed} className="limit dl">
-          {speedStr}
+          <bdi>{speedStr}</bdi>
         </span>
       );
     }
@@ -79,7 +79,7 @@ const Footer = observer(() => {
         : settings.uploadSpeedLimitStr;
       uploadLimit = (
         <span onClick={handleResetUploadSpeed} className="limit up">
-          {speedStr}
+          <bdi>{speedStr}</bdi>
         </span>
       );
     }
@@ -108,18 +108,22 @@ const Footer = observer(() => {
         </span>
       )}
       <span className="session-totals" title={getMessage('sessionTotals')}>
-        <span className="total-dl">{downloadedStr}</span>
-        <span className="total-up">{uploadedStr}</span>
+        <span className="total-dl">
+          <bdi>{downloadedStr}</bdi>
+        </span>
+        <span className="total-up">
+          <bdi>{uploadedStr}</bdi>
+        </span>
       </span>
       <SpeedContextMenu type="download">
         <span className="speed download" aria-live="polite">
-          {downloadSpeedStr}
+          <bdi>{downloadSpeedStr}</bdi>
           {downloadLimit}
         </span>
       </SpeedContextMenu>
       <SpeedContextMenu type="upload">
         <span className="speed upload" aria-live="polite">
-          {uploadSpeedStr}
+          <bdi>{uploadSpeedStr}</bdi>
           {uploadLimit}
         </span>
       </SpeedContextMenu>

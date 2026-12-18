@@ -42,7 +42,7 @@ const SpaceWatcher = observer(() => {
     const status = [`${getMessage('freeSpace')}:`];
     body = spaceWatcherStore.downloadDirs.map((directory) => {
       status.push(`${directory.availableStr} (${directory.path})`);
-      return <span key={directory.path}>{directory.availableStr} </span>;
+      return <bdi key={directory.path}>{directory.availableStr} </bdi>;
     });
     title = status.join('\n');
   }

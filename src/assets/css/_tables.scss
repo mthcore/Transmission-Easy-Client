@@ -58,6 +58,19 @@ table {
     }
   }
 
+  // A number and its unit keep their order on a right-to-left page
+  .size,
+  .sizeWhenDone,
+  .remaining,
+  .downspd,
+  .upspd,
+  .upped,
+  .downloaded {
+    div {
+      unicode-bidi: plaintext;
+    }
+  }
+
   // Sort arrow
   th {
     .arrow {

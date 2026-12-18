@@ -49,6 +49,8 @@ does.
 
 **Fixes**
 
+- On Firefox, a server reached over `http://` did not answer unless it was on
+  the same computer: the browser turned the address into `https://`
 - A torrent the server refused to add was reported as added
 - The server's error messages are shown in the language of the interface
 - The server version is read again when it restarts, so features follow an

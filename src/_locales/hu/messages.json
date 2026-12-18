@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "Napló törlése"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Ellenőrzésre vár"
+    },
+    "addStartMode": {
+        "message": "Hozzáadáskor"
+    },
+    "serverDefault": {
+        "message": "Szerver alapértelmezése"
+    },
+    "knownDirectories": {
+        "message": "Torrentek által használt"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Szüneteltetve"
+    },
+    "torrentErrorNoData": {
+        "message": "Nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez az ellenőrzés után indítsd el a torrentet."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Szüneteltetve, mert nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd újra a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez indítsd el a torrentet."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "A(z) $piece$. darab sérült: használd a(z) „Kényszerített újraellenőrzés” parancsot.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Nem sikerült menteni: „$path$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Nem sikerült áthelyezni: „$from$” → „$to$”: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Nem sikerült a(z) „$path$” metaadatait használni ehhez: „$magnet$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Nem sikerült menteni a folytatási fájlt: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Hozzáférés megtagadva"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Nincs ilyen fájl vagy könyvtár"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Nincs több hely az eszközön"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Csak olvasható fájlrendszer"
+    },
+    "torrentErrorIo": {
+        "message": "Bemeneti/kimeneti hiba"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Túl sok megnyitott fájl"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "A fájl túl nagy"
+    },
+    "torrentErrorQuota": {
+        "message": "Lemezkvóta túllépve"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "A tracker nem válaszolt"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Nem sikerült csatlakozni a trackerhez"
+    },
+    "torrentErrorHttp": {
+        "message": "A tracker HTTP-válasza: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "A torrent nincs regisztrálva a trackernél: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Seedelés"
+    },
+    "seedTimeTitle": {
+        "message": "Seedelés leállítása adott idő után, trackerenként"
+    },
+    "seedTimeHint": {
+        "message": "A kész torrent leáll, amint ennyi órát seedelt. Minden torrent csak egyszer áll le: indítsa újra, és többé nem nyúl hozzá. Néhány percenként ellenőrizve, amíg a böngésző nyitva van. A biztonsági mentésből visszaállított szabályok kikapcsolva indulnak."
+    },
+    "seedTimeTracker": {
+        "message": "Tracker gazdagépe vagy announce URL"
+    },
+    "seedTimeHours": {
+        "message": "Seedelési órák"
+    },
+    "seedTimeNone": {
+        "message": "Még nincs szabály."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Adja meg a tracker gazdagépét, például tracker.example.org, vagy az announce URL-jét."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Adjon meg egész számú órát 1 és $max$ között.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Ehhez a trackerhez már van szabály."
+    },
+    "seedTimeConfirmStop": {
+        "message": "A már ennyi ideje seedelő torrentek most leállnak: $count$. Folytatja?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "A szerver nem volt elérhető a megszámolásukhoz, de a már ennyi ideje seedelő torrentek leállnak. Folytatja?"
+    },
+    "seedTimeRuleHours": {
+        "message": "$hours$ óra után",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Seedelés leállítva: elérte az időkorlátot"
+    },
+    "andMore": {
+        "message": "és még $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Nem sikerült csatlakozni a trackerhez $protocol$ protokollon",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Ismeretlen hiba"
     }
 }

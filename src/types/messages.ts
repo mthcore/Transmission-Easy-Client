@@ -6,6 +6,8 @@
  */
 
 import type { TorrentId } from './index';
+import type { TorrentAddOptions } from '../bg/TorrentService';
+import type { SeedTimeRule } from './seedTimeLimit';
 
 // Discriminated union of all message types
 export type BgMessage =
@@ -52,7 +54,9 @@ export type BgMessage =
   | SetSessionGroupMessage
   | SetTorrentGroupMessage
   | SetSeedLimitsMessage
-  | SetSequentialDownloadMessage;
+  | SetSequentialDownloadMessage
+  | GetSeedTimeTrackersMessage
+  | PreviewSeedTimeRuleMessage;
 
 // Store sync messages
 export interface GetBgStoreDeltaMessage {
@@ -191,7 +195,11 @@ export interface SendFilesMessage {
   // A plain path string — this is what the dialogs actually send; typing it
   // as Folder once hid a bug where the service read `.path` off a string
   directory?: string;
+  options?: SendFilesOptions;
 }
+
+/** What the add dialog lets the user choose; anything left out is the daemon's default */
+export type SendFilesOptions = Pick<TorrentAddOptions, 'paused' | 'bandwidthPriority' | 'labels'>;
 
 export interface GetFreeSpaceMessage {
   action: 'getFreeSpace';
@@ -307,6 +315,16 @@ export interface SetTrackerListMessage {
 // Bandwidth groups (v4.0.0+, rpc 17). Unlike the session settings these are
 // their own RPC methods (group-get / group-set) with a list-shaped result, so
 // they carry their own message types rather than joining the generic setters.
+export interface GetSeedTimeTrackersMessage {
+  action: 'getSeedTimeTrackers';
+}
+
+/** How many torrents a seed time rule would stop at once if saved */
+export interface PreviewSeedTimeRuleMessage {
+  action: 'previewSeedTimeRule';
+  rule: SeedTimeRule;
+}
+
 export interface GetGroupsMessage {
   action: 'getGroups';
   /** Omitted means every group the daemon knows */

@@ -494,3 +494,51 @@ describe('ClientStore — how actions address torrents', () => {
     expect(sent()[0]).toMatchObject({ action: 'setBandwidthPriority', ids: [9, 'ccc'] });
   });
 });
+
+describe('ClientStore — destinations torrents already use', () => {
+  const settings = {
+    downloadSpeedLimit: 0,
+    downloadSpeedLimitEnabled: false,
+    uploadSpeedLimit: 0,
+    uploadSpeedLimitEnabled: false,
+    altSpeedEnabled: false,
+    altDownloadSpeedLimit: 0,
+    altUploadSpeedLimit: 0,
+    downloadDir: '/downloads/',
+  };
+
+  it('lists each directory once, sorted, without the daemon default', () => {
+    const r = createRoot(
+      [
+        makeTorrent({ id: 1, directory: '/data/series' }),
+        makeTorrent({ id: 2, directory: '/data/films/' }),
+        makeTorrent({ id: 3, directory: '/data/films' }),
+        makeTorrent({ id: 4, directory: '/downloads' }),
+      ],
+      { settings: settings as never }
+    );
+
+    expect(r.client.knownDirectories).toEqual(['/data/films', '/data/series']);
+  });
+
+  it('keeps the most used directories when there are too many', () => {
+    const torrents = [];
+    // One shared folder used three times, then 40 one-off folders
+    for (let i = 0; i < 3; i++) torrents.push(makeTorrent({ id: i + 1, directory: '/zz/shared' }));
+    for (let i = 0; i < 40; i++) {
+      torrents.push(
+        makeTorrent({ id: 100 + i, directory: `/one-off/${String(i).padStart(2, '0')}` })
+      );
+    }
+    const r = createRoot(torrents, { settings: settings as never });
+
+    expect(r.client.knownDirectories).toHaveLength(30);
+    expect(r.client.knownDirectories).toContain('/zz/shared');
+  });
+
+  it('skips a torrent whose directory is not known yet', () => {
+    const r = createRoot([makeTorrent({ id: 1 })]);
+
+    expect(r.client.knownDirectories).toEqual([]);
+  });
+});

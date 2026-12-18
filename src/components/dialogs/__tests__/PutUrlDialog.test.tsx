@@ -9,6 +9,12 @@ const store = vi.hoisted(() => ({
   config: { folders: [] as { name: string; path: string }[] },
   client: undefined as unknown,
 }));
+
+type Client = {
+  sendFiles: ReturnType<typeof vi.fn>;
+  settings?: { features: { addLabels: boolean } };
+  knownDirectories?: string[];
+};
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
 
 import PutUrlDialog from '../PutUrlDialog';
@@ -22,12 +28,15 @@ import PutUrlDialog from '../PutUrlDialog';
 
 afterEach(cleanup);
 
-let client: { sendFiles: ReturnType<typeof vi.fn> };
+let client: Client;
 let dialogStore: { close: ReturnType<typeof vi.fn> };
 
 beforeEach(() => {
   showError.mockClear();
-  client = { sendFiles: vi.fn().mockResolvedValue(undefined) };
+  client = {
+    sendFiles: vi.fn().mockResolvedValue(undefined),
+    settings: { features: { addLabels: true } },
+  };
   store.client = client;
   store.config = { folders: [] };
   dialogStore = { close: vi.fn() };
@@ -50,6 +59,7 @@ describe('PutUrlDialog — sending a URL', () => {
 
     expect(client.sendFiles).toHaveBeenCalledWith(
       ['https://example.org/ubuntu.torrent'],
+      undefined,
       undefined
     );
   });
@@ -59,7 +69,11 @@ describe('PutUrlDialog — sending a URL', () => {
     type('  magnet:?xt=urn:btih:abc  ');
     submit();
 
-    expect(client.sendFiles).toHaveBeenCalledWith(['magnet:?xt=urn:btih:abc'], undefined);
+    expect(client.sendFiles).toHaveBeenCalledWith(
+      ['magnet:?xt=urn:btih:abc'],
+      undefined,
+      undefined
+    );
   });
 
   it('sends one URL, as a list', () => {
@@ -88,6 +102,18 @@ describe('PutUrlDialog — sending a URL', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(showError).toHaveBeenCalled();
+  });
+
+  it('does not notify again a failed add the background already notified', async () => {
+    client.sendFiles.mockRejectedValueOnce(
+      Object.assign(new Error('invalid torrent'), { code: 'TORRENT_ADD_FAILED' })
+    );
+    open();
+    type('https://example.org/a.torrent');
+    submit();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(showError).not.toHaveBeenCalled();
   });
 });
 
@@ -141,7 +167,7 @@ describe('PutUrlDialog — choosing a folder', () => {
     });
     submit();
 
-    expect(client.sendFiles).toHaveBeenCalledWith(expect.any(Array), '/mnt/films');
+    expect(client.sendFiles).toHaveBeenCalledWith(expect.any(Array), '/mnt/films', undefined);
   });
 
   it('lets the daemon decide when the default entry is kept', () => {
@@ -149,7 +175,7 @@ describe('PutUrlDialog — choosing a folder', () => {
     type('https://example.org/a.torrent');
     submit();
 
-    expect(client.sendFiles).toHaveBeenCalledWith(expect.any(Array), undefined);
+    expect(client.sendFiles).toHaveBeenCalledWith(expect.any(Array), undefined, undefined);
   });
 
   it('offers no folder select at all when none are configured', () => {
@@ -157,5 +183,87 @@ describe('PutUrlDialog — choosing a folder', () => {
     open();
 
     expect(document.querySelector('select[name="directory"]')).toBeNull();
+  });
+});
+
+describe('PutUrlDialog — add options', () => {
+  const select = (name: string, value: string) =>
+    fireEvent.change(document.querySelector(`select[name="${name}"]`) as HTMLSelectElement, {
+      target: { value },
+    });
+  const options = () => client.sendFiles.mock.calls[0][2];
+
+  it('sends no option when nothing was changed, leaving the daemon its defaults', () => {
+    open();
+    type('https://example.org/a.torrent');
+    submit();
+
+    expect(options()).toBeUndefined();
+  });
+
+  it('starts the torrent paused when asked to', () => {
+    open();
+    type('https://example.org/a.torrent');
+    select('startMode', 'paused');
+    submit();
+
+    expect(options()).toEqual({ paused: true });
+  });
+
+  it('starts it right away even if the daemon would not', () => {
+    open();
+    type('https://example.org/a.torrent');
+    select('startMode', 'start');
+    submit();
+
+    expect(options()).toEqual({ paused: false });
+  });
+
+  it('sends a high or low priority, but not the normal one the daemon applies anyway', () => {
+    open();
+    type('https://example.org/a.torrent');
+    select('bandwidthPriority', '-1');
+    submit();
+    expect(options()).toEqual({ bandwidthPriority: -1 });
+
+    cleanup();
+    client.sendFiles.mockClear();
+    open();
+    type('https://example.org/a.torrent');
+    select('bandwidthPriority', '0');
+    submit();
+    expect(options()).toBeUndefined();
+  });
+
+  it('sends the labels typed, split and deduplicated', () => {
+    open();
+    type('https://example.org/a.torrent');
+    fireEvent.change(document.querySelector('input[name="labels"]') as HTMLInputElement, {
+      target: { value: 'films, 4k, films,' },
+    });
+    submit();
+
+    expect(options()).toEqual({ labels: ['films', '4k'] });
+  });
+
+  it('offers no label field to a daemon whose torrent-add does not take labels', () => {
+    client.settings = { features: { addLabels: false } };
+    open();
+
+    expect(document.querySelector('input[name="labels"]')).toBeNull();
+  });
+});
+
+describe('PutUrlDialog — destinations torrents already use', () => {
+  it('sends to a destination another torrent uses', () => {
+    client.knownDirectories = ['/mnt/archive'];
+    open();
+    type('https://example.org/a.torrent');
+    fireEvent.change(document.querySelector('select[name="directory"]') as HTMLSelectElement, {
+      target: { value: 'path:/mnt/archive' },
+    });
+    submit();
+
+    expect(client.sendFiles).toHaveBeenCalledWith(expect.any(Array), '/mnt/archive', undefined);
   });
 });

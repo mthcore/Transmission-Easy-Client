@@ -12,7 +12,8 @@ import {
   RPC_VERSION_4,
   RPC_VERSION_4_1,
 } from '../tools/rpcCompat';
-import { RECENTLY_ACTIVE_THRESHOLD } from '../constants';
+import { RECENTLY_ACTIVE_THRESHOLD, TORRENT_ADD_FAILED } from '../constants';
+import ErrorWithCode from '../tools/ErrorWithCode';
 import type TransmissionTransport from './TransmissionTransport';
 import type { TransmissionResponse } from './TransmissionTransport';
 import type { BandwidthPriority } from '../types/transmission';
@@ -720,7 +721,12 @@ class TorrentService {
         if (options.priorityHigh) query.arguments['priority-high'] = options.priorityHigh;
         if (options.priorityLow) query.arguments['priority-low'] = options.priorityLow;
         if (options.priorityNormal) query.arguments['priority-normal'] = options.priorityNormal;
-        if (options.labels) query.arguments['labels'] = options.labels;
+        // torrent-add took labels only in 4.0 (rpc 17), a version after
+        // torrent-set did; an empty list is the daemon's default anyway
+        if (options.labels?.length) {
+          assertRpcVersion(transport.rpcVersion, RPC_VERSION_4, 'torrent-add labels');
+          query.arguments['labels'] = options.labels;
+        }
         // sequential download exists since Transmission 4.1 (rpc 18); the key
         // was born in the snake_case era, so snake is its canonical name
         if (options.sequentialDownload !== undefined && transport.rpcVersion >= RPC_VERSION_4_1) {
@@ -751,7 +757,11 @@ class TorrentService {
     });
   }
 
-  sendFiles(urls: string[], directory?: string): Promise<TransmissionResponse> {
+  sendFiles(
+    urls: string[],
+    directory?: string,
+    options?: TorrentAddOptions
+  ): Promise<TransmissionResponse> {
     return Promise.all(
       urls.map((url) => {
         return downloadFileFromUrl(url)
@@ -772,19 +782,32 @@ class TorrentService {
             return { url };
           })
           .then((data) => {
-            return this.putTorrent(data, directory);
+            return this.putTorrent(data, directory, options);
           })
           .then(
-            () => {
-              return { result: true };
-            },
-            (err) => {
+            (): { error?: Error } => ({}),
+            (err: Error) => {
               logger.error('sendFile error', url, err);
               return { error: err };
             }
           );
       })
-    ).then(() => this.thenUpdateTorrents({} as TransmissionResponse));
+    ).then(async (results) => {
+      // Refresh first: the links that did go through must still appear
+      const response = await this.thenUpdateTorrents({} as TransmissionResponse);
+      // Every failure was already notified above. Resolving anyway told the
+      // caller the add succeeded and cleared the footer's error state, so the
+      // failure is reported with a code that says "shown, do not notify again"
+      const failed = results.filter((result) => result.error);
+      if (failed.length) {
+        const first = failed[0].error;
+        throw new ErrorWithCode(
+          first?.message || chrome.i18n.getMessage('unexpectedError'),
+          TORRENT_ADD_FAILED
+        );
+      }
+      return response;
+    });
   }
 
   getPeers(id: TorrentId): Promise<PeerData[]> {

@@ -49,6 +49,13 @@ describe('getRpcFeatures', () => {
     expect(features.portTestIpProtocol).toBe(false);
   });
 
+  it('lets torrent-add carry labels only from rpc 17, a version after torrent-set', () => {
+    // 3.00 (rpc 16) labels torrents but ignores the labels of torrent-add
+    expect(getRpcFeatures(16).labels).toBe(true);
+    expect(getRpcFeatures(16).addLabels).toBe(false);
+    expect(getRpcFeatures(RPC_VERSION_4).addLabels).toBe(true);
+  });
+
   it('enables everything at rpc 18', () => {
     const features = getRpcFeatures(RPC_VERSION_4_1);
     expect(Object.values(features).every((v) => v === true)).toBe(true);

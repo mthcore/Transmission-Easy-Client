@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "Ryd log"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "I kø til kontrol"
+    },
+    "addStartMode": {
+        "message": "Når tilføjet"
+    },
+    "serverDefault": {
+        "message": "Serverens standard"
+    },
+    "knownDirectories": {
+        "message": "Brugt af torrents"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pauset"
+    },
+    "torrentErrorNoData": {
+        "message": "Ingen data fundet. Kontrollér, at drevet med filerne er tilsluttet, og brug derefter \"Tving genkontrol\". Start torrenten efter kontrollen for at downloade igen."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Sat på pause, fordi der ikke blev fundet data. Kontrollér, at drevet med filerne er tilsluttet, og brug derefter \"Tving genkontrol\" igen. Start torrenten for at downloade igen."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Stykke nr. $piece$ er beskadiget: brug \"Tving genkontrol\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Kunne ikke gemme '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Kunne ikke flytte '$from$' til '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Kunne ikke bruge metadata fra '$path$' til '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Kunne ikke gemme genoptagelsesfilen: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Adgang nægtet"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Filen eller mappen findes ikke"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Ingen ledig plads på enheden"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Skrivebeskyttet filsystem"
+    },
+    "torrentErrorIo": {
+        "message": "Input/output-fejl"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "For mange åbne filer"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Filen er for stor"
+    },
+    "torrentErrorQuota": {
+        "message": "Diskkvote overskredet"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Trackeren svarede ikke"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Kunne ikke forbinde til trackeren"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-svar fra trackeren: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent ikke registreret hos trackeren: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Deling"
+    },
+    "seedTimeTitle": {
+        "message": "Stop deling efter en tid, pr. tracker"
+    },
+    "seedTimeHint": {
+        "message": "En færdig torrent stoppes, når den har delt i så mange timer. Hver torrent stoppes kun én gang: start den igen, og den får lov at køre. Kontrolleres med få minutters mellemrum, mens browseren er åben. Regler gendannet fra en sikkerhedskopi starter slået fra."
+    },
+    "seedTimeTracker": {
+        "message": "Trackerens vært eller announce-URL"
+    },
+    "seedTimeHours": {
+        "message": "Timers deling"
+    },
+    "seedTimeNone": {
+        "message": "Ingen regler endnu."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Angiv en trackers vært, f.eks. tracker.example.org, eller dens announce-URL."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Angiv et helt antal timer, fra 1 til $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Der findes allerede en regel for denne tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents, der allerede har delt så længe, stoppes nu: $count$. Fortsæt?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Serveren kunne ikke nås for at tælle dem, men torrents, der allerede har delt så længe, stoppes. Fortsæt?"
+    },
+    "seedTimeRuleHours": {
+        "message": "efter $hours$ t",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Deling stoppet: tidsgrænse nået"
+    },
+    "andMore": {
+        "message": "og $count$ mere",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Kunne ikke forbinde til trackeren via $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Ukendt fejl"
     }
 }

@@ -70,3 +70,16 @@ export const MIN_COLUMN_WIDTH = 24;
 // TransmissionClient
 export const RECENTLY_ACTIVE_THRESHOLD = 60; // seconds
 export const FILE_PRIORITY_CHUNK_SIZE = 250;
+
+// Error code of a torrent add that failed after the background already showed
+// its own notification: callers surface the failure but must not notify again
+export const TORRENT_ADD_FAILED = 'TORRENT_ADD_FAILED';
+
+// Directory select: destinations already used by torrents, offered next to
+// the configured folders. Capped, keeping the most used: a setup that gives
+// every torrent its own folder would otherwise list hundreds of them
+export const MAX_KNOWN_DIRECTORIES = 30;
+
+// Seed time limits: how often the background compares seeding times with the
+// rules. The check rides on the poll, so this only spaces it out
+export const SEED_TIME_CHECK_INTERVAL = 5 * 60 * 1000;

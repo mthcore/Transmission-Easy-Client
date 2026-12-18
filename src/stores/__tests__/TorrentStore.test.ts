@@ -136,8 +136,13 @@ describe('TorrentStore computed views', () => {
       expect(t.stateText).toBe('OV_FL_STOPPED');
     });
 
-    it('returns OV_FL_QUEUED for status 1 (queue to check)', () => {
+    it('returns OV_FL_QUEUED_CHECK for status 1 (queued for verification)', () => {
       const t = createTorrent({ statusCode: 1 });
+      expect(t.stateText).toBe('OV_FL_QUEUED_CHECK');
+    });
+
+    it('returns OV_FL_QUEUED for status 3 (queued for download)', () => {
+      const t = createTorrent({ statusCode: 3 });
       expect(t.stateText).toBe('OV_FL_QUEUED');
     });
 
@@ -244,6 +249,16 @@ describe('TorrentStore computed views', () => {
       const t = createTorrent({ errorCode: 1, errorString: 'rate limited' });
       expect(t.errorMessage).toBe('rate limited');
       expect(t.hasError).toBe(false);
+    });
+
+    it('shows a known daemon error in the UI language, for an error and a warning', () => {
+      // The shared mock answers with the key: what matters is that the
+      // daemon's English text went through the translation
+      const error = createTorrent({ errorCode: 3, errorString: 'Input/output error' });
+      expect(error.errorMessage).toBe('OV_FL_ERROR: torrentErrorIo');
+
+      const warning = createTorrent({ errorCode: 1, errorString: 'Tracker did not respond' });
+      expect(warning.errorMessage).toBe('torrentErrorTrackerTimeout');
     });
   });
 
@@ -362,5 +377,15 @@ describe('TorrentStore — display sentinels', () => {
   it('reports a STOPPED magnet as stopped, not as downloading', () => {
     const torrent = createTorrent({ metadataPercentComplete: 0.3, statusCode: 0 });
     expect(torrent.stateText).not.toContain('30%');
+  });
+
+  it.each([
+    [1, 'OV_FL_QUEUED_CHECK'],
+    [2, 'OV_FL_CHECKED'],
+    [3, 'OV_FL_QUEUED'],
+  ])('reports a magnet with status %i by its queue state, not as downloading', (code, key) => {
+    const torrent = createTorrent({ metadataPercentComplete: 0.3, statusCode: code });
+    expect(torrent.stateText).not.toContain('30%');
+    expect(torrent.stateText).toContain(key);
   });
 });

@@ -971,5 +971,217 @@
     },
     "diagnosticClear": {
         "message": "Limpar registro"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Na Fila para Verificação"
+    },
+    "addStartMode": {
+        "message": "Ao adicionar"
+    },
+    "serverDefault": {
+        "message": "Padrão do servidor"
+    },
+    "knownDirectories": {
+        "message": "Usadas por torrents"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pausado"
+    },
+    "torrentErrorNoData": {
+        "message": "Nenhum dado encontrado. Verifique se a unidade com os arquivos está conectada e use \"Forçar Re-checagem\". Para baixar novamente, inicie o torrent após a verificação."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Pausado porque nenhum dado foi encontrado. Verifique se a unidade com os arquivos está conectada e use \"Forçar Re-checagem\" novamente. Para baixar novamente, inicie o torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "A parte nº $piece$ está corrompida: use \"Forçar Re-checagem\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Não foi possível salvar '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Não foi possível mover '$from$' para '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Não foi possível usar os metadados de '$path$' para '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Não foi possível salvar o arquivo de retomada: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Permissão negada"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Arquivo ou diretório inexistente"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Não há espaço disponível no dispositivo"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Sistema de arquivos somente leitura"
+    },
+    "torrentErrorIo": {
+        "message": "Erro de entrada/saída"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Arquivos abertos demais"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Arquivo grande demais"
+    },
+    "torrentErrorQuota": {
+        "message": "Cota de disco excedida"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "O tracker não respondeu"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Não foi possível conectar ao tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Resposta HTTP do tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent não registrado no tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Semeadura"
+    },
+    "seedTimeTitle": {
+        "message": "Parar de semear após um tempo, por tracker"
+    },
+    "seedTimeHint": {
+        "message": "Um torrent concluído é parado assim que tiver semeado por esse número de horas. Cada torrent é parado só uma vez: inicie-o de novo e ele não é mais tocado. Verificado a cada poucos minutos enquanto o navegador está aberto. Regras restauradas de um backup voltam desativadas."
+    },
+    "seedTimeTracker": {
+        "message": "Host do tracker ou URL de anúncio"
+    },
+    "seedTimeHours": {
+        "message": "Horas semeando"
+    },
+    "seedTimeNone": {
+        "message": "Nenhuma regra ainda."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Informe o host de um tracker, como tracker.example.org, ou sua URL de anúncio."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Informe um número inteiro de horas, de 1 a $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Já existe uma regra para este tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents que já semearam por esse tempo serão parados agora: $count$. Continuar?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Não foi possível contatar o servidor para contá-los, mas torrents que já semearam por esse tempo serão parados. Continuar?"
+    },
+    "seedTimeRuleHours": {
+        "message": "após $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Semeadura parada: limite de tempo atingido"
+    },
+    "andMore": {
+        "message": "e mais $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Não foi possível conectar ao tracker via $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Erro desconhecido"
     }
 }

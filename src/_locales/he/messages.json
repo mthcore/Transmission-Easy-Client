@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "נקה יומן"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "בתור לבדיקה"
+    },
+    "addStartMode": {
+        "message": "בעת ההוספה"
+    },
+    "serverDefault": {
+        "message": "ברירת המחדל של השרת"
+    },
+    "knownDirectories": {
+        "message": "בשימוש טורנטים"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "מושהה"
+    },
+    "torrentErrorNoData": {
+        "message": "לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש ב\"בדיקה מחדש מאולצת\". כדי להוריד מחדש, הפעל את הטורנט לאחר הבדיקה."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "הושהה כי לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש שוב ב\"בדיקה מחדש מאולצת\". כדי להוריד מחדש, הפעל את הטורנט."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "החלק מס' $piece$ פגום: השתמש ב\"בדיקה מחדש מאולצת\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "לא ניתן לשמור את '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "לא ניתן להעביר את '$from$' אל '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "לא ניתן להשתמש במטא־נתונים מ'$path$' עבור '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "לא ניתן לשמור את קובץ ההמשך: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "ההרשאה נדחתה"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "אין קובץ או תיקייה כאלה"
+    },
+    "torrentErrorNoSpace": {
+        "message": "לא נותר מקום בהתקן"
+    },
+    "torrentErrorReadOnly": {
+        "message": "מערכת קבצים לקריאה בלבד"
+    },
+    "torrentErrorIo": {
+        "message": "שגיאת קלט/פלט"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "יותר מדי קבצים פתוחים"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "הקובץ גדול מדי"
+    },
+    "torrentErrorQuota": {
+        "message": "חריגה ממכסת הדיסק"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "הטרקר לא הגיב"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "לא ניתן להתחבר לטרקר"
+    },
+    "torrentErrorHttp": {
+        "message": "תגובת HTTP של הטרקר: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "הטורנט אינו רשום בטרקר: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "שיתוף"
+    },
+    "seedTimeTitle": {
+        "message": "עצירת שיתוף לאחר זמן, לפי טרקר"
+    },
+    "seedTimeHint": {
+        "message": "טורנט שהסתיים נעצר לאחר ששיתף מספר שעות זה. כל טורנט נעצר פעם אחת בלבד: הפעילו אותו שוב והוא יישאר כך. נבדק כל כמה דקות כל עוד הדפדפן פתוח. כללים ששוחזרו מגיבוי מתחילים כבויים."
+    },
+    "seedTimeTracker": {
+        "message": "מארח הטרקר או כתובת announce"
+    },
+    "seedTimeHours": {
+        "message": "שעות שיתוף"
+    },
+    "seedTimeNone": {
+        "message": "אין עדיין כללים."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "הזינו מארח של טרקר, למשל tracker.example.org, או את כתובת ה-announce שלו."
+    },
+    "seedTimeInvalidHours": {
+        "message": "הזינו מספר שלם של שעות, מ-1 עד $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "כבר קיים כלל עבור טרקר זה."
+    },
+    "seedTimeConfirmStop": {
+        "message": "טורנטים ששיתפו כבר זמן כזה ייעצרו עכשיו: $count$. להמשיך?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "לא ניתן היה להתחבר לשרת כדי לספור אותם, אך טורנטים ששיתפו כבר זמן כזה ייעצרו. להמשיך?"
+    },
+    "seedTimeRuleHours": {
+        "message": "לאחר $hours$ שעות",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "השיתוף נעצר: הושגה מגבלת הזמן"
+    },
+    "andMore": {
+        "message": "ועוד $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "לא ניתן להתחבר לטרקר דרך $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "שגיאה לא ידועה"
     }
 }

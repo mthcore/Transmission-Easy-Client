@@ -1,4 +1,5 @@
 import TransmissionTransport from './TransmissionTransport';
+import getLogger from '../tools/getLogger';
 import type { TorrentId } from '../types';
 import type { TransmissionResponse } from './TransmissionTransport';
 import TorrentService, {
@@ -14,6 +15,10 @@ import SettingsService, {
   type NormalizedSettings,
   type NormalizedBandwidthGroup,
 } from './SettingsService';
+import SeedTimeLimitService, { type SeedTimeNotifier } from './SeedTimeLimitService';
+import type { SeedTimeRule } from '../types/seedTimeLimit';
+
+const logger = getLogger('TransmissionClient');
 
 interface BgStore {
   /**
@@ -30,6 +35,7 @@ interface BgStore {
     password: string;
     showDownloadCompleteNotifications: boolean;
     needsTrackerStats: boolean;
+    seedTimeLimits: readonly SeedTimeRule[];
   };
   /**
    * Derived from the services' own contracts rather than restated. This class
@@ -54,6 +60,7 @@ interface Bg {
   torrentAddedNotify: TorrentNotifier['torrentAddedNotify'];
   torrentIsExistsNotify: TorrentNotifier['torrentIsExistsNotify'];
   torrentErrorNotify: TorrentNotifier['torrentErrorNotify'];
+  seedTimeLimitNotify: SeedTimeNotifier['seedTimeLimitNotify'];
 }
 
 class TransmissionClient {
@@ -61,6 +68,7 @@ class TransmissionClient {
   private torrentService: TorrentService;
   private fileService: FileService;
   private settingsService: SettingsService;
+  private seedTimeLimitService: SeedTimeLimitService;
 
   constructor(bg: Bg) {
     const bgStore = bg.bgStore;
@@ -75,8 +83,16 @@ class TransmissionClient {
           bg.daemon.start();
         }
       },
-      onTokenRefresh: () => {
+      onTokenRefresh: (method) => {
         this.torrentService.resetResponseTime();
+        // A new session id from a daemon we already knew means it restarted,
+        // possibly as another version: the cached rpc-version would keep
+        // gating features on what it used to be. Re-read it, unless the
+        // request that met the new id is that very read, or the version is
+        // not known yet (ensureVersion fetches it then).
+        if (method !== 'session-get' && this.transport.rpcVersion > 0) {
+          this.refreshVersion();
+        }
       },
     });
 
@@ -93,6 +109,12 @@ class TransmissionClient {
 
     this.settingsService = new SettingsService(this.transport, (settings) =>
       bgStore.client.setSettings(settings)
+    );
+
+    this.seedTimeLimitService = new SeedTimeLimitService(
+      this.transport,
+      () => bgStore.requireConfig().seedTimeLimits.slice(),
+      bg
     );
   }
 
@@ -114,9 +136,44 @@ class TransmissionClient {
     return this.versionPromise;
   }
 
+  private refreshPromise: Promise<void> | null = null;
+
+  /**
+   * Re-read the session after a daemon restart. One at a time: a restart is
+   * met by every request in flight, each of them refreshing the token. Not
+   * awaited by anyone, so a failure is only logged; the next restart or a
+   * settings refresh tries again.
+   */
+  private refreshVersion(): void {
+    if (this.refreshPromise) return;
+    this.refreshPromise = this.settingsService
+      .updateSettings()
+      .catch((err) => {
+        logger.error('refreshVersion: session-get after a daemon restart failed', err);
+      })
+      .finally(() => {
+        this.refreshPromise = null;
+      });
+  }
+
   // Torrent operations
   updateTorrents(force?: boolean): Promise<TransmissionResponse> {
-    return this.ensureVersion().then(() => this.torrentService.updateTorrents(force));
+    return this.ensureVersion()
+      .then(() => this.torrentService.updateTorrents(force))
+      .then((response) => {
+        // After a poll that reached the daemon, and not awaited: the rules
+        // must never slow the list down or make a good poll look failed
+        this.seedTimeLimitService.check().catch((err) => {
+          logger.error('Seed time limit check failed', err);
+        });
+        return response;
+      });
+  }
+  getSeedTimeTrackers(): Promise<string[]> {
+    return this.seedTimeLimitService.getTrackerHosts();
+  }
+  previewSeedTimeRule(rule: SeedTimeRule): Promise<number> {
+    return this.seedTimeLimitService.preview(rule);
   }
   start(ids: TorrentId[]): Promise<TransmissionResponse> {
     return this.torrentService.start(ids);
@@ -169,8 +226,12 @@ class TransmissionClient {
   queueBottom(ids: TorrentId[]): Promise<TransmissionResponse> {
     return this.torrentService.queueBottom(ids);
   }
-  sendFiles(urls: string[], directory?: string): Promise<TransmissionResponse> {
-    return this.torrentService.sendFiles(urls, directory);
+  sendFiles(
+    urls: string[],
+    directory?: string,
+    options?: TorrentAddOptions
+  ): Promise<TransmissionResponse> {
+    return this.torrentService.sendFiles(urls, directory, options);
   }
   putTorrent(
     data: { blob?: Blob; url?: string },

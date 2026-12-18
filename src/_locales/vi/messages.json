@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "Xóa nhật ký"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Chờ kiểm tra"
+    },
+    "addStartMode": {
+        "message": "Khi thêm"
+    },
+    "serverDefault": {
+        "message": "Mặc định của máy chủ"
+    },
+    "knownDirectories": {
+        "message": "Đang được torrent dùng"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Tạm dừng"
+    },
+    "torrentErrorNoData": {
+        "message": "Không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng \"Bắt buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent sau khi kiểm tra."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Đã tạm dừng vì không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng lại \"Bắt buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Mảnh số $piece$ bị hỏng: hãy dùng \"Bắt buộc kiểm tra lại\".",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Không thể lưu '$path$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Không thể di chuyển '$from$' đến '$to$': $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Không thể dùng siêu dữ liệu từ '$path$' cho '$magnet$': $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Không thể lưu tệp tiếp tục: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Quyền truy cập bị từ chối"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Không có tệp hoặc thư mục như vậy"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Thiết bị đã hết dung lượng"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Hệ thống tệp chỉ đọc"
+    },
+    "torrentErrorIo": {
+        "message": "Lỗi nhập/xuất"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Quá nhiều tệp đang mở"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Tệp quá lớn"
+    },
+    "torrentErrorQuota": {
+        "message": "Vượt quá hạn mức đĩa"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker không phản hồi"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Không thể kết nối tới tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Phản hồi HTTP của tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent chưa được đăng ký với tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Chia sẻ"
+    },
+    "seedTimeTitle": {
+        "message": "Dừng chia sẻ sau một khoảng thời gian, theo tracker"
+    },
+    "seedTimeHint": {
+        "message": "Torrent đã hoàn tất sẽ bị dừng khi đã chia sẻ đủ số giờ này. Mỗi torrent chỉ bị dừng một lần: khởi động lại thì nó sẽ được để yên. Kiểm tra vài phút một lần khi trình duyệt đang mở. Các quy tắc khôi phục từ bản sao lưu sẽ bắt đầu ở trạng thái tắt."
+    },
+    "seedTimeTracker": {
+        "message": "Máy chủ tracker hoặc URL announce"
+    },
+    "seedTimeHours": {
+        "message": "Số giờ chia sẻ"
+    },
+    "seedTimeNone": {
+        "message": "Chưa có quy tắc nào."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Nhập máy chủ tracker, ví dụ tracker.example.org, hoặc URL announce của nó."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Nhập số giờ là số nguyên, từ 1 đến $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Đã có quy tắc cho tracker này."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Các torrent đã chia sẻ đủ lâu sẽ bị dừng ngay: $count$. Tiếp tục?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Không thể kết nối máy chủ để đếm, nhưng các torrent đã chia sẻ đủ lâu sẽ bị dừng. Tiếp tục?"
+    },
+    "seedTimeRuleHours": {
+        "message": "sau $hours$ giờ",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Đã dừng chia sẻ: đạt giới hạn thời gian"
+    },
+    "andMore": {
+        "message": "và $count$ mục khác",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Không thể kết nối tới tracker qua $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Lỗi không xác định"
     }
 }

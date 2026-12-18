@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "清除日誌"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "排隊檢查"
+    },
+    "addStartMode": {
+        "message": "加入時"
+    },
+    "serverDefault": {
+        "message": "伺服器預設"
+    },
+    "knownDirectories": {
+        "message": "種子已使用"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "已暫停"
+    },
+    "torrentErrorNoData": {
+        "message": "找不到資料。請確認存放檔案的磁碟機已連接，然後使用「強制重新檢查」。如需重新下載，請在檢查後啟動種子。"
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "因找不到資料已暫停。請確認存放檔案的磁碟機已連接，然後再次使用「強制重新檢查」。如需重新下載，請啟動種子。"
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "第 $piece$ 塊已損毀：請使用「強制重新檢查」。",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "無法儲存「$path$」：$error$（$code$）",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "無法將「$from$」移動到「$to$」：$error$（$code$）",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "無法將「$path$」中的中繼資料用於「$magnet$」：$error$（$code$）",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "無法儲存續傳檔案：$error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "權限不足"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "沒有此檔案或目錄"
+    },
+    "torrentErrorNoSpace": {
+        "message": "裝置上已無空間"
+    },
+    "torrentErrorReadOnly": {
+        "message": "唯讀檔案系統"
+    },
+    "torrentErrorIo": {
+        "message": "輸入/輸出錯誤"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "開啟的檔案過多"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "檔案過大"
+    },
+    "torrentErrorQuota": {
+        "message": "超出磁碟配額"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker 沒有回應"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "無法連線到 Tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Tracker HTTP 回應：$status$（$text$）",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "種子未在 Tracker 註冊：$message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "做種"
+    },
+    "seedTimeTitle": {
+        "message": "依 Tracker 設定做種時長後停止"
+    },
+    "seedTimeHint": {
+        "message": "已完成的種子做種達到此小時數後即被停止。每個種子只會被停止一次：再次啟動後便不再處理。瀏覽器開啟期間每隔幾分鐘檢查一次。從備份還原的規則預設為關閉。"
+    },
+    "seedTimeTracker": {
+        "message": "Tracker 主機名稱或 announce 網址"
+    },
+    "seedTimeHours": {
+        "message": "做種小時數"
+    },
+    "seedTimeNone": {
+        "message": "尚無規則。"
+    },
+    "seedTimeInvalidTracker": {
+        "message": "請輸入 Tracker 主機名稱（如 tracker.example.org）或其 announce 網址。"
+    },
+    "seedTimeInvalidHours": {
+        "message": "請輸入 1 到 $max$ 之間的整數小時數。",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "此 Tracker 已有規則。"
+    },
+    "seedTimeConfirmStop": {
+        "message": "已做種達到此時長的種子將立即停止：$count$ 個。是否繼續？",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "無法連線伺服器進行統計，但已做種達到此時長的種子將被停止。是否繼續？"
+    },
+    "seedTimeRuleHours": {
+        "message": "$hours$ 小時後",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "已停止做種：達到時長限制"
+    },
+    "andMore": {
+        "message": "以及其他 $count$ 個",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "無法透過 $protocol$ 連線到 Tracker",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "未知錯誤"
     }
 }

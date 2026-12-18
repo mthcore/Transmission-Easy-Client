@@ -213,6 +213,10 @@
     &[data-image="INACTIVE"] {
       background-image: url('../img/c_iact.svg');
     }
+
+    &[data-image="PAUSED"] {
+      background-image: url('../img/pause.svg');
+    }
   }
 
   > span:last-child {

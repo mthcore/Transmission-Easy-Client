@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "Șterge jurnalul"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "În coadă pentru verificare"
+    },
+    "addStartMode": {
+        "message": "La adăugare"
+    },
+    "serverDefault": {
+        "message": "Implicit server"
+    },
+    "knownDirectories": {
+        "message": "Folosite de torrente"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pauză"
+    },
+    "torrentErrorNoData": {
+        "message": "Nu s-au găsit date. Verificați dacă unitatea cu fișierele este conectată, apoi folosiți „Reverificare forțată”. Pentru a descărca din nou, porniți torrentul după verificare."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Pus în pauză deoarece nu s-au găsit date. Verificați dacă unitatea cu fișierele este conectată, apoi folosiți din nou „Reverificare forțată”. Pentru a descărca din nou, porniți torrentul."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Bucata nr. $piece$ este coruptă: folosiți „Reverificare forțată”.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Nu s-a putut salva „$path$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Nu s-a putut muta „$from$” în „$to$”: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Nu s-au putut folosi metadatele din „$path$” pentru „$magnet$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Nu s-a putut salva fișierul de reluare: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Permisiune refuzată"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Fișierul sau directorul nu există"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Nu mai este spațiu pe dispozitiv"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Sistem de fișiere doar în citire"
+    },
+    "torrentErrorIo": {
+        "message": "Eroare de intrare/ieșire"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Prea multe fișiere deschise"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Fișier prea mare"
+    },
+    "torrentErrorQuota": {
+        "message": "Cota de disc a fost depășită"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Trackerul nu a răspuns"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Nu s-a putut conecta la tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Răspuns HTTP al trackerului: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrentul nu este înregistrat la tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Partajare"
+    },
+    "seedTimeTitle": {
+        "message": "Oprește partajarea după un timp, pe tracker"
+    },
+    "seedTimeHint": {
+        "message": "Un torent terminat este oprit după ce a partajat atâtea ore. Fiecare torent este oprit o singură dată: porniți-l din nou și este lăsat în pace. Verificat la câteva minute cât timp browserul este deschis. Regulile restaurate dintr-o copie de rezervă pornesc dezactivate."
+    },
+    "seedTimeTracker": {
+        "message": "Gazda trackerului sau URL-ul de anunț"
+    },
+    "seedTimeHours": {
+        "message": "Ore de partajare"
+    },
+    "seedTimeNone": {
+        "message": "Încă nicio regulă."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Introduceți gazda unui tracker, de exemplu tracker.example.org, sau URL-ul său de anunț."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Introduceți un număr întreg de ore, de la 1 la $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Există deja o regulă pentru acest tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torentele care au partajat deja atât timp vor fi oprite acum: $count$. Continuați?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Serverul nu a putut fi contactat pentru a le număra, dar torentele care au partajat deja atât timp vor fi oprite. Continuați?"
+    },
+    "seedTimeRuleHours": {
+        "message": "după $hours$ h",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Partajare oprită: limita de timp atinsă"
+    },
+    "andMore": {
+        "message": "și încă $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Nu s-a putut conecta la tracker prin $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Eroare necunoscută"
     }
 }

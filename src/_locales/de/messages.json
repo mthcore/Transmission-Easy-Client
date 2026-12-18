@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "Protokoll leeren"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Warteschlange (Prüfung)"
+    },
+    "addStartMode": {
+        "message": "Nach dem Hinzufügen"
+    },
+    "serverDefault": {
+        "message": "Serverstandard"
+    },
+    "knownDirectories": {
+        "message": "Von Torrents verwendet"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pausiert"
+    },
+    "torrentErrorNoData": {
+        "message": "Keine Daten gefunden. Prüfen Sie, ob das Laufwerk mit den Dateien verbunden ist, und verwenden Sie dann „Erneut prüfen“. Zum erneuten Herunterladen starten Sie den Torrent nach der Prüfung."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Angehalten, da keine Daten gefunden wurden. Prüfen Sie, ob das Laufwerk mit den Dateien verbunden ist, und verwenden Sie dann erneut „Erneut prüfen“. Zum erneuten Herunterladen starten Sie den Torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Teil Nr. $piece$ ist beschädigt: Verwenden Sie „Erneut prüfen“.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "„$path$“ konnte nicht gespeichert werden: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "„$from$“ konnte nicht nach „$to$“ verschoben werden: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Die Metadaten aus „$path$“ konnten nicht für „$magnet$“ verwendet werden: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Die Fortsetzungsdatei konnte nicht gespeichert werden: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Zugriff verweigert"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Datei oder Verzeichnis nicht gefunden"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Kein Speicherplatz mehr auf dem Gerät"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Schreibgeschütztes Dateisystem"
+    },
+    "torrentErrorIo": {
+        "message": "Ein-/Ausgabefehler"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Zu viele offene Dateien"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Datei zu groß"
+    },
+    "torrentErrorQuota": {
+        "message": "Speicherkontingent überschritten"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Tracker hat nicht geantwortet"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Verbindung zum Tracker fehlgeschlagen"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-Antwort des Trackers: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrent beim Tracker nicht registriert: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Seeden"
+    },
+    "seedTimeTitle": {
+        "message": "Seeden nach einer Zeit beenden, je Tracker"
+    },
+    "seedTimeHint": {
+        "message": "Ein fertiger Torrent wird angehalten, sobald er so viele Stunden geseedet hat. Jeder Torrent wird nur einmal angehalten: Starten Sie ihn erneut, bleibt er unberührt. Wird alle paar Minuten geprüft, solange der Browser geöffnet ist. Aus einer Sicherung wiederhergestellte Regeln sind zunächst ausgeschaltet."
+    },
+    "seedTimeTracker": {
+        "message": "Tracker-Host oder Announce-URL"
+    },
+    "seedTimeHours": {
+        "message": "Stunden Seeden"
+    },
+    "seedTimeNone": {
+        "message": "Noch keine Regel."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Geben Sie einen Tracker-Host wie tracker.example.org oder seine Announce-URL ein."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Geben Sie eine ganze Zahl von Stunden zwischen 1 und $max$ ein.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Für diesen Tracker gibt es bereits eine Regel."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrents, die bereits so lange geseedet haben, werden jetzt angehalten: $count$. Fortfahren?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Der Server war zum Zählen nicht erreichbar, aber Torrents, die bereits so lange geseedet haben, werden angehalten. Fortfahren?"
+    },
+    "seedTimeRuleHours": {
+        "message": "nach $hours$ Std.",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Seeden beendet: Zeitlimit erreicht"
+    },
+    "andMore": {
+        "message": "und $count$ weitere",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Verbindung zum Tracker über $protocol$ fehlgeschlagen",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Unbekannter Fehler"
     }
 }

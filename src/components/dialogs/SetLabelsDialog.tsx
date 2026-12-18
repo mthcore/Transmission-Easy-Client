@@ -5,6 +5,7 @@ import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
+import parseLabels from '../../tools/parseLabels';
 
 interface SetLabelsDialogStore {
   close: () => void;
@@ -27,19 +28,7 @@ const SetLabelsDialog = observer(({ dialogStore }: SetLabelsDialogProps) => {
       e.preventDefault();
       const form = e.currentTarget;
       const labelsInput = form.elements.namedItem('labels') as HTMLInputElement;
-      const labelsStr = labelsInput.value.trim();
-      // Deduplicate: Transmission rejects the WHOLE torrent-set request with
-      // "labels cannot be duplicated", so one repeated label dropped them all
-      const labels = labelsStr
-        ? Array.from(
-            new Set(
-              labelsStr
-                .split(',')
-                .map((l) => l.trim())
-                .filter(Boolean)
-            )
-          )
-        : [];
+      const labels = parseLabels(labelsInput.value);
 
       client?.setLabels(targetIds, labels).catch((err: Error) => {
         showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to set labels', err);

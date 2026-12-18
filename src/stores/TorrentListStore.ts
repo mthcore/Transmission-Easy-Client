@@ -8,7 +8,7 @@ import {
 import type { ITorrentStore } from './TorrentStore';
 import searchNormalize from '../tools/searchNormalize';
 
-const customLabels = ['ALL', 'DL', 'SEEDING', 'COMPL', 'ACTIVE', 'INACTIVE'] as const;
+const customLabels = ['ALL', 'DL', 'SEEDING', 'COMPL', 'ACTIVE', 'INACTIVE', 'PAUSED'] as const;
 
 const NO_LABEL = 'NO_LABEL';
 
@@ -108,6 +108,14 @@ const TorrentListStore = types
               }
               case 'INACTIVE': {
                 if (!torrent.isActive) {
+                  result.push(torrent);
+                }
+                break;
+              }
+              case 'PAUSED': {
+                // Stopped by the user or by a seed limit; INACTIVE also holds
+                // running torrents that merely transfer nothing right now
+                if (torrent.isStopped) {
                   result.push(torrent);
                 }
                 break;

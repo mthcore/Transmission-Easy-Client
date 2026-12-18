@@ -944,5 +944,217 @@
     },
     "diagnosticClear": {
         "message": "Очистити журнал"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Очікує перевірки"
+    },
+    "addStartMode": {
+        "message": "Під час додавання"
+    },
+    "serverDefault": {
+        "message": "Типово для сервера"
+    },
+    "knownDirectories": {
+        "message": "Використовуються торентами"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Призупинено"
+    },
+    "torrentErrorNoData": {
+        "message": "Дані не знайдено. Переконайтеся, що диск із файлами підключено, потім виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент після перевірки."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Призупинено: дані не знайдено. Переконайтеся, що диск із файлами підключено, потім знову виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Частина № $piece$ пошкоджена: виберіть «Перевірити знову».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Не вдалося зберегти «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Не вдалося перемістити «$from$» до «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Не вдалося використати метадані з «$path$» для «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Не вдалося зберегти файл відновлення: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Доступ заборонено"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Немає такого файлу або каталогу"
+    },
+    "torrentErrorNoSpace": {
+        "message": "На пристрої не залишилося місця"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Файлова система лише для читання"
+    },
+    "torrentErrorIo": {
+        "message": "Помилка введення-виведення"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Забагато відкритих файлів"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Файл завеликий"
+    },
+    "torrentErrorQuota": {
+        "message": "Перевищено дискову квоту"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Трекер не відповів"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Не вдалося підключитися до трекера"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-відповідь трекера: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Торент не зареєстровано на трекері: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Роздача"
+    },
+    "seedTimeTitle": {
+        "message": "Зупиняти роздачу через заданий час, за трекером"
+    },
+    "seedTimeHint": {
+        "message": "Завершений торрент зупиняється, коли роздає стільки годин. Кожен торрент зупиняється лише один раз: запустіть його знову, і його більше не чіпатимуть. Перевіряється кожні кілька хвилин, поки браузер відкритий. Правила, відновлені з резервної копії, спочатку вимкнені."
+    },
+    "seedTimeTracker": {
+        "message": "Хост трекера або URL анонсу"
+    },
+    "seedTimeHours": {
+        "message": "Години роздачі"
+    },
+    "seedTimeNone": {
+        "message": "Правил поки немає."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Введіть хост трекера, наприклад tracker.example.org, або його URL анонсу."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Введіть ціле число годин від 1 до $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Для цього трекера вже є правило."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Торренти, які вже роздавали стільки часу, буде зупинено зараз: $count$. Продовжити?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Не вдалося зв'язатися з сервером, щоб їх порахувати, але торренти, які вже роздавали стільки часу, буде зупинено. Продовжити?"
+    },
+    "seedTimeRuleHours": {
+        "message": "через $hours$ год",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Роздачу зупинено: досягнуто ліміту часу"
+    },
+    "andMore": {
+        "message": "і ще $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Не вдалося підключитися до трекера через $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Невідома помилка"
     }
 }

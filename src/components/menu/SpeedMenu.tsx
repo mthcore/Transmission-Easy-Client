@@ -6,6 +6,7 @@ import useRootStore from '../../hooks/useRootStore';
 import { SPEED_ARRAY_COUNT, DEFAULT_SPEED_LIMIT } from '../../constants';
 import { SPEED_LIMIT_UNIT } from '../../stores/ClientStore';
 import report from '../../tools/reportAction';
+import { getMessage } from '../../tools/i18n';
 
 type SpeedType = 'download' | 'upload';
 
@@ -104,7 +105,7 @@ const SpeedMenuContent = observer(({ type }: SpeedMenuContentProps) => {
     <ContextMenu.Content className="context-menu">
       <ContextMenu.Item className="context-menu-item" onSelect={handleUnlimited}>
         {settings && !speedLimitEnabled && <span className="context-menu-check">●</span>}
-        {chrome.i18n.getMessage('MENU_UNLIMITED')}
+        {getMessage('MENU_UNLIMITED')}
       </ContextMenu.Item>
 
       {settings && (

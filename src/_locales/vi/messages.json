@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Đường dẫn trên máy chạy máy chủ"
+    },
+    "language": {
+        "message": "Ngôn ngữ"
+    },
+    "languageBrowser": {
+        "message": "Ngôn ngữ trình duyệt"
     }
 }

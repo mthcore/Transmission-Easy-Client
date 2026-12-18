@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "נתיב במחשב של השרת"
+    },
+    "language": {
+        "message": "שפה"
+    },
+    "languageBrowser": {
+        "message": "שפת הדפדפן"
     }
 }

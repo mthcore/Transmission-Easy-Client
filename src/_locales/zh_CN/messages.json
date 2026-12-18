@@ -1429,5 +1429,11 @@
     },
     "scriptHint": {
         "message": "服务器所在机器上的路径"
+    },
+    "language": {
+        "message": "语言"
+    },
+    "languageBrowser": {
+        "message": "浏览器语言"
     }
 }

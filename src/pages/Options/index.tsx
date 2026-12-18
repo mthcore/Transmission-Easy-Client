@@ -1,5 +1,6 @@
 import '../../assets/css/options.scss';
 import React, { useEffect } from 'react';
+import { autorun } from 'mobx';
 import RootStore from '../../stores/RootStore';
 import { createRoot } from 'react-dom/client';
 import { observer } from 'mobx-react';
@@ -7,10 +8,11 @@ import RootStoreCtx from '../../tools/rootStoreCtx';
 import useRootStore from '../../hooks/useRootStore';
 import applyStoredTheme, { applyLocaleDirection } from '../../tools/applyStoredTheme';
 import SettingsPage from './SettingsPage';
+import { getMessage, loadStoredLanguage } from '../../tools/i18n';
 
 // Before React renders, so an explicit theme doesn't flash the OS one first
 applyStoredTheme();
-applyLocaleDirection();
+autorun(applyLocaleDirection);
 
 const Options = observer(() => {
   const rootStore = useRootStore();
@@ -30,9 +32,9 @@ const Options = observer(() => {
   if (rootStore.state !== 'done') {
     return (
       <div className="startup-error" role="alert">
-        <p>{chrome.i18n.getMessage('OV_FL_ERROR')}</p>
+        <p>{getMessage('OV_FL_ERROR')}</p>
         <button type="button" onClick={() => rootStore.retryInit()}>
-          {chrome.i18n.getMessage('errorRetry')}
+          {getMessage('errorRetry')}
         </button>
       </div>
     );
@@ -51,8 +53,11 @@ const rootStore = (window.rootStore = RootStore.create());
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element not found');
-createRoot(rootElement).render(
-  <RootStoreCtx.Provider value={rootStore}>
-    <Options />
-  </RootStoreCtx.Provider>
+const root = createRoot(rootElement);
+void loadStoredLanguage().then(() =>
+  root.render(
+    <RootStoreCtx.Provider value={rootStore}>
+      <Options />
+    </RootStoreCtx.Provider>
+  )
 );

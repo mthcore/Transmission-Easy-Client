@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Pad op de machine van de server"
+    },
+    "language": {
+        "message": "Taal"
+    },
+    "languageBrowser": {
+        "message": "Browsertaal"
     }
 }

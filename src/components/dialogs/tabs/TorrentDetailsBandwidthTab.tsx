@@ -1,6 +1,7 @@
 import React from 'react';
 import NumberField from './NumberField';
-import { KILOBYTES_PER_SECOND } from '../../../tools/format';
+import { kilobytesPerSecond } from '../../../tools/format';
+import { getMessage } from '../../../tools/i18n';
 
 /**
  * Per-torrent bandwidth overrides.
@@ -49,7 +50,7 @@ const TorrentDetailsBandwidthTab = ({
               checked={values.honorsSessionLimits}
               onChange={(e) => onChange({ honorsSessionLimits: e.target.checked })}
             />
-            {chrome.i18n.getMessage('DT_HONORS_SESSION_LIMITS')}
+            {getMessage('DT_HONORS_SESSION_LIMITS')}
           </label>
         </div>
 
@@ -60,7 +61,7 @@ const TorrentDetailsBandwidthTab = ({
               checked={values.downloadLimited}
               onChange={(e) => onChange({ downloadLimited: e.target.checked })}
             />
-            {chrome.i18n.getMessage('DT_DOWNLOAD_LIMIT')} ({KILOBYTES_PER_SECOND})
+            {getMessage('DT_DOWNLOAD_LIMIT')} ({kilobytesPerSecond()})
           </label>
           <NumberField
             min="0"
@@ -77,7 +78,7 @@ const TorrentDetailsBandwidthTab = ({
               checked={values.uploadLimited}
               onChange={(e) => onChange({ uploadLimited: e.target.checked })}
             />
-            {chrome.i18n.getMessage('DT_UPLOAD_LIMIT')} ({KILOBYTES_PER_SECOND})
+            {getMessage('DT_UPLOAD_LIMIT')} ({kilobytesPerSecond()})
           </label>
           <NumberField
             min="0"
@@ -88,7 +89,7 @@ const TorrentDetailsBandwidthTab = ({
         </div>
 
         <div className="seed-limit-row">
-          <label>{chrome.i18n.getMessage('DT_PEER_LIMIT')}</label>
+          <label>{getMessage('DT_PEER_LIMIT')}</label>
           <NumberField
             min="1"
             step="1"
@@ -99,7 +100,7 @@ const TorrentDetailsBandwidthTab = ({
 
         <div className="torrent-details-buttons">
           <button onClick={onApply} disabled={saving}>
-            {chrome.i18n.getMessage('DT_APPLY')}
+            {getMessage('DT_APPLY')}
           </button>
         </div>
       </div>

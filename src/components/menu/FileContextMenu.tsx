@@ -5,6 +5,7 @@ import useRootStore from '../../hooks/useRootStore';
 import report from '../../tools/reportAction';
 import { useContextMenuSelection } from '../../hooks/useContextMenuSelection';
 import type { FileEntry } from '../../types/stores';
+import { getMessage } from '../../tools/i18n';
 
 interface FileContextMenuProps {
   children: ReactNode;
@@ -110,10 +111,10 @@ const FileMenuContent = observer(() => {
   return (
     <ContextMenu.Content className="context-menu">
       <ContextMenu.Item className="context-menu-item" onSelect={() => handleSetWanted(true)}>
-        {(allWanted ? '✓ ' : '') + chrome.i18n.getMessage('downloadFile')}
+        {(allWanted ? '✓ ' : '') + getMessage('downloadFile')}
       </ContextMenu.Item>
       <ContextMenu.Item className="context-menu-item" onSelect={() => handleSetWanted(false)}>
-        {(noneWanted ? '✓ ' : '') + chrome.i18n.getMessage('MF_DONT')}
+        {(noneWanted ? '✓ ' : '') + getMessage('MF_DONT')}
       </ContextMenu.Item>
 
       <ContextMenu.Separator className="context-menu-separator" />
@@ -138,7 +139,7 @@ const FileMenuContent = observer(() => {
 
       <ContextMenu.Sub>
         <ContextMenu.SubTrigger className="context-menu-item context-menu-subtrigger">
-          {`${chrome.i18n.getMessage('applyToShownFiles')} (${visible.length})`}
+          {`${getMessage('applyToShownFiles')} (${visible.length})`}
           <span className="context-menu-arrow">›</span>
         </ContextMenu.SubTrigger>
         <ContextMenu.Portal>
@@ -147,13 +148,13 @@ const FileMenuContent = observer(() => {
               className="context-menu-item"
               onSelect={() => handleFolderWanted(true)}
             >
-              {chrome.i18n.getMessage('downloadFile')}
+              {getMessage('downloadFile')}
             </ContextMenu.Item>
             <ContextMenu.Item
               className="context-menu-item"
               onSelect={() => handleFolderWanted(false)}
             >
-              {chrome.i18n.getMessage('MF_DONT')}
+              {getMessage('MF_DONT')}
             </ContextMenu.Item>
             <ContextMenu.Separator className="context-menu-separator" />
             <PriorityItem level={3} selected={false} onSelect={() => handleFolderPriority(3)} />
@@ -166,7 +167,7 @@ const FileMenuContent = observer(() => {
       <ContextMenu.Separator className="context-menu-separator" />
 
       <ContextMenu.Item className="context-menu-item" onSelect={handleRename}>
-        {chrome.i18n.getMessage('rename')}
+        {getMessage('rename')}
       </ContextMenu.Item>
     </ContextMenu.Content>
   );
@@ -182,13 +183,13 @@ const PriorityItem = ({ level, selected, onSelect }: PriorityItemProps) => {
   let name: string;
   switch (level) {
     case 3:
-      name = chrome.i18n.getMessage('MF_HIGH');
+      name = getMessage('MF_HIGH');
       break;
     case 2:
-      name = chrome.i18n.getMessage('MF_NORMAL');
+      name = getMessage('MF_NORMAL');
       break;
     case 1:
-      name = chrome.i18n.getMessage('MF_LOW');
+      name = getMessage('MF_LOW');
       break;
     default:
       name = '';

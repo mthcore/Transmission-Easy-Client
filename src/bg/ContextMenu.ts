@@ -4,6 +4,7 @@ import downloadFileFromUrl from '../tools/downloadFileFromUrl';
 import captureTorrentFromTab from '../tools/captureTorrentFromTab';
 import { looksLikeTorrentBuffer } from '../tools/isTorrentData';
 import type { IBgForContextMenu, Folder } from '../types';
+import { getMessage } from '../tools/i18n';
 
 const promiseLimit = require('promise-limit');
 
@@ -93,14 +94,14 @@ class ContextMenu {
       } else if (error.code === 'LINK_IS_NOT_SUPPORTED') {
         // Anything else (javascript:, data:, ftp:) would reach the daemon as a
         // filename and come back as a generic "invalid or corrupt torrent file"
-        this.bg.torrentErrorNotify(chrome.i18n.getMessage('notATorrentFile'));
+        this.bg.torrentErrorNotify(getMessage('notATorrentFile'));
         return;
       } else {
         logger.error('onSendLink: download error', err);
         this.bg.torrentErrorNotify(
           error.code === 'FILE_SIZE_EXCEEDED'
-            ? chrome.i18n.getMessage('fileSizeError')
-            : error.message || chrome.i18n.getMessage('unexpectedError')
+            ? getMessage('fileSizeError')
+            : error.message || getMessage('unexpectedError')
         );
         return;
       }
@@ -123,11 +124,11 @@ class ContextMenu {
       logger.error('onCapture: capture error', err);
       const message =
         error.code === 'NO_TORRENT_CAPTURED' || error.code === 'NO_TARGET'
-          ? chrome.i18n.getMessage('noTorrentCaptured')
+          ? getMessage('noTorrentCaptured')
           : error.code === 'NOT_A_TORRENT'
-            ? chrome.i18n.getMessage('notATorrentFile')
-            : error.message || chrome.i18n.getMessage('unexpectedError');
-      this.bg.torrentErrorNotify(message || chrome.i18n.getMessage('unexpectedError'));
+            ? getMessage('notATorrentFile')
+            : error.message || getMessage('unexpectedError');
+      this.bg.torrentErrorNotify(message || getMessage('unexpectedError'));
       return;
     }
     if (data.url) {
@@ -144,7 +145,7 @@ class ContextMenu {
     if (data.blob) {
       const buffer = await data.blob.arrayBuffer();
       if (!looksLikeTorrentBuffer(buffer)) {
-        this.bg.torrentErrorNotify(chrome.i18n.getMessage('notATorrentFile'));
+        this.bg.torrentErrorNotify(getMessage('notATorrentFile'));
         return;
       }
     }
@@ -152,7 +153,7 @@ class ContextMenu {
     // Add phase: putTorrent's own catch already notifies on failure, so
     // notifying here too would report every failed add twice.
     if (!this.bg.client) {
-      this.bg.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+      this.bg.torrentErrorNotify(getMessage('unexpectedError'));
       return;
     }
     try {
@@ -217,7 +218,7 @@ class ContextMenu {
             // The folder list changed after this menu was built: sending the
             // torrent to the daemon's default directory would be silent and
             // wrong, so report it instead
-            this.bg.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+            this.bg.torrentErrorNotify(getMessage('unexpectedError'));
             return;
           }
           if (linkUrl) {
@@ -239,7 +240,7 @@ class ContextMenu {
       const menuId = JSON.stringify({ type: 'action', name: 'default', source: 'main' });
       await contextMenusCreate({
         id: menuId,
-        title: chrome.i18n.getMessage('addInTorrentClient'),
+        title: getMessage('addInTorrentClient'),
         contexts: MENU_CONTEXTS,
       });
       await this.createFolderMenu(menuId);
@@ -253,7 +254,7 @@ class ContextMenu {
         transformFoldersToTree(folders).map((menuItem) => {
           let name = menuItem.name;
           if (name === './') {
-            name = chrome.i18n.getMessage('currentDirectory');
+            name = getMessage('currentDirectory');
           }
           return contextMenusCreate({
             id: menuItem.id,
@@ -281,7 +282,7 @@ class ContextMenu {
         await contextMenusCreate({
           id: JSON.stringify({ type: 'action', name: 'default', source: 'folder' }),
           parentId: parentId,
-          title: chrome.i18n.getMessage('defaultPath'),
+          title: getMessage('defaultPath'),
           contexts: MENU_CONTEXTS,
         });
       }
@@ -289,7 +290,7 @@ class ContextMenu {
       await contextMenusCreate({
         id: JSON.stringify({ type: 'action', name: 'createFolder' }),
         parentId: parentId,
-        title: chrome.i18n.getMessage('add') + '...',
+        title: getMessage('add') + '...',
         contexts: MENU_CONTEXTS,
       });
     }

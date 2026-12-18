@@ -16,6 +16,7 @@ import {
   type DispatchableSetting,
   type SettingAction,
 } from '../protocol/settings';
+import { getLanguage, getMessage, loadLanguage } from '../tools/i18n';
 
 const logger = getLogger('background');
 
@@ -89,7 +90,11 @@ class Bg {
     this.daemon = new Daemon(this);
     this.contextMenu = new ContextMenu(this);
 
-    return (this.initPromise = this.bgStore.fetchConfig().then(() => {
+    return (this.initPromise = this.bgStore.fetchConfig().then(async () => {
+      // Before the menus and notifications that are worded in it
+      const language = this.bgStore.config?.language;
+      if (language) await loadLanguage(language);
+
       const autorunLogger = getLogger('autorun');
 
       autorun(() => {
@@ -176,6 +181,11 @@ class Bg {
       });
 
       autorun(() => {
+        autorunLogger.info('language');
+        void loadLanguage(this.bgStore.config?.language ?? '');
+      });
+
+      autorun(() => {
         autorunLogger.info('contextMenu');
         const config = this.bgStore.config;
         if (!config) return;
@@ -184,6 +194,7 @@ class Bg {
           config.folders.length,
           config.treeViewContextMenu,
           config.putDefaultPathInContextMenu,
+          getLanguage(),
         ];
 
         if (dep.length) {
@@ -500,7 +511,7 @@ class Bg {
 
   torrentAddedNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.add;
-    const statusText = chrome.i18n.getMessage('torrentAdded');
+    const statusText = getMessage('torrentAdded');
     // This is the toast shown at the moment of the add, so it is the one a
     // spoofed name is aimed at — see torrentCompleteNotify
     showNotification('added-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
@@ -508,19 +519,19 @@ class Bg {
 
   torrentIsExistsNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('torrentFileIsExists');
+    const title = getMessage('torrentFileIsExists');
     showNotification('exists-' + torrent.id, icon, stripBidiControls(torrent.name), title);
   }
 
   torrentExistsNotify(): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('torrentFileExists');
+    const title = getMessage('torrentFileExists');
     showNotification('exists-' + Date.now(), icon, title);
   }
 
   torrentCompleteNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.complete;
-    const statusText = chrome.i18n.getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
+    const statusText = getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
     // OS notifications render the raw title: a bidi override in the torrent
     // name spoofs the displayed extension right on the user's desktop
     showNotification('complete-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
@@ -528,19 +539,17 @@ class Bg {
 
   seedTimeLimitNotify(names: string[]): void {
     const icon = notificationIcons.complete;
-    const title = chrome.i18n.getMessage('seedTimeLimitReached');
+    const title = getMessage('seedTimeLimitReached');
     const list = names.map((name) => stripBidiControls(name));
     const shown = list.slice(0, 3).join('\n');
     const message =
-      list.length > 3
-        ? `${shown}\n${chrome.i18n.getMessage('andMore', String(list.length - 3))}`
-        : shown;
+      list.length > 3 ? `${shown}\n${getMessage('andMore', String(list.length - 3))}` : shown;
     showNotification('seedtime-' + Date.now(), icon, title, message);
   }
 
   torrentErrorNotify(message: string): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('OV_FL_ERROR');
+    const title = getMessage('OV_FL_ERROR');
     showNotification('error-' + Date.now(), icon, title, message);
   }
 }

@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Cale pe calculatorul serverului"
+    },
+    "language": {
+        "message": "Limbă"
+    },
+    "languageBrowser": {
+        "message": "Limba browserului"
     }
 }

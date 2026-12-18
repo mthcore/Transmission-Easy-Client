@@ -1429,5 +1429,11 @@
     },
     "scriptHint": {
         "message": "Ruta en el equipo del servidor"
+    },
+    "language": {
+        "message": "Idioma"
+    },
+    "languageBrowser": {
+        "message": "Idioma del navegador"
     }
 }

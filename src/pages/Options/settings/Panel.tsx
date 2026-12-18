@@ -3,8 +3,9 @@ import { observer } from 'mobx-react';
 import { RowContext, useDraft } from './draftContext';
 import Icon, { type IconName } from './icons';
 import type { PanelDef, RowDef } from './sections';
+import { getMessage } from '../../../tools/i18n';
 
-const msg = (key: string): string => chrome.i18n.getMessage(key);
+const msg = (key: string): string => getMessage(key);
 
 interface PanelFrameProps {
   title: string;

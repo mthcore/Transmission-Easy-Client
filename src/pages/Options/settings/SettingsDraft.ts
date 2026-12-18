@@ -23,10 +23,11 @@ import {
   type SettingValues,
 } from './settingKeys';
 import { formatNumber, isInRange, parseNumber, toShown, toStored } from './numberText';
+import { getMessage } from '../../../tools/i18n';
 
 const describe = (err: unknown): string => {
   const { name, message } = (err ?? {}) as Partial<Error>;
-  return `${name || 'Error'}: ${message || chrome.i18n.getMessage('unexpectedError')}`;
+  return `${name || 'Error'}: ${message || getMessage('unexpectedError')}`;
 };
 
 const same = compareStructural;
@@ -170,19 +171,19 @@ export default class SettingsDraft {
     if (spec) {
       if (spec.gate && !this.value(spec.gate)) return '';
       if (isInRange(parseNumber(this.text(key as NumberKey)), spec)) return '';
-      return chrome.i18n.getMessage(spec.integer ? 'numberRange' : 'numberRangeDecimal', [
+      return getMessage(spec.integer ? 'numberRange' : 'numberRangeDecimal', [
         formatNumber(spec.min),
         formatNumber(spec.max),
       ]);
     }
     if (key === 'hostname') {
-      return this.value('hostname').trim() ? '' : chrome.i18n.getMessage('addressMissing');
+      return this.value('hostname').trim() ? '' : getMessage('addressMissing');
     }
     if (key === 'groups') {
       const valid = this.value('groups').every(
         (group) => /^\d*$/.test(group.down) && /^\d*$/.test(group.up)
       );
-      return valid ? '' : chrome.i18n.getMessage('groupSpeedInvalid');
+      return valid ? '' : getMessage('groupSpeedInvalid');
     }
     return '';
   }
@@ -323,7 +324,7 @@ export default class SettingsDraft {
   async loadGroups(): Promise<void> {
     const groups = await this.client?.getGroups();
     // Checked, not cast: a wrong shape would take the whole page down
-    if (!Array.isArray(groups)) throw new Error(chrome.i18n.getMessage('unexpectedError'));
+    if (!Array.isArray(groups)) throw new Error(getMessage('unexpectedError'));
     runInAction(() => {
       this.storedGroups = groups;
     });

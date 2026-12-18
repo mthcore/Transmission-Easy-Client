@@ -14,10 +14,11 @@ import {
   clearCloudBackup,
 } from '../../../tools/cloudBackup';
 import { PanelFrame } from './Panel';
+import { getMessage } from '../../../tools/i18n';
 
 const logger = getLogger('BackupPanels');
 
-const msg = (key: string, value?: string): string => chrome.i18n.getMessage(key, value);
+const msg = (key: string, value?: string): string => getMessage(key, value);
 
 // Storage rejections are chrome.runtime.lastError-like objects, not Errors
 const errorMessage = (err: unknown): string => {

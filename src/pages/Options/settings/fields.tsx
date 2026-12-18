@@ -5,8 +5,9 @@ import { NUMBERS, type KeysOf, type NumberKey } from './settingKeys';
 import { parseNumber } from './numberText';
 import { badgeToHex, hexToBadge } from './badgeColor';
 import Icon from './icons';
+import { getMessage } from '../../../tools/i18n';
 
-const msg = (key: string): string => chrome.i18n.getMessage(key);
+const msg = (key: string): string => getMessage(key);
 
 const classes = (...names: (string | false | undefined)[]): string =>
   names.filter(Boolean).join(' ');

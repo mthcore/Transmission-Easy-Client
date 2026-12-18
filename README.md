@@ -116,11 +116,12 @@ The built extension will be in the `./dist` folder.
 
 - **New settings page** — settings sorted by purpose and explained, a search across all
   of them, one save for every page, and errors shown next to the field
+- **Language choice** in the settings, among the 24 available
 - **Stop after a seeding time**, by tracker
 - **Options when adding by URL** — start paused, priority and labels
 - **Paused filter**, known destinations in the folder menu, and the server's error
   messages in the language of the interface
-- 1955 tests (up from 1851)
+- 1996 tests (up from 1851)
 
 ### Version 3.5.0 (September 2026)
 

@@ -1,10 +1,12 @@
 import type { NumberSpec } from './settingKeys';
+import { getLanguage } from '../../../tools/i18n';
 
 function decimalSeparator(): string {
   try {
-    const locale = chrome.i18n.getUILanguage?.();
     // Latin digits in every locale: they are what parseNumber reads back
-    const parts = new Intl.NumberFormat(locale, { numberingSystem: 'latn' }).formatToParts(1.5);
+    const parts = new Intl.NumberFormat(getLanguage(), { numberingSystem: 'latn' }).formatToParts(
+      1.5
+    );
     return parts.find((part) => part.type === 'decimal')?.value ?? '.';
   } catch {
     return '.';

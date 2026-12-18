@@ -13,6 +13,7 @@ const CONFIG = {
   login: 'user',
   password: 'secret',
   theme: 'system',
+  language: '',
   showSpeedGraph: true,
   showFreeSpace: true,
   hideSeedingTorrents: false,

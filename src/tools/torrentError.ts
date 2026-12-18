@@ -1,3 +1,5 @@
+import { getMessage } from './i18n';
+
 /**
  * Translate the errorString of a torrent into the UI language.
  *
@@ -32,7 +34,7 @@ const own = (table: Record<string, string>, key: string): string | undefined =>
 
 /** A message, or the daemon's own text when the translation is missing */
 function message(key: string, substitutions: string[] | undefined, original: string): string {
-  return chrome.i18n.getMessage(key, substitutions) || original;
+  return getMessage(key, substitutions) || original;
 }
 
 function translateSystemError(text: string): string {

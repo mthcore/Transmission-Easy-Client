@@ -1,7 +1,7 @@
 import React, { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import callApi from '../../../tools/callApi';
-import { KILOBYTES_PER_SECOND } from '../../../tools/format';
+import { kilobytesPerSecond } from '../../../tools/format';
 import normalizeFolderPath from '../../../tools/normalizeFolderPath';
 import { MAX_SEED_TIME_HOURS, parseTrackerHost } from '../../../tools/seedTimeRules';
 import type { SeedTimeRule } from '../../../types/seedTimeLimit';
@@ -9,8 +9,9 @@ import { useDraft } from './draftContext';
 import { Switch } from './fields';
 import Icon, { type IconName } from './icons';
 import type { GroupValue } from './settingKeys';
+import { getMessage } from '../../../tools/i18n';
 
-const msg = (key: string, value?: string): string => chrome.i18n.getMessage(key, value);
+const msg = (key: string, value?: string): string => getMessage(key, value);
 
 interface ToolButtonProps {
   icon: IconName;
@@ -337,14 +338,14 @@ const GroupLimits = ({ group, onChange }: GroupLimitsProps) => (
     <AddField
       label={msg('DT_DOWNLOAD_LIMIT')}
       placeholder={msg('DT_UNLIMITED')}
-      unit={KILOBYTES_PER_SECOND}
+      unit={kilobytesPerSecond()}
       value={group.down}
       onChange={(down) => onChange({ down: down.trim() })}
     />
     <AddField
       label={msg('DT_UPLOAD_LIMIT')}
       placeholder={msg('DT_UNLIMITED')}
-      unit={KILOBYTES_PER_SECOND}
+      unit={kilobytesPerSecond()}
       value={group.up}
       onChange={(up) => onChange({ up: up.trim() })}
     />

@@ -266,9 +266,46 @@ main {
   text-align: center;
 }
 
-.menu .github {
+.menu-foot {
   margin-top: auto;
   padding: 24px 24px 0;
+}
+
+.language {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .icon {
+    position: absolute;
+    inset-inline-start: 11px;
+    color: $menu-text-soft;
+    pointer-events: none;
+  }
+
+  select {
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 6px;
+    padding-inline-start: 34px;
+    border: 1px solid #6f6f6b;
+    border-radius: 4px;
+    background: var(--menu-hover);
+    color: #fff;
+    font: inherit;
+    text-overflow: ellipsis;
+    color-scheme: dark;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $menu-text-soft;
+    }
+  }
+}
+
+.menu .github {
+  display: inline-block;
+  margin-top: 16px;
   color: $menu-text-soft;
   font-size: 13px;
 
@@ -1029,11 +1066,15 @@ main {
   }
 
   .menu {
+    flex-flow: row wrap;
+    align-items: center;
     width: 100%;
     padding: 14px 0 0;
 
     // The tabs go across, in one line that scrolls
     nav {
+      order: 1;
+      flex: 0 0 100%;
       display: flex;
       margin-top: 6px;
       padding: 0 16px;
@@ -1057,7 +1098,19 @@ main {
     padding: 0;
   }
 
+  .menu-foot {
+    margin: 0;
+    padding: 0;
+    padding-inline-end: 16px;
+
+    select {
+      max-width: 120px;
+    }
+  }
+
   .brand {
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 12px;

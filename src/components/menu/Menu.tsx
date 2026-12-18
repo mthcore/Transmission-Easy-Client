@@ -8,6 +8,7 @@ import useRootStore from '../../hooks/useRootStore';
 import isTextEntry from '../../tools/isTextEntry';
 import SearchBox from '../SearchBox';
 import LabelSelect from '../LabelSelect';
+import { getMessage } from '../../tools/i18n';
 
 const Menu = observer(() => {
   const rootStore = useRootStore();
@@ -92,10 +93,10 @@ const Menu = observer(() => {
     try {
       await Promise.all([
         client?.updateTorrentList(true).catch((err) => {
-          showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to refresh', err);
+          showError(getMessage('OV_FL_ERROR') || 'Failed to refresh', err);
         }),
         client?.updateSettings().catch((err) => {
-          showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to update settings', err);
+          showError(getMessage('OV_FL_ERROR') || 'Failed to update settings', err);
         }),
       ]);
     } finally {
@@ -205,9 +206,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleRefresh}
-            title={chrome.i18n.getMessage('refresh')}
+            title={getMessage('refresh')}
             className="btn refresh"
-            aria-label={chrome.i18n.getMessage('refresh')}
+            aria-label={getMessage('refresh')}
             type="button"
             disabled={isRefreshing}
           />
@@ -217,8 +218,8 @@ const Menu = observer(() => {
             href={config.webUiUrl}
             target="_blank"
             rel="noopener noreferrer"
-            title={chrome.i18n.getMessage('ST_CAPT_WEBUI')}
-            aria-label={chrome.i18n.getMessage('ST_CAPT_WEBUI')}
+            title={getMessage('ST_CAPT_WEBUI')}
+            aria-label={getMessage('ST_CAPT_WEBUI')}
             className="btn wui"
           />
         </li>
@@ -226,9 +227,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleAddFile}
-            title={chrome.i18n.getMessage('Open_file')}
+            title={getMessage('Open_file')}
             className="btn add_file"
-            aria-label={chrome.i18n.getMessage('Open_file')}
+            aria-label={getMessage('Open_file')}
             type="button"
           />
           {/* The .torrent fallback in accept matters: without a desktop
@@ -246,8 +247,8 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleAddUrl}
-            title={chrome.i18n.getMessage('MM_FILE_ADD_URL')}
-            aria-label={chrome.i18n.getMessage('MM_FILE_ADD_URL')}
+            title={getMessage('MM_FILE_ADD_URL')}
+            aria-label={getMessage('MM_FILE_ADD_URL')}
             className="btn add_magnet"
             type="button"
           />
@@ -256,8 +257,8 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleToggleAltSpeed}
-            title={chrome.i18n.getMessage('altSpeedEnable')}
-            aria-label={chrome.i18n.getMessage('altSpeedEnable')}
+            title={getMessage('altSpeedEnable')}
+            aria-label={getMessage('altSpeedEnable')}
             className={altSpeedClassList.join(' ')}
             type="button"
           />
@@ -266,8 +267,8 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleStartAll}
-            title={chrome.i18n.getMessage('STM_TORRENTS_RESUMEALL')}
-            aria-label={chrome.i18n.getMessage('STM_TORRENTS_RESUMEALL')}
+            title={getMessage('STM_TORRENTS_RESUMEALL')}
+            aria-label={getMessage('STM_TORRENTS_RESUMEALL')}
             className="btn start_all"
             type="button"
           />
@@ -275,8 +276,8 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleStopAll}
-            title={chrome.i18n.getMessage('STM_TORRENTS_PAUSEALL')}
-            aria-label={chrome.i18n.getMessage('STM_TORRENTS_PAUSEALL')}
+            title={getMessage('STM_TORRENTS_PAUSEALL')}
+            aria-label={getMessage('STM_TORRENTS_PAUSEALL')}
             className="btn pause_all"
             type="button"
           />

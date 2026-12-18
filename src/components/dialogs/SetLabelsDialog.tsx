@@ -6,6 +6,7 @@ import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
 import parseLabels from '../../tools/parseLabels';
+import { getMessage } from '../../tools/i18n';
 
 interface SetLabelsDialogStore {
   close: () => void;
@@ -31,7 +32,7 @@ const SetLabelsDialog = observer(({ dialogStore }: SetLabelsDialogProps) => {
       const labels = parseLabels(labelsInput.value);
 
       client?.setLabels(targetIds, labels).catch((err: Error) => {
-        showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to set labels', err);
+        showError(getMessage('OV_FL_ERROR') || 'Failed to set labels', err);
       });
 
       dialogStore.close();
@@ -44,16 +45,12 @@ const SetLabelsDialog = observer(({ dialogStore }: SetLabelsDialogProps) => {
       <div className="nf-notifi">
         <form onSubmit={handleSubmit}>
           <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('enterNewLabel')}</label>
+            <label>{getMessage('enterNewLabel')}</label>
             <input type="text" name="labels" defaultValue={dialogStore.currentLabels} autoFocus />
           </div>
           <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_APPLY')} />
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
+            <input type="submit" value={getMessage('DLG_BTN_APPLY')} />
+            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
           </div>
         </form>
       </div>

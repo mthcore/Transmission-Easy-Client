@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "伺服器所在機器上的路徑"
+    },
+    "language": {
+        "message": "語言"
+    },
+    "languageBrowser": {
+        "message": "瀏覽器語言"
     }
 }

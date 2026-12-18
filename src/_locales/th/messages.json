@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "เส้นทางบนเครื่องของเซิร์ฟเวอร์"
+    },
+    "language": {
+        "message": "ภาษา"
+    },
+    "languageBrowser": {
+        "message": "ภาษาของเบราว์เซอร์"
     }
 }

@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Шлях на комп'ютері сервера"
+    },
+    "language": {
+        "message": "Мова"
+    },
+    "languageBrowser": {
+        "message": "Мова браузера"
     }
 }

@@ -88,6 +88,11 @@ export default [
     rules: {
       'no-restricted-syntax': [
         'error',
+        {
+          selector: "MemberExpression[object.object.name='chrome'][object.property.name='i18n']",
+          message:
+            "chrome.i18n only knows the browser's language. Use tools/i18n.ts, which follows the one chosen in the settings.",
+        },
         // The callee is a member chain of unknown depth (chrome.tabs.create,
         // chrome.storage.local.get, ...), so each depth is matched explicitly.
         ...[1, 2, 3, 4].map((depth) => ({

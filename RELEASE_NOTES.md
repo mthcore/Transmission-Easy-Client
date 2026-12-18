@@ -18,6 +18,9 @@ does.
   others are saved
 - **A connection that fails is kept** - so the address or password can be
   corrected instead of typed again
+- **Language** - choose it in the menu of the settings instead of following the
+  browser. It applies at once, everywhere: list, notifications and right-click
+  menu
 - **Clearer tools** - the port test and the blocklist update sit beside the
   setting they are about, bandwidth groups are edited in place, and the backup
   to restore has a field of its own instead of replacing the current one

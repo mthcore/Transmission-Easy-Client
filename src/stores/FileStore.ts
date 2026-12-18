@@ -1,5 +1,6 @@
 import { getRoot, types, Instance } from 'mobx-state-tree';
 import { formatBytes } from '../tools/format';
+import { getMessage } from '../tools/i18n';
 
 // Index 0 is unused: priority no longer doubles as 'not wanted'.
 const priorityLocaleMap = ['', 'MF_LOW', 'MF_NORMAL', 'MF_HIGH'];
@@ -42,8 +43,8 @@ const FileStore = types
       },
       get priorityStr(): string {
         // An excluded file has no meaningful priority to show
-        if (!self.wanted) return chrome.i18n.getMessage('MF_DONT');
-        return chrome.i18n.getMessage(priorityLocaleMap[self.priority] ?? 'MF_NORMAL');
+        if (!self.wanted) return getMessage('MF_DONT');
+        return getMessage(priorityLocaleMap[self.priority] ?? 'MF_NORMAL');
       },
       get selected(): boolean {
         const rootStore = getRoot<{

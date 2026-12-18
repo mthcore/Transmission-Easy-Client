@@ -8,6 +8,7 @@ import parseLabels from '../../tools/parseLabels';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
 import type { SendFilesOptions } from '../../types/messages';
+import { getMessage } from '../../tools/i18n';
 
 interface Folder {
   name?: string;
@@ -85,7 +86,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
       client?.sendFiles(urls, directory, readOptions(form)).catch((err) => {
         // The background already notified this one
         if (err?.code === TORRENT_ADD_FAILED) return;
-        showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
+        showError(getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
       });
 
       dialogStore.close();
@@ -98,39 +99,35 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
       <div className="nf-notifi">
         <form onSubmit={handleSubmit}>
           <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('Paste_a_torrent_URL')}</label>
+            <label>{getMessage('Paste_a_torrent_URL')}</label>
             <input type="text" name="url" autoFocus required />
           </div>
           <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
           <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('addStartMode')}</label>
+            <label>{getMessage('addStartMode')}</label>
             <select name="startMode" defaultValue="">
-              <option value="">{chrome.i18n.getMessage('serverDefault')}</option>
-              <option value="start">{chrome.i18n.getMessage('startNow')}</option>
-              <option value="paused">{chrome.i18n.getMessage('OV_FL_PAUSED')}</option>
+              <option value="">{getMessage('serverDefault')}</option>
+              <option value="start">{getMessage('startNow')}</option>
+              <option value="paused">{getMessage('OV_FL_PAUSED')}</option>
             </select>
           </div>
           <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('FI_COL_PRIO')}</label>
+            <label>{getMessage('FI_COL_PRIO')}</label>
             <select name="bandwidthPriority" defaultValue="0">
-              <option value="1">{chrome.i18n.getMessage('MF_HIGH')}</option>
-              <option value="0">{chrome.i18n.getMessage('MF_NORMAL')}</option>
-              <option value="-1">{chrome.i18n.getMessage('MF_LOW')}</option>
+              <option value="1">{getMessage('MF_HIGH')}</option>
+              <option value="0">{getMessage('MF_NORMAL')}</option>
+              <option value="-1">{getMessage('MF_LOW')}</option>
             </select>
           </div>
           {canAddLabels && (
             <div className="nf-subItem">
-              <label>{chrome.i18n.getMessage('OV_COL_LABEL')}</label>
+              <label>{getMessage('OV_COL_LABEL')}</label>
               <input type="text" name="labels" />
             </div>
           )}
           <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_OK')} />
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
+            <input type="submit" value={getMessage('DLG_BTN_OK')} />
+            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
           </div>
         </form>
       </div>

@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Cesta na počítači se serverem"
+    },
+    "language": {
+        "message": "Jazyk"
+    },
+    "languageBrowser": {
+        "message": "Jazyk prohlížeče"
     }
 }

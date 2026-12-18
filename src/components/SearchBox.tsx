@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import { observer } from 'mobx-react';
 import useRootStore from '../hooks/useRootStore';
+import { getMessage } from '../tools/i18n';
 
 const SearchBox = observer(() => {
   const rootStore = useRootStore();
@@ -72,14 +73,14 @@ const SearchBox = observer(() => {
           value={query}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          placeholder={chrome.i18n.getMessage('search')}
-          aria-label={chrome.i18n.getMessage('search')}
+          placeholder={getMessage('search')}
+          aria-label={getMessage('search')}
         />
       )}
       <a
         onClick={handleToggle}
-        title={chrome.i18n.getMessage('search')}
-        aria-label={chrome.i18n.getMessage('search')}
+        title={getMessage('search')}
+        aria-label={getMessage('search')}
         className="btn search-icon"
         href="#search"
       />
@@ -87,7 +88,7 @@ const SearchBox = observer(() => {
         <a
           onClick={handleClear}
           className="btn clear-icon"
-          aria-label={chrome.i18n.getMessage('clearSearch')}
+          aria-label={getMessage('clearSearch')}
           href="#clear"
         />
       )}

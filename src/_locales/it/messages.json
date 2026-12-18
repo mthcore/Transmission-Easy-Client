@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Percorso sul computer del server"
+    },
+    "language": {
+        "message": "Lingua"
+    },
+    "languageBrowser": {
+        "message": "Lingua del browser"
     }
 }

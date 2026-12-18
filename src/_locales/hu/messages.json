@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Útvonal a szerver gépén"
+    },
+    "language": {
+        "message": "Nyelv"
+    },
+    "languageBrowser": {
+        "message": "A böngésző nyelve"
     }
 }

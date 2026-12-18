@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Sunucu makinesindeki yol"
+    },
+    "language": {
+        "message": "Dil"
+    },
+    "languageBrowser": {
+        "message": "Tarayıcı dili"
     }
 }

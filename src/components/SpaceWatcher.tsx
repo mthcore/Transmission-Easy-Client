@@ -4,6 +4,7 @@ import Interval from './Interval';
 import VisiblePage from './VisiblePage';
 import useRootStore from '../hooks/useRootStore';
 import { SPACE_WATCHER_INTERVAL } from '../constants';
+import { getMessage } from '../tools/i18n';
 
 const SpaceWatcher = observer(() => {
   const rootStore = useRootStore();
@@ -38,7 +39,7 @@ const SpaceWatcher = observer(() => {
     title = spaceWatcherStore.errorMessage;
     body = '-';
   } else if (spaceWatcherStore.state === 'done') {
-    const status = [`${chrome.i18n.getMessage('freeSpace')}:`];
+    const status = [`${getMessage('freeSpace')}:`];
     body = spaceWatcherStore.downloadDirs.map((directory) => {
       status.push(`${directory.availableStr} (${directory.path})`);
       return <span key={directory.path}>{directory.availableStr} </span>;

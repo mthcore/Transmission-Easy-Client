@@ -8,6 +8,7 @@ import {
   type DiagnosticEntry,
 } from '../../../tools/diagnosticLog';
 import { PanelFrame } from './Panel';
+import { getMessage } from '../../../tools/i18n';
 
 /**
  * What the extension knows about itself and the daemon, which is most of what a
@@ -119,25 +120,23 @@ const DiagnosticPanel = observer(() => {
             rows={14}
             spellCheck={false}
             value={report}
-            aria-label={chrome.i18n.getMessage('optDiagnostic')}
+            aria-label={getMessage('optDiagnostic')}
           />
         </div>
-        {entries?.length === 0 && (
-          <p className="hint">{chrome.i18n.getMessage('diagnosticEmpty')}</p>
-        )}
+        {entries?.length === 0 && <p className="hint">{getMessage('diagnosticEmpty')}</p>}
         <div className="actions">
           <button type="button" className="button" onClick={handleCopy}>
-            {chrome.i18n.getMessage(copied ? 'diagnosticCopied' : 'copy')}
+            {getMessage(copied ? 'diagnosticCopied' : 'copy')}
           </button>
           <button type="button" className="button" onClick={load}>
-            {chrome.i18n.getMessage('refresh')}
+            {getMessage('refresh')}
           </button>
           <button type="button" className="button" onClick={handleClear}>
-            {chrome.i18n.getMessage('diagnosticClear')}
+            {getMessage('diagnosticClear')}
           </button>
           {copyFailed && (
             <span role="status" className="status bad">
-              {chrome.i18n.getMessage('OV_FL_ERROR')}
+              {getMessage('OV_FL_ERROR')}
             </span>
           )}
         </div>

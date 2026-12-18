@@ -1442,5 +1442,11 @@
     },
     "scriptHint": {
         "message": "Путь на компьютере сервера"
+    },
+    "language": {
+        "message": "Язык"
+    },
+    "languageBrowser": {
+        "message": "Язык браузера"
     }
 }

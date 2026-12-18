@@ -1469,5 +1469,11 @@
     },
     "scriptHint": {
         "message": "Path on the server's machine"
+    },
+    "language": {
+        "message": "Language"
+    },
+    "languageBrowser": {
+        "message": "Browser language"
     }
 }

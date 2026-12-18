@@ -3,8 +3,9 @@ import { observer } from 'mobx-react';
 import useRootStore from '../../../hooks/useRootStore';
 import { useDraft } from './draftContext';
 import { NumberField, SwitchField, TextField } from './fields';
+import { getLocale, getMessage } from '../../../tools/i18n';
 
-const msg = (key: string): string => chrome.i18n.getMessage(key);
+const msg = (key: string): string => getMessage(key);
 
 const describe = (err: Error): string => `${err.name}: ${err.message || msg('unexpectedError')}`;
 
@@ -115,7 +116,7 @@ export const BlocklistField = observer(() => {
             }
           />
           <Status
-            ok={`${msg('blocklistRules')}: ${(draft.settings?.blocklistSize ?? 0).toLocaleString()}`}
+            ok={`${msg('blocklistRules')}: ${(draft.settings?.blocklistSize ?? 0).toLocaleString(getLocale())}`}
             error={error}
           />
         </>

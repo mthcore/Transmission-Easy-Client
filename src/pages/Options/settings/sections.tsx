@@ -17,6 +17,7 @@ import {
 } from './fields';
 import { FoldersEditor, GroupsEditor, SeedRulesEditor, TrackersEditor } from './listEditors';
 import { BlocklistField, PeerPortField } from './serverActions';
+import { getMessage } from '../../../tools/i18n';
 
 /**
  * What the settings page holds, as data: the pages, the panels on each and the
@@ -62,7 +63,7 @@ export interface SectionDef {
   content?: { node: ReactNode; keywords: string[] };
 }
 
-const msg = (key: string): string => chrome.i18n.getMessage(key);
+const msg = (key: string): string => getMessage(key);
 
 const toggle = (name: KeysOf<boolean>, label: string, hint: string, warning?: string): RowDef => ({
   label,

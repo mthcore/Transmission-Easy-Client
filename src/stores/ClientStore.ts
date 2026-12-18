@@ -11,6 +11,7 @@ import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
 import type { SendFilesOptions } from '../types/messages';
 import normalizeDirectory from '../tools/normalizeDirectory';
 import { MAX_KNOWN_DIRECTORIES } from '../constants';
+import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('ClientStore');
 
@@ -317,10 +318,7 @@ const ClientStore = types
         const total = self.torrents.size;
         if (total === 0) return '';
         // "active"/"paused" are about the run state, not about completion
-        return chrome.i18n.getMessage('sessionStats', [
-          String(this.activeCount),
-          String(this.pausedCount),
-        ]);
+        return getMessage('sessionStats', [String(this.activeCount), String(this.pausedCount)]);
       },
     };
   })

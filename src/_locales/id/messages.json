@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Jalur di komputer server"
+    },
+    "language": {
+        "message": "Bahasa"
+    },
+    "languageBrowser": {
+        "message": "Bahasa peramban"
     }
 }

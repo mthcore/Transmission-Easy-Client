@@ -1429,5 +1429,11 @@
     },
     "scriptHint": {
         "message": "Chemin sur la machine du serveur"
+    },
+    "language": {
+        "message": "Langue"
+    },
+    "languageBrowser": {
+        "message": "Langue du navigateur"
     }
 }

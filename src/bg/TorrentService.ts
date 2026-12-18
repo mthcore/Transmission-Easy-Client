@@ -23,6 +23,7 @@ import {
   type CompletionCensus,
   type NotifiedState,
 } from './completionRules';
+import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('TorrentService');
 
@@ -698,7 +699,7 @@ class TorrentService {
         if (err.code === 'TRANSMISSION_ERROR') {
           this.notifier.torrentErrorNotify(err.message);
         } else {
-          this.notifier.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+          this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
         }
         throw err;
       });
@@ -767,13 +768,13 @@ class TorrentService {
         return downloadFileFromUrl(url)
           .catch((err) => {
             if (err.code === 'FILE_SIZE_EXCEEDED') {
-              this.notifier.torrentErrorNotify(chrome.i18n.getMessage('fileSizeError'));
+              this.notifier.torrentErrorNotify(getMessage('fileSizeError'));
               throw err;
             }
             // Magnet links can't be downloaded; pass the URI straight to
             // Transmission's torrent-add (filename) like the context-menu flow does.
             if (!/^(https?|magnet):/i.test(url)) {
-              this.notifier.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+              this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
               throw err;
             }
             if (err.code !== 'LINK_IS_NOT_SUPPORTED') {
@@ -802,7 +803,7 @@ class TorrentService {
       if (failed.length) {
         const first = failed[0].error;
         throw new ErrorWithCode(
-          first?.message || chrome.i18n.getMessage('unexpectedError'),
+          first?.message || getMessage('unexpectedError'),
           TORRENT_ADD_FAILED
         );
       }

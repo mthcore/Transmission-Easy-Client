@@ -7,6 +7,7 @@ vi.mock('../../../tools/callApi', () => ({ default: callApi }));
 
 import RootStoreCtx from '../../../tools/rootStoreCtx';
 import SettingsPage from '../SettingsPage';
+import { loadLanguage } from '../../../tools/i18n';
 import fakeStore from '../settings/__tests__/fakeStore';
 
 /**
@@ -458,6 +459,40 @@ describe('settings page — the rules by tracker', () => {
     await waitFor(() =>
       expect(document.querySelector('datalist option')).toHaveValue('tracker.example.net')
     );
+  });
+});
+
+describe('settings page — the language', () => {
+  const french = { navDisplay: { message: 'Affichage' }, showFreeSpace: { message: 'Place' } };
+
+  beforeEach(() => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve({ json: () => Promise.resolve(french) }))
+    );
+  });
+  afterEach(async () => {
+    await act(() => loadLanguage(''));
+    vi.unstubAllGlobals();
+  });
+
+  it('applies at once, and keeps what was not saved yet', async () => {
+    const { setOptions } = await draw('/main');
+    await click(toggle('showFreeSpace'));
+    await act(async () => type('language', 'fr'));
+
+    expect(setOptions).toHaveBeenCalledExactlyOnceWith({ language: 'fr' });
+    expect(title()).toBe('Affichage');
+    expect(toggle('Place')).not.toBeChecked();
+    expect(bar()).not.toBeNull();
+  });
+
+  it('can follow the browser again', async () => {
+    await draw('/main', { config: { language: 'fr' } });
+    expect(title()).toBe('Affichage');
+    await act(async () => type('language', ''));
+
+    expect(title()).toBe('navDisplay');
   });
 });
 

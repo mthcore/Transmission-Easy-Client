@@ -4,6 +4,7 @@ import SpeedContextMenu from './menu/SpeedMenu';
 import SpaceWatcher from './SpaceWatcher';
 import useRootStore from '../hooks/useRootStore';
 import report from '../tools/reportAction';
+import { getMessage } from '../tools/i18n';
 
 const Footer = observer(() => {
   const rootStore = useRootStore();
@@ -87,11 +88,7 @@ const Footer = observer(() => {
   let openInTab: React.ReactNode = null;
   if (rootStore.isPopup) {
     openInTab = (
-      <div
-        onClick={handleOpenTab}
-        className="openInTab"
-        title={chrome.i18n.getMessage('openInTab')}
-      />
+      <div onClick={handleOpenTab} className="openInTab" title={getMessage('openInTab')} />
     );
   }
 
@@ -110,7 +107,7 @@ const Footer = observer(() => {
           {torrentCounts}
         </span>
       )}
-      <span className="session-totals" title={chrome.i18n.getMessage('sessionTotals')}>
+      <span className="session-totals" title={getMessage('sessionTotals')}>
         <span className="total-dl">{downloadedStr}</span>
         <span className="total-up">{uploadedStr}</span>
       </span>

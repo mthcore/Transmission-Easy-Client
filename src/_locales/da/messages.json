@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Sti på serverens maskine"
+    },
+    "language": {
+        "message": "Sprog"
+    },
+    "languageBrowser": {
+        "message": "Browserens sprog"
     }
 }

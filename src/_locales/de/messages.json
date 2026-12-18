@@ -1404,5 +1404,11 @@
     },
     "scriptHint": {
         "message": "Pfad auf dem Rechner des Servers"
+    },
+    "language": {
+        "message": "Sprache"
+    },
+    "languageBrowser": {
+        "message": "Browsersprache"
     }
 }

@@ -185,6 +185,8 @@ const ConfigStore = types
     showFreeSpace: types.optional(types.boolean, true),
 
     searchQuery: types.optional(types.string, ''),
+    /** A folder of _locales, or '' to follow the browser */
+    language: types.optional(types.string, ''),
     theme: types.optional(types.enumeration(['light', 'dark', 'system']), 'system'),
 
     folders: types.array(FolderStore),

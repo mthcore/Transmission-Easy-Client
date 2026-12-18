@@ -9,7 +9,9 @@ import React, {
 import { observer } from 'mobx-react';
 import { HashRouter, NavLink, Navigate, useLocation } from 'react-router-dom';
 import useRootStore from '../../hooks/useRootStore';
+import { useLanguage } from '../../hooks/useLanguage';
 import { useTheme } from '../../hooks/useTheme';
+import report from '../../tools/reportAction';
 import logo from '../../assets/icons/icon_128.png';
 import SettingsDraft from './settings/SettingsDraft';
 import { DraftContext, useDraft } from './settings/draftContext';
@@ -17,8 +19,9 @@ import Icon from './settings/icons';
 import { CONNECTION_KEYS } from './settings/settingKeys';
 import Panel from './settings/Panel';
 import { SECTIONS, panelKeys, searchSections, type SectionDef } from './settings/sections';
+import { LANGUAGES, getLanguage, getMessage, isShipped } from '../../tools/i18n';
 
-const msg = (key: string, value?: string): string => chrome.i18n.getMessage(key, value);
+const msg = (key: string, value?: string): string => getMessage(key, value);
 
 /** How long the bar says it saved before it goes away */
 const SAVED_MS = 2500;
@@ -49,6 +52,29 @@ function useServerSettings(): [ServerState, () => void] {
 
   return [state, load];
 }
+
+/** Applies at once, without the bar: the page itself is the preview */
+const LanguageSelect = observer(() => {
+  const config = useRootStore().config;
+  if (!config) return null;
+  return (
+    <label className="language">
+      <Icon name="globe" size={16} />
+      <select
+        aria-label={msg('language')}
+        value={isShipped(config.language) ? config.language : ''}
+        onChange={(e) => report(config.setOptions({ language: e.currentTarget.value }))}
+      >
+        <option value="">{msg('languageBrowser')}</option>
+        {Object.entries(LANGUAGES).map(([code, name]) => (
+          <option key={code} value={code} lang={code.replace('_', '-')}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+});
 
 interface MenuProps {
   /** Results come from every page, so none of them is the open one */
@@ -106,14 +132,17 @@ const Menu = observer(({ searching, onNavigate }: MenuProps) => {
           </div>
         ))}
       </nav>
-      <a
-        className="github"
-        href="https://github.com/mthcore/transmission_extension"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub
-      </a>
+      <div className="menu-foot">
+        <LanguageSelect />
+        <a
+          className="github"
+          href="https://github.com/mthcore/transmission_extension"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
     </div>
   );
 });
@@ -270,7 +299,8 @@ const SettingsView = observer(() => {
     <div className="settings">
       <Menu searching={searching} onNavigate={() => setQuery('')} />
       <div className="page">
-        <main onKeyDown={handleKeyDown}>
+        {/* Not everything in there is an observer. The draft is kept above it */}
+        <main key={getLanguage()} onKeyDown={handleKeyDown}>
           <div className="top">
             <h1>{msg(searching ? 'search' : section.title)}</h1>
             <label className="field find">
@@ -313,6 +343,7 @@ const SettingsPage = () => {
     [draft]
   );
   useTheme(preview);
+  useLanguage(rootStore.config);
 
   return (
     <DraftContext.Provider value={draft}>

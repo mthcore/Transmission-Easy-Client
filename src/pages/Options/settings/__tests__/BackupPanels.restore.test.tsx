@@ -1,10 +1,10 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, fireEvent, act } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, act } from '@testing-library/react';
 
 const storageGet = vi.hoisted(() => vi.fn());
 const storageSet = vi.hoisted(() => vi.fn());
-vi.mock('../../../tools/chromeStorage', () => ({ storageGet, storageSet }));
+vi.mock('../../../../tools/chromeStorage', () => ({ storageGet, storageSet }));
 
 const cloud = vi.hoisted(() => ({
   saveCloudBackup: vi.fn(),
@@ -12,10 +12,10 @@ const cloud = vi.hoisted(() => ({
   hasCloudBackup: vi.fn(),
   clearCloudBackup: vi.fn(),
 }));
-vi.mock('../../../tools/cloudBackup', () => cloud);
+vi.mock('../../../../tools/cloudBackup', () => cloud);
 
-import BackupRestoreOptions from '../BackupRestoreOptions';
-import { BACKUP_EXCLUDE_KEYS } from '../../../stores/backupSanitize';
+import BackupPanels from '../BackupPanels';
+import { BACKUP_EXCLUDE_KEYS } from '../../../../stores/backupSanitize';
 
 /**
  * Restoring overwrites every setting the extension holds, so this page is the
@@ -33,7 +33,7 @@ import { BACKUP_EXCLUDE_KEYS } from '../../../stores/backupSanitize';
  * hidden behind a green check.
  *
  * The cloud module is stubbed here, so the sync chunking it does is NOT under
- * test — BackupRestoreOptions.test.tsx drives the real one for exactly that,
+ * test — BackupPanels.test.tsx drives the real one for exactly that,
  * and the two files are separate because they cannot share a module mock.
  */
 
@@ -76,24 +76,27 @@ beforeEach(() => {
 afterEach(() => confirmSpy.mockRestore());
 
 async function draw() {
-  const result = render(<BackupRestoreOptions />);
+  const result = render(<BackupPanels />);
   await act(async () => undefined);
   return result;
 }
 
-const field = () => document.querySelector('textarea') as HTMLTextAreaElement;
+/** The current configuration, to save */
+const field = () => screen.getByLabelText('configData') as HTMLTextAreaElement;
+/** The backup to restore, in a field of its own */
+const backupField = () => screen.getByLabelText('restore') as HTMLTextAreaElement;
 const button = (label: string) =>
   Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.includes(label));
 
 /** Put a backup in the textarea and press Restore. */
 async function restore(backup: Record<string, unknown>) {
-  fireEvent.change(field(), { target: { value: JSON.stringify(backup) } });
+  fireEvent.change(backupField(), { target: { value: JSON.stringify(backup) } });
   await act(async () => {
     fireEvent.click(button('toRestore')!);
   });
 }
 
-describe('BackupRestoreOptions — what a backup contains', () => {
+describe('BackupPanels — what a backup contains', () => {
   it('shows the stored configuration on open', async () => {
     await draw();
 
@@ -117,7 +120,7 @@ describe('BackupRestoreOptions — what a backup contains', () => {
   });
 });
 
-describe('BackupRestoreOptions — restoring', () => {
+describe('BackupPanels — restoring', () => {
   it('asks before overwriting everything', async () => {
     await draw();
     await restore({ hostname: 'nas.local', port: 9091 });
@@ -162,19 +165,19 @@ describe('BackupRestoreOptions — restoring', () => {
     // The restore used to show an unqualified green check while silently
     // keeping the old values for those keys.
     //
-    // Read from the message line, not from the page: the textarea below holds
-    // the config JSON, so searching the whole document for a key name matches
-    // whether or not anything was reported.
+    // Read from the message line: the textareas hold the key names too.
     await draw();
     await restore({ hostname: 'nas.local', port: 'not a number' });
 
-    const messages = Array.from(document.querySelectorAll('p.red')).map((p) => p.textContent ?? '');
+    const messages = Array.from(document.querySelectorAll('.status.bad')).map(
+      (p) => p.textContent ?? ''
+    );
     expect(messages.join(' ')).toContain('port');
   });
 
   it('reports a backup that is not valid JSON', async () => {
     await draw();
-    fireEvent.change(field(), { target: { value: '{ not json' } });
+    fireEvent.change(backupField(), { target: { value: '{ not json' } });
     await act(async () => {
       fireEvent.click(button('toRestore')!);
     });
@@ -200,7 +203,16 @@ describe('BackupRestoreOptions — restoring', () => {
   });
 });
 
-describe('BackupRestoreOptions — a backup that changes the server', () => {
+describe('BackupPanels — with nothing to restore', () => {
+  it('does not offer to restore an empty field', async () => {
+    // It used to restore '{}', which says yes to a question about nothing
+    await draw();
+
+    expect(button('toRestore')).toBeDisabled();
+  });
+});
+
+describe('BackupPanels — a backup that changes the server', () => {
   it('names the change and asks again', async () => {
     // The Basic-auth header follows the hostname: restoring this would send
     // the stored credentials to a different machine.
@@ -241,7 +253,7 @@ describe('BackupRestoreOptions — a backup that changes the server', () => {
   });
 });
 
-describe('BackupRestoreOptions — the cloud copy', () => {
+describe('BackupPanels — the cloud copy', () => {
   it('saves what is in the textarea', async () => {
     await draw();
     fireEvent.change(field(), { target: { value: '{"hostname":"nas.local"}' } });
@@ -264,7 +276,7 @@ describe('BackupRestoreOptions — the cloud copy', () => {
     expect(document.body.textContent).toContain('sync quota exceeded');
   });
 
-  it('loads a stored backup into the textarea', async () => {
+  it('loads a stored backup into the field to restore, not over the current one', async () => {
     cloud.hasCloudBackup.mockResolvedValue(true);
     cloud.loadCloudBackup.mockResolvedValue('{"hostname":"from-cloud"}');
     await draw();
@@ -272,7 +284,8 @@ describe('BackupRestoreOptions — the cloud copy', () => {
       fireEvent.click(button('optGetFromCloud')!);
     });
 
-    expect(field().value).toBe('{"hostname":"from-cloud"}');
+    expect(backupField().value).toBe('{"hostname":"from-cloud"}');
+    expect(field().value).toContain('nas.local');
   });
 
   it('says so when there is nothing stored', async () => {
@@ -283,7 +296,8 @@ describe('BackupRestoreOptions — the cloud copy', () => {
       fireEvent.click(button('optGetFromCloud')!);
     });
 
-    expect(field().value).toContain('nas.local');
+    expect(document.querySelector('.status.bad')).not.toBeNull();
+    expect(backupField().value).toBe('');
   });
 
   it('asks before clearing it', async () => {

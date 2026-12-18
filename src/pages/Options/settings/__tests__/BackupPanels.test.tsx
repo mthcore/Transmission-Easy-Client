@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { render, screen, waitFor, fireEvent, act, cleanup } from '@testing-library/react';
-import BackupRestoreOptions from '../BackupRestoreOptions';
+import BackupPanels from '../BackupPanels';
 
 const QUOTA_BYTES_PER_ITEM = 8192;
 
@@ -87,10 +87,12 @@ function bigConfig(): Record<string, unknown> {
   };
 }
 
+const field = (label: string) => screen.getByLabelText(label) as HTMLTextAreaElement;
+
 async function renderLoaded() {
-  render(<BackupRestoreOptions />);
+  render(<BackupPanels />);
   await waitFor(() => {
-    expect(document.querySelector('textarea')).toBeTruthy();
+    expect(field('configData').value).not.toBe('');
   });
 }
 
@@ -100,7 +102,7 @@ const click = async (element: Element) => {
   });
 };
 
-describe('BackupRestoreOptions', () => {
+describe('BackupPanels', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     (chrome.runtime as { lastError: unknown }).lastError = null;
@@ -116,9 +118,7 @@ describe('BackupRestoreOptions', () => {
   it('saves a config bigger than the sync per-item quota by chunking it', async () => {
     areas.local = bigConfig();
     await renderLoaded();
-    expect(
-      serializedBytes((document.querySelector('textarea') as HTMLTextAreaElement).value)
-    ).toBeGreaterThan(QUOTA_BYTES_PER_ITEM);
+    expect(serializedBytes(field('configData').value)).toBeGreaterThan(QUOTA_BYTES_PER_ITEM);
 
     await click(screen.getByText('optSaveInCloud'));
 
@@ -126,7 +126,7 @@ describe('BackupRestoreOptions', () => {
       expect(screen.getByText('✓')).toBeTruthy();
     });
     expect((areas.sync.backupMeta as { chunks: number }).chunks).toBeGreaterThan(1);
-    expect(document.querySelector('.red')).toBeNull();
+    expect(document.querySelector('.status.bad')).toBeNull();
   });
 
   it('shows the error when saving to cloud fails', async () => {
@@ -166,13 +166,13 @@ describe('BackupRestoreOptions', () => {
     expect(getFromCloud.disabled).toBe(false);
 
     await click(getFromCloud);
-    expect((document.querySelector('textarea') as HTMLTextAreaElement).value).toBe(blob);
+    expect(field('restore').value).toBe(blob);
 
     await click(screen.getByText('toRestore'));
     await waitFor(() => {
       expect(areas.local.hostname).toBe('192.168.1.50');
     });
-    expect(document.querySelector('.red')).toBeNull();
+    expect(document.querySelector('.status.bad')).toBeNull();
   });
 
   it('still restores a legacy single-key cloud backup', async () => {
@@ -197,12 +197,12 @@ describe('BackupRestoreOptions', () => {
   it('shows the error when restoring invalid JSON', async () => {
     areas.local = { configVersion: 2 };
     await renderLoaded();
-    (document.querySelector('textarea') as HTMLTextAreaElement).value = '{not json';
+    fireEvent.change(field('restore'), { target: { value: '{not json' } });
 
     await click(screen.getByText('toRestore'));
 
     await waitFor(() => {
-      expect(document.querySelector('.red')).toBeTruthy();
+      expect(document.querySelector('.status.bad')).toBeTruthy();
     });
     expect(areas.local.hostname).toBeUndefined();
   });

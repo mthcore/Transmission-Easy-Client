@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
-import useRootStore from '../../hooks/useRootStore';
+import useRootStore from '../../../hooks/useRootStore';
 import {
   readDiagnosticLog,
   clearDiagnosticLog,
   formatDiagnosticReport,
   type DiagnosticEntry,
-} from '../../tools/diagnosticLog';
+} from '../../../tools/diagnosticLog';
+import { PanelFrame } from './Panel';
 
 /**
  * What the extension knows about itself and the daemon, which is most of what a
@@ -51,7 +52,7 @@ const COPIED_FEEDBACK_MS = 2000;
  * It also means a failed clipboard write is not a dead end: the text is right
  * there to select by hand.
  */
-const DiagnosticOptions = observer(() => {
+const DiagnosticPanel = observer(() => {
   const environment = useEnvironment();
   const [entries, setEntries] = useState<DiagnosticEntry[] | null>(null);
   const [copied, setCopied] = useState(false);
@@ -109,39 +110,40 @@ const DiagnosticOptions = observer(() => {
   }, [load]);
 
   return (
-    <div className="page diagnostic">
-      <h2>{chrome.i18n.getMessage('optDiagnostic')}</h2>
-      <p className="section-hint">{chrome.i18n.getMessage('diagnosticIntro')}</p>
-
-      <textarea
-        ref={reportRef}
-        className="diagnostic-report"
-        readOnly
-        rows={16}
-        value={report}
-        aria-label={chrome.i18n.getMessage('optDiagnostic')}
-      />
-
-      {entries !== null && entries.length === 0 ? (
-        <p className="diagnostic-empty">{chrome.i18n.getMessage('diagnosticEmpty')}</p>
-      ) : null}
-
-      <div className="diagnostic-actions">
-        <button type="button" onClick={handleCopy}>
-          {copied
-            ? chrome.i18n.getMessage('diagnosticCopied')
-            : chrome.i18n.getMessage('copy') || 'Copy'}
-        </button>
-        <button type="button" onClick={load}>
-          {chrome.i18n.getMessage('refresh') || 'Refresh'}
-        </button>
-        <button type="button" onClick={handleClear}>
-          {chrome.i18n.getMessage('diagnosticClear')}
-        </button>
-        {copyFailed ? <span className="red">{chrome.i18n.getMessage('OV_FL_ERROR')}</span> : null}
+    <PanelFrame title="panelLog" hint="diagnosticIntro" icon="pulse">
+      <div className="pad">
+        <div className="field area">
+          <textarea
+            ref={reportRef}
+            readOnly
+            rows={14}
+            spellCheck={false}
+            value={report}
+            aria-label={chrome.i18n.getMessage('optDiagnostic')}
+          />
+        </div>
+        {entries?.length === 0 && (
+          <p className="hint">{chrome.i18n.getMessage('diagnosticEmpty')}</p>
+        )}
+        <div className="actions">
+          <button type="button" className="button" onClick={handleCopy}>
+            {chrome.i18n.getMessage(copied ? 'diagnosticCopied' : 'copy')}
+          </button>
+          <button type="button" className="button" onClick={load}>
+            {chrome.i18n.getMessage('refresh')}
+          </button>
+          <button type="button" className="button" onClick={handleClear}>
+            {chrome.i18n.getMessage('diagnosticClear')}
+          </button>
+          {copyFailed && (
+            <span role="status" className="status bad">
+              {chrome.i18n.getMessage('OV_FL_ERROR')}
+            </span>
+          )}
+        </div>
       </div>
-    </div>
+    </PanelFrame>
   );
 });
 
-export default DiagnosticOptions;
+export default DiagnosticPanel;

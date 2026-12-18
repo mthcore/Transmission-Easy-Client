@@ -22,18 +22,11 @@ vi.mock('../../../tools/applyStoredTheme', () => ({
   applyLocaleDirection: () => undefined,
 }));
 
-// Each pane is covered on its own; what is under test here is which one the
-// navigation reaches.
-vi.mock('../ClientOptions', () => ({ default: () => <div data-testid="pane">client</div> }));
-vi.mock('../UiOptions', () => ({ default: () => <div data-testid="pane">main</div> }));
-vi.mock('../NotifyOptions', () => ({ default: () => <div data-testid="pane">notify</div> }));
-vi.mock('../CtxOptions', () => ({ default: () => <div data-testid="pane">ctx</div> }));
-vi.mock('../ServerOptions', () => ({ default: () => <div data-testid="pane">server</div> }));
-vi.mock('../BackupRestoreOptions', () => ({ default: () => <div data-testid="pane">backup</div> }));
+// The page itself is covered on its own; under test here is when it shows
+vi.mock('../SettingsPage', () => ({ default: () => <div data-testid="page" /> }));
 
 /**
- * The options page shell: what it shows before the config has loaded, and where
- * its navigation goes.
+ * The options page shell: what it shows before the config has loaded.
  *
  * Both of the pre-ready states used to dead-end on a raw state string. 'idle'
  * is the first paint before init has even started, and it flashed the
@@ -44,10 +37,9 @@ vi.mock('../BackupRestoreOptions', () => ({ default: () => <div data-testid="pan
 
 afterEach(cleanup);
 
-async function draw(overrides: Record<string, unknown> = {}, hash = '') {
+async function draw(overrides: Record<string, unknown> = {}) {
   store.current = {
     state: 'done',
-    isPopup: false,
     config: { theme: 'system' },
     init: vi.fn().mockResolvedValue(undefined),
     retryInit: vi.fn(),
@@ -55,7 +47,6 @@ async function draw(overrides: Record<string, unknown> = {}, hash = '') {
   };
   mounted.element = null;
   document.body.innerHTML = '<div id="root"></div>';
-  window.location.hash = hash;
   vi.resetModules();
   await import('../index');
   await act(async () => {
@@ -63,8 +54,6 @@ async function draw(overrides: Record<string, unknown> = {}, hash = '') {
   });
   return store.current;
 }
-
-const pane = () => screen.queryByTestId('pane')?.textContent;
 
 describe('options page — before the config is ready', () => {
   it('shows a spinner on the very first paint', async () => {
@@ -107,45 +96,10 @@ describe('options page — before the config is ready', () => {
   });
 });
 
-describe('options page — the navigation', () => {
-  it('opens on the connection pane', async () => {
-    // The first thing a new install needs is a server to talk to.
+describe('options page — once it is', () => {
+  it('shows the settings', async () => {
     await draw();
 
-    expect(pane()).toBe('client');
-  });
-
-  it.each([
-    ['optMain', 'main'],
-    ['optNotify', 'notify'],
-    ['optCtx', 'ctx'],
-    ['optServer', 'server'],
-    ['backupRestore', 'backup'],
-  ])('%s reaches its own pane', async (label, expected) => {
-    await draw();
-    await act(async () => {
-      fireEvent.click(screen.getByText(label));
-    });
-
-    expect(pane()).toBe(expected);
-  });
-
-  it('marks the pane the user is on', async () => {
-    await draw();
-    await act(async () => {
-      fireEvent.click(screen.getByText('optNotify'));
-    });
-
-    expect(screen.getByText('optNotify').className).toContain('active');
-    expect(screen.getByText('optCtx').className).not.toContain('active');
-  });
-
-  it('sends an unknown route back to the connection pane', async () => {
-    // A hash left over from an older build must not leave the page blank. The
-    // hash goes through draw(), which sets it after clearing: setting it
-    // beforehand was overwritten and the case never reached the route at all.
-    await draw({}, '#/somethingRemoved');
-
-    expect(pane()).toBe('client');
+    expect(screen.getByTestId('page')).toBeInTheDocument();
   });
 });

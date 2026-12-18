@@ -1,25 +1,25 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
-import type { DiagnosticEntry } from '../../../tools/diagnosticLog';
+import type { DiagnosticEntry } from '../../../../tools/diagnosticLog';
 
 const log = vi.hoisted(() => ({
   readDiagnosticLog: vi.fn(),
   clearDiagnosticLog: vi.fn(),
 }));
-vi.mock('../../../tools/diagnosticLog', async (importOriginal) => {
+vi.mock('../../../../tools/diagnosticLog', async (importOriginal) => {
   // The formatter is the real one: what the pane shows IS the deliverable, and
   // a stub here would let the two drift while every case still passed.
-  const actual = await importOriginal<typeof import('../../../tools/diagnosticLog')>();
+  const actual = await importOriginal<typeof import('../../../../tools/diagnosticLog')>();
   return { ...actual, ...log };
 });
 
 const settings = vi.hoisted(() => ({ daemonVersionStr: 'Transmission 4.0.5 (RPC 18)' }));
-vi.mock('../../../hooks/useRootStore', () => ({
+vi.mock('../../../../hooks/useRootStore', () => ({
   default: () => ({ client: { settings } }),
 }));
 
-import DiagnosticOptions from '../DiagnosticOptions';
+import DiagnosticPanel from '../DiagnosticPanel';
 
 /**
  * The pane that turns "it does not work" into a report worth reading.
@@ -70,12 +70,12 @@ const button = (label: string) =>
   Array.from(document.querySelectorAll('button')).find((b) => b.textContent === label);
 
 const draw = async () => {
-  const result = render(<DiagnosticOptions />);
+  const result = render(<DiagnosticPanel />);
   await waitFor(() => expect(log.readDiagnosticLog).toHaveBeenCalled());
   return result;
 };
 
-describe('DiagnosticOptions — what it shows', () => {
+describe('DiagnosticPanel — what it shows', () => {
   it('shows the report before anything is copied', async () => {
     // The safeguard the redaction cannot provide.
     await draw();
@@ -126,7 +126,7 @@ describe('DiagnosticOptions — what it shows', () => {
         resolveRead = resolve;
       })
     );
-    render(<DiagnosticOptions />);
+    render(<DiagnosticPanel />);
 
     expect(screen.queryByText('diagnosticEmpty')).toBeNull();
     resolveRead([]);
@@ -141,7 +141,7 @@ describe('DiagnosticOptions — what it shows', () => {
   });
 });
 
-describe('DiagnosticOptions — copying', () => {
+describe('DiagnosticPanel — copying', () => {
   it('copies exactly what is on screen', async () => {
     await draw();
     await waitFor(() => expect(report().value).toContain('HTTP 409'));
@@ -166,7 +166,7 @@ describe('DiagnosticOptions — copying', () => {
 
     fireEvent.click(button('copy')!);
 
-    await waitFor(() => expect(document.querySelector('.red')).not.toBeNull());
+    await waitFor(() => expect(document.querySelector('.status.bad')).not.toBeNull());
     expect(button('diagnosticCopied')).toBeUndefined();
   });
 
@@ -192,7 +192,7 @@ describe('DiagnosticOptions — copying', () => {
   });
 });
 
-describe('DiagnosticOptions — the other two buttons', () => {
+describe('DiagnosticPanel — the other two buttons', () => {
   it('re-reads the log on Refresh', async () => {
     // The worker keeps failing while the pane is open.
     await draw();

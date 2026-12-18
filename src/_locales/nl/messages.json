@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Poort"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Geavanceerd"
-    },
     "enterNewLabel": {
         "message": "Voer het nieuwe label in voor de geselecteerde torrent"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Bijwerken"
-    },
-    "deleteSelected": {
-        "message": "Geselecteerde verwijderen"
     },
     "torrentAdded": {
         "message": "Torrent toegevoegd!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Openen in tabblad"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Algemeen"
-    },
-    "optNotify": {
-        "message": "Meldingen"
-    },
     "optCtx": {
         "message": "Contextmenu"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Herstellen"
-    },
-    "backupRestore": {
-        "message": "Back-up & Herstel"
-    },
-    "backupHint": {
-        "message": "Exporteer uw instellingen om te bewaren of te synchroniseren met de cloud"
     },
     "restoreHint": {
         "message": "Importeer instellingen van een eerdere back-up of uit de cloud"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Snelheidsgrafiek tonen"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Update-interval torrentlijst"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Opties"
-    },
-    "subPath": {
-        "message": "Submap"
     },
     "optSaveInCloud": {
         "message": "Opslaan in cloud"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Korte naam"
     },
-    "portIncorrect": {
-        "message": "Poort is onjuist"
-    },
     "search": {
         "message": "Zoeken"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Regels"
     },
-    "blocklistUpdateNow": {
-        "message": "Blokkeerlijst nu bijwerken"
-    },
     "peerFlags": {
         "message": "Vlaggen"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Max. peers per torrent"
-    },
-    "seedingSettings": {
-        "message": "Seeden"
     },
     "seedRatioLimited": {
         "message": "Stoppen met seeden bij ratio"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Geen label"
-    },
-    "generalSettings": {
-        "message": "Algemeen"
     },
     "startAddedTorrents": {
         "message": "Toegevoegde torrents starten"
@@ -1156,5 +1117,292 @@
     },
     "torrentErrorUnknown": {
         "message": "Onbekende fout"
+    },
+    "navExtension": {
+        "message": "Extensie"
+    },
+    "navTools": {
+        "message": "Hulpmiddelen"
+    },
+    "navConnection": {
+        "message": "Verbinding"
+    },
+    "navDisplay": {
+        "message": "Weergave"
+    },
+    "navNotifications": {
+        "message": "Meldingen"
+    },
+    "navDownloads": {
+        "message": "Downloads"
+    },
+    "navSpeed": {
+        "message": "Snelheid"
+    },
+    "settingsSearch": {
+        "message": "Instellingen zoeken"
+    },
+    "settingsNoResult": {
+        "message": "Geen instelling komt overeen met ‘$query$’.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Opslaan"
+    },
+    "settingsSaved": {
+        "message": "Opgeslagen"
+    },
+    "settingsChangedCount": {
+        "message": "Gewijzigde instellingen: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "gewijzigd"
+    },
+    "saveFirst": {
+        "message": "Sla eerst je wijzigingen op"
+    },
+    "numberRange": {
+        "message": "Voer een geheel getal in van $min$ tot $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Voer een getal in van $min$ tot $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Verhogen"
+    },
+    "decrease": {
+        "message": "Verlagen"
+    },
+    "showPassword": {
+        "message": "Wachtwoord tonen"
+    },
+    "hidePassword": {
+        "message": "Wachtwoord verbergen"
+    },
+    "removeItem": {
+        "message": "$name$ verwijderen",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "s"
+    },
+    "panelAccount": {
+        "message": "Aanmelding"
+    },
+    "panelPaths": {
+        "message": "Paden"
+    },
+    "panelWindow": {
+        "message": "Venster"
+    },
+    "panelTorrentList": {
+        "message": "Torrentlijst"
+    },
+    "panelBackground": {
+        "message": "Op de achtergrond"
+    },
+    "panelIcon": {
+        "message": "Pictogram van de extensie"
+    },
+    "panelAdding": {
+        "message": "Toevoegen"
+    },
+    "panelLimits": {
+        "message": "Limieten"
+    },
+    "panelPort": {
+        "message": "Poort en transport"
+    },
+    "panelDiscovery": {
+        "message": "Peers vinden"
+    },
+    "panelRunProgram": {
+        "message": "Programma uitvoeren"
+    },
+    "panelLog": {
+        "message": "Logboek"
+    },
+    "addressAndPort": {
+        "message": "Adres en poort"
+    },
+    "addressMissing": {
+        "message": "Voer het adres van de server in."
+    },
+    "rpcPath": {
+        "message": "Serverpad"
+    },
+    "scheduleRange": {
+        "message": "Begin en einde"
+    },
+    "folderPath": {
+        "message": "Pad op de server"
+    },
+    "foldersEmpty": {
+        "message": "Nog geen map: het contextmenu voegt toe aan de standaardmap."
+    },
+    "restorePlaceholder": {
+        "message": "Plak hier een back-up."
+    },
+    "groupDuplicate": {
+        "message": "Er bestaat al een groep met deze naam."
+    },
+    "groupSpeedInvalid": {
+        "message": "Voer snelheden in als gehele getallen, of laat het veld leeg voor geen limiet."
+    },
+    "addressHint": {
+        "message": "IP of hostnaam. De standaardpoort is 9091."
+    },
+    "sslHint": {
+        "message": "Versleutelt de communicatie met de server"
+    },
+    "authHint": {
+        "message": "De server vraagt om een gebruikersnaam en wachtwoord"
+    },
+    "rpcPathHint": {
+        "message": "Standaard /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Om de webinterface vanuit de extensie te openen"
+    },
+    "themeHint": {
+        "message": "Licht, donker of zoals het systeem"
+    },
+    "speedGraphHint": {
+        "message": "Boven in het venster"
+    },
+    "freeSpaceHint": {
+        "message": "Onder in het venster"
+    },
+    "hideSeedingHint": {
+        "message": "Ze blijven actief, maar staan niet meer in de lijst"
+    },
+    "hideFinishedHint": {
+        "message": "Om alleen te zien wat bezig is"
+    },
+    "uiIntervalHint": {
+        "message": "Korter: een levendigere lijst, maar meer werk voor de server"
+    },
+    "notifyDoneHint": {
+        "message": "Een melding van de browser"
+    },
+    "bgIntervalHint": {
+        "message": "Wanneer het venster van de extensie gesloten is"
+    },
+    "badgeHint": {
+        "message": "Op het pictogram, in de werkbalk van de browser"
+    },
+    "treeViewHint": {
+        "message": "Submenu's in plaats van één lijst"
+    },
+    "defaultFolderHint": {
+        "message": "Voegt de eigen map van de server toe aan de lijst"
+    },
+    "openDownloadsHint": {
+        "message": "Toont deze categorie telkens als er een torrent wordt toegevoegd"
+    },
+    "startAddedHint": {
+        "message": "Anders wachten nieuwe torrents gepauzeerd"
+    },
+    "trashHint": {
+        "message": "Zodra de torrent is toegevoegd"
+    },
+    "incompleteHint": {
+        "message": "De bestanden worden na het downloaden verplaatst"
+    },
+    "partHint": {
+        "message": "Om onvoltooide bestanden te herkennen"
+    },
+    "downloadQueueHint": {
+        "message": "Hoeveel torrents tegelijk downloaden"
+    },
+    "seedQueueHint": {
+        "message": "Hoeveel torrents tegelijk seeden"
+    },
+    "stalledHint": {
+        "message": "Een inactieve torrent geeft zijn plaats in de wachtrij op"
+    },
+    "ratioHint": {
+        "message": "Bij 2 heb je tweemaal de grootte van de torrent geüpload"
+    },
+    "idleHint": {
+        "message": "Wanneer niemand hem nog downloadt"
+    },
+    "peerPortHint": {
+        "message": "Moet op je router worden geopend"
+    },
+    "upnpHint": {
+        "message": "Opent de poort op je router automatisch"
+    },
+    "utpHint": {
+        "message": "Geeft voorrang aan je andere gebruik van de verbinding"
+    },
+    "peerGlobalHint": {
+        "message": "Voor alle torrents samen"
+    },
+    "peerTorrentHint": {
+        "message": "Verbindingen voor één torrent"
+    },
+    "encryptionHint": {
+        "message": "Voor de communicatie met andere peers"
+    },
+    "dhtHint": {
+        "message": "Vindt peers zonder tracker"
+    },
+    "pexHint": {
+        "message": "Peers geven hun contacten aan elkaar door"
+    },
+    "lpdHint": {
+        "message": "Vindt peers op je lokale netwerk"
+    },
+    "blocklistHint": {
+        "message": "Weigert de adressen op de lijst"
+    },
+    "scheduleHint": {
+        "message": "Zet de tijdelijke snelheidslimiet aan op vaste tijden"
+    },
+    "scheduleRangeHint": {
+        "message": "Mag over middernacht heen lopen"
+    },
+    "groupsHint": {
+        "message": "Eén gedeelde limiet voor meerdere torrents"
+    },
+    "scriptHint": {
+        "message": "Pad op de machine van de server"
     }
 }

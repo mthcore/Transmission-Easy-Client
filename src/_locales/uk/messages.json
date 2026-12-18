@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Порт"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Додатково"
-    },
     "enterNewLabel": {
         "message": "Введіть нову мітку для вибраного торента"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Оновити"
-    },
-    "deleteSelected": {
-        "message": "Видалити вибрані"
     },
     "torrentAdded": {
         "message": "Торент додано!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Відкрити у вкладці"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Основні"
-    },
-    "optNotify": {
-        "message": "Сповіщення"
-    },
     "optCtx": {
         "message": "Контекстне меню"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Відновити"
-    },
-    "backupRestore": {
-        "message": "Резервне копіювання"
-    },
-    "backupHint": {
-        "message": "Експортуйте налаштування для збереження або синхронізації з хмарою"
     },
     "restoreHint": {
         "message": "Імпортуйте налаштування з попередньої копії або з хмари"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Показувати графік швидкості"
-    },
-    "ms": {
-        "message": "мс"
     },
     "popupUpdateInterval": {
         "message": "Інтервал оновлення списку торентів"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Налаштування"
-    },
-    "subPath": {
-        "message": "Підтека"
     },
     "optSaveInCloud": {
         "message": "Зберегти в хмарі"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Коротка назва"
     },
-    "portIncorrect": {
-        "message": "Порт некоректний"
-    },
     "search": {
         "message": "Пошук"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Правила"
     },
-    "blocklistUpdateNow": {
-        "message": "Оновити список блокування зараз"
-    },
     "peerFlags": {
         "message": "Прапорці"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Макс. пірів на торент"
-    },
-    "seedingSettings": {
-        "message": "Роздача"
     },
     "seedRatioLimited": {
         "message": "Припиняти роздачу при рейтингу"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Без мітки"
-    },
-    "generalSettings": {
-        "message": "Загальні"
     },
     "startAddedTorrents": {
         "message": "Запускати додані торенти"
@@ -1156,5 +1117,292 @@
     },
     "torrentErrorUnknown": {
         "message": "Невідома помилка"
+    },
+    "navExtension": {
+        "message": "Розширення"
+    },
+    "navTools": {
+        "message": "Інструменти"
+    },
+    "navConnection": {
+        "message": "Підключення"
+    },
+    "navDisplay": {
+        "message": "Вигляд"
+    },
+    "navNotifications": {
+        "message": "Сповіщення"
+    },
+    "navDownloads": {
+        "message": "Завантаження"
+    },
+    "navSpeed": {
+        "message": "Швидкість"
+    },
+    "settingsSearch": {
+        "message": "Пошук налаштувань"
+    },
+    "settingsNoResult": {
+        "message": "Немає налаштувань за запитом «$query$».",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Зберегти"
+    },
+    "settingsSaved": {
+        "message": "Збережено"
+    },
+    "settingsChangedCount": {
+        "message": "Змінено налаштувань: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "змінено"
+    },
+    "saveFirst": {
+        "message": "Спочатку збережіть зміни"
+    },
+    "numberRange": {
+        "message": "Введіть ціле число від $min$ до $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Введіть число від $min$ до $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Збільшити"
+    },
+    "decrease": {
+        "message": "Зменшити"
+    },
+    "showPassword": {
+        "message": "Показати пароль"
+    },
+    "hidePassword": {
+        "message": "Сховати пароль"
+    },
+    "removeItem": {
+        "message": "Видалити $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "с"
+    },
+    "panelAccount": {
+        "message": "Вхід"
+    },
+    "panelPaths": {
+        "message": "Шляхи"
+    },
+    "panelWindow": {
+        "message": "Вікно"
+    },
+    "panelTorrentList": {
+        "message": "Список торентів"
+    },
+    "panelBackground": {
+        "message": "У фоні"
+    },
+    "panelIcon": {
+        "message": "Значок розширення"
+    },
+    "panelAdding": {
+        "message": "Додавання"
+    },
+    "panelLimits": {
+        "message": "Обмеження"
+    },
+    "panelPort": {
+        "message": "Порт і транспорт"
+    },
+    "panelDiscovery": {
+        "message": "Пошук пірів"
+    },
+    "panelRunProgram": {
+        "message": "Запуск програми"
+    },
+    "panelLog": {
+        "message": "Журнал"
+    },
+    "addressAndPort": {
+        "message": "Адреса та порт"
+    },
+    "addressMissing": {
+        "message": "Введіть адресу сервера."
+    },
+    "rpcPath": {
+        "message": "Шлях сервера"
+    },
+    "scheduleRange": {
+        "message": "Початок і кінець"
+    },
+    "folderPath": {
+        "message": "Шлях на сервері"
+    },
+    "foldersEmpty": {
+        "message": "Папок ще немає: контекстне меню додає до типової папки."
+    },
+    "restorePlaceholder": {
+        "message": "Вставте сюди резервну копію."
+    },
+    "groupDuplicate": {
+        "message": "Група з такою назвою вже є."
+    },
+    "groupSpeedInvalid": {
+        "message": "Введіть швидкості цілими числами або залиште поле порожнім, щоб не обмежувати."
+    },
+    "addressHint": {
+        "message": "IP або ім'я хоста. Типовий порт — 9091."
+    },
+    "sslHint": {
+        "message": "Шифрує обмін даними із сервером"
+    },
+    "authHint": {
+        "message": "Сервер запитує ім'я користувача та пароль"
+    },
+    "rpcPathHint": {
+        "message": "Типово /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Щоб відкривати вебінтерфейс із розширення"
+    },
+    "themeHint": {
+        "message": "Світла, темна або як у системі"
+    },
+    "speedGraphHint": {
+        "message": "У верхній частині вікна"
+    },
+    "freeSpaceHint": {
+        "message": "У нижній частині вікна"
+    },
+    "hideSeedingHint": {
+        "message": "Вони залишаються активними, але не показуються у списку"
+    },
+    "hideFinishedHint": {
+        "message": "Щоб бачити лише те, що виконується"
+    },
+    "uiIntervalHint": {
+        "message": "Коротше: список жвавіший, але більше навантаження на сервер"
+    },
+    "notifyDoneHint": {
+        "message": "Сповіщення браузера"
+    },
+    "bgIntervalHint": {
+        "message": "Коли вікно розширення закрите"
+    },
+    "badgeHint": {
+        "message": "На значку, на панелі браузера"
+    },
+    "treeViewHint": {
+        "message": "Підменю замість одного списку"
+    },
+    "defaultFolderHint": {
+        "message": "Додає до списку папку сервера"
+    },
+    "openDownloadsHint": {
+        "message": "Показує цю категорію після кожного додавання торента"
+    },
+    "startAddedHint": {
+        "message": "Інакше нові торенти чекають на паузі"
+    },
+    "trashHint": {
+        "message": "Після додавання торента"
+    },
+    "incompleteHint": {
+        "message": "Файли переміщуються після завершення завантаження"
+    },
+    "partHint": {
+        "message": "Щоб розпізнавати незавершені файли"
+    },
+    "downloadQueueHint": {
+        "message": "Скільки торентів завантажується одночасно"
+    },
+    "seedQueueHint": {
+        "message": "Скільки торентів роздається одночасно"
+    },
+    "stalledHint": {
+        "message": "Неактивний торент звільняє своє місце в черзі"
+    },
+    "ratioHint": {
+        "message": "За значення 2 ви віддали вдвічі більше за розмір торента"
+    },
+    "idleHint": {
+        "message": "Коли його вже ніхто не завантажує"
+    },
+    "peerPortHint": {
+        "message": "Його слід відкрити на роутері"
+    },
+    "upnpHint": {
+        "message": "Автоматично відкриває порт на роутері"
+    },
+    "utpHint": {
+        "message": "Поступається іншому використанню з'єднання"
+    },
+    "peerGlobalHint": {
+        "message": "Для всіх торентів разом"
+    },
+    "peerTorrentHint": {
+        "message": "З'єднання для одного торента"
+    },
+    "encryptionHint": {
+        "message": "Для обміну з іншими пірами"
+    },
+    "dhtHint": {
+        "message": "Знаходить пірів без трекера"
+    },
+    "pexHint": {
+        "message": "Піри передають одне одному свої контакти"
+    },
+    "lpdHint": {
+        "message": "Знаходить пірів у локальній мережі"
+    },
+    "blocklistHint": {
+        "message": "Відхиляє адреси зі списку"
+    },
+    "scheduleHint": {
+        "message": "Вмикає тимчасове обмеження швидкості у визначений час"
+    },
+    "scheduleRangeHint": {
+        "message": "Може переходити за північ"
+    },
+    "groupsHint": {
+        "message": "Одне обмеження на кілька торентів"
+    },
+    "scriptHint": {
+        "message": "Шлях на комп'ютері сервера"
     }
 }

@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "พอร์ต"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "ขั้นสูง"
-    },
     "enterNewLabel": {
         "message": "ป้อนป้ายกำกับใหม่สำหรับทอร์เรนต์ที่เลือก"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "อัปเดต"
-    },
-    "deleteSelected": {
-        "message": "ลบที่เลือก"
     },
     "torrentAdded": {
         "message": "เพิ่มทอร์เรนต์แล้ว!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "เปิดในแท็บ"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "หลัก"
-    },
-    "optNotify": {
-        "message": "การแจ้งเตือน"
-    },
     "optCtx": {
         "message": "เมนูบริบท"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "กู้คืน"
-    },
-    "backupRestore": {
-        "message": "สำรองและกู้คืน"
-    },
-    "backupHint": {
-        "message": "ส่งออกการตั้งค่าของคุณเพื่อบันทึกหรือซิงค์กับคลาวด์"
     },
     "restoreHint": {
         "message": "นำเข้าการตั้งค่าจากการสำรองข้อมูลก่อนหน้าหรือจากคลาวด์"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "แสดงกราฟความเร็ว"
-    },
-    "ms": {
-        "message": "มิลลิวินาที"
     },
     "popupUpdateInterval": {
         "message": "ช่วงเวลาอัปเดตรายการทอร์เรนต์"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "ตัวเลือก"
-    },
-    "subPath": {
-        "message": "เส้นทางย่อย"
     },
     "optSaveInCloud": {
         "message": "บันทึกในคลาวด์"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "ชื่อย่อ"
     },
-    "portIncorrect": {
-        "message": "พอร์ตไม่ถูกต้อง"
-    },
     "search": {
         "message": "ค้นหา"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "กฎ"
     },
-    "blocklistUpdateNow": {
-        "message": "อัปเดตรายการบล็อกตอนนี้"
-    },
     "peerFlags": {
         "message": "แฟล็ก"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "จำนวนเพียร์สูงสุดต่อทอร์เรนต์"
-    },
-    "seedingSettings": {
-        "message": "การซีด"
     },
     "seedRatioLimited": {
         "message": "หยุดซีดเมื่อถึงอัตราส่วน"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "ไม่มีป้ายกำกับ"
-    },
-    "generalSettings": {
-        "message": "ทั่วไป"
     },
     "startAddedTorrents": {
         "message": "เริ่มทอร์เรนต์ที่เพิ่มทันที"
@@ -1156,5 +1117,292 @@
     },
     "torrentErrorUnknown": {
         "message": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ"
+    },
+    "navExtension": {
+        "message": "ส่วนขยาย"
+    },
+    "navTools": {
+        "message": "เครื่องมือ"
+    },
+    "navConnection": {
+        "message": "การเชื่อมต่อ"
+    },
+    "navDisplay": {
+        "message": "การแสดงผล"
+    },
+    "navNotifications": {
+        "message": "การแจ้งเตือน"
+    },
+    "navDownloads": {
+        "message": "การดาวน์โหลด"
+    },
+    "navSpeed": {
+        "message": "ความเร็ว"
+    },
+    "settingsSearch": {
+        "message": "ค้นหาการตั้งค่า"
+    },
+    "settingsNoResult": {
+        "message": "ไม่มีการตั้งค่าที่ตรงกับ “$query$”",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "บันทึก"
+    },
+    "settingsSaved": {
+        "message": "บันทึกแล้ว"
+    },
+    "settingsChangedCount": {
+        "message": "การตั้งค่าที่เปลี่ยน: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "เปลี่ยนแล้ว"
+    },
+    "saveFirst": {
+        "message": "บันทึกการเปลี่ยนแปลงก่อน"
+    },
+    "numberRange": {
+        "message": "ป้อนจำนวนเต็มตั้งแต่ $min$ ถึง $max$",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "ป้อนตัวเลขตั้งแต่ $min$ ถึง $max$",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "เพิ่ม"
+    },
+    "decrease": {
+        "message": "ลด"
+    },
+    "showPassword": {
+        "message": "แสดงรหัสผ่าน"
+    },
+    "hidePassword": {
+        "message": "ซ่อนรหัสผ่าน"
+    },
+    "removeItem": {
+        "message": "ลบ $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "วิ"
+    },
+    "panelAccount": {
+        "message": "การเข้าสู่ระบบ"
+    },
+    "panelPaths": {
+        "message": "เส้นทาง"
+    },
+    "panelWindow": {
+        "message": "หน้าต่าง"
+    },
+    "panelTorrentList": {
+        "message": "รายการทอร์เรนต์"
+    },
+    "panelBackground": {
+        "message": "ในพื้นหลัง"
+    },
+    "panelIcon": {
+        "message": "ไอคอนส่วนขยาย"
+    },
+    "panelAdding": {
+        "message": "การเพิ่มทอร์เรนต์"
+    },
+    "panelLimits": {
+        "message": "ขีดจำกัด"
+    },
+    "panelPort": {
+        "message": "พอร์ตและการรับส่ง"
+    },
+    "panelDiscovery": {
+        "message": "การค้นหาเพียร์"
+    },
+    "panelRunProgram": {
+        "message": "เรียกใช้โปรแกรม"
+    },
+    "panelLog": {
+        "message": "บันทึกเหตุการณ์"
+    },
+    "addressAndPort": {
+        "message": "ที่อยู่และพอร์ต"
+    },
+    "addressMissing": {
+        "message": "ป้อนที่อยู่ของเซิร์ฟเวอร์"
+    },
+    "rpcPath": {
+        "message": "เส้นทางของเซิร์ฟเวอร์"
+    },
+    "scheduleRange": {
+        "message": "เริ่มและสิ้นสุด"
+    },
+    "folderPath": {
+        "message": "เส้นทางบนเซิร์ฟเวอร์"
+    },
+    "foldersEmpty": {
+        "message": "ยังไม่มีโฟลเดอร์: เมนูบริบทจะเพิ่มลงในโฟลเดอร์เริ่มต้น"
+    },
+    "restorePlaceholder": {
+        "message": "วางข้อมูลสำรองที่นี่"
+    },
+    "groupDuplicate": {
+        "message": "มีกลุ่มชื่อนี้อยู่แล้ว"
+    },
+    "groupSpeedInvalid": {
+        "message": "ป้อนความเร็วเป็นจำนวนเต็ม หรือเว้นว่างไว้หากไม่จำกัด"
+    },
+    "addressHint": {
+        "message": "IP หรือชื่อโฮสต์ พอร์ตเริ่มต้นคือ 9091"
+    },
+    "sslHint": {
+        "message": "เข้ารหัสการสื่อสารกับเซิร์ฟเวอร์"
+    },
+    "authHint": {
+        "message": "เซิร์ฟเวอร์ขอชื่อผู้ใช้และรหัสผ่าน"
+    },
+    "rpcPathHint": {
+        "message": "ค่าเริ่มต้นคือ /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "สำหรับเปิดเว็บอินเทอร์เฟซจากส่วนขยาย"
+    },
+    "themeHint": {
+        "message": "สว่าง มืด หรือตามระบบ"
+    },
+    "speedGraphHint": {
+        "message": "ที่ด้านบนของหน้าต่าง"
+    },
+    "freeSpaceHint": {
+        "message": "ที่ด้านล่างของหน้าต่าง"
+    },
+    "hideSeedingHint": {
+        "message": "ยังทำงานอยู่ แต่ไม่แสดงในรายการ"
+    },
+    "hideFinishedHint": {
+        "message": "เพื่อดูเฉพาะรายการที่กำลังดำเนินการ"
+    },
+    "uiIntervalHint": {
+        "message": "สั้นลง: รายการอัปเดตไวขึ้น แต่เซิร์ฟเวอร์ทำงานมากขึ้น"
+    },
+    "notifyDoneHint": {
+        "message": "การแจ้งเตือนของเบราว์เซอร์"
+    },
+    "bgIntervalHint": {
+        "message": "เมื่อหน้าต่างส่วนขยายปิดอยู่"
+    },
+    "badgeHint": {
+        "message": "บนไอคอนในแถบเครื่องมือของเบราว์เซอร์"
+    },
+    "treeViewHint": {
+        "message": "เมนูย่อยแทนรายการเดียว"
+    },
+    "defaultFolderHint": {
+        "message": "เพิ่มโฟลเดอร์ของเซิร์ฟเวอร์ลงในรายการ"
+    },
+    "openDownloadsHint": {
+        "message": "แสดงหมวดหมู่นี้ทุกครั้งที่เพิ่มทอร์เรนต์"
+    },
+    "startAddedHint": {
+        "message": "มิฉะนั้นทอร์เรนต์ใหม่จะรอในสถานะหยุดชั่วคราว"
+    },
+    "trashHint": {
+        "message": "หลังจากเพิ่มทอร์เรนต์แล้ว"
+    },
+    "incompleteHint": {
+        "message": "ไฟล์จะถูกย้ายเมื่อดาวน์โหลดเสร็จ"
+    },
+    "partHint": {
+        "message": "เพื่อแยกไฟล์ที่ยังไม่เสร็จ"
+    },
+    "downloadQueueHint": {
+        "message": "จำนวนทอร์เรนต์ที่ดาวน์โหลดพร้อมกัน"
+    },
+    "seedQueueHint": {
+        "message": "จำนวนทอร์เรนต์ที่ปล่อยพร้อมกัน"
+    },
+    "stalledHint": {
+        "message": "ทอร์เรนต์ที่ไม่มีความเคลื่อนไหวจะสละที่ในคิว"
+    },
+    "ratioHint": {
+        "message": "ที่ค่า 2 คุณอัปโหลดไปแล้วสองเท่าของขนาดทอร์เรนต์"
+    },
+    "idleHint": {
+        "message": "เมื่อไม่มีใครดาวน์โหลดแล้ว"
+    },
+    "peerPortHint": {
+        "message": "ต้องเปิดบนเราเตอร์ของคุณ"
+    },
+    "upnpHint": {
+        "message": "เปิดพอร์ตบนเราเตอร์โดยอัตโนมัติ"
+    },
+    "utpHint": {
+        "message": "ให้การใช้งานอื่นของคุณมาก่อน"
+    },
+    "peerGlobalHint": {
+        "message": "สำหรับทอร์เรนต์ทั้งหมดรวมกัน"
+    },
+    "peerTorrentHint": {
+        "message": "การเชื่อมต่อสำหรับทอร์เรนต์เดียว"
+    },
+    "encryptionHint": {
+        "message": "สำหรับการสื่อสารกับเพียร์อื่น"
+    },
+    "dhtHint": {
+        "message": "ค้นหาเพียร์โดยไม่ต้องใช้แทร็กเกอร์"
+    },
+    "pexHint": {
+        "message": "เพียร์แบ่งปันรายชื่อติดต่อให้กัน"
+    },
+    "lpdHint": {
+        "message": "ค้นหาเพียร์ในเครือข่ายภายในของคุณ"
+    },
+    "blocklistHint": {
+        "message": "ปฏิเสธที่อยู่ในรายการ"
+    },
+    "scheduleHint": {
+        "message": "เปิดใช้ขีดจำกัดความเร็วชั่วคราวตามเวลาที่กำหนด"
+    },
+    "scheduleRangeHint": {
+        "message": "ข้ามเที่ยงคืนได้"
+    },
+    "groupsHint": {
+        "message": "ขีดจำกัดเดียวที่ใช้ร่วมกันหลายทอร์เรนต์"
+    },
+    "scriptHint": {
+        "message": "เส้นทางบนเครื่องของเซิร์ฟเวอร์"
     }
 }

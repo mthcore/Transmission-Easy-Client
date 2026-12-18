@@ -138,6 +138,7 @@ type SpeedEnabledAction =
   | 'setDownloadQueueEnabled'
   | 'setSeedQueueEnabled'
   | 'setQueueStalledEnabled'
+  | 'setSequentialDownloadDefault'
   | 'setStartAddedTorrents'
   | 'setTrashOriginalTorrentFiles'
   | 'setAltSpeedTimeEnabled'
@@ -199,7 +200,10 @@ export interface SendFilesMessage {
 }
 
 /** What the add dialog lets the user choose; anything left out is the daemon's default */
-export type SendFilesOptions = Pick<TorrentAddOptions, 'paused' | 'bandwidthPriority' | 'labels'>;
+export type SendFilesOptions = Pick<
+  TorrentAddOptions,
+  'paused' | 'bandwidthPriority' | 'labels' | 'sequentialDownload'
+>;
 
 export interface GetFreeSpaceMessage {
   action: 'getFreeSpace';

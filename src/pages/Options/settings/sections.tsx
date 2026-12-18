@@ -334,6 +334,16 @@ export const SECTIONS: SectionDef[] = [
           icon: 'play',
           rows: [
             toggle('startAddedTorrents', 'startAddedTorrents', 'startAddedHint'),
+            // Needs Transmission 4.1+ (rpc 18)
+            ...(draft.settings?.features.sequentialDownload
+              ? [
+                  toggle(
+                    'sequentialDownloadDefault',
+                    'sequentialDownload',
+                    'sequentialDownloadHint'
+                  ),
+                ]
+              : []),
             toggle('trashOriginalTorrentFiles', 'trashOriginalTorrentFiles', 'trashHint'),
           ],
         },

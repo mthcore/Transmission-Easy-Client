@@ -1499,5 +1499,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Новые торренты загружаются по порядку, чтобы видео можно было смотреть до конца загрузки"
+    },
+    "optionYes": {
+        "message": "Да"
+    },
+    "optionNo": {
+        "message": "Нет"
     }
 }

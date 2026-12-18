@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Нові торенти завантажуються по порядку, щоб відео можна було дивитися до завершення"
+    },
+    "optionYes": {
+        "message": "Так"
+    },
+    "optionNo": {
+        "message": "Ні"
     }
 }

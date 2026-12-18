@@ -44,6 +44,7 @@ export interface ConfigValues {
 /** Settings of the Transmission daemon */
 export interface DaemonValues {
   startAddedTorrents: boolean;
+  sequentialDownloadDefault: boolean;
   trashOriginalTorrentFiles: boolean;
   incompleteDir: string;
   incompleteDirEnabled: boolean;
@@ -112,6 +113,7 @@ export const CONNECTION_KEYS: ReadonlySet<SettingKey> = new Set<SettingKey>([
  */
 export const DAEMON_KEYS: readonly DaemonKey[] = [
   'startAddedTorrents',
+  'sequentialDownloadDefault',
   'trashOriginalTorrentFiles',
   'incompleteDir',
   'incompleteDirEnabled',

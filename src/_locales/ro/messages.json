@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Torrentele noi se descarcă în ordine, ca un video să poată fi redat înainte de final"
+    },
+    "optionYes": {
+        "message": "Da"
+    },
+    "optionNo": {
+        "message": "Nu"
     }
 }

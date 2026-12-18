@@ -40,6 +40,10 @@ function readOptions(form: HTMLFormElement): SendFilesOptions | undefined {
   );
   if (priority === 1 || priority === -1) options.bandwidthPriority = priority;
 
+  const sequential = (form.elements.namedItem('sequentialDownload') as HTMLSelectElement | null)
+    ?.value;
+  if (sequential) options.sequentialDownload = sequential === 'yes';
+
   const labelsInput = form.elements.namedItem('labels') as HTMLInputElement | null;
   const labels = labelsInput ? parseLabels(labelsInput.value) : [];
   if (labels.length) options.labels = labels;
@@ -53,6 +57,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   const client = rootStore?.client;
   const handleClose = useDialogClose(dialogStore);
   const canAddLabels = Boolean(client?.settings?.features.addLabels);
+  const canDownloadInOrder = Boolean(client?.settings?.features.sequentialDownload);
   // Memoised: a fresh [] per render would rebuild the handlers below each time
   const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
 
@@ -119,6 +124,16 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
               <option value="-1">{getMessage('MF_LOW')}</option>
             </select>
           </div>
+          {canDownloadInOrder && (
+            <div className="nf-subItem">
+              <label>{getMessage('sequentialDownload')}</label>
+              <select name="sequentialDownload" defaultValue="">
+                <option value="">{getMessage('serverDefault')}</option>
+                <option value="yes">{getMessage('optionYes')}</option>
+                <option value="no">{getMessage('optionNo')}</option>
+              </select>
+            </div>
+          )}
           {canAddLabels && (
             <div className="nf-subItem">
               <label>{getMessage('OV_COL_LABEL')}</label>

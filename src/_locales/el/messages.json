@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Τα νέα torrents κατεβαίνουν με τη σειρά, ώστε ένα βίντεο να παίζει πριν ολοκληρωθεί"
+    },
+    "optionYes": {
+        "message": "Ναι"
+    },
+    "optionNo": {
+        "message": "Όχι"
     }
 }

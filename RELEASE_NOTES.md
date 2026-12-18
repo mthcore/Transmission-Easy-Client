@@ -32,6 +32,9 @@ does.
 - **Stop after a seeding time, by tracker** - under Seeding. Adding a rule says
   how many torrents it would stop before it does
 - **Options when adding by URL** - start paused, priority and labels
+- **Sequential download for new torrents** - as a server setting, and as a choice
+  when adding by URL, so a video can be played before it is complete
+  (Transmission 4.1+)
 - **Known destinations** - the folder menu also offers the ones your torrents
   already use
 - **Paused filter** in the torrent list

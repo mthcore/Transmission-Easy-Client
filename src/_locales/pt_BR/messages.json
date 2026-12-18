@@ -1486,5 +1486,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Os novos torrents são baixados em ordem, para ver um vídeo antes do fim"
+    },
+    "optionYes": {
+        "message": "Sim"
+    },
+    "optionNo": {
+        "message": "Não"
     }
 }

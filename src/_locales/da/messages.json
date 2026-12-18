@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Nye torrents hentes i rækkefølge, så en video kan afspilles, før den er færdig"
+    },
+    "optionYes": {
+        "message": "Ja"
+    },
+    "optionNo": {
+        "message": "Nej"
     }
 }

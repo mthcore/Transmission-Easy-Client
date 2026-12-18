@@ -269,7 +269,12 @@ describe('settings page — while the server is away', () => {
   });
 
   it('hides what an older daemon cannot do', async () => {
-    const features = { defaultTrackers: false, scriptTorrentAdded: false, groups: false };
+    const features = {
+      defaultTrackers: false,
+      scriptTorrentAdded: false,
+      groups: false,
+      sequentialDownload: false,
+    };
     const { client } = await draw('/speed', { settings: { features } });
     expect(screen.queryByText('bandwidthGroups')).toBeNull();
     expect(client.getGroups).not.toHaveBeenCalled();
@@ -278,6 +283,7 @@ describe('settings page — while the server is away', () => {
     expect(screen.getAllByRole('switch')).toHaveLength(1);
     await click(screen.getByRole('link', { name: 'navDownloads' }));
     expect(screen.queryByText('defaultTrackers')).toBeNull();
+    expect(screen.queryByText('sequentialDownload')).toBeNull();
   });
 });
 
@@ -300,6 +306,14 @@ describe('settings page — the server tools', () => {
 
     expect(screen.getByText('Error: timeout')).toBeInTheDocument();
     expect(screen.queryByText(/portClosed/)).toBeNull();
+  });
+
+  it('sets the download order of new torrents', async () => {
+    const { sent } = await draw('/downloads');
+    await click(toggle('sequentialDownload'));
+    await save();
+
+    expect(sent).toEqual([['sequentialDownloadDefault', true]]);
   });
 
   it('updates the blocklist and shows how many rules it holds', async () => {

@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "新種子依序下載，影片未下載完即可播放"
+    },
+    "optionYes": {
+        "message": "是"
+    },
+    "optionNo": {
+        "message": "否"
     }
 }

@@ -36,9 +36,15 @@ const CONFIG = {
 
 const SETTINGS = {
   daemonVersionStr: 'Transmission 4.1.0 (RPC 18)',
-  features: { defaultTrackers: true, scriptTorrentAdded: true, groups: true },
+  features: {
+    defaultTrackers: true,
+    scriptTorrentAdded: true,
+    groups: true,
+    sequentialDownload: true,
+  },
   blocklistSize: 12,
   startAddedTorrents: true,
+  sequentialDownloadDefault: false,
   trashOriginalTorrentFiles: false,
   incompleteDir: '/incomplete',
   incompleteDirEnabled: true,

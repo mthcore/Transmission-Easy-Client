@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Torrent baru diunduh berurutan, sehingga video bisa diputar sebelum selesai"
+    },
+    "optionYes": {
+        "message": "Ya"
+    },
+    "optionNo": {
+        "message": "Tidak"
     }
 }

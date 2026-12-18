@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "טורנטים חדשים יורדים לפי הסדר, כך שאפשר לנגן סרטון לפני שההורדה הסתיימה"
+    },
+    "optionYes": {
+        "message": "כן"
+    },
+    "optionNo": {
+        "message": "לא"
     }
 }

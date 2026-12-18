@@ -1,4 +1,4 @@
-import { RPC_VERSION_4 } from '../tools/rpcCompat';
+import { RPC_VERSION_4, RPC_VERSION_4_1 } from '../tools/rpcCompat';
 
 /**
  * Every uniform session-set setting, in one table — the shared description of
@@ -163,6 +163,13 @@ export const SETTING_DESCRIPTORS = {
     enables: 'seedRatioLimited',
   },
   setSeedRatioLimited: { rpcKey: 'seedRatioLimited', type: 'boolean', arg: 'enabled' },
+  // Named apart from setSequentialDownload, the per-torrent action
+  setSequentialDownloadDefault: {
+    rpcKey: 'sequential_download',
+    type: 'boolean',
+    arg: 'enabled',
+    rpcVersionMin: RPC_VERSION_4_1,
+  },
   setStartAddedTorrents: { rpcKey: 'start-added-torrents', type: 'boolean', arg: 'enabled' },
   setTrashOriginalTorrentFiles: {
     rpcKey: 'trash-original-torrent-files',

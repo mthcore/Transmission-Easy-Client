@@ -64,6 +64,8 @@ export interface NormalizedSettings {
   scriptTorrentDoneSeedingEnabled?: boolean;
   scriptTorrentDoneSeedingFilename?: string;
   defaultTrackers?: string;
+  // v4.1.0+ fields
+  sequentialDownloadDefault?: boolean;
   rpcVersion: number;
   rpcVersionSemver?: string;
   version?: string;
@@ -390,6 +392,9 @@ class SettingsService {
         undefined,
       defaultTrackers:
         readKey<string | undefined>(settings, 'default-trackers', undefined) ?? undefined,
+      // v4.1.0+ fields (optional, undefined on older versions)
+      sequentialDownloadDefault:
+        readKey<boolean | undefined>(settings, 'sequential-download', undefined) ?? undefined,
       rpcVersion: readKey<number>(settings, 'rpc-version', 0),
       rpcVersionSemver:
         readKey<string | undefined>(settings, 'rpc-version-semver', undefined) ?? undefined,

@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Nové torrenty se stahují popořadě, aby šlo video přehrát ještě před dokončením"
+    },
+    "optionYes": {
+        "message": "Ano"
+    },
+    "optionNo": {
+        "message": "Ne"
     }
 }

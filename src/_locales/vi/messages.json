@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Torrent mới được tải theo thứ tự, để có thể xem video trước khi tải xong"
+    },
+    "optionYes": {
+        "message": "Có"
+    },
+    "optionNo": {
+        "message": "Không"
     }
 }

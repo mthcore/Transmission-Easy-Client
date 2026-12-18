@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Az új torrentek sorrendben töltődnek le, így egy videó már a vége előtt lejátszható"
+    },
+    "optionYes": {
+        "message": "Igen"
+    },
+    "optionNo": {
+        "message": "Nem"
     }
 }

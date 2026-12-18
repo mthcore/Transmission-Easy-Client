@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "ทอร์เรนต์ใหม่จะดาวน์โหลดตามลำดับ เพื่อให้เล่นวิดีโอได้ก่อนโหลดเสร็จ"
+    },
+    "optionYes": {
+        "message": "ใช่"
+    },
+    "optionNo": {
+        "message": "ไม่"
     }
 }

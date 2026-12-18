@@ -1526,5 +1526,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "New torrents download in order, so a video can play before it is complete"
+    },
+    "optionYes": {
+        "message": "Yes"
+    },
+    "optionNo": {
+        "message": "No"
     }
 }

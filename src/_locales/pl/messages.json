@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Nowe torrenty pobierają się po kolei, więc film można odtwarzać przed końcem"
+    },
+    "optionYes": {
+        "message": "Tak"
+    },
+    "optionNo": {
+        "message": "Nie"
     }
 }

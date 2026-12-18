@@ -37,6 +37,7 @@ const MODERN_SESSION = {
   encryption: 'preferred',
   seed_ratio_limit: 2,
   seed_ratio_limited: true,
+  sequential_download: true,
 };
 
 describe('SettingsService.updateSettings', () => {
@@ -57,6 +58,7 @@ describe('SettingsService.updateSettings', () => {
     expect(normalized.seedRatioLimit).toBe(2);
     expect(normalized.seedRatioLimited).toBe(true);
     expect(normalized.scriptTorrentAddedEnabled).toBeUndefined();
+    expect(normalized.sequentialDownloadDefault).toBeUndefined();
   });
 
   it('normalizes a 4.1 (snake_case) session to the same shape', async () => {
@@ -73,6 +75,7 @@ describe('SettingsService.updateSettings', () => {
     expect(normalized.downloadSpeedLimit).toBe(100);
     expect(normalized.downloadDir).toBe('/downloads');
     expect(normalized.seedRatioLimit).toBe(2);
+    expect(normalized.sequentialDownloadDefault).toBe(true);
   });
 });
 

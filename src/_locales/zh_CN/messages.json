@@ -1486,5 +1486,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "新种子按顺序下载，视频未下完即可播放"
+    },
+    "optionYes": {
+        "message": "是"
+    },
+    "optionNo": {
+        "message": "否"
     }
 }

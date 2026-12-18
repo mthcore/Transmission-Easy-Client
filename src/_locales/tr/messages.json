@@ -1461,5 +1461,14 @@
                 "content": "$1"
             }
         }
+    },
+    "sequentialDownloadHint": {
+        "message": "Yeni torrentler sırayla indirilir, böylece bir video bitmeden oynatılabilir"
+    },
+    "optionYes": {
+        "message": "Evet"
+    },
+    "optionNo": {
+        "message": "Hayır"
     }
 }

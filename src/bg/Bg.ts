@@ -87,6 +87,7 @@ class Bg {
     // The listener is empty on purpose: waking the worker runs init(), whose
     // daemon autorun recreates the alarm.
     chrome.runtime.onStartup.addListener(() => {});
+    chrome.runtime.onInstalled.addListener(watchOpenTabs);
     this.daemon = new Daemon(this);
     this.contextMenu = new ContextMenu(this);
 
@@ -552,6 +553,25 @@ class Bg {
     const title = getMessage('OV_FL_ERROR');
     showNotification('error-' + Date.now(), icon, title, message);
   }
+}
+
+/**
+ * Chrome runs a content script in the pages opened after an install or an
+ * update, not in those already there: the menu entry would not know which
+ * button was right-clicked in them until a reload.
+ */
+function watchOpenTabs(): void {
+  chrome.tabs.query({ url: ['http://*/*', 'https://*/*'], discarded: false }, (tabs) => {
+    void chrome.runtime.lastError;
+    for (const { id } of tabs ?? []) {
+      if (id === undefined) continue;
+      chrome.scripting.executeScript(
+        { target: { tabId: id, allFrames: true }, files: ['ctxTarget.js'] },
+        // Some pages refuse scripts, the extension stores among them
+        () => void chrome.runtime.lastError
+      );
+    }
+  });
 }
 
 let lastBadgeText: string | null = null;

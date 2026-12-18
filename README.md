@@ -73,12 +73,14 @@ The built extension will be in the `./dist` folder.
 ## Configuration
 
 1. Click on the extension icon and go to **Options**
-2. Configure your Transmission server:
-   - **IP Address**: Your Transmission server address
+2. Under **Connection**, fill in your Transmission server. A whole URL can be pasted as
+   the address: the port and SSL are filled in from it
+   - **Address**: Your Transmission server address
    - **Port**: RPC port (default: 9091)
    - **Path**: RPC path (default: /transmission/rpc)
    - **Username/Password**: If authentication is enabled
    - **Use SSL**: Enable for HTTPS connections
+3. Press **Save**: the connection is checked at once
 
 ## Usage
 
@@ -109,6 +111,16 @@ The built extension will be in the `./dist` folder.
 ## Changelog
 
 > See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full release history.
+
+### Version 3.6.0 (December 2026)
+
+- **New settings page** — settings sorted by purpose and explained, a search across all
+  of them, one save for every page, and errors shown next to the field
+- **Stop after a seeding time**, by tracker
+- **Options when adding by URL** — start paused, priority and labels
+- **Paused filter**, known destinations in the folder menu, and the server's error
+  messages in the language of the interface
+- 1955 tests (up from 1851)
 
 ### Version 3.5.0 (September 2026)
 

@@ -1,5 +1,46 @@
 # Release Notes - Transmission Easy Client
 
+## Version 3.6.0 (December 2026)
+
+**A new settings page.** Every setting is still there, sorted by what it is for
+rather than by where it is stored, with a line under each one saying what it
+does.
+
+- **One save for every page** - changes wait in a bar at the bottom that counts
+  them, and Save sends them together. Server settings used to be sent as you
+  touched them, while the connection had a button of its own. Cancel puts
+  everything back, and closing the tab on unsaved changes asks first
+- **Search** - finds a setting on any page and lets you change it right there.
+  It ignores accents
+- **Wrong values are explained next to the field** - with the range it accepts,
+  and they cannot be saved
+- **A setting the server refuses stays on screen** - with the reason, while the
+  others are saved
+- **A connection that fails is kept** - so the address or password can be
+  corrected instead of typed again
+- **Clearer tools** - the port test and the blocklist update sit beside the
+  setting they are about, bandwidth groups are edited in place, and the backup
+  to restore has a field of its own instead of replacing the current one
+- **Light, dark and phone-width layouts**, with the font shipped in the
+  extension: nothing is loaded from the Internet
+
+**Torrents**
+
+- **Stop after a seeding time, by tracker** - under Seeding. Adding a rule says
+  how many torrents it would stop before it does
+- **Options when adding by URL** - start paused, priority and labels
+- **Known destinations** - the folder menu also offers the ones your torrents
+  already use
+- **Paused filter** in the torrent list
+- **Waiting to verify and waiting to download** are now told apart
+
+**Fixes**
+
+- A torrent the server refused to add was reported as added
+- The server's error messages are shown in the language of the interface
+- The server version is read again when it restarts, so features follow an
+  upgrade without reloading the extension
+
 ## Version 3.5.0 (September 2026)
 
 **Features the daemon already spoke, and a suite that can see them.** Several

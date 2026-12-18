@@ -157,6 +157,13 @@ const config = {
           }
         }
       },
+      {
+        test: /\.woff2$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'assets/fonts/[name][ext]',
+        },
+      },
     ]
   },
   resolve: {
@@ -191,6 +198,8 @@ const config = {
         {from: './src/assets/icons', to: './assets/icons'},
         {from: './src/assets/img/notification_*.png', to: './assets/img/[name][ext]'},
         {from: './src/_locales', to: './_locales'},
+        // The font licence has to travel with the font files
+        {from: './src/assets/fonts/fira-sans/OFL.txt', to: './assets/fonts/OFL.txt'},
       ]
     }),
     new MiniCssExtractPlugin({

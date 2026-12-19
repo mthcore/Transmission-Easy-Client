@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Port"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Erweitert"
-    },
     "enterNewLabel": {
         "message": "Neues Label für den ausgewählten Torrent eingeben"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Aktualisieren"
-    },
-    "deleteSelected": {
-        "message": "Ausgewählte löschen"
     },
     "torrentAdded": {
         "message": "Torrent wurde hinzugefügt!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "In Tab öffnen"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Allgemein"
-    },
-    "optNotify": {
-        "message": "Benachrichtigungen"
-    },
     "optCtx": {
         "message": "Kontextmenü"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Wiederherstellen"
-    },
-    "backupRestore": {
-        "message": "Sichern & Wiederherstellen"
-    },
-    "backupHint": {
-        "message": "Aktuelle Einstellungen exportieren oder in Cloud speichern"
     },
     "restoreHint": {
         "message": "Einstellungen aus Backup oder Cloud importieren"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Geschwindigkeitsgrafik anzeigen"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Aktualisierungsintervall der Torrent-Liste"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Optionen"
-    },
-    "subPath": {
-        "message": "Unterverzeichnis"
     },
     "optSaveInCloud": {
         "message": "In Cloud speichern"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Kurzname"
     },
-    "portIncorrect": {
-        "message": "Port ist ungültig"
-    },
     "search": {
         "message": "Suchen"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Regeln"
     },
-    "blocklistUpdateNow": {
-        "message": "Blockliste jetzt aktualisieren"
-    },
     "peerFlags": {
         "message": "Flags"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Max. Peers pro Torrent"
-    },
-    "seedingSettings": {
-        "message": "Seeding"
     },
     "seedRatioLimited": {
         "message": "Seeding beenden bei Verhältnis"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Ohne Label"
-    },
-    "generalSettings": {
-        "message": "Allgemein"
     },
     "startAddedTorrents": {
         "message": "Hinzugefügte Torrents starten"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Unbekannter Fehler"
+    },
+    "navExtension": {
+        "message": "Erweiterung"
+    },
+    "navTools": {
+        "message": "Werkzeuge"
+    },
+    "navConnection": {
+        "message": "Verbindung"
+    },
+    "navDisplay": {
+        "message": "Anzeige"
+    },
+    "navNotifications": {
+        "message": "Benachrichtigungen"
+    },
+    "navDownloads": {
+        "message": "Downloads"
+    },
+    "navSpeed": {
+        "message": "Geschwindigkeit"
+    },
+    "settingsSearch": {
+        "message": "Einstellungen durchsuchen"
+    },
+    "settingsNoResult": {
+        "message": "Keine Einstellung passt zu „$query$“.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Speichern"
+    },
+    "settingsSaved": {
+        "message": "Gespeichert"
+    },
+    "settingsChangedCount": {
+        "message": "Geänderte Einstellungen: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "geändert"
+    },
+    "saveFirst": {
+        "message": "Speichern Sie zuerst Ihre Änderungen"
+    },
+    "numberRange": {
+        "message": "Geben Sie eine ganze Zahl von $min$ bis $max$ ein.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Geben Sie eine Zahl von $min$ bis $max$ ein.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Erhöhen"
+    },
+    "decrease": {
+        "message": "Verringern"
+    },
+    "showPassword": {
+        "message": "Passwort anzeigen"
+    },
+    "hidePassword": {
+        "message": "Passwort verbergen"
+    },
+    "removeItem": {
+        "message": "$name$ entfernen",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "s"
+    },
+    "panelAccount": {
+        "message": "Anmeldung"
+    },
+    "panelPaths": {
+        "message": "Pfade"
+    },
+    "panelWindow": {
+        "message": "Fenster"
+    },
+    "panelTorrentList": {
+        "message": "Torrent-Liste"
+    },
+    "panelBackground": {
+        "message": "Im Hintergrund"
+    },
+    "panelIcon": {
+        "message": "Symbol der Erweiterung"
+    },
+    "panelAdding": {
+        "message": "Hinzufügen"
+    },
+    "panelLimits": {
+        "message": "Grenzen"
+    },
+    "panelPort": {
+        "message": "Port und Übertragung"
+    },
+    "panelDiscovery": {
+        "message": "Peers finden"
+    },
+    "panelRunProgram": {
+        "message": "Programm ausführen"
+    },
+    "panelLog": {
+        "message": "Protokoll"
+    },
+    "addressAndPort": {
+        "message": "Adresse und Port"
+    },
+    "addressMissing": {
+        "message": "Geben Sie die Adresse des Servers ein."
+    },
+    "rpcPath": {
+        "message": "Serverpfad"
+    },
+    "scheduleRange": {
+        "message": "Beginn und Ende"
+    },
+    "folderPath": {
+        "message": "Pfad auf dem Server"
+    },
+    "foldersEmpty": {
+        "message": "Noch kein Ordner: Das Kontextmenü fügt zum Standardordner hinzu."
+    },
+    "restorePlaceholder": {
+        "message": "Fügen Sie hier eine Sicherung ein."
+    },
+    "groupDuplicate": {
+        "message": "Es gibt bereits eine Gruppe mit diesem Namen."
+    },
+    "groupSpeedInvalid": {
+        "message": "Geben Sie Geschwindigkeiten als ganze Zahlen ein, oder lassen Sie das Feld für „unbegrenzt“ leer."
+    },
+    "addressHint": {
+        "message": "IP oder Hostname. Der Standardport ist 9091."
+    },
+    "sslHint": {
+        "message": "Verschlüsselt die Kommunikation mit dem Server"
+    },
+    "authHint": {
+        "message": "Der Server verlangt Benutzername und Passwort"
+    },
+    "rpcPathHint": {
+        "message": "Standardmäßig /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Zum Öffnen der Weboberfläche aus der Erweiterung"
+    },
+    "themeHint": {
+        "message": "Hell, dunkel oder wie das System"
+    },
+    "speedGraphHint": {
+        "message": "Oben im Fenster"
+    },
+    "freeSpaceHint": {
+        "message": "Unten im Fenster"
+    },
+    "hideSeedingHint": {
+        "message": "Sie bleiben aktiv, stehen aber nicht mehr in der Liste"
+    },
+    "hideFinishedHint": {
+        "message": "Um nur zu sehen, was gerade läuft"
+    },
+    "uiIntervalHint": {
+        "message": "Kürzer: lebendigere Liste, aber mehr Arbeit für den Server"
+    },
+    "notifyDoneHint": {
+        "message": "Eine Benachrichtigung des Browsers"
+    },
+    "bgIntervalHint": {
+        "message": "Wenn das Fenster der Erweiterung geschlossen ist"
+    },
+    "badgeHint": {
+        "message": "Auf dem Symbol in der Symbolleiste des Browsers"
+    },
+    "treeViewHint": {
+        "message": "Untermenüs statt einer einzigen Liste"
+    },
+    "defaultFolderHint": {
+        "message": "Nimmt den Ordner des Servers in die Liste auf"
+    },
+    "openDownloadsHint": {
+        "message": "Zeigt diese Kategorie bei jedem neuen Torrent an"
+    },
+    "startAddedHint": {
+        "message": "Sonst warten neue Torrents pausiert"
+    },
+    "trashHint": {
+        "message": "Sobald der Torrent hinzugefügt wurde"
+    },
+    "incompleteHint": {
+        "message": "Die Dateien werden nach dem Download verschoben"
+    },
+    "partHint": {
+        "message": "Um unfertige Dateien zu erkennen"
+    },
+    "downloadQueueHint": {
+        "message": "Wie viele Torrents gleichzeitig laden"
+    },
+    "seedQueueHint": {
+        "message": "Wie viele Torrents gleichzeitig seeden"
+    },
+    "stalledHint": {
+        "message": "Ein inaktiver Torrent gibt seinen Platz in der Warteschlange frei"
+    },
+    "ratioHint": {
+        "message": "Bei 2 haben Sie die doppelte Größe des Torrents hochgeladen"
+    },
+    "idleHint": {
+        "message": "Wenn ihn niemand mehr herunterlädt"
+    },
+    "peerPortHint": {
+        "message": "Muss in Ihrem Router geöffnet werden"
+    },
+    "upnpHint": {
+        "message": "Öffnet den Port in Ihrem Router automatisch"
+    },
+    "utpHint": {
+        "message": "Lässt Ihrer übrigen Internetnutzung den Vortritt"
+    },
+    "peerGlobalHint": {
+        "message": "Für alle Torrents zusammen"
+    },
+    "peerTorrentHint": {
+        "message": "Verbindungen für einen einzelnen Torrent"
+    },
+    "encryptionHint": {
+        "message": "Für die Kommunikation mit anderen Peers"
+    },
+    "dhtHint": {
+        "message": "Findet Peers ohne Tracker"
+    },
+    "pexHint": {
+        "message": "Peers geben ihre Kontakte aneinander weiter"
+    },
+    "lpdHint": {
+        "message": "Findet Peers in Ihrem lokalen Netzwerk"
+    },
+    "blocklistHint": {
+        "message": "Weist die Adressen der Liste ab"
+    },
+    "scheduleHint": {
+        "message": "Schaltet die temporäre Geschwindigkeitsgrenze zu festen Zeiten ein"
+    },
+    "scheduleRangeHint": {
+        "message": "Kann über Mitternacht hinausgehen"
+    },
+    "groupsHint": {
+        "message": "Eine gemeinsame Grenze für mehrere Torrents"
+    },
+    "scriptHint": {
+        "message": "Pfad auf dem Rechner des Servers"
+    },
+    "language": {
+        "message": "Sprache"
+    },
+    "languageBrowser": {
+        "message": "Browsersprache"
+    },
+    "layout": {
+        "message": "Darstellung"
+    },
+    "layoutHint": {
+        "message": "Eine Tabelle oder zwei Zeilen pro Torrent mit Geschwindigkeiten"
+    },
+    "layoutClassic": {
+        "message": "Klassisch"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
+    "sortBy": {
+        "message": "Sortieren nach"
+    },
+    "sortAscending": {
+        "message": "Aufsteigend"
+    },
+    "sortDescending": {
+        "message": "Absteigend"
+    },
+    "sortProgress": {
+        "message": "Fortschritt"
+    },
+    "selectedCount": {
+        "message": "Ausgewählt: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Kein passender Torrent"
+    },
+    "startListed": {
+        "message": "Angezeigte Torrents fortsetzen: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Angezeigte Torrents pausieren: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Neue Torrents laden der Reihe nach, damit ein Video schon vor dem Ende abspielbar ist"
+    },
+    "optionYes": {
+        "message": "Ja"
+    },
+    "optionNo": {
+        "message": "Nein"
+    },
+    "portNotTested": {
+        "message": "Test nicht möglich"
+    },
+    "preferredTransports": {
+        "message": "Übertragungsprotokoll"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP lässt Ihrer übrigen Internetnutzung den Vortritt, TCP nicht"
+    },
+    "transportUtpFirst": {
+        "message": "uTP zuerst"
+    },
+    "transportTcpFirst": {
+        "message": "TCP zuerst"
+    },
+    "transportUtpOnly": {
+        "message": "Nur uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Nur TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Fertig"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Letzter Kontakt"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Nächster Kontakt"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Zufälliger Port beim Start"
+    },
+    "peerPortRandomHint": {
+        "message": "Der Port wechselt bei jedem Serverstart und lässt sich daher nicht fest im Router öffnen"
+    },
+    "severalTorrents": {
+        "message": "Diese Seite bietet mehrere Torrents an. Öffnen Sie sie und wählen Sie den richtigen"
+    },
+    "torrentLoginNeeded": {
+        "message": "Die Website verlangt anscheinend eine Anmeldung. Melden Sie sich dort an und versuchen Sie es erneut"
+    },
+    "torrentRefused": {
+        "message": "Die Website hat den Torrent verweigert (Fehler $status$). Öffnen Sie den Link einmal in einem Tab und versuchen Sie es erneut",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Laden Sie die Seite neu und versuchen Sie es erneut"
+    },
+    "setSpeedLimit": {
+        "message": "Geschwindigkeitslimit festlegen"
+    },
+    "removeSpeedLimit": {
+        "message": "Limit aufheben"
+    },
+    "altSpeedDisable": {
+        "message": "Temporäre Geschwindigkeitslimits ausschalten"
+    },
+    "sessionShort": {
+        "message": "Sitzung"
+    },
+    "diskSpace": {
+        "message": "Speicherplatz"
+    },
+    "diskSpaceHint": {
+        "message": "Anteil an freiem Speicher, unter dem gewarnt wird (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Wenig Speicherplatz"
+    },
+    "diskSpaceCritical": {
+        "message": "Festplatte fast voll"
+    },
+    "diskLowHint": {
+        "message": "Orange unten im Fenster. 0: nie"
+    },
+    "diskCriticalHint": {
+        "message": "Rot unten im Fenster. 0: nie"
+    },
+    "diskSpaceNotification": {
+        "message": "Benachrichtigen, wenn der Speicherplatz knapp wird"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Einmal pro Grenze"
     }
 }

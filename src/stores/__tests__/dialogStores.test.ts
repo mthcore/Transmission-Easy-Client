@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { types, getSnapshot } from 'mobx-state-tree';
-import BaseDialogStore from '../BaseDialogStore';
+import type BaseDialogStore from '../BaseDialogStore';
 import PutFilesDialogStore from '../PutFilesDialogStore';
 import RemoveConfirmDialogStore from '../RemoveConfirmDialogStore';
 import MoveDialogStore from '../MoveDialogStore';

@@ -4,6 +4,12 @@ import type { TorrentId } from '../types';
 import readBlobAsArrayBuffer from '../tools/readBlobAsArrayBuffer';
 import { arrayBufferToBase64 } from '../tools/binaryConversion';
 import downloadFileFromUrl from '../tools/downloadFileFromUrl';
+import { findTorrentLinksInText } from '../tools/magnet';
+import resolveTorrent, {
+  describeTorrentError,
+  isNotTorrentAnswer,
+  type TorrentSource,
+} from '../tools/resolveTorrent';
 import { parseTransmissionResponse } from '../tools/safeJsonParse';
 import { storageGet, storageSet, storageRemove } from '../tools/chromeStorage';
 import {
@@ -23,6 +29,7 @@ import {
   type CompletionCensus,
   type NotifiedState,
 } from './completionRules';
+import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('TorrentService');
 
@@ -69,6 +76,9 @@ export interface TorrentAddOptions {
   sequentialDownload?: boolean;
 }
 
+/** tr_tracker_state: the next announce has a date */
+const ANNOUNCE_WAITING = 1;
+
 export interface TrackerStat {
   id: number;
   announce: string;
@@ -77,6 +87,12 @@ export interface TrackerStat {
   leecherCount: number;
   lastAnnounceResult: string;
   isBackup: boolean;
+  /** How many peers finished the torrent; -1 when the tracker does not say */
+  downloadCount: number;
+  /** Unix seconds; 0 when the tracker was never contacted */
+  lastAnnounceTime: number;
+  /** Unix seconds; 0 when no contact is planned */
+  nextAnnounceTime: number;
 }
 
 export interface PeersFromData {
@@ -698,7 +714,7 @@ class TorrentService {
         if (err.code === 'TRANSMISSION_ERROR') {
           this.notifier.torrentErrorNotify(err.message);
         } else {
-          this.notifier.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+          this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
         }
         throw err;
       });
@@ -764,21 +780,23 @@ class TorrentService {
   ): Promise<TransmissionResponse> {
     return Promise.all(
       urls.map((url) => {
-        return downloadFileFromUrl(url)
-          .catch((err) => {
-            if (err.code === 'FILE_SIZE_EXCEEDED') {
-              this.notifier.torrentErrorNotify(chrome.i18n.getMessage('fileSizeError'));
+        // A hash alone is enough to find a torrent
+        const [link = url] = /^[0-9a-f]{40}$/i.test(url) ? findTorrentLinksInText(url) : [];
+        return resolveTorrent({ url: link }, (request, foundOn) =>
+          downloadFileFromUrl(request, { pageUrl: foundOn })
+        )
+          .catch((err): TorrentSource => {
+            const { code } = err as { code?: string };
+            if (code === 'FILE_SIZE_EXCEEDED' || isNotTorrentAnswer(err)) {
+              this.notifier.torrentErrorNotify(describeTorrentError(err));
               throw err;
             }
-            // Magnet links can't be downloaded; pass the URI straight to
-            // Transmission's torrent-add (filename) like the context-menu flow does.
-            if (!/^(https?|magnet):/i.test(url)) {
-              this.notifier.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+            if (!/^https?:/i.test(url)) {
+              this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
               throw err;
             }
-            if (err.code !== 'LINK_IS_NOT_SUPPORTED') {
-              logger.error('sendFiles: downloadFileFromUrl error, fallback to url', err);
-            }
+            // The daemon may reach what this browser cannot
+            logger.error('sendFiles: download error, fallback to url', err);
             return { url };
           })
           .then((data) => {
@@ -802,7 +820,7 @@ class TorrentService {
       if (failed.length) {
         const first = failed[0].error;
         throw new ErrorWithCode(
-          first?.message || chrome.i18n.getMessage('unexpectedError'),
+          first?.message || getMessage('unexpectedError'),
           TORRENT_ADD_FAILED
         );
       }
@@ -902,6 +920,11 @@ class TorrentService {
           leecherCount: number;
           lastAnnounceResult: string;
           isBackup: boolean;
+          downloadCount?: number;
+          hasAnnounced?: boolean;
+          lastAnnounceTime?: number;
+          announceState?: number;
+          nextAnnounceTime?: number;
         };
         type RawPeersFrom = {
           fromCache: number;
@@ -963,6 +986,12 @@ class TorrentService {
             leecherCount: ts.leecherCount,
             lastAnnounceResult: ts.lastAnnounceResult || '',
             isBackup: ts.isBackup,
+            downloadCount: ts.downloadCount ?? -1,
+            lastAnnounceTime: ts.hasAnnounced ? (ts.lastAnnounceTime ?? 0) : 0,
+            // Any state but waiting leaves an old date behind: a stopped torrent
+            // would show a contact that is not coming
+            nextAnnounceTime:
+              ts.announceState === ANNOUNCE_WAITING ? (ts.nextAnnounceTime ?? 0) : 0,
           })),
           seedRatioLimit: torrent.seedRatioLimit ?? 0,
           seedRatioMode: torrent.seedRatioMode ?? 0,

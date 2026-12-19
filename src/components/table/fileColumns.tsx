@@ -1,4 +1,5 @@
-import React, { ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React from 'react';
 import stripBidiControls from '../../tools/stripBidiControls';
 import { observer } from 'mobx-react';
 import ProgressBar from '../ProgressBar';

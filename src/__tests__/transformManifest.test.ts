@@ -50,6 +50,14 @@ describe('transformManifest — Chrome and Opera', () => {
 describe('transformManifest — Firefox', () => {
   const firefox = () => transformManifest(SOURCE, 'firefox', {});
 
+  it('states its own policy, without upgrade-insecure-requests', () => {
+    // Firefox's default one turns http:// into https://, so a server on the
+    // local network could not be reached
+    expect(firefox().content_security_policy).toEqual({
+      extension_pages: "script-src 'self'; object-src 'self'",
+    });
+  });
+
   it('replaces the service worker with a classic background script', () => {
     // Firefox has no extension service workers: an MV3 add-on declaring only
     // background.service_worker is REJECTED at install. This exact defect

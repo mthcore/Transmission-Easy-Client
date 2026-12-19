@@ -1,5 +1,93 @@
 # Release Notes - Transmission Easy Client
 
+## Version 4.0.0 (December 2026)
+
+**A modern layout, next to the classic one.** The popup has a second look, with
+two lines per torrent. The classic one stays the default, at its former size, and
+the choice is in the settings, under Display.
+
+**A new settings page.** Every setting is still there, sorted by what it is for
+rather than by where it is stored, with a line under each one saying what it
+does.
+
+- **One save for every page** - changes wait in a bar at the bottom that counts
+  them, and Save sends them together. Server settings used to be sent as you
+  touched them, while the connection had a button of its own. Cancel puts
+  everything back, and closing the tab on unsaved changes asks first
+- **Search** - finds a setting on any page and lets you change it right there.
+  It ignores accents
+- **Wrong values are explained next to the field** - with the range it accepts,
+  and they cannot be saved
+- **A setting the server refuses stays on screen** - with the reason, while the
+  others are saved
+- **A connection that fails is kept** - so the address or password can be
+  corrected instead of typed again
+- **Language** - choose it in the menu of the settings instead of following the
+  browser. It applies at once, everywhere: list, notifications and right-click
+  menu
+- **Clearer tools** - the port test and the blocklist update sit beside the
+  setting they are about, bandwidth groups are edited in place, and the backup
+  to restore has a field of its own instead of replacing the current one
+- **The port is tested over IPv4 and IPv6** - with a result for each
+  (Transmission 4.1+)
+- **uTP first, TCP first, or only one of them** - in place of the uTP switch,
+  which Transmission 4.1 deprecated
+- **Random port at startup** - the server picks a new listening port each time
+- **Light, dark and phone-width layouts**, with the font shipped in the
+  extension: nothing is loaded from the Internet
+
+**Adding from a web page**
+
+- **Links that do not end in .torrent** - "Add to Transmission" judges the file,
+  not the address. It follows redirects, "your download will start" pages, and
+  the page of a torrent down to its file or magnet
+- **Your session on the site is used** - the request carries the cookies and the
+  page it comes from, also when the files are on another address. In a private
+  window, the cookies of your normal windows are never sent
+- **More buttons work** - forms, new windows, hidden frames, web components and
+  "copy the magnet" buttons, without leaving the page or saving a file
+- **Selected text** - a magnet, a link or a hash
+- **Clearer refusals** - sign in first, several torrents on the page, or refused
+  by the site
+- Adding by URL in the popup follows links the same way, and accepts a hash
+
+**Torrents**
+
+- **Stop after a seeding time, by tracker** - under Seeding. Adding a rule says
+  how many torrents it would stop before it does
+- **Options when adding by URL** - start paused, priority and labels
+- **Sequential download for new torrents** - as a server setting, and as a choice
+  when adding by URL, so a video can be played before it is complete
+  (Transmission 4.1+)
+- **Known destinations** - the folder menu also offers the ones your torrents
+  already use
+- **Trackers** - the details of a torrent say when each one was last contacted,
+  when it will be next, and how many peers finished the download
+- **Paused filter** in the torrent list
+- **Waiting to verify and waiting to download** are now told apart
+
+**Status bar**
+
+- **Click a speed to limit it** - the menu only opened with a right-click
+- **Limits show how to lift them** - with a cross, and an icon of their own for
+  the temporary ones
+- **Low disk space stands out** - orange under 5% of the disk, red under 1%.
+  Both limits can be changed in the settings, and a notification can be turned
+  on for them (Transmission 4.0+)
+- Speeds are greyed out while nothing moves
+- In the modern layout, they come first and the session totals are named
+
+**Fixes**
+
+- On Firefox, a server reached over `http://` did not answer unless it was on
+  the same computer: the browser turned the address into `https://`
+- The right-click entry works in tabs that were open before the extension was
+  installed or updated
+- A torrent the server refused to add was reported as added
+- The server's error messages are shown in the language of the interface
+- The server version is read again when it restarts, so features follow an
+  upgrade without reloading the extension
+
 ## Version 3.5.0 (September 2026)
 
 **Features the daemon already spoke, and a suite that can see them.** Several

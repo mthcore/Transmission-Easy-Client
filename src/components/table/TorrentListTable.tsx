@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import TorrentListTableItem from './TorrentListTableItem';
 import ColumnContextMenu from './ColumnContextMenu';
 import TableHeadColumnRenderer from './TableHeadColumnRenderer';
+import NoMatch from '../NoMatch';
 import type { Column } from './TableHeadColumn';
 import useRootStore from '../../hooks/useRootStore';
 import { useScrollSync } from '../../hooks/useScrollSync';
@@ -81,6 +82,7 @@ const TorrentListTable = observer(() => {
         <TorrentListTableHead />
         <TorrentListTableTorrents virtual={virtual} />
       </table>
+      <NoMatch />
     </div>
   );
 });

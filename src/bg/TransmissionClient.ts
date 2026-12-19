@@ -16,6 +16,7 @@ import SettingsService, {
   type NormalizedBandwidthGroup,
 } from './SettingsService';
 import SeedTimeLimitService, { type SeedTimeNotifier } from './SeedTimeLimitService';
+import DiskSpaceService, { type DiskSpaceNotifier } from './DiskSpaceService';
 import type { SeedTimeRule } from '../types/seedTimeLimit';
 
 const logger = getLogger('TransmissionClient');
@@ -36,6 +37,9 @@ interface BgStore {
     showDownloadCompleteNotifications: boolean;
     needsTrackerStats: boolean;
     seedTimeLimits: readonly SeedTimeRule[];
+    diskSpaceNotification: boolean;
+    diskLowPercent: number;
+    diskCriticalPercent: number;
   };
   /**
    * Derived from the services' own contracts rather than restated. This class
@@ -43,7 +47,10 @@ interface BgStore {
    * of what they already declare — and the two had already drifted apart over
    * the torrent id type and the map's key.
    */
-  client: TorrentStore & { setSettings: (settings: NormalizedSettings) => void };
+  client: TorrentStore & {
+    setSettings: (settings: NormalizedSettings) => void;
+    settings?: { downloadDir: string } | null;
+  };
   flushClient: () => void;
 }
 
@@ -61,6 +68,7 @@ interface Bg {
   torrentIsExistsNotify: TorrentNotifier['torrentIsExistsNotify'];
   torrentErrorNotify: TorrentNotifier['torrentErrorNotify'];
   seedTimeLimitNotify: SeedTimeNotifier['seedTimeLimitNotify'];
+  diskSpaceNotify: DiskSpaceNotifier['diskSpaceNotify'];
 }
 
 class TransmissionClient {
@@ -69,6 +77,7 @@ class TransmissionClient {
   private fileService: FileService;
   private settingsService: SettingsService;
   private seedTimeLimitService: SeedTimeLimitService;
+  private diskSpaceService: DiskSpaceService;
 
   constructor(bg: Bg) {
     const bgStore = bg.bgStore;
@@ -116,6 +125,14 @@ class TransmissionClient {
       () => bgStore.requireConfig().seedTimeLimits.slice(),
       bg
     );
+
+    this.diskSpaceService = new DiskSpaceService({
+      url: this.transport.url,
+      getConfig: () => bgStore.requireConfig(),
+      getDownloadDir: () => bgStore.client.settings?.downloadDir,
+      getFreeSpace: (path) => this.settingsService.getFreeSpace(path),
+      notifier: bg,
+    });
   }
 
   private versionPromise: Promise<void> | null = null;
@@ -165,6 +182,9 @@ class TransmissionClient {
         // must never slow the list down or make a good poll look failed
         this.seedTimeLimitService.check().catch((err) => {
           logger.error('Seed time limit check failed', err);
+        });
+        this.diskSpaceService.check().catch((err) => {
+          logger.error('Disk space check failed', err);
         });
         return response;
       });

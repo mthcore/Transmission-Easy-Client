@@ -1,5 +1,5 @@
 import { useRef, useCallback, useEffect } from 'react';
-import { DragEvent, MouseEvent } from 'react';
+import type { DragEvent, MouseEvent } from 'react';
 import { MIN_COLUMN_WIDTH } from '../constants';
 
 interface Column {

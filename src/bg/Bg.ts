@@ -1,13 +1,16 @@
 import getLogger from '../tools/getLogger';
 import Daemon, { ALARM_NAME } from './Daemon';
 import ContextMenu from './ContextMenu';
-import BgStore, { IBgStore } from '../stores/BgStore';
+import type { IBgStore } from '../stores/BgStore';
+import BgStore from '../stores/BgStore';
 import { autorun } from 'mobx';
 import TransmissionClient from './TransmissionClient';
 import updateWebUiAuthRule from './webUiAuthRule';
 import MobxPatchLine from '../tools/MobxPatchLine';
 import { serializeError } from 'serialize-error';
 import stripBidiControls from '../tools/stripBidiControls';
+import { formatBytes } from '../tools/format';
+import type { DiskSpaceWarning } from './DiskSpaceService';
 import type { BgMessage } from '../types';
 import { getSnapshot } from 'mobx-state-tree';
 import { FIRST_LIST_WAIT_MS } from '../constants';
@@ -16,6 +19,7 @@ import {
   type DispatchableSetting,
   type SettingAction,
 } from '../protocol/settings';
+import { getLanguage, getMessage, loadLanguage } from '../tools/i18n';
 
 const logger = getLogger('background');
 
@@ -86,10 +90,15 @@ class Bg {
     // The listener is empty on purpose: waking the worker runs init(), whose
     // daemon autorun recreates the alarm.
     chrome.runtime.onStartup.addListener(() => {});
+    chrome.runtime.onInstalled.addListener(watchOpenTabs);
     this.daemon = new Daemon(this);
     this.contextMenu = new ContextMenu(this);
 
-    return (this.initPromise = this.bgStore.fetchConfig().then(() => {
+    return (this.initPromise = this.bgStore.fetchConfig().then(async () => {
+      // Before the menus and notifications that are worded in it
+      const language = this.bgStore.config?.language;
+      if (language) await loadLanguage(language);
+
       const autorunLogger = getLogger('autorun');
 
       autorun(() => {
@@ -176,6 +185,11 @@ class Bg {
       });
 
       autorun(() => {
+        autorunLogger.info('language');
+        void loadLanguage(this.bgStore.config?.language ?? '');
+      });
+
+      autorun(() => {
         autorunLogger.info('contextMenu');
         const config = this.bgStore.config;
         if (!config) return;
@@ -184,6 +198,7 @@ class Bg {
           config.folders.length,
           config.treeViewContextMenu,
           config.putDefaultPathInContextMenu,
+          getLanguage(),
         ];
 
         if (dep.length) {
@@ -500,7 +515,7 @@ class Bg {
 
   torrentAddedNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.add;
-    const statusText = chrome.i18n.getMessage('torrentAdded');
+    const statusText = getMessage('torrentAdded');
     // This is the toast shown at the moment of the add, so it is the one a
     // spoofed name is aimed at — see torrentCompleteNotify
     showNotification('added-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
@@ -508,19 +523,19 @@ class Bg {
 
   torrentIsExistsNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('torrentFileIsExists');
+    const title = getMessage('torrentFileIsExists');
     showNotification('exists-' + torrent.id, icon, stripBidiControls(torrent.name), title);
   }
 
   torrentExistsNotify(): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('torrentFileExists');
+    const title = getMessage('torrentFileExists');
     showNotification('exists-' + Date.now(), icon, title);
   }
 
   torrentCompleteNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.complete;
-    const statusText = chrome.i18n.getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
+    const statusText = getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
     // OS notifications render the raw title: a bidi override in the torrent
     // name spoofs the displayed extension right on the user's desktop
     showNotification('complete-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
@@ -528,21 +543,50 @@ class Bg {
 
   seedTimeLimitNotify(names: string[]): void {
     const icon = notificationIcons.complete;
-    const title = chrome.i18n.getMessage('seedTimeLimitReached');
+    const title = getMessage('seedTimeLimitReached');
     const list = names.map((name) => stripBidiControls(name));
     const shown = list.slice(0, 3).join('\n');
     const message =
-      list.length > 3
-        ? `${shown}\n${chrome.i18n.getMessage('andMore', String(list.length - 3))}`
-        : shown;
+      list.length > 3 ? `${shown}\n${getMessage('andMore', String(list.length - 3))}` : shown;
     showNotification('seedtime-' + Date.now(), icon, title, message);
+  }
+
+  diskSpaceNotify({ level, path, available, percent }: DiskSpaceWarning): void {
+    const title = getMessage(level === 'critical' ? 'diskSpaceCritical' : 'diskSpaceLow');
+    const left = `${getMessage('freeSpace')}: ${formatBytes(available)} (${percent.toFixed(1)}%)`;
+    // An id per level: reusing one would update the old notification in silence
+    showNotification(
+      'disk-' + level,
+      notificationIcons.error,
+      title,
+      `${left}\n${stripBidiControls(path)}`
+    );
   }
 
   torrentErrorNotify(message: string): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('OV_FL_ERROR');
+    const title = getMessage('OV_FL_ERROR');
     showNotification('error-' + Date.now(), icon, title, message);
   }
+}
+
+/**
+ * Chrome runs a content script in the pages opened after an install or an
+ * update, not in those already there: the menu entry would not know which
+ * button was right-clicked in them until a reload.
+ */
+function watchOpenTabs(): void {
+  chrome.tabs.query({ url: '*://*/*', discarded: false }, (tabs) => {
+    void chrome.runtime.lastError;
+    for (const { id } of tabs ?? []) {
+      if (id === undefined) continue;
+      chrome.scripting.executeScript(
+        { target: { tabId: id, allFrames: true }, files: ['ctxTarget.js'] },
+        // Some pages refuse scripts, the extension stores among them
+        () => void chrome.runtime.lastError
+      );
+    }
+  });
 }
 
 let lastBadgeText: string | null = null;

@@ -18,7 +18,10 @@ declare global {
 document.addEventListener(
   'contextmenu',
   (event) => {
-    window.__tecContextTarget = event.target instanceof Element ? event.target : null;
+    // The path, not the target: inside a web component the target seen from
+    // here is the component, and its button would never be found
+    const [target] = event.composedPath();
+    window.__tecContextTarget = target instanceof Element ? target : null;
   },
   true
 );

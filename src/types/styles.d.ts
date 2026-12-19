@@ -8,3 +8,9 @@
  */
 declare module '*.css';
 declare module '*.scss';
+
+/** Webpack resolves an imported image to its URL, or inlines a small one */
+declare module '*.png' {
+  const url: string;
+  export default url;
+}

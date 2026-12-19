@@ -1,5 +1,7 @@
-import { useRef, useEffect, RefObject } from 'react';
-import { autorun, IReactionDisposer } from 'mobx';
+import type { RefObject } from 'react';
+import { useRef, useEffect } from 'react';
+import type { IReactionDisposer } from 'mobx';
+import { autorun } from 'mobx';
 
 interface SpeedDataPoint {
   time: number;

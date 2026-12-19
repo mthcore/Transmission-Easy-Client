@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Port"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Avansat"
-    },
     "enterNewLabel": {
         "message": "Introduceți noua etichetă pentru torrentul selectat"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Actualizează"
-    },
-    "deleteSelected": {
-        "message": "Șterge selectate"
     },
     "torrentAdded": {
         "message": "Torrent adăugat!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Deschide în filă"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Principal"
-    },
-    "optNotify": {
-        "message": "Notificări"
-    },
     "optCtx": {
         "message": "Meniu contextual"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Restaurare"
-    },
-    "backupRestore": {
-        "message": "Backup și restaurare"
-    },
-    "backupHint": {
-        "message": "Exportați setările pentru a le salva sau sincroniza în cloud"
     },
     "restoreHint": {
         "message": "Importați setările dintr-un backup anterior sau din cloud"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Afișează graficul vitezei"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Interval actualizare listă torrente"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Opțiuni"
-    },
-    "subPath": {
-        "message": "Sub-cale"
     },
     "optSaveInCloud": {
         "message": "Salvează în cloud"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Nume scurt"
     },
-    "portIncorrect": {
-        "message": "Portul este incorect"
-    },
     "search": {
         "message": "Caută"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Reguli"
     },
-    "blocklistUpdateNow": {
-        "message": "Actualizează lista de blocare acum"
-    },
     "peerFlags": {
         "message": "Indicatori"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Număr maxim de peers per torrent"
-    },
-    "seedingSettings": {
-        "message": "Seeding"
     },
     "seedRatioLimited": {
         "message": "Oprește seedingul la raportul"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Fără etichetă"
-    },
-    "generalSettings": {
-        "message": "General"
     },
     "startAddedTorrents": {
         "message": "Pornește torrentele adăugate"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Eroare necunoscută"
+    },
+    "navExtension": {
+        "message": "Extensie"
+    },
+    "navTools": {
+        "message": "Instrumente"
+    },
+    "navConnection": {
+        "message": "Conexiune"
+    },
+    "navDisplay": {
+        "message": "Afișare"
+    },
+    "navNotifications": {
+        "message": "Notificări"
+    },
+    "navDownloads": {
+        "message": "Descărcări"
+    },
+    "navSpeed": {
+        "message": "Viteză"
+    },
+    "settingsSearch": {
+        "message": "Caută o setare"
+    },
+    "settingsNoResult": {
+        "message": "Nicio setare nu corespunde cu „$query$”.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Salvează"
+    },
+    "settingsSaved": {
+        "message": "Salvat"
+    },
+    "settingsChangedCount": {
+        "message": "Setări modificate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "modificat"
+    },
+    "saveFirst": {
+        "message": "Salvați mai întâi modificările"
+    },
+    "numberRange": {
+        "message": "Introduceți un număr întreg de la $min$ la $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Introduceți un număr de la $min$ la $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Mărește"
+    },
+    "decrease": {
+        "message": "Micșorează"
+    },
+    "showPassword": {
+        "message": "Arată parola"
+    },
+    "hidePassword": {
+        "message": "Ascunde parola"
+    },
+    "removeItem": {
+        "message": "Elimină $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "s"
+    },
+    "panelAccount": {
+        "message": "Autentificare"
+    },
+    "panelPaths": {
+        "message": "Căi"
+    },
+    "panelWindow": {
+        "message": "Fereastră"
+    },
+    "panelTorrentList": {
+        "message": "Lista de torrente"
+    },
+    "panelBackground": {
+        "message": "În fundal"
+    },
+    "panelIcon": {
+        "message": "Pictograma extensiei"
+    },
+    "panelAdding": {
+        "message": "Adăugare"
+    },
+    "panelLimits": {
+        "message": "Limite"
+    },
+    "panelPort": {
+        "message": "Port și transport"
+    },
+    "panelDiscovery": {
+        "message": "Găsirea de peers"
+    },
+    "panelRunProgram": {
+        "message": "Rulează un program"
+    },
+    "panelLog": {
+        "message": "Jurnal"
+    },
+    "addressAndPort": {
+        "message": "Adresă și port"
+    },
+    "addressMissing": {
+        "message": "Introduceți adresa serverului."
+    },
+    "rpcPath": {
+        "message": "Calea serverului"
+    },
+    "scheduleRange": {
+        "message": "Început și sfârșit"
+    },
+    "folderPath": {
+        "message": "Cale pe server"
+    },
+    "foldersEmpty": {
+        "message": "Niciun dosar: meniul contextual adaugă în dosarul implicit."
+    },
+    "restorePlaceholder": {
+        "message": "Lipiți aici o copie de rezervă."
+    },
+    "groupDuplicate": {
+        "message": "Există deja un grup cu acest nume."
+    },
+    "groupSpeedInvalid": {
+        "message": "Introduceți vitezele ca numere întregi sau lăsați câmpul gol pentru nicio limită."
+    },
+    "addressHint": {
+        "message": "IP sau nume de gazdă. Portul implicit este 9091."
+    },
+    "sslHint": {
+        "message": "Criptează comunicarea cu serverul"
+    },
+    "authHint": {
+        "message": "Serverul cere un nume de utilizator și o parolă"
+    },
+    "rpcPathHint": {
+        "message": "Implicit /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Pentru a deschide interfața web din extensie"
+    },
+    "themeHint": {
+        "message": "Luminos, întunecat sau ca sistemul"
+    },
+    "speedGraphHint": {
+        "message": "În partea de sus a ferestrei"
+    },
+    "freeSpaceHint": {
+        "message": "În partea de jos a ferestrei"
+    },
+    "hideSeedingHint": {
+        "message": "Rămân active, dar nu mai apar în listă"
+    },
+    "hideFinishedHint": {
+        "message": "Pentru a vedea doar ce este în curs"
+    },
+    "uiIntervalHint": {
+        "message": "Mai scurt: listă mai vie, dar mai multă muncă pentru server"
+    },
+    "notifyDoneHint": {
+        "message": "O notificare a browserului"
+    },
+    "bgIntervalHint": {
+        "message": "Când fereastra extensiei este închisă"
+    },
+    "badgeHint": {
+        "message": "Pe pictogramă, în bara browserului"
+    },
+    "treeViewHint": {
+        "message": "Submeniuri în loc de o singură listă"
+    },
+    "defaultFolderHint": {
+        "message": "Adaugă în listă dosarul serverului"
+    },
+    "openDownloadsHint": {
+        "message": "Afișează această categorie la fiecare torrent adăugat"
+    },
+    "startAddedHint": {
+        "message": "Altfel, torrentele noi așteaptă în pauză"
+    },
+    "trashHint": {
+        "message": "După ce torrentul a fost adăugat"
+    },
+    "incompleteHint": {
+        "message": "Fișierele sunt mutate la terminarea descărcării"
+    },
+    "partHint": {
+        "message": "Pentru a recunoaște fișierele neterminate"
+    },
+    "downloadQueueHint": {
+        "message": "Câte torrente se descarcă simultan"
+    },
+    "seedQueueHint": {
+        "message": "Câte torrente se partajează simultan"
+    },
+    "stalledHint": {
+        "message": "Un torrent inactiv își cedează locul în coadă"
+    },
+    "ratioHint": {
+        "message": "La 2, ați încărcat de două ori dimensiunea torrentului"
+    },
+    "idleHint": {
+        "message": "Când nu îl mai descarcă nimeni"
+    },
+    "peerPortHint": {
+        "message": "Trebuie deschis pe router"
+    },
+    "upnpHint": {
+        "message": "Deschide automat portul pe router"
+    },
+    "utpHint": {
+        "message": "Lasă prioritate celorlalte utilizări ale conexiunii"
+    },
+    "peerGlobalHint": {
+        "message": "Pentru toate torrentele împreună"
+    },
+    "peerTorrentHint": {
+        "message": "Conexiuni pentru un singur torrent"
+    },
+    "encryptionHint": {
+        "message": "Pentru comunicarea cu alți peers"
+    },
+    "dhtHint": {
+        "message": "Găsește peers fără tracker"
+    },
+    "pexHint": {
+        "message": "Peers își transmit contactele între ei"
+    },
+    "lpdHint": {
+        "message": "Găsește peers în rețeaua locală"
+    },
+    "blocklistHint": {
+        "message": "Refuză adresele din listă"
+    },
+    "scheduleHint": {
+        "message": "Activează limita temporară de viteză la ore fixe"
+    },
+    "scheduleRangeHint": {
+        "message": "Poate trece de miezul nopții"
+    },
+    "groupsHint": {
+        "message": "O limită comună pentru mai multe torrente"
+    },
+    "scriptHint": {
+        "message": "Cale pe calculatorul serverului"
+    },
+    "language": {
+        "message": "Limbă"
+    },
+    "languageBrowser": {
+        "message": "Limba browserului"
+    },
+    "layout": {
+        "message": "Aspect"
+    },
+    "layoutHint": {
+        "message": "Un tabel sau două rânduri per torrent, cu vitezele"
+    },
+    "layoutClassic": {
+        "message": "Clasic"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
+    "sortBy": {
+        "message": "Sortează după"
+    },
+    "sortAscending": {
+        "message": "Crescător"
+    },
+    "sortDescending": {
+        "message": "Descrescător"
+    },
+    "sortProgress": {
+        "message": "Progres"
+    },
+    "selectedCount": {
+        "message": "Selectate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Niciun torrent nu corespunde"
+    },
+    "startListed": {
+        "message": "Reia torrentele afișate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pauză torrentele afișate: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Torrentele noi se descarcă în ordine, ca un video să poată fi redat înainte de final"
+    },
+    "optionYes": {
+        "message": "Da"
+    },
+    "optionNo": {
+        "message": "Nu"
+    },
+    "portNotTested": {
+        "message": "Nu a putut fi testat"
+    },
+    "preferredTransports": {
+        "message": "Protocol de transport"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP lasă prioritate celorlalte utilizări ale conexiunii, TCP nu"
+    },
+    "transportUtpFirst": {
+        "message": "Întâi uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Întâi TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Doar uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Doar TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Finalizate"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Ultimul contact"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Următorul contact"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Port aleatoriu la pornire"
+    },
+    "peerPortRandomHint": {
+        "message": "Portul se schimbă la fiecare pornire a serverului, deci nu poate fi deschis manual pe router"
+    },
+    "severalTorrents": {
+        "message": "Această pagină oferă mai multe torrente. Deschideți-o și alegeți-l pe cel potrivit"
+    },
+    "torrentLoginNeeded": {
+        "message": "Site-ul pare să ceară autentificare. Autentificați-vă și încercați din nou"
+    },
+    "torrentRefused": {
+        "message": "Site-ul a refuzat să ofere torrentul (eroare $status$). Deschideți linkul o dată într-o filă, apoi încercați din nou",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Reîncărcați pagina, apoi încercați din nou"
+    },
+    "setSpeedLimit": {
+        "message": "Setează limita de viteză"
+    },
+    "removeSpeedLimit": {
+        "message": "Elimină limita"
+    },
+    "altSpeedDisable": {
+        "message": "Dezactivează limitele temporare de viteză"
+    },
+    "sessionShort": {
+        "message": "Sesiune"
+    },
+    "diskSpace": {
+        "message": "Spațiu pe disc"
+    },
+    "diskSpaceHint": {
+        "message": "Procentul de spațiu liber sub care se afișează un avertisment (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Spațiu redus pe disc"
+    },
+    "diskSpaceCritical": {
+        "message": "Disc aproape plin"
+    },
+    "diskLowHint": {
+        "message": "Cu portocaliu în partea de jos a ferestrei. 0: niciodată"
+    },
+    "diskCriticalHint": {
+        "message": "Cu roșu în partea de jos a ferestrei. 0: niciodată"
+    },
+    "diskSpaceNotification": {
+        "message": "Anunță când se termină spațiul"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "O dată pentru fiecare limită"
     }
 }

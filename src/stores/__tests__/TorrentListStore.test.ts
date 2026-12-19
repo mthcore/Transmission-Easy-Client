@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { types, destroy, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy } from 'mobx-state-tree';
 import TorrentStore from '../TorrentStore';
 import TorrentListStore from '../TorrentListStore';
 
@@ -299,5 +300,21 @@ describe('TorrentListStore', () => {
       ]);
       expect(r.torrentList.sortedTorrentIds).toEqual([20, 10]);
     });
+  });
+});
+
+describe('TorrentListStore — isNarrowed', () => {
+  it.each([
+    ['everything', {}, false],
+    ['a category', { selectedLabel: { label: 'PAUSED', custom: true } }, true],
+    [
+      'a label that happens to be called ALL',
+      { selectedLabel: { label: 'ALL', custom: false } },
+      true,
+    ],
+    ['a search', { searchQuery: 'iso' }, true],
+    ['what the settings hide', { hideSeedingTorrents: true, hideFinishedTorrents: true }, false],
+  ])('with %s', (_name, config, expected) => {
+    expect(createRoot(config).torrentList.isNarrowed).toBe(expected);
   });
 });

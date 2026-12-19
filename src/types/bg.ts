@@ -61,8 +61,6 @@ export interface IBgForContextMenu {
       treeViewContextMenu: boolean;
       putDefaultPathInContextMenu: boolean;
       selectDownloadCategoryAfterPutTorrentFromContextMenu: boolean;
-      hasFolder(path: string): boolean;
-      addFolder(path: string): void;
       setSelectedLabel(label: string, custom: boolean): void;
     };
   };

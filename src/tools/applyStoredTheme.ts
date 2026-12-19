@@ -1,4 +1,5 @@
 import { storageGet } from './chromeStorage';
+import { getLanguage, isRtl } from './i18n';
 
 /**
  * Reflects the UI locale on <html>. The pages hardcode lang="en" and never set
@@ -7,12 +8,9 @@ import { storageGet } from './chromeStorage';
  * Hebrew with an English voice.
  */
 export function applyLocaleDirection(): void {
-  const locale = chrome.i18n.getUILanguage?.() ?? 'en';
   const root = document.documentElement;
-  root.setAttribute('lang', locale);
-  // @@bidi_dir resolves to 'rtl' for RTL locales via the i18n system
-  const bidiDir = chrome.i18n.getMessage('@@bidi_dir');
-  root.setAttribute('dir', bidiDir === 'rtl' ? 'rtl' : 'ltr');
+  root.setAttribute('lang', getLanguage());
+  root.setAttribute('dir', isRtl() ? 'rtl' : 'ltr');
 }
 
 /**

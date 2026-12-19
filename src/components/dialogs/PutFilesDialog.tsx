@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState, FormEvent, useMemo } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
@@ -7,6 +8,7 @@ import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
+import { getMessage } from '../../tools/i18n';
 
 interface PutFilesDialogStore {
   close: () => void;
@@ -56,10 +58,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
         return;
       }
       if (files.length < dialogStore.files.length) {
-        showError(
-          chrome.i18n.getMessage('OV_FL_ERROR') || 'File too large',
-          new Error('FILE_SIZE_EXCEEDED')
-        );
+        showError(getMessage('OV_FL_ERROR') || 'File too large', new Error('FILE_SIZE_EXCEEDED'));
         if (!files.length) {
           dialogStore.close();
           return;
@@ -76,7 +75,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
         // Blob URLs were created but nothing will consume them
         revokeAll();
         showError(
-          chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to send files',
+          getMessage('OV_FL_ERROR') || 'Failed to send files',
           new Error('Client not ready')
         );
         dialogStore.close();
@@ -98,7 +97,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
             revokeAll();
             // The background already notified a failed add
             if (err?.code !== TORRENT_ADD_FAILED) {
-              showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to send files', err);
+              showError(getMessage('OV_FL_ERROR') || 'Failed to send files', err);
             }
             dialogStore.close();
           }
@@ -134,7 +133,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           <div className="nf-subItem">
             <input
               type="submit"
-              value={sending ? '...' : chrome.i18n.getMessage('DLG_BTN_OK')}
+              value={sending ? '...' : getMessage('DLG_BTN_OK')}
               disabled={sending}
               autoFocus
             />
@@ -143,11 +142,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
                 behind the modal) and Escape closed the dialog anyway — the
                 transfer itself completes either way, the blobs belong to the
                 document, not the dialog */}
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
+            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
           </div>
         </form>
       </div>

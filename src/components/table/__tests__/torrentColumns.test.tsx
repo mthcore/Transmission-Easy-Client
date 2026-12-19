@@ -1,7 +1,8 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import torrentColumnRenderers, { TorrentColumnCtx } from '../torrentColumns';
+import type { TorrentColumnCtx } from '../torrentColumns';
+import torrentColumnRenderers from '../torrentColumns';
 import getEta from '../../../tools/getEta';
 import type { Torrent } from '../../../types/stores';
 

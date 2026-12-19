@@ -1,12 +1,13 @@
 import 'rc-select/assets/index.css';
 import '../assets/css/stylesheet.scss';
-import React, { useEffect, useCallback, memo, type ReactNode } from 'react';
+import React, { Fragment, useEffect, useCallback, memo, type ReactNode } from 'react';
 import Menu from '../components/menu/Menu';
 import { observer } from 'mobx-react';
-import { reaction } from 'mobx';
+import { autorun, reaction } from 'mobx';
 import { createRoot } from 'react-dom/client';
 import RootStore from '../stores/RootStore';
 import TorrentListTable from '../components/table/TorrentListTable';
+import TorrentCards from '../components/cards/TorrentCards';
 import FileListTable from '../components/table/FileListTable';
 import Footer from '../components/Footer';
 import Interval from '../components/Interval';
@@ -20,13 +21,15 @@ import getLogger from '../tools/getLogger';
 import RootStoreCtx from '../tools/rootStoreCtx';
 import useRootStore from '../hooks/useRootStore';
 import { useTheme } from '../hooks/useTheme';
+import { useLanguage } from '../hooks/useLanguage';
 import DialogLoader from '../components/dialogs/DialogLoader';
 import ErrorBoundary from '../components/ErrorBoundary';
 import applyStoredTheme, { applyLocaleDirection } from '../tools/applyStoredTheme';
+import { getLanguage, getMessage, loadStoredLanguage } from '../tools/i18n';
 
 // Before React renders, so an explicit theme doesn't flash the OS one first
 applyStoredTheme();
-applyLocaleDirection();
+autorun(applyLocaleDirection);
 
 const logger = getLogger('Index');
 
@@ -216,6 +219,7 @@ const Index = observer(() => {
 
   // Theme application
   useTheme(rootStore.config);
+  useLanguage(rootStore.config);
 
   /** When settings were last refreshed, so the cadence is wall time, not ticks */
   const lastSettingsAtRef = React.useRef(0);
@@ -242,6 +246,12 @@ const Index = observer(() => {
     [rootStore]
   );
 
+  // The menus and dialogs are drawn in the body, out of reach of a class here
+  const layout = rootStore.config?.layout ?? 'classic';
+  React.useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-layout', layout);
+  }, [layout]);
+
   if (['idle', 'pending'].includes(rootStore.state)) {
     return (
       <div className="loading-container">
@@ -257,9 +267,9 @@ const Index = observer(() => {
     // the user on a dead screen until they reopen the popup
     return (
       <div className="startup-error" role="alert">
-        <p>{chrome.i18n.getMessage('OV_FL_ERROR')}</p>
+        <p>{getMessage('OV_FL_ERROR')}</p>
         <button type="button" onClick={() => rootStore.retryInit()}>
-          {chrome.i18n.getMessage('errorRetry')}
+          {getMessage('errorRetry')}
         </button>
       </div>
     );
@@ -278,19 +288,20 @@ const Index = observer(() => {
   }
 
   return (
-    <>
+    // Drawn anew in another language: not everything below is an observer
+    <Fragment key={getLanguage()}>
       {/* Unmounted while the tab is hidden, so a backgrounded full-page view
           stops polling the daemon; remounting fires an immediate refresh. */}
       <VisiblePage>
         <Interval onFire={onIntervalFire} interval={uiUpdateInterval} />
       </VisiblePage>
       <Menu />
-      <TorrentListTable />
+      {config.layout === 'modern' ? <TorrentCards /> : <TorrentListTable />}
       <Footer />
       {fileList}
       <Dialogs />
       {goInOptions}
-    </>
+    </Fragment>
   );
 });
 
@@ -331,9 +342,9 @@ const GoInOptions = memo<GoInOptionsProps>(({ isPopup }) => {
     return (
       <div className="go-in-options">
         <div className="go-in-options-content">
-          <h2>{chrome.i18n.getMessage('configureClient')}</h2>
-          <p>{chrome.i18n.getMessage('configureClientHint')}</p>
-          <button onClick={handleOpenOptions}>{chrome.i18n.getMessage('openOptions')}</button>
+          <h2>{getMessage('configureClient')}</h2>
+          <p>{getMessage('configureClientHint')}</p>
+          <button onClick={handleOpenOptions}>{getMessage('openOptions')}</button>
         </div>
       </div>
     );
@@ -352,10 +363,13 @@ const rootStore = (window.rootStore = RootStore.create());
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element not found');
-createRoot(rootElement).render(
-  <RootStoreCtx.Provider value={rootStore}>
-    <ErrorBoundary>
-      <Index />
-    </ErrorBoundary>
-  </RootStoreCtx.Provider>
+const root = createRoot(rootElement);
+void loadStoredLanguage().then(() =>
+  root.render(
+    <RootStoreCtx.Provider value={rootStore}>
+      <ErrorBoundary>
+        <Index />
+      </ErrorBoundary>
+    </RootStoreCtx.Provider>
+  )
 );

@@ -1,10 +1,12 @@
-import React, { useCallback, FormEvent } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
+import { getMessage } from '../../tools/i18n';
 
 interface RenameDialogStore {
   close: () => void;
@@ -58,7 +60,7 @@ const RenameDialog = observer(({ dialogStore }: RenameDialogProps) => {
           )?.fileList?.fetchFiles?.();
         })
         .catch((err) => {
-          showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to rename', err);
+          showError(getMessage('OV_FL_ERROR') || 'Failed to rename', err);
         });
 
       dialogStore.close();
@@ -71,16 +73,12 @@ const RenameDialog = observer(({ dialogStore }: RenameDialogProps) => {
       <div className="nf-notifi">
         <form onSubmit={handleSubmit}>
           <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('renameText')}</label>
+            <label>{getMessage('renameText')}</label>
             <input type="text" name="name" defaultValue={dialogStore.name} autoFocus />
           </div>
           <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_APPLY')} />
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
+            <input type="submit" value={getMessage('DLG_BTN_APPLY')} />
+            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
           </div>
         </form>
       </div>

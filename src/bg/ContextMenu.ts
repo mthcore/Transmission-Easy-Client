@@ -3,7 +3,15 @@ import downloadFileFromTab from '../tools/downloadFileFromTab';
 import downloadFileFromUrl from '../tools/downloadFileFromUrl';
 import captureTorrentFromTab from '../tools/captureTorrentFromTab';
 import { looksLikeTorrentBuffer } from '../tools/isTorrentData';
+import { findTorrentLinksInText } from '../tools/magnet';
+import type { PageRequest } from '../tools/pageRequest';
+import resolveTorrent, {
+  describeTorrentError,
+  isNotTorrentAnswer,
+  type TorrentSource,
+} from '../tools/resolveTorrent';
 import type { IBgForContextMenu, Folder } from '../types';
+import { getMessage } from '../tools/i18n';
 
 const promiseLimit = require('promise-limit');
 
@@ -37,6 +45,36 @@ interface MenuItem {
   parentId?: string;
 }
 
+/** Where the menu was opened */
+interface ClickPlace {
+  tabId: number;
+  frameId?: number;
+  pageUrl?: string;
+  /** A private window or a container: its cookies are not the background's */
+  isolated: boolean;
+}
+
+/** A whole page can be selected; past this it was not a list of torrents */
+const MAX_SELECTED = 20;
+
+const isSameOrigin = (url: string, other: string): boolean => {
+  try {
+    return new URL(url).origin === new URL(other).origin;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * A link that is really a button: '#', 'javascript:', or what the browser shows
+ * in its place ('about:blank#blocked'). Its click does the work.
+ */
+const leadsNowhere = (url: string, pageUrl?: string): boolean =>
+  // A fixed prefix: nothing to backtrack on
+  // nosemgrep
+  /^(?:javascript|about|blob|data):/i.test(url) ||
+  (pageUrl !== undefined && url.split('#')[0] === pageUrl.split('#')[0]);
+
 class ContextMenu {
   bg: IBgForContextMenu;
 
@@ -62,89 +100,131 @@ class ContextMenu {
     chrome.tabs.create({ url: '/options.html#/ctx' });
   }
 
-  async onSendLink(
-    url: string,
-    tabId: number,
-    frameId: number | undefined,
-    directory?: string
-  ): Promise<void> {
-    // Download phase. The torrent service never sees these failures, so this
-    // is the only place that can tell the user a dead link did nothing.
-    let data: { blob?: Blob; url?: string };
-    try {
+  /**
+   * Gets the torrent a link, or a request the page was about to make, leads to.
+   *
+   * The page's own site is asked from the page, which has the right cookies
+   * whatever the window. Any other is asked from the background: a page cannot
+   * read it, nor send the cookies kept for it.
+   */
+  private fetchTorrent(request: PageRequest, place: ClickPlace): Promise<TorrentSource> {
+    const { tabId, frameId, pageUrl, isolated } = place;
+
+    return resolveTorrent(request, async (target, foundOn) => {
+      const fromTab = () => downloadFileFromTab(target, tabId, frameId);
+      const fromBackground = () =>
+        downloadFileFromUrl(target, {
+          pageUrl: foundOn ?? pageUrl,
+          credentials: isolated ? 'omit' : 'include',
+        });
+      const [first, second] =
+        isolated || !pageUrl || isSameOrigin(target.url, pageUrl)
+          ? [fromTab, fromBackground]
+          : [fromBackground, fromTab];
       try {
-        data = await downloadFileFromTab(url, tabId, frameId);
+        return await first();
       } catch (err: unknown) {
         const error = err as { code?: string; message?: string };
-        if (['FILE_SIZE_EXCEEDED', 'LINK_IS_NOT_SUPPORTED'].includes(error.code ?? '')) {
-          throw err;
-        }
-        logger.error(
-          'onSendLink: downloadFileFromTab error, fallback to downloadFileFromUrl',
-          error.message || String(err)
-        );
-        data = await downloadFileFromUrl(url);
+        if (['FILE_SIZE_EXCEEDED', 'LINK_IS_NOT_SUPPORTED'].includes(error.code ?? '')) throw err;
+        logger.error('fetchTorrent: trying the other way', error.message || String(err));
+        // What the site itself answered says more than a refusal to connect
+        return second().catch((secondErr: unknown) => {
+          throw error.code === 'RESPONSE_IS_NOT_OK' ? err : secondErr;
+        });
       }
+    });
+  }
+
+  private fail(err: unknown): void {
+    logger.error('could not get the torrent', err);
+    this.bg.torrentErrorNotify(describeTorrentError(err));
+  }
+
+  async onSendLink(request: PageRequest, place: ClickPlace, directory?: string): Promise<void> {
+    // Download phase. The torrent service never sees these failures, so this
+    // is the only place that can tell the user a dead link did nothing.
+    let data: TorrentSource;
+    try {
+      data = await this.fetchTorrent(request, place);
     } catch (err: unknown) {
-      const error = err as { code?: string; message?: string };
-      if (error.code === 'LINK_IS_NOT_SUPPORTED' && /^magnet:/i.test(url)) {
-        // Magnet is the one non-downloadable scheme the daemon understands
-        data = { url };
-      } else if (error.code === 'LINK_IS_NOT_SUPPORTED') {
-        // Anything else (javascript:, data:, ftp:) would reach the daemon as a
-        // filename and come back as a generic "invalid or corrupt torrent file"
-        this.bg.torrentErrorNotify(chrome.i18n.getMessage('notATorrentFile'));
-        return;
-      } else {
-        logger.error('onSendLink: download error', err);
-        this.bg.torrentErrorNotify(
-          error.code === 'FILE_SIZE_EXCEEDED'
-            ? chrome.i18n.getMessage('fileSizeError')
-            : error.message || chrome.i18n.getMessage('unexpectedError')
-        );
+      const clicked = isNotTorrentAnswer(err) && (await this.clickLink(place));
+      if (!clicked) {
+        this.fail(err);
         return;
       }
+      data = clicked;
     }
 
     await this.addData(data, directory);
+  }
+
+  /** For a link whose click does something else than open its address */
+  private async clickLink(place: ClickPlace): Promise<TorrentSource | undefined> {
+    try {
+      const found = await captureTorrentFromTab(place.tabId, place.frameId, true);
+      return 'blob' in found ? found : await this.fetchTorrent(found.request, place);
+    } catch {
+      // The first answer is the one worth reporting
+      return undefined;
+    }
   }
 
   /**
    * "Add to Transmission" chosen on something that is NOT a link — a tracker's
    * JavaScript download button. The page's own download is captured and its
-   * bytes added; an ancestor link falls back to the normal URL path.
+   * bytes added; an address goes through the normal URL path.
    */
-  async onCapture(tabId: number, frameId: number | undefined, directory?: string): Promise<void> {
-    let data: { blob?: Blob; url?: string };
+  async onCapture(place: ClickPlace, directory?: string): Promise<void> {
+    let data: TorrentSource;
     try {
-      data = await captureTorrentFromTab(tabId, frameId);
+      const found = await captureTorrentFromTab(place.tabId, place.frameId);
+      data = 'blob' in found ? found : await this.fetchTorrent(found.request, place);
     } catch (err: unknown) {
-      const error = err as { code?: string; message?: string };
-      logger.error('onCapture: capture error', err);
-      const message =
-        error.code === 'NO_TORRENT_CAPTURED' || error.code === 'NO_TARGET'
-          ? chrome.i18n.getMessage('noTorrentCaptured')
-          : error.code === 'NOT_A_TORRENT'
-            ? chrome.i18n.getMessage('notATorrentFile')
-            : error.message || chrome.i18n.getMessage('unexpectedError');
-      this.bg.torrentErrorNotify(message || chrome.i18n.getMessage('unexpectedError'));
-      return;
-    }
-    if (data.url) {
-      await this.onSendLink(data.url, tabId, frameId, directory);
+      this.fail(err);
       return;
     }
     await this.addData(data, directory);
   }
 
-  private async addData(data: { blob?: Blob; url?: string }, directory?: string): Promise<void> {
+  private async onClick(
+    info: chrome.contextMenus.OnClickData,
+    tab: chrome.tabs.Tab,
+    directory?: string
+  ): Promise<void> {
+    const { linkUrl, frameId, selectionText } = info;
+    const pageUrl = info.frameUrl || info.pageUrl;
+    const { cookieStoreId } = tab as { cookieStoreId?: string };
+    const place: ClickPlace = {
+      tabId: tab.id as number,
+      frameId,
+      pageUrl,
+      isolated:
+        Boolean(tab.incognito) ||
+        (cookieStoreId !== undefined && cookieStoreId !== 'firefox-default'),
+    };
+
+    if (linkUrl && !leadsNowhere(linkUrl, pageUrl)) {
+      await this.onSendLink({ url: linkUrl }, place, directory);
+      return;
+    }
+    const selected = linkUrl ? [] : findTorrentLinksInText(selectionText ?? '');
+    if (!selected.length) {
+      await this.onCapture(place, directory);
+      return;
+    }
+    for (const url of selected.slice(0, MAX_SELECTED)) {
+      await this.onSendLink({ url }, place, directory);
+    }
+  }
+
+  private async addData(data: TorrentSource, directory?: string): Promise<void> {
     // What we fetched must actually be a torrent: right-clicking a torrent's
     // TITLE link (its HTML page) used to post the page to the daemon, which
     // answered "invalid or corrupt torrent file" with no hint why
     if (data.blob) {
       const buffer = await data.blob.arrayBuffer();
       if (!looksLikeTorrentBuffer(buffer)) {
-        this.bg.torrentErrorNotify(chrome.i18n.getMessage('notATorrentFile'));
+        this.bg.torrentErrorNotify(getMessage('notATorrentFile'));
         return;
       }
     }
@@ -152,7 +232,7 @@ class ContextMenu {
     // Add phase: putTorrent's own catch already notifies on failure, so
     // notifying here too would report every failed add twice.
     if (!this.bg.client) {
-      this.bg.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+      this.bg.torrentErrorNotify(getMessage('unexpectedError'));
       return;
     }
     try {
@@ -178,7 +258,7 @@ class ContextMenu {
     info: chrome.contextMenus.OnClickData,
     tab?: chrome.tabs.Tab
   ): Promise<void> => {
-    const { menuItemId, linkUrl, frameId } = info;
+    const { menuItemId } = info;
     let itemInfo: MenuItemInfo;
     try {
       itemInfo = JSON.parse(menuItemId as string);
@@ -193,12 +273,7 @@ class ContextMenu {
             case 'default': {
               await this.bg.whenReady();
               if (!tab?.id) return;
-              if (linkUrl) {
-                await this.onSendLink(linkUrl, tab.id, frameId);
-              } else {
-                // Page context: the user right-clicked a button, not a link
-                await this.onCapture(tab.id, frameId);
-              }
+              await this.onClick(info, tab);
               break;
             }
             case 'createFolder': {
@@ -217,14 +292,10 @@ class ContextMenu {
             // The folder list changed after this menu was built: sending the
             // torrent to the daemon's default directory would be silent and
             // wrong, so report it instead
-            this.bg.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+            this.bg.torrentErrorNotify(getMessage('unexpectedError'));
             return;
           }
-          if (linkUrl) {
-            await this.onSendLink(linkUrl, tab.id, frameId, folder.path);
-          } else {
-            await this.onCapture(tab.id, frameId, folder.path);
-          }
+          await this.onClick(info, tab, folder.path);
           break;
         }
       }
@@ -239,7 +310,7 @@ class ContextMenu {
       const menuId = JSON.stringify({ type: 'action', name: 'default', source: 'main' });
       await contextMenusCreate({
         id: menuId,
-        title: chrome.i18n.getMessage('addInTorrentClient'),
+        title: getMessage('addInTorrentClient'),
         contexts: MENU_CONTEXTS,
       });
       await this.createFolderMenu(menuId);
@@ -253,7 +324,7 @@ class ContextMenu {
         transformFoldersToTree(folders).map((menuItem) => {
           let name = menuItem.name;
           if (name === './') {
-            name = chrome.i18n.getMessage('currentDirectory');
+            name = getMessage('currentDirectory');
           }
           return contextMenusCreate({
             id: menuItem.id,
@@ -281,7 +352,7 @@ class ContextMenu {
         await contextMenusCreate({
           id: JSON.stringify({ type: 'action', name: 'default', source: 'folder' }),
           parentId: parentId,
-          title: chrome.i18n.getMessage('defaultPath'),
+          title: getMessage('defaultPath'),
           contexts: MENU_CONTEXTS,
         });
       }
@@ -289,7 +360,7 @@ class ContextMenu {
       await contextMenusCreate({
         id: JSON.stringify({ type: 'action', name: 'createFolder' }),
         parentId: parentId,
-        title: chrome.i18n.getMessage('add') + '...',
+        title: getMessage('add') + '...',
         contexts: MENU_CONTEXTS,
       });
     }

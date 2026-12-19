@@ -7,7 +7,7 @@ const OVERSCAN = 15;
 /** Until the first real row is measured */
 const DEFAULT_ROW_HEIGHT = 27;
 
-export interface VirtualRows {
+export interface VirtualRows<T extends HTMLElement = HTMLTableSectionElement> {
   /** First rendered row index (inclusive) */
   start: number;
   /** Last rendered row index (exclusive) */
@@ -18,12 +18,12 @@ export interface VirtualRows {
   padBottom: number;
   /** Attach to the scroll container's onScroll (compose with other handlers) */
   onScroll: () => void;
-  /** Ref for the tbody, used to measure the real row height */
-  bodyRef: RefObject<HTMLTableSectionElement | null>;
+  /** Ref for the element holding the rows, used to measure the real row height */
+  bodyRef: RefObject<T | null>;
 }
 
 /**
- * Fixed-height row windowing for the torrent table. With no windowing, 2000
+ * Fixed-height row windowing for the torrent list. With no windowing, 2000
  * torrents were 2000 live <tr> (38k DOM nodes, 128 MB heap) and every sort or
  * select-all re-rendered them all — 0.5-0.9s per interaction. Rendering only
  * the viewport (~30 rows) plus overscan makes those costs independent of
@@ -32,11 +32,11 @@ export interface VirtualRows {
  * Row height is uniform by construction (single-line cells) and measured from
  * the first rendered row, so zoom levels and font settings are respected.
  */
-export function useVirtualRows(
+export function useVirtualRows<T extends HTMLElement = HTMLTableSectionElement>(
   scrollRef: RefObject<HTMLElement | null>,
   rowCount: number
-): VirtualRows {
-  const bodyRef = useRef<HTMLTableSectionElement>(null);
+): VirtualRows<T> {
+  const bodyRef = useRef<T>(null);
   const [rowHeight, setRowHeight] = useState(DEFAULT_ROW_HEIGHT);
   const [range, setRange] = useState({ start: 0, end: 0 });
   const frameRef = useRef(0);
@@ -101,7 +101,7 @@ export function useVirtualRows(
     // windowing saved.
     const needsMeasure = measuredAtRef.current !== rowCount;
     const rows = needsMeasure
-      ? bodyRef.current?.querySelectorAll<HTMLTableRowElement>('tr:not([data-virtual-spacer])')
+      ? bodyRef.current?.querySelectorAll<HTMLElement>(':scope > :not([data-virtual-spacer])')
       : null;
     if (rows && rows.length) {
       measuredAtRef.current = rowCount;

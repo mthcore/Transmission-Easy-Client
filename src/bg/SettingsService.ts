@@ -35,6 +35,7 @@ export interface NormalizedSettings {
   idleSeedingLimit: number;
   idleSeedingLimitEnabled: boolean;
   peerPort: number;
+  peerPortRandomOnStart: boolean;
   portForwardingEnabled: boolean;
   encryption: string;
   dhtEnabled: boolean;
@@ -64,6 +65,10 @@ export interface NormalizedSettings {
   scriptTorrentDoneSeedingEnabled?: boolean;
   scriptTorrentDoneSeedingFilename?: string;
   defaultTrackers?: string;
+  // v4.1.0+ fields
+  sequentialDownloadDefault?: boolean;
+  /** In order of preference, joined by commas: 'utp,tcp' */
+  preferredTransports?: string;
   rpcVersion: number;
   rpcVersionSemver?: string;
   version?: string;
@@ -264,7 +269,7 @@ class SettingsService {
     }
     const args: Record<string, unknown> = {};
     if (descriptor.enables) args[descriptor.enables] = true;
-    args[descriptor.rpcKey] = value;
+    args[descriptor.rpcKey] = descriptor.type === 'list' ? String(value).split(',') : value;
 
     const send = () => this.setSessionSetting(args);
     return descriptor.rpcVersionMin
@@ -352,6 +357,7 @@ class SettingsService {
       idleSeedingLimit: readKey<number>(settings, 'idle-seeding-limit', 30),
       idleSeedingLimitEnabled: readKey<boolean>(settings, 'idle-seeding-limit-enabled', false),
       peerPort: readKey<number>(settings, 'peer-port', 51413),
+      peerPortRandomOnStart: readKey<boolean>(settings, 'peer-port-random-on-start', false),
       portForwardingEnabled: readKey<boolean>(settings, 'port-forwarding-enabled', false),
       encryption: (settings['encryption'] as string) ?? 'preferred',
       dhtEnabled: readKey<boolean>(settings, 'dht-enabled', true),
@@ -390,6 +396,14 @@ class SettingsService {
         undefined,
       defaultTrackers:
         readKey<string | undefined>(settings, 'default-trackers', undefined) ?? undefined,
+      // v4.1.0+ fields (optional, undefined on older versions)
+      sequentialDownloadDefault:
+        readKey<boolean | undefined>(settings, 'sequential-download', undefined) ?? undefined,
+      preferredTransports: readKey<string[] | undefined>(
+        settings,
+        'preferred-transports',
+        undefined
+      )?.join(','),
       rpcVersion: readKey<number>(settings, 'rpc-version', 0),
       rpcVersionSemver:
         readKey<string | undefined>(settings, 'rpc-version-semver', undefined) ?? undefined,

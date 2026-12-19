@@ -256,9 +256,6 @@
     "PRS_COL_PORT": {
         "message": "Порт"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Дополнительно"
-    },
     "enterNewLabel": {
         "message": "Введите название метки",
         "originalKey": "OV_NEWLABEL_TEXT",
@@ -291,11 +288,6 @@
         "originalKey": "DLG_RSSDOWNLOADER_22",
         "modifed": 1
     },
-    "deleteSelected": {
-        "message": "Удалить выбранное",
-        "originalKey": "DLG_RSSDOWNLOADER_35",
-        "modifed": 1
-    },
     "torrentAdded": {
         "message": "Торрент добавлен!"
     },
@@ -317,15 +309,6 @@
     "openInTab": {
         "message": "Открыть во вкладке"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Общие"
-    },
-    "optNotify": {
-        "message": "Уведомления"
-    },
     "optCtx": {
         "message": "Контекстное меню"
     },
@@ -334,12 +317,6 @@
     },
     "restore": {
         "message": "Восстановление"
-    },
-    "backupRestore": {
-        "message": "Резервное копирование"
-    },
-    "backupHint": {
-        "message": "Экспортируйте текущие настройки для сохранения или синхронизации в облаке"
     },
     "restoreHint": {
         "message": "Импортируйте настройки из предыдущей резервной копии или из облака"
@@ -368,9 +345,6 @@
     },
     "showSpeedGraph": {
         "message": "Отображать график скорости"
-    },
-    "ms": {
-        "message": "миллисекунд"
     },
     "popupUpdateInterval": {
         "message": "Интервал обновления списка торрентов"
@@ -401,9 +375,6 @@
     },
     "options": {
         "message": "Параметры"
-    },
-    "subPath": {
-        "message": "Подкаталог"
     },
     "optSaveInCloud": {
         "message": "Сохранить в облаке"
@@ -492,9 +463,6 @@
     "shortName": {
         "message": "Короткое имя"
     },
-    "portIncorrect": {
-        "message": "Порт указан неверно"
-    },
     "search": {
         "message": "Поиск"
     },
@@ -561,9 +529,6 @@
     "blocklistRules": {
         "message": "Правила"
     },
-    "blocklistUpdateNow": {
-        "message": "Обновить чёрный список сейчас"
-    },
     "peerFlags": {
         "message": "Флаги"
     },
@@ -575,9 +540,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Макс. пиров на торрент"
-    },
-    "seedingSettings": {
-        "message": "Раздача"
     },
     "seedRatioLimited": {
         "message": "Прекращать раздачу при рейтинге"
@@ -629,9 +591,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Без метки"
-    },
-    "generalSettings": {
-        "message": "Общие"
     },
     "startAddedTorrents": {
         "message": "Запускать добавленные торренты"
@@ -1196,5 +1155,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Неизвестная ошибка"
+    },
+    "navExtension": {
+        "message": "Расширение"
+    },
+    "navTools": {
+        "message": "Инструменты"
+    },
+    "navConnection": {
+        "message": "Подключение"
+    },
+    "navDisplay": {
+        "message": "Вид"
+    },
+    "navNotifications": {
+        "message": "Уведомления"
+    },
+    "navDownloads": {
+        "message": "Загрузки"
+    },
+    "navSpeed": {
+        "message": "Скорость"
+    },
+    "settingsSearch": {
+        "message": "Поиск настроек"
+    },
+    "settingsNoResult": {
+        "message": "Нет настроек по запросу «$query$».",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Сохранить"
+    },
+    "settingsSaved": {
+        "message": "Сохранено"
+    },
+    "settingsChangedCount": {
+        "message": "Изменено настроек: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "изменено"
+    },
+    "saveFirst": {
+        "message": "Сначала сохраните изменения"
+    },
+    "numberRange": {
+        "message": "Введите целое число от $min$ до $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Введите число от $min$ до $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Увеличить"
+    },
+    "decrease": {
+        "message": "Уменьшить"
+    },
+    "showPassword": {
+        "message": "Показать пароль"
+    },
+    "hidePassword": {
+        "message": "Скрыть пароль"
+    },
+    "removeItem": {
+        "message": "Удалить $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "с"
+    },
+    "panelAccount": {
+        "message": "Вход"
+    },
+    "panelPaths": {
+        "message": "Пути"
+    },
+    "panelWindow": {
+        "message": "Окно"
+    },
+    "panelTorrentList": {
+        "message": "Список торрентов"
+    },
+    "panelBackground": {
+        "message": "В фоне"
+    },
+    "panelIcon": {
+        "message": "Значок расширения"
+    },
+    "panelAdding": {
+        "message": "Добавление"
+    },
+    "panelLimits": {
+        "message": "Ограничения"
+    },
+    "panelPort": {
+        "message": "Порт и транспорт"
+    },
+    "panelDiscovery": {
+        "message": "Поиск пиров"
+    },
+    "panelRunProgram": {
+        "message": "Запуск программы"
+    },
+    "panelLog": {
+        "message": "Журнал"
+    },
+    "addressAndPort": {
+        "message": "Адрес и порт"
+    },
+    "addressMissing": {
+        "message": "Введите адрес сервера."
+    },
+    "rpcPath": {
+        "message": "Путь сервера"
+    },
+    "scheduleRange": {
+        "message": "Начало и конец"
+    },
+    "folderPath": {
+        "message": "Путь на сервере"
+    },
+    "foldersEmpty": {
+        "message": "Папок пока нет: контекстное меню добавляет в папку по умолчанию."
+    },
+    "restorePlaceholder": {
+        "message": "Вставьте сюда резервную копию."
+    },
+    "groupDuplicate": {
+        "message": "Группа с таким именем уже есть."
+    },
+    "groupSpeedInvalid": {
+        "message": "Введите скорости целыми числами или оставьте поле пустым, чтобы не ограничивать."
+    },
+    "addressHint": {
+        "message": "IP или имя хоста. Порт по умолчанию — 9091."
+    },
+    "sslHint": {
+        "message": "Шифрует обмен данными с сервером"
+    },
+    "authHint": {
+        "message": "Сервер запрашивает имя пользователя и пароль"
+    },
+    "rpcPathHint": {
+        "message": "По умолчанию /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Чтобы открывать веб-интерфейс из расширения"
+    },
+    "themeHint": {
+        "message": "Светлая, тёмная или как в системе"
+    },
+    "speedGraphHint": {
+        "message": "В верхней части окна"
+    },
+    "freeSpaceHint": {
+        "message": "В нижней части окна"
+    },
+    "hideSeedingHint": {
+        "message": "Они остаются активными, но не показываются в списке"
+    },
+    "hideFinishedHint": {
+        "message": "Чтобы видеть только то, что выполняется"
+    },
+    "uiIntervalHint": {
+        "message": "Короче: список живее, но нагрузка на сервер больше"
+    },
+    "notifyDoneHint": {
+        "message": "Уведомление браузера"
+    },
+    "bgIntervalHint": {
+        "message": "Когда окно расширения закрыто"
+    },
+    "badgeHint": {
+        "message": "На значке, на панели браузера"
+    },
+    "treeViewHint": {
+        "message": "Подменю вместо одного списка"
+    },
+    "defaultFolderHint": {
+        "message": "Добавляет в список папку сервера"
+    },
+    "openDownloadsHint": {
+        "message": "Показывает эту категорию при каждом добавлении торрента"
+    },
+    "startAddedHint": {
+        "message": "Иначе новые торренты ждут на паузе"
+    },
+    "trashHint": {
+        "message": "После добавления торрента"
+    },
+    "incompleteHint": {
+        "message": "Файлы перемещаются по окончании загрузки"
+    },
+    "partHint": {
+        "message": "Чтобы узнавать незавершённые файлы"
+    },
+    "downloadQueueHint": {
+        "message": "Сколько торрентов загружается одновременно"
+    },
+    "seedQueueHint": {
+        "message": "Сколько торрентов раздаётся одновременно"
+    },
+    "stalledHint": {
+        "message": "Неактивный торрент уступает своё место в очереди"
+    },
+    "ratioHint": {
+        "message": "При 2 вы отдали вдвое больше размера торрента"
+    },
+    "idleHint": {
+        "message": "Когда его больше никто не скачивает"
+    },
+    "peerPortHint": {
+        "message": "Его нужно открыть на роутере"
+    },
+    "upnpHint": {
+        "message": "Автоматически открывает порт на роутере"
+    },
+    "utpHint": {
+        "message": "Уступает соединение другим вашим задачам"
+    },
+    "peerGlobalHint": {
+        "message": "Для всех торрентов вместе"
+    },
+    "peerTorrentHint": {
+        "message": "Соединения для одного торрента"
+    },
+    "encryptionHint": {
+        "message": "Для обмена с другими пирами"
+    },
+    "dhtHint": {
+        "message": "Находит пиров без трекера"
+    },
+    "pexHint": {
+        "message": "Пиры передают друг другу свои контакты"
+    },
+    "lpdHint": {
+        "message": "Находит пиров в локальной сети"
+    },
+    "blocklistHint": {
+        "message": "Отклоняет адреса из списка"
+    },
+    "scheduleHint": {
+        "message": "Включает временное ограничение скорости в заданное время"
+    },
+    "scheduleRangeHint": {
+        "message": "Может переходить через полночь"
+    },
+    "groupsHint": {
+        "message": "Одно ограничение на несколько торрентов"
+    },
+    "scriptHint": {
+        "message": "Путь на компьютере сервера"
+    },
+    "language": {
+        "message": "Язык"
+    },
+    "languageBrowser": {
+        "message": "Язык браузера"
+    },
+    "layout": {
+        "message": "Вид"
+    },
+    "layoutHint": {
+        "message": "Таблица или две строки на торрент со скоростями"
+    },
+    "layoutClassic": {
+        "message": "Классический"
+    },
+    "layoutModern": {
+        "message": "Современный"
+    },
+    "sortBy": {
+        "message": "Сортировать по"
+    },
+    "sortAscending": {
+        "message": "По возрастанию"
+    },
+    "sortDescending": {
+        "message": "По убыванию"
+    },
+    "sortProgress": {
+        "message": "Прогресс"
+    },
+    "selectedCount": {
+        "message": "Выбрано: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Нет подходящих торрентов"
+    },
+    "startListed": {
+        "message": "Продолжить показанные торренты: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Приостановить показанные торренты: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Новые торренты загружаются по порядку, чтобы видео можно было смотреть до конца загрузки"
+    },
+    "optionYes": {
+        "message": "Да"
+    },
+    "optionNo": {
+        "message": "Нет"
+    },
+    "portNotTested": {
+        "message": "Не удалось проверить"
+    },
+    "preferredTransports": {
+        "message": "Транспортный протокол"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP уступает соединение другим вашим задачам, TCP — нет"
+    },
+    "transportUtpFirst": {
+        "message": "Сначала uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Сначала TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Только uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Только TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Завершили"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Последний запрос"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Следующий запрос"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Случайный порт при запуске"
+    },
+    "peerPortRandomHint": {
+        "message": "Порт меняется при каждом запуске сервера, поэтому его нельзя открыть на роутере вручную"
+    },
+    "severalTorrents": {
+        "message": "На этой странице несколько торрентов. Откройте её и выберите нужный"
+    },
+    "torrentLoginNeeded": {
+        "message": "Похоже, сайт требует входа. Войдите на нём и повторите попытку"
+    },
+    "torrentRefused": {
+        "message": "Сайт отказался отдать торрент (ошибка $status$). Откройте ссылку один раз во вкладке и повторите попытку",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Перезагрузите страницу и повторите попытку"
+    },
+    "setSpeedLimit": {
+        "message": "Задать ограничение скорости"
+    },
+    "removeSpeedLimit": {
+        "message": "Снять ограничение"
+    },
+    "altSpeedDisable": {
+        "message": "Отключить временное ограничение скорости"
+    },
+    "sessionShort": {
+        "message": "Сессия"
+    },
+    "diskSpace": {
+        "message": "Место на диске"
+    },
+    "diskSpaceHint": {
+        "message": "Доля свободного места, ниже которой появляется предупреждение (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Мало места на диске"
+    },
+    "diskSpaceCritical": {
+        "message": "Диск почти заполнен"
+    },
+    "diskLowHint": {
+        "message": "Оранжевым в нижней части окна. 0: никогда"
+    },
+    "diskCriticalHint": {
+        "message": "Красным в нижней части окна. 0: никогда"
+    },
+    "diskSpaceNotification": {
+        "message": "Уведомлять, когда заканчивается место"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Один раз для каждого порога"
     }
 }

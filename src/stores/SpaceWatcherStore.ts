@@ -1,4 +1,5 @@
-import { flow, getRoot, isAlive, types, Instance, cast } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { flow, getRoot, isAlive, types, cast } from 'mobx-state-tree';
 import getLogger from '../tools/getLogger';
 import { formatBytes } from '../tools/format';
 
@@ -8,6 +9,8 @@ const DownloadDirStore = types
   .model('DownloadDirStore', {
     path: types.string,
     available: types.number,
+    // Transmission 4.0+: without it there is nothing to judge the free space by
+    total: types.maybe(types.number),
   })
   .views((self) => {
     return {
@@ -32,7 +35,7 @@ const SpaceWatcherStore = types
         self.state = 'pending';
         self.errorMessage = '';
         try {
-          const result: { path: string; available: number }[] = [];
+          const result: { path: string; available: number; total?: number }[] = [];
           const rootStore = getRoot<{
             client: {
               settings: {
@@ -41,7 +44,9 @@ const SpaceWatcherStore = types
                 hasDownloadDirFreeSpace: boolean;
               } | null;
               updateSettings: () => Promise<void>;
-              getFreeSpace: (path: string) => Promise<{ path: string; sizeBytes: number }>;
+              getFreeSpace: (
+                path: string
+              ) => Promise<{ path: string; sizeBytes: number; totalSize?: number }>;
             };
           }>(self);
 
@@ -74,10 +79,11 @@ const SpaceWatcherStore = types
             // session-get copy only refreshes when settings are refetched, so
             // reusing it showed a figure that never moved
             const { downloadDir } = settings;
-            const { path, sizeBytes } = yield client.getFreeSpace(downloadDir);
+            const { path, sizeBytes, totalSize } = yield client.getFreeSpace(downloadDir);
             result.push({
               path: path,
               available: sizeBytes,
+              total: totalSize,
             });
           }
           if (isAlive(self)) {

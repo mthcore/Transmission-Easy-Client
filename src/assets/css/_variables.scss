@@ -2,32 +2,9 @@
 // Variables - Design System
 // ===========================================
 
-// Colors - Primary (Modern grey)
-$primary-color: #6b7280;
-$primary-hover: #4b5563;
-$primary-light: #f3f4f6;
-
-// Colors - Background
-$bg-color: #f8fafc;
-$card-bg: #ffffff;
-$input-bg: #f1f5f9;
-$input-focus-bg: #ffffff;
-
-// Colors - Text
-$text-color: #1e293b;
-$text-secondary: #64748b;
-
-// Colors - Borders
-$border-color: #e2e8f0;
-
-// Colors - Status
-$success-color: #22c55e;
-$error-color: #ef4444;
-
-// Colors - Progress
-$progress-download: #6b7280;
-$progress-seed: #22c55e;
-$progress-bg: #e2e8f0;
+// Warm greys around the red of the icon, as on the settings page
+$primary-color: #3c3c3a;
+$error-color: #b3261e;
 
 // Shadows
 $shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -39,7 +16,9 @@ $radius-sm: 4px;
 $radius-lg: 12px;
 
 // Typography
-$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+// What the classic layout has always been set in
+$font-family-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family: 'Fira Sans', Roboto, 'Helvetica Neue', Arial, sans-serif;
 $font-family-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 $font-size-base: 13px;
 $font-size-sm: 12px;
@@ -65,86 +44,84 @@ $folder-colors: (
 // CSS Custom Properties (for theming)
 // ===========================================
 
-:root {
-  // Light theme (default)
-  --bg-color: #{$bg-color};
-  --card-bg: #{$card-bg};
-  --input-bg: #{$input-bg};
-  --input-focus-bg: #{$input-focus-bg};
-  --text-color: #{$text-color};
-  --text-secondary: #{$text-secondary};
-  --border-color: #{$border-color};
+@mixin light {
+  --bg-color: #f8f8f6;
+  --card-bg: #fff;
+  --bar-bg: #f4f4f2;
+  --input-bg: #f4f4f2;
+  --input-focus-bg: #fff;
+  --text-color: #262625;
+  --text-secondary: #62625e;
+  --text-muted: #62625e;
+  --border-color: #e0e0dc;
+  // Around what can be typed in or opened: 3:1 against the page
+  --edge-color: #8c8c87;
+  // Behind white text
   --primary-color: #{$primary-color};
-  --primary-hover: #{$primary-hover};
-  --primary-light: #{$primary-light};
-  --success-color: #{$success-color};
+  --primary-hover: #262625;
+  --hover-bg: #f0f0ed;
+  --selected-bg: #dededa;
+  --success-color: #15703a;
   --error-color: #{$error-color};
-  --progress-bg: #{$progress-bg};
+  --warning-color: #8a5a00;
+  --progress-bg: #e6e6e2;
+  // The percentage is written over these three, in the text colour
+  --progress-download: #b9b9b3;
+  --progress-done: #8ed1a6;
+  --progress-error: #f0b1ac;
   --shadow-sm: #{$shadow-sm};
   --shadow-md: #{$shadow-md};
   --icon-filter: none;
-  // Referenced across the stylesheets but never defined until now, so their
-  // fallbacks (or nothing at all) rendered in both themes
-  --warning-color: #b45309;
-  --text-muted: #6b7280;
-  --focus-ring: #2563eb;
+  --focus-ring: #262625;
   // Backing RGB triplet for the translucent refresh overlay
   --bg-color-rgb: 255, 255, 255;
-  // Text that sits on a filled status colour (progress bar, badges, chips)
-  --on-accent-color: #{$text-color};
+  // Text that sits on a light pastel, whatever the theme (folder chips)
+  --on-accent-color: #262625;
 }
 
-// Dark theme
-[data-theme="dark"] {
+@mixin dark {
   color-scheme: dark;
-  --bg-color: #1a1b1e;
-  --card-bg: #25262b;
-  --input-bg: #2c2e33;
-  --input-focus-bg: #373a40;
-  --text-color: #c1c2c5;
-  --text-secondary: #909296;
-  --border-color: #4d5157;
-  --primary-color: #909296;
-  --primary-hover: #adb5bd;
-  --primary-light: #2c2e33;
-  --success-color: #51cf66;
-  --error-color: #ff6b6b;
-  --progress-bg: #373a40;
+
+  --bg-color: #2e2e2c;
+  --card-bg: #2a2a28;
+  --bar-bg: #232322;
+  --input-bg: #232322;
+  --input-focus-bg: #2e2e2c;
+  --text-color: #f2f2f0;
+  --text-secondary: #b8b8b3;
+  --text-muted: #b8b8b3;
+  --border-color: #41413e;
+  --edge-color: #8c8c87;
+  --primary-color: #62625e;
+  --primary-hover: #70706b;
+  --hover-bg: #363633;
+  --selected-bg: #42423e;
+  --success-color: #6fcf8d;
+  --error-color: #ff9a94;
+  --warning-color: #f0b849;
+  --progress-bg: #41413e;
+  --progress-download: #6d6d68;
+  --progress-done: #2c7a49;
+  --progress-error: #8c3b36;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
-  --icon-filter: invert(0.75);
-  --warning-color: #f0b849;
-  --text-muted: #909296;
-  --focus-ring: #74c0fc;
-  --bg-color-rgb: 26, 27, 30;
-  --on-accent-color: #111214;
+  --icon-filter: invert(0.85);
+  --focus-ring: #f2f2f0;
+  --bg-color-rgb: 42, 42, 40;
+}
+
+:root {
+  @include light;
+}
+
+[data-theme='dark'] {
+  @include dark;
 }
 
 // System preference (when theme is 'system')
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg-color: #1a1b1e;
-    --card-bg: #25262b;
-    --input-bg: #2c2e33;
-    --input-focus-bg: #373a40;
-    --text-color: #c1c2c5;
-    --text-secondary: #909296;
-    --border-color: #4d5157;
-    --primary-color: #909296;
-    --primary-hover: #adb5bd;
-    --primary-light: #2c2e33;
-    --success-color: #51cf66;
-    --error-color: #ff6b6b;
-    --progress-bg: #373a40;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
-    --icon-filter: invert(0.75);
-    --warning-color: #f0b849;
-    --text-muted: #909296;
-    --focus-ring: #74c0fc;
-    --bg-color-rgb: 26, 27, 30;
-    --on-accent-color: #111214;
+  :root:not([data-theme='light']) {
+    @include dark;
   }
 }
 

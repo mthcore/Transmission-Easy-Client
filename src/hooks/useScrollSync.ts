@@ -1,4 +1,5 @@
-import { useRef, useEffect, useCallback, RefObject, type UIEvent } from 'react';
+import type { RefObject } from 'react';
+import { useRef, useEffect, useCallback, type UIEvent } from 'react';
 
 interface ScrollSyncOptions {
   withWidthCheck?: boolean;

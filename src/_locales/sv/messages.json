@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Port"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Avancerat"
-    },
     "enterNewLabel": {
         "message": "Ange den nya etiketten för den valda torrenten"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Uppdatera"
-    },
-    "deleteSelected": {
-        "message": "Ta bort valda"
     },
     "torrentAdded": {
         "message": "Torrent tillagd!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Öppna i flik"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Huvud"
-    },
-    "optNotify": {
-        "message": "Aviseringar"
-    },
     "optCtx": {
         "message": "Snabbmeny"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Återställ"
-    },
-    "backupRestore": {
-        "message": "Säkerhetskopiering"
-    },
-    "backupHint": {
-        "message": "Exportera dina inställningar för att spara eller synkronisera till molnet"
     },
     "restoreHint": {
         "message": "Importera inställningar från en tidigare säkerhetskopia eller från molnet"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Visa hastighetsdiagram"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Uppdateringsintervall för torrentlistan"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Alternativ"
-    },
-    "subPath": {
-        "message": "Undermapp"
     },
     "optSaveInCloud": {
         "message": "Spara i molnet"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Kortnamn"
     },
-    "portIncorrect": {
-        "message": "Porten är felaktig"
-    },
     "search": {
         "message": "Sök"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Regler"
     },
-    "blocklistUpdateNow": {
-        "message": "Uppdatera blockeringslistan nu"
-    },
     "peerFlags": {
         "message": "Flaggor"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Max antal peers per torrent"
-    },
-    "seedingSettings": {
-        "message": "Seedning"
     },
     "seedRatioLimited": {
         "message": "Sluta seeda vid ratio"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Ingen etikett"
-    },
-    "generalSettings": {
-        "message": "Allmänt"
     },
     "startAddedTorrents": {
         "message": "Starta tillagda torrents"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Okänt fel"
+    },
+    "navExtension": {
+        "message": "Tillägg"
+    },
+    "navTools": {
+        "message": "Verktyg"
+    },
+    "navConnection": {
+        "message": "Anslutning"
+    },
+    "navDisplay": {
+        "message": "Utseende"
+    },
+    "navNotifications": {
+        "message": "Aviseringar"
+    },
+    "navDownloads": {
+        "message": "Nedladdningar"
+    },
+    "navSpeed": {
+        "message": "Hastighet"
+    },
+    "settingsSearch": {
+        "message": "Sök bland inställningar"
+    },
+    "settingsNoResult": {
+        "message": "Ingen inställning matchar ”$query$”.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Spara"
+    },
+    "settingsSaved": {
+        "message": "Sparat"
+    },
+    "settingsChangedCount": {
+        "message": "Ändrade inställningar: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "ändrad"
+    },
+    "saveFirst": {
+        "message": "Spara dina ändringar först"
+    },
+    "numberRange": {
+        "message": "Ange ett heltal från $min$ till $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Ange ett tal från $min$ till $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Öka"
+    },
+    "decrease": {
+        "message": "Minska"
+    },
+    "showPassword": {
+        "message": "Visa lösenordet"
+    },
+    "hidePassword": {
+        "message": "Dölj lösenordet"
+    },
+    "removeItem": {
+        "message": "Ta bort $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "s"
+    },
+    "panelAccount": {
+        "message": "Inloggning"
+    },
+    "panelPaths": {
+        "message": "Sökvägar"
+    },
+    "panelWindow": {
+        "message": "Fönster"
+    },
+    "panelTorrentList": {
+        "message": "Torrentlista"
+    },
+    "panelBackground": {
+        "message": "I bakgrunden"
+    },
+    "panelIcon": {
+        "message": "Tilläggets ikon"
+    },
+    "panelAdding": {
+        "message": "Tillägg av torrenter"
+    },
+    "panelLimits": {
+        "message": "Gränser"
+    },
+    "panelPort": {
+        "message": "Port och transport"
+    },
+    "panelDiscovery": {
+        "message": "Hitta peers"
+    },
+    "panelRunProgram": {
+        "message": "Kör ett program"
+    },
+    "panelLog": {
+        "message": "Logg"
+    },
+    "addressAndPort": {
+        "message": "Adress och port"
+    },
+    "addressMissing": {
+        "message": "Ange serverns adress."
+    },
+    "rpcPath": {
+        "message": "Serverns sökväg"
+    },
+    "scheduleRange": {
+        "message": "Start och slut"
+    },
+    "folderPath": {
+        "message": "Sökväg på servern"
+    },
+    "foldersEmpty": {
+        "message": "Ingen mapp ännu: snabbmenyn lägger till i standardmappen."
+    },
+    "restorePlaceholder": {
+        "message": "Klistra in en säkerhetskopia här."
+    },
+    "groupDuplicate": {
+        "message": "Det finns redan en grupp med det namnet."
+    },
+    "groupSpeedInvalid": {
+        "message": "Ange hastigheter som heltal, eller lämna fältet tomt för ingen gräns."
+    },
+    "addressHint": {
+        "message": "IP eller värdnamn. Standardporten är 9091."
+    },
+    "sslHint": {
+        "message": "Krypterar kommunikationen med servern"
+    },
+    "authHint": {
+        "message": "Servern begär användarnamn och lösenord"
+    },
+    "rpcPathHint": {
+        "message": "/transmission/rpc som standard"
+    },
+    "webPathHint": {
+        "message": "För att öppna webbgränssnittet från tillägget"
+    },
+    "themeHint": {
+        "message": "Ljust, mörkt eller som systemet"
+    },
+    "speedGraphHint": {
+        "message": "Högst upp i fönstret"
+    },
+    "freeSpaceHint": {
+        "message": "Längst ned i fönstret"
+    },
+    "hideSeedingHint": {
+        "message": "De förblir aktiva men visas inte längre i listan"
+    },
+    "hideFinishedHint": {
+        "message": "För att bara se det som pågår"
+    },
+    "uiIntervalHint": {
+        "message": "Kortare: en livligare lista, men mer arbete för servern"
+    },
+    "notifyDoneHint": {
+        "message": "En avisering från webbläsaren"
+    },
+    "bgIntervalHint": {
+        "message": "När tilläggets fönster är stängt"
+    },
+    "badgeHint": {
+        "message": "På ikonen i webbläsarens verktygsfält"
+    },
+    "treeViewHint": {
+        "message": "Undermenyer i stället för en enda lista"
+    },
+    "defaultFolderHint": {
+        "message": "Lägger till serverns egen mapp i listan"
+    },
+    "openDownloadsHint": {
+        "message": "Visar den här kategorin varje gång en torrent läggs till"
+    },
+    "startAddedHint": {
+        "message": "Annars väntar nya torrenter pausade"
+    },
+    "trashHint": {
+        "message": "När torrenten har lagts till"
+    },
+    "incompleteHint": {
+        "message": "Filerna flyttas när nedladdningen är klar"
+    },
+    "partHint": {
+        "message": "För att känna igen ofärdiga filer"
+    },
+    "downloadQueueHint": {
+        "message": "Hur många torrenter som laddas ned samtidigt"
+    },
+    "seedQueueHint": {
+        "message": "Hur många torrenter som delas samtidigt"
+    },
+    "stalledHint": {
+        "message": "En inaktiv torrent lämnar sin plats i kön"
+    },
+    "ratioHint": {
+        "message": "Vid 2 har du skickat dubbla torrentens storlek"
+    },
+    "idleHint": {
+        "message": "När ingen laddar ned den längre"
+    },
+    "peerPortHint": {
+        "message": "Ska öppnas i din router"
+    },
+    "upnpHint": {
+        "message": "Öppnar porten i routern automatiskt"
+    },
+    "utpHint": {
+        "message": "Ger företräde åt din övriga användning av anslutningen"
+    },
+    "peerGlobalHint": {
+        "message": "För alla torrenter tillsammans"
+    },
+    "peerTorrentHint": {
+        "message": "Anslutningar för en enskild torrent"
+    },
+    "encryptionHint": {
+        "message": "För kommunikationen med andra peers"
+    },
+    "dhtHint": {
+        "message": "Hittar peers utan tracker"
+    },
+    "pexHint": {
+        "message": "Peers delar sina kontakter med varandra"
+    },
+    "lpdHint": {
+        "message": "Hittar peers i ditt lokala nätverk"
+    },
+    "blocklistHint": {
+        "message": "Nekar adresserna i listan"
+    },
+    "scheduleHint": {
+        "message": "Slår på den tillfälliga hastighetsgränsen på fasta tider"
+    },
+    "scheduleRangeHint": {
+        "message": "Kan sträcka sig över midnatt"
+    },
+    "groupsHint": {
+        "message": "En gemensam gräns för flera torrenter"
+    },
+    "scriptHint": {
+        "message": "Sökväg på serverns dator"
+    },
+    "language": {
+        "message": "Språk"
+    },
+    "languageBrowser": {
+        "message": "Webbläsarens språk"
+    },
+    "layout": {
+        "message": "Layout"
+    },
+    "layoutHint": {
+        "message": "En tabell, eller två rader per torrent med hastigheter"
+    },
+    "layoutClassic": {
+        "message": "Klassisk"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
+    "sortBy": {
+        "message": "Sortera efter"
+    },
+    "sortAscending": {
+        "message": "Stigande"
+    },
+    "sortDescending": {
+        "message": "Fallande"
+    },
+    "sortProgress": {
+        "message": "Förlopp"
+    },
+    "selectedCount": {
+        "message": "Valda: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Ingen torrent matchar"
+    },
+    "startListed": {
+        "message": "Återuppta visade torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pausa visade torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Nya torrenter laddas ner i ordning, så att en video kan spelas innan den är klar"
+    },
+    "optionYes": {
+        "message": "Ja"
+    },
+    "optionNo": {
+        "message": "Nej"
+    },
+    "portNotTested": {
+        "message": "Kunde inte testas"
+    },
+    "preferredTransports": {
+        "message": "Transportprotokoll"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP ger företräde åt din övriga användning av anslutningen, det gör inte TCP"
+    },
+    "transportUtpFirst": {
+        "message": "uTP först"
+    },
+    "transportTcpFirst": {
+        "message": "TCP först"
+    },
+    "transportUtpOnly": {
+        "message": "Endast uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Endast TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Slutförda"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Senaste kontakt"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Nästa kontakt"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Slumpmässig port vid start"
+    },
+    "peerPortRandomHint": {
+        "message": "Porten ändras varje gång servern startar, så den kan inte öppnas manuellt i routern"
+    },
+    "severalTorrents": {
+        "message": "Sidan erbjuder flera torrenter. Öppna den och välj rätt"
+    },
+    "torrentLoginNeeded": {
+        "message": "Webbplatsen verkar kräva inloggning. Logga in där och försök igen"
+    },
+    "torrentRefused": {
+        "message": "Webbplatsen vägrade lämna ut torrenten (fel $status$). Öppna länken en gång i en flik och försök igen",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Ladda om sidan och försök igen"
+    },
+    "setSpeedLimit": {
+        "message": "Ange hastighetsgränsen"
+    },
+    "removeSpeedLimit": {
+        "message": "Ta bort gränsen"
+    },
+    "altSpeedDisable": {
+        "message": "Stäng av tillfälliga hastighetsbegränsningar"
+    },
+    "sessionShort": {
+        "message": "Session"
+    },
+    "diskSpace": {
+        "message": "Diskutrymme"
+    },
+    "diskSpaceHint": {
+        "message": "Andelen ledigt utrymme som utlöser en varning (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Ont om diskutrymme"
+    },
+    "diskSpaceCritical": {
+        "message": "Disken är nästan full"
+    },
+    "diskLowHint": {
+        "message": "I orange längst ned i fönstret. 0: aldrig"
+    },
+    "diskCriticalHint": {
+        "message": "I rött längst ned i fönstret. 0: aldrig"
+    },
+    "diskSpaceNotification": {
+        "message": "Meddela när utrymmet håller på att ta slut"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "En gång för varje gräns"
     }
 }

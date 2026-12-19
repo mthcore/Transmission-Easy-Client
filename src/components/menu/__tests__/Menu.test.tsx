@@ -8,6 +8,7 @@ vi.mock('../../../tools/showError', () => ({ default: showError }));
 // Focused on the menu's own behaviour: these children each pull in their own
 // slice of the store and none of them takes part in what is tested here.
 vi.mock('../../SearchBox', () => ({ default: () => <div data-testid="search" /> }));
+vi.mock('../../SortMenu', () => ({ default: () => <div data-testid="sort" /> }));
 vi.mock('../../LabelSelect', () => ({ default: () => <div data-testid="labels" /> }));
 vi.mock('../../ComponentLoader', () => ({ default: () => <div data-testid="graph" /> }));
 vi.mock('../../VisiblePage', () => ({
@@ -21,6 +22,7 @@ const store = vi.hoisted(() => ({
   dialogs: new Map<string, unknown>(),
   config: { showSpeedGraph: false } as unknown,
   client: undefined as unknown,
+  torrentList: { isNarrowed: false, sortedTorrentIds: [] as number[] },
 }));
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
 
@@ -70,6 +72,7 @@ beforeEach(() => {
   store.isRefreshing = false;
   store.dialogs = new Map();
   store.config = { showSpeedGraph: false };
+  store.torrentList = { isNarrowed: false, sortedTorrentIds: [3] };
   client = makeClient();
   store.client = client;
 });
@@ -291,6 +294,26 @@ describe('Menu — the whole-list actions', () => {
     fireEvent.click(button('STM_TORRENTS_PAUSEALL'));
 
     expect(client.torrentsStop).toHaveBeenCalledWith([1, 2, 3]);
+  });
+
+  it('acts on the listed torrents only, and says so, once the list is narrowed', () => {
+    store.torrentList = { isNarrowed: true, sortedTorrentIds: [2, 3] };
+    draw();
+    fireEvent.click(button('startListed'));
+    fireEvent.click(button('stopListed'));
+
+    expect(client.torrentsStart).toHaveBeenCalledExactlyOnceWith([2, 3]);
+    expect(client.torrentsStop).toHaveBeenCalledExactlyOnceWith([2, 3]);
+  });
+
+  it('sends nothing when no torrent is listed', () => {
+    store.torrentList = { isNarrowed: true, sortedTorrentIds: [] };
+    draw();
+    fireEvent.click(button('startListed'));
+    fireEvent.click(button('stopListed'));
+
+    expect(client.torrentsStart).not.toHaveBeenCalled();
+    expect(client.torrentsStop).not.toHaveBeenCalled();
   });
 
   it.each([

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import SettingsService from '../SettingsService';
-import { RPC_VERSION_4 } from '../../tools/rpcCompat';
+import { RPC_VERSION_4, RPC_VERSION_4_1 } from '../../tools/rpcCompat';
 
 /**
  * The wire contract of every session-set method: the exact
@@ -15,7 +15,7 @@ import { RPC_VERSION_4 } from '../../tools/rpcCompat';
  *
  *  1. SIMPLE      one key, one value
  *  2. AUTO-ENABLE writing a value ALSO forces its companion `-enabled` to true
- *  3. RPC-GATED   rejects when the daemon is known to be older than RPC 17
+ *  3. RPC-GATED   rejects when the daemon is known to be older than RPC 17 or 18
  *
  * Shape 2 is not uniform across the API (see the asymmetry test at the end),
  * so any generic path assuming it applies everywhere would silently enable
@@ -87,6 +87,11 @@ const SIMPLE: Case[] = [
   { method: 'setDhtEnabled', args: [false], expected: { 'dht-enabled': false } },
   { method: 'setPexEnabled', args: [false], expected: { 'pex-enabled': false } },
   { method: 'setLpdEnabled', args: [true], expected: { 'lpd-enabled': true } },
+  {
+    method: 'setPeerPortRandomOnStart',
+    args: [true],
+    expected: { 'peer-port-random-on-start': true },
+  },
   { method: 'setUtpEnabled', args: [true], expected: { 'utp-enabled': true } },
   { method: 'setIncompleteDirEnabled', args: [true], expected: { 'incomplete-dir-enabled': true } },
   { method: 'setIncompleteDir', args: ['/tmp/x'], expected: { 'incomplete-dir': '/tmp/x' } },
@@ -164,6 +169,24 @@ const AUTO_ENABLE: Case[] = [
   },
 ];
 
+const RPC4_1_GATED: Case[] = [
+  {
+    method: 'setSequentialDownloadDefault',
+    args: [true],
+    expected: { sequential_download: true },
+  },
+  {
+    method: 'setPreferredTransports',
+    args: ['tcp,utp'],
+    expected: { preferred_transports: ['tcp', 'utp'] },
+  },
+  {
+    method: 'setPreferredTransports',
+    args: ['tcp'],
+    expected: { preferred_transports: ['tcp'] },
+  },
+];
+
 const RPC4_GATED: Case[] = [
   {
     method: 'setScriptTorrentAddedEnabled',
@@ -190,6 +213,11 @@ const RPC4_GATED: Case[] = [
     args: ['udp://tr'],
     expected: { 'default-trackers': 'udp://tr' },
   },
+];
+
+const GATED = [
+  ...RPC4_GATED.map((entry) => ({ ...entry, min: RPC_VERSION_4 })),
+  ...RPC4_1_GATED.map((entry) => ({ ...entry, min: RPC_VERSION_4_1 })),
 ];
 
 /**
@@ -224,24 +252,26 @@ describe('SettingsService session-set payloads (wire contract)', () => {
     });
   });
 
-  describe('shape 3 — gated on RPC 17', () => {
-    it.each(RPC4_GATED)(
-      '$method sends $expected on a 4.x daemon',
-      async ({ method, args, expected }) => {
-        const { service, transport } = createService(RPC_VERSION_4);
+  describe('shape 3 — gated on the RPC version', () => {
+    it.each(GATED)(
+      '$method sends $expected from RPC $min',
+      async ({ method, args, expected, min }) => {
+        const { service, transport } = createService(min);
         await invoke(service, method, args);
         expect(mutation(transport)).toEqual({ method: 'session-set', arguments: expected });
       }
     );
 
-    it.each(RPC4_GATED)('$method rejects on a known older daemon', async ({ method, args }) => {
-      const { service, transport } = createService(RPC_VERSION_4 - 1);
-      await expect(invoke(service, method, args)).rejects.toThrow(/requires Transmission RPC 17/);
+    it.each(GATED)('$method rejects on a known older daemon', async ({ method, args, min }) => {
+      const { service, transport } = createService(min - 1);
+      await expect(invoke(service, method, args)).rejects.toThrow(
+        `requires Transmission RPC ${min}+`
+      );
       // Nothing must reach the daemon when the gate rejects
       expect(transport.sendAction).not.toHaveBeenCalled();
     });
 
-    it.each(RPC4_GATED)(
+    it.each(GATED)(
       '$method proceeds when the version is not yet known (0)',
       async ({ method, args }) => {
         // Fail-open by design: an MV3 wake-up can fire before session-get lands,
@@ -296,9 +326,7 @@ describe('SettingsService session-set payloads (wire contract)', () => {
 
   describe('coverage of the contract itself', () => {
     it('pins every session-set method the service exposes', () => {
-      const covered = new Set(
-        [...SIMPLE, ...AUTO_ENABLE, ...RPC4_GATED].map((entry) => entry.method)
-      );
+      const covered = new Set([...SIMPLE, ...AUTO_ENABLE, ...GATED].map((entry) => entry.method));
       const { service } = createService();
       // Arrow-function properties live on the instance, not the prototype
       const exposed = Object.keys(service).filter(

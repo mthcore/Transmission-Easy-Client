@@ -28,6 +28,8 @@ export interface RpcFeatures {
   extendedFileInfo: boolean;
   sequentialDownload: boolean;
   portTestIpProtocol: boolean;
+  /** Replaces utp-enabled, which is deprecated from there on */
+  preferredTransports: boolean;
 }
 
 /** Feature availability for a daemon rpc-version; all false while unknown (0). */
@@ -42,6 +44,7 @@ export function getRpcFeatures(rpcVersion: number): RpcFeatures {
     extendedFileInfo: rpcVersion >= RPC_VERSION_4,
     sequentialDownload: rpcVersion >= RPC_VERSION_4_1,
     portTestIpProtocol: rpcVersion >= RPC_VERSION_4_1,
+    preferredTransports: rpcVersion >= RPC_VERSION_4_1,
   };
 }
 

@@ -83,3 +83,6 @@ export const MAX_KNOWN_DIRECTORIES = 30;
 // Seed time limits: how often the background compares seeding times with the
 // rules. The check rides on the poll, so this only spaces it out
 export const SEED_TIME_CHECK_INTERVAL = 5 * 60 * 1000;
+
+// Same for the disk space warning
+export const DISK_SPACE_CHECK_INTERVAL = 5 * 60 * 1000;

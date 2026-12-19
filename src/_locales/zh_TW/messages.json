@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "連接埠"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "進階"
-    },
     "enterNewLabel": {
         "message": "輸入所選種子的新標籤"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "更新"
-    },
-    "deleteSelected": {
-        "message": "刪除所選"
     },
     "torrentAdded": {
         "message": "種子已新增！"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "在分頁中開啟"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "主要"
-    },
-    "optNotify": {
-        "message": "通知"
-    },
     "optCtx": {
         "message": "右鍵選單"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "還原"
-    },
-    "backupRestore": {
-        "message": "備份與還原"
-    },
-    "backupHint": {
-        "message": "匯出您的設定以儲存或同步至雲端"
     },
     "restoreHint": {
         "message": "從先前的備份或雲端匯入設定"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "顯示速度圖表"
-    },
-    "ms": {
-        "message": "毫秒"
     },
     "popupUpdateInterval": {
         "message": "種子列表更新間隔"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "選項"
-    },
-    "subPath": {
-        "message": "子路徑"
     },
     "optSaveInCloud": {
         "message": "儲存至雲端"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "簡短名稱"
     },
-    "portIncorrect": {
-        "message": "連接埠不正確"
-    },
     "search": {
         "message": "搜尋"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "規則數"
     },
-    "blocklistUpdateNow": {
-        "message": "立即更新封鎖清單"
-    },
     "peerFlags": {
         "message": "旗標"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "單一種子最大節點數"
-    },
-    "seedingSettings": {
-        "message": "做種"
     },
     "seedRatioLimited": {
         "message": "達到分享率後停止做種"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "無標籤"
-    },
-    "generalSettings": {
-        "message": "一般"
     },
     "startAddedTorrents": {
         "message": "加入種子後自動開始"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "未知錯誤"
+    },
+    "navExtension": {
+        "message": "擴充功能"
+    },
+    "navTools": {
+        "message": "工具"
+    },
+    "navConnection": {
+        "message": "連線"
+    },
+    "navDisplay": {
+        "message": "顯示"
+    },
+    "navNotifications": {
+        "message": "通知"
+    },
+    "navDownloads": {
+        "message": "下載"
+    },
+    "navSpeed": {
+        "message": "速度"
+    },
+    "settingsSearch": {
+        "message": "搜尋設定"
+    },
+    "settingsNoResult": {
+        "message": "沒有符合「$query$」的設定。",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "儲存"
+    },
+    "settingsSaved": {
+        "message": "已儲存"
+    },
+    "settingsChangedCount": {
+        "message": "已變更的設定：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "已變更"
+    },
+    "saveFirst": {
+        "message": "請先儲存變更"
+    },
+    "numberRange": {
+        "message": "請輸入 $min$ 到 $max$ 之間的整數。",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "請輸入 $min$ 到 $max$ 之間的數字。",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "增加"
+    },
+    "decrease": {
+        "message": "減少"
+    },
+    "showPassword": {
+        "message": "顯示密碼"
+    },
+    "hidePassword": {
+        "message": "隱藏密碼"
+    },
+    "removeItem": {
+        "message": "移除 $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "秒"
+    },
+    "panelAccount": {
+        "message": "登入"
+    },
+    "panelPaths": {
+        "message": "路徑"
+    },
+    "panelWindow": {
+        "message": "視窗"
+    },
+    "panelTorrentList": {
+        "message": "種子列表"
+    },
+    "panelBackground": {
+        "message": "背景"
+    },
+    "panelIcon": {
+        "message": "擴充功能圖示"
+    },
+    "panelAdding": {
+        "message": "新增"
+    },
+    "panelLimits": {
+        "message": "限制"
+    },
+    "panelPort": {
+        "message": "連接埠與傳輸"
+    },
+    "panelDiscovery": {
+        "message": "尋找節點"
+    },
+    "panelRunProgram": {
+        "message": "執行程式"
+    },
+    "panelLog": {
+        "message": "記錄"
+    },
+    "addressAndPort": {
+        "message": "位址與連接埠"
+    },
+    "addressMissing": {
+        "message": "請輸入伺服器位址。"
+    },
+    "rpcPath": {
+        "message": "伺服器路徑"
+    },
+    "scheduleRange": {
+        "message": "開始與結束"
+    },
+    "folderPath": {
+        "message": "伺服器上的路徑"
+    },
+    "foldersEmpty": {
+        "message": "尚無資料夾：右鍵選單會新增至預設資料夾。"
+    },
+    "restorePlaceholder": {
+        "message": "在此貼上備份。"
+    },
+    "groupDuplicate": {
+        "message": "已有同名的群組。"
+    },
+    "groupSpeedInvalid": {
+        "message": "請以整數輸入速度，留空表示不限制。"
+    },
+    "addressHint": {
+        "message": "IP 或主機名稱。預設連接埠為 9091。"
+    },
+    "sslHint": {
+        "message": "加密與伺服器之間的通訊"
+    },
+    "authHint": {
+        "message": "伺服器要求輸入使用者名稱和密碼"
+    },
+    "rpcPathHint": {
+        "message": "預設為 /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "用於從擴充功能開啟網頁介面"
+    },
+    "themeHint": {
+        "message": "淺色、深色或跟隨系統"
+    },
+    "speedGraphHint": {
+        "message": "位於視窗頂部"
+    },
+    "freeSpaceHint": {
+        "message": "位於視窗底部"
+    },
+    "hideSeedingHint": {
+        "message": "它們仍在活動，但不再顯示於列表中"
+    },
+    "hideFinishedHint": {
+        "message": "只查看進行中的項目"
+    },
+    "uiIntervalHint": {
+        "message": "越短列表越即時，但伺服器負擔越重"
+    },
+    "notifyDoneHint": {
+        "message": "瀏覽器通知"
+    },
+    "bgIntervalHint": {
+        "message": "擴充功能視窗關閉時"
+    },
+    "badgeHint": {
+        "message": "顯示在瀏覽器工具列的圖示上"
+    },
+    "treeViewHint": {
+        "message": "以子選單取代單一列表"
+    },
+    "defaultFolderHint": {
+        "message": "將伺服器自己的資料夾加入列表"
+    },
+    "openDownloadsHint": {
+        "message": "每次新增種子時顯示此類別"
+    },
+    "startAddedHint": {
+        "message": "否則新種子會暫停等待"
+    },
+    "trashHint": {
+        "message": "種子新增完成後"
+    },
+    "incompleteHint": {
+        "message": "下載完成後移動檔案"
+    },
+    "partHint": {
+        "message": "便於辨識未完成的檔案"
+    },
+    "downloadQueueHint": {
+        "message": "同時下載的種子數量"
+    },
+    "seedQueueHint": {
+        "message": "同時做種的種子數量"
+    },
+    "stalledHint": {
+        "message": "閒置的種子會讓出佇列位置"
+    },
+    "ratioHint": {
+        "message": "為 2 時，您已上傳種子大小的兩倍"
+    },
+    "idleHint": {
+        "message": "當不再有人下載它時"
+    },
+    "peerPortHint": {
+        "message": "需要在路由器上開啟"
+    },
+    "upnpHint": {
+        "message": "自動在路由器上開啟連接埠"
+    },
+    "utpHint": {
+        "message": "優先讓給您的其他網路用途"
+    },
+    "peerGlobalHint": {
+        "message": "所有種子合計"
+    },
+    "peerTorrentHint": {
+        "message": "單一種子的連線數"
+    },
+    "encryptionHint": {
+        "message": "用於與其他節點的通訊"
+    },
+    "dhtHint": {
+        "message": "無需 Tracker 即可找到節點"
+    },
+    "pexHint": {
+        "message": "節點之間互相交換聯絡資訊"
+    },
+    "lpdHint": {
+        "message": "在區域網路中尋找節點"
+    },
+    "blocklistHint": {
+        "message": "拒絕列表中的位址"
+    },
+    "scheduleHint": {
+        "message": "在固定時間啟用暫時速度限制"
+    },
+    "scheduleRangeHint": {
+        "message": "可以跨越午夜"
+    },
+    "groupsHint": {
+        "message": "多個種子共用一個限制"
+    },
+    "scriptHint": {
+        "message": "伺服器所在機器上的路徑"
+    },
+    "language": {
+        "message": "語言"
+    },
+    "languageBrowser": {
+        "message": "瀏覽器語言"
+    },
+    "layout": {
+        "message": "版面配置"
+    },
+    "layoutHint": {
+        "message": "表格，或每個種子兩行並顯示速度"
+    },
+    "layoutClassic": {
+        "message": "經典"
+    },
+    "layoutModern": {
+        "message": "現代"
+    },
+    "sortBy": {
+        "message": "排序方式"
+    },
+    "sortAscending": {
+        "message": "遞增"
+    },
+    "sortDescending": {
+        "message": "遞減"
+    },
+    "sortProgress": {
+        "message": "進度"
+    },
+    "selectedCount": {
+        "message": "已選取：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "沒有符合的種子"
+    },
+    "startListed": {
+        "message": "繼續顯示的種子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "暫停顯示的種子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "新種子依序下載，影片未下載完即可播放"
+    },
+    "optionYes": {
+        "message": "是"
+    },
+    "optionNo": {
+        "message": "否"
+    },
+    "portNotTested": {
+        "message": "無法測試"
+    },
+    "preferredTransports": {
+        "message": "傳輸協定"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP 會優先讓給您的其他網路用途，TCP 不會"
+    },
+    "transportUtpFirst": {
+        "message": "優先 uTP"
+    },
+    "transportTcpFirst": {
+        "message": "優先 TCP"
+    },
+    "transportUtpOnly": {
+        "message": "僅 uTP"
+    },
+    "transportTcpOnly": {
+        "message": "僅 TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "完成數"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "上次連線"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "下次連線"
+    },
+    "peerPortRandomOnStart": {
+        "message": "啟動時使用隨機連接埠"
+    },
+    "peerPortRandomHint": {
+        "message": "伺服器每次啟動都會更換連接埠，因此無法在路由器上手動開放"
+    },
+    "severalTorrents": {
+        "message": "此頁面提供多個種子。請開啟頁面並選擇正確的種子"
+    },
+    "torrentLoginNeeded": {
+        "message": "該網站似乎需要登入。請先登入，然後重試"
+    },
+    "torrentRefused": {
+        "message": "網站拒絕提供種子（錯誤 $status$）。請先在分頁中開啟一次連結，然後重試",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "請重新載入頁面，然後重試"
+    },
+    "setSpeedLimit": {
+        "message": "設定速度限制"
+    },
+    "removeSpeedLimit": {
+        "message": "移除限制"
+    },
+    "altSpeedDisable": {
+        "message": "關閉暫時速度限制"
+    },
+    "sessionShort": {
+        "message": "工作階段"
+    },
+    "diskSpace": {
+        "message": "磁碟空間"
+    },
+    "diskSpaceHint": {
+        "message": "可用空間低於此比例時發出警告 (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "磁碟空間不足"
+    },
+    "diskSpaceCritical": {
+        "message": "磁碟幾乎已滿"
+    },
+    "diskLowHint": {
+        "message": "在視窗底部以橘色顯示。0：永不"
+    },
+    "diskCriticalHint": {
+        "message": "在視窗底部以紅色顯示。0：永不"
+    },
+    "diskSpaceNotification": {
+        "message": "空間不足時通知"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "每個門檻通知一次"
     }
 }

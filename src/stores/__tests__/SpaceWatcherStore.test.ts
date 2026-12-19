@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { types, destroy, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy } from 'mobx-state-tree';
 import SpaceWatcherStore from '../SpaceWatcherStore';
 
 /**
@@ -89,6 +90,18 @@ describe('SpaceWatcherStore — a normal fetch', () => {
 
     expect(updateSettings).toHaveBeenCalledTimes(1);
     expect(watcher.state).toBe('done');
+  });
+});
+
+describe('SpaceWatcherStore — the size of the disk', () => {
+  it('keeps it when the server gives it, and does without otherwise', async () => {
+    const watcher = createWatcher();
+    await watcher.fetchDownloadDirs();
+    expect(watcher.downloadDirs[0].total).toBeUndefined();
+
+    getFreeSpace.mockResolvedValue({ path: '/downloads', sizeBytes: 1, totalSize: 1000 });
+    await watcher.fetchDownloadDirs();
+    expect(watcher.downloadDirs[0].total).toBe(1000);
   });
 });
 

@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Cổng"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Nâng cao"
-    },
     "enterNewLabel": {
         "message": "Nhập nhãn mới cho torrent đã chọn"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Cập nhật"
-    },
-    "deleteSelected": {
-        "message": "Xóa đã chọn"
     },
     "torrentAdded": {
         "message": "Đã thêm torrent!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Mở trong tab"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Chính"
-    },
-    "optNotify": {
-        "message": "Thông báo"
-    },
     "optCtx": {
         "message": "Menu ngữ cảnh"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Khôi phục"
-    },
-    "backupRestore": {
-        "message": "Sao lưu & Khôi phục"
-    },
-    "backupHint": {
-        "message": "Xuất cài đặt để lưu hoặc đồng bộ lên đám mây"
     },
     "restoreHint": {
         "message": "Nhập cài đặt từ bản sao lưu trước hoặc từ đám mây"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Hiển thị biểu đồ tốc độ"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Khoảng thời gian cập nhật danh sách torrent"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Tùy chọn"
-    },
-    "subPath": {
-        "message": "Đường dẫn con"
     },
     "optSaveInCloud": {
         "message": "Lưu trên đám mây"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Tên ngắn"
     },
-    "portIncorrect": {
-        "message": "Cổng không hợp lệ"
-    },
     "search": {
         "message": "Tìm kiếm"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Quy tắc"
     },
-    "blocklistUpdateNow": {
-        "message": "Cập nhật danh sách chặn ngay"
-    },
     "peerFlags": {
         "message": "Cờ"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Số peer tối đa mỗi torrent"
-    },
-    "seedingSettings": {
-        "message": "Chia sẻ"
     },
     "seedRatioLimited": {
         "message": "Dừng chia sẻ khi đạt tỷ lệ"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Không nhãn"
-    },
-    "generalSettings": {
-        "message": "Chung"
     },
     "startAddedTorrents": {
         "message": "Bắt đầu torrent vừa thêm"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Lỗi không xác định"
+    },
+    "navExtension": {
+        "message": "Tiện ích"
+    },
+    "navTools": {
+        "message": "Công cụ"
+    },
+    "navConnection": {
+        "message": "Kết nối"
+    },
+    "navDisplay": {
+        "message": "Hiển thị"
+    },
+    "navNotifications": {
+        "message": "Thông báo"
+    },
+    "navDownloads": {
+        "message": "Tải xuống"
+    },
+    "navSpeed": {
+        "message": "Tốc độ"
+    },
+    "settingsSearch": {
+        "message": "Tìm cài đặt"
+    },
+    "settingsNoResult": {
+        "message": "Không có cài đặt nào khớp với “$query$”.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Lưu"
+    },
+    "settingsSaved": {
+        "message": "Đã lưu"
+    },
+    "settingsChangedCount": {
+        "message": "Cài đặt đã thay đổi: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "đã thay đổi"
+    },
+    "saveFirst": {
+        "message": "Hãy lưu các thay đổi trước"
+    },
+    "numberRange": {
+        "message": "Nhập một số nguyên từ $min$ đến $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Nhập một số từ $min$ đến $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Tăng"
+    },
+    "decrease": {
+        "message": "Giảm"
+    },
+    "showPassword": {
+        "message": "Hiện mật khẩu"
+    },
+    "hidePassword": {
+        "message": "Ẩn mật khẩu"
+    },
+    "removeItem": {
+        "message": "Xóa $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "giây"
+    },
+    "panelAccount": {
+        "message": "Đăng nhập"
+    },
+    "panelPaths": {
+        "message": "Đường dẫn"
+    },
+    "panelWindow": {
+        "message": "Cửa sổ"
+    },
+    "panelTorrentList": {
+        "message": "Danh sách torrent"
+    },
+    "panelBackground": {
+        "message": "Chạy nền"
+    },
+    "panelIcon": {
+        "message": "Biểu tượng tiện ích"
+    },
+    "panelAdding": {
+        "message": "Thêm torrent"
+    },
+    "panelLimits": {
+        "message": "Giới hạn"
+    },
+    "panelPort": {
+        "message": "Cổng và truyền tải"
+    },
+    "panelDiscovery": {
+        "message": "Tìm peer"
+    },
+    "panelRunProgram": {
+        "message": "Chạy chương trình"
+    },
+    "panelLog": {
+        "message": "Nhật ký"
+    },
+    "addressAndPort": {
+        "message": "Địa chỉ và cổng"
+    },
+    "addressMissing": {
+        "message": "Nhập địa chỉ của máy chủ."
+    },
+    "rpcPath": {
+        "message": "Đường dẫn máy chủ"
+    },
+    "scheduleRange": {
+        "message": "Bắt đầu và kết thúc"
+    },
+    "folderPath": {
+        "message": "Đường dẫn trên máy chủ"
+    },
+    "foldersEmpty": {
+        "message": "Chưa có thư mục: menu ngữ cảnh sẽ thêm vào thư mục mặc định."
+    },
+    "restorePlaceholder": {
+        "message": "Dán một bản sao lưu vào đây."
+    },
+    "groupDuplicate": {
+        "message": "Đã có nhóm mang tên này."
+    },
+    "groupSpeedInvalid": {
+        "message": "Nhập tốc độ bằng số nguyên, hoặc để trống nếu không giới hạn."
+    },
+    "addressHint": {
+        "message": "IP hoặc tên máy. Cổng mặc định là 9091."
+    },
+    "sslHint": {
+        "message": "Mã hóa trao đổi với máy chủ"
+    },
+    "authHint": {
+        "message": "Máy chủ yêu cầu tên người dùng và mật khẩu"
+    },
+    "rpcPathHint": {
+        "message": "Mặc định là /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Để mở giao diện web từ tiện ích"
+    },
+    "themeHint": {
+        "message": "Sáng, tối hoặc theo hệ thống"
+    },
+    "speedGraphHint": {
+        "message": "Ở đầu cửa sổ"
+    },
+    "freeSpaceHint": {
+        "message": "Ở cuối cửa sổ"
+    },
+    "hideSeedingHint": {
+        "message": "Vẫn hoạt động nhưng không còn trong danh sách"
+    },
+    "hideFinishedHint": {
+        "message": "Để chỉ thấy những gì đang chạy"
+    },
+    "uiIntervalHint": {
+        "message": "Ngắn hơn: danh sách sống động hơn nhưng máy chủ làm việc nhiều hơn"
+    },
+    "notifyDoneHint": {
+        "message": "Một thông báo của trình duyệt"
+    },
+    "bgIntervalHint": {
+        "message": "Khi cửa sổ tiện ích đã đóng"
+    },
+    "badgeHint": {
+        "message": "Trên biểu tượng, ở thanh công cụ trình duyệt"
+    },
+    "treeViewHint": {
+        "message": "Các menu con thay vì một danh sách duy nhất"
+    },
+    "defaultFolderHint": {
+        "message": "Thêm thư mục của máy chủ vào danh sách"
+    },
+    "openDownloadsHint": {
+        "message": "Hiện danh mục này mỗi khi thêm torrent"
+    },
+    "startAddedHint": {
+        "message": "Nếu không, torrent mới sẽ chờ ở trạng thái tạm dừng"
+    },
+    "trashHint": {
+        "message": "Sau khi torrent đã được thêm"
+    },
+    "incompleteHint": {
+        "message": "Các tệp được chuyển đi khi tải xong"
+    },
+    "partHint": {
+        "message": "Để nhận ra các tệp chưa hoàn tất"
+    },
+    "downloadQueueHint": {
+        "message": "Số torrent tải xuống cùng lúc"
+    },
+    "seedQueueHint": {
+        "message": "Số torrent chia sẻ cùng lúc"
+    },
+    "stalledHint": {
+        "message": "Torrent không hoạt động sẽ nhường chỗ trong hàng đợi"
+    },
+    "ratioHint": {
+        "message": "Ở mức 2, bạn đã tải lên gấp đôi kích thước torrent"
+    },
+    "idleHint": {
+        "message": "Khi không còn ai tải nó nữa"
+    },
+    "peerPortHint": {
+        "message": "Cần mở trên bộ định tuyến của bạn"
+    },
+    "upnpHint": {
+        "message": "Tự động mở cổng trên bộ định tuyến"
+    },
+    "utpHint": {
+        "message": "Nhường ưu tiên cho các nhu cầu mạng khác của bạn"
+    },
+    "peerGlobalHint": {
+        "message": "Cho tất cả torrent cộng lại"
+    },
+    "peerTorrentHint": {
+        "message": "Số kết nối cho một torrent"
+    },
+    "encryptionHint": {
+        "message": "Cho trao đổi với các peer khác"
+    },
+    "dhtHint": {
+        "message": "Tìm peer mà không cần tracker"
+    },
+    "pexHint": {
+        "message": "Các peer chia sẻ liên hệ cho nhau"
+    },
+    "lpdHint": {
+        "message": "Tìm peer trong mạng nội bộ của bạn"
+    },
+    "blocklistHint": {
+        "message": "Từ chối các địa chỉ trong danh sách"
+    },
+    "scheduleHint": {
+        "message": "Bật giới hạn tốc độ tạm thời vào giờ cố định"
+    },
+    "scheduleRangeHint": {
+        "message": "Có thể kéo dài qua nửa đêm"
+    },
+    "groupsHint": {
+        "message": "Một giới hạn chung cho nhiều torrent"
+    },
+    "scriptHint": {
+        "message": "Đường dẫn trên máy chạy máy chủ"
+    },
+    "language": {
+        "message": "Ngôn ngữ"
+    },
+    "languageBrowser": {
+        "message": "Ngôn ngữ trình duyệt"
+    },
+    "layout": {
+        "message": "Bố cục"
+    },
+    "layoutHint": {
+        "message": "Dạng bảng, hoặc hai dòng mỗi torrent kèm tốc độ"
+    },
+    "layoutClassic": {
+        "message": "Cổ điển"
+    },
+    "layoutModern": {
+        "message": "Hiện đại"
+    },
+    "sortBy": {
+        "message": "Sắp xếp theo"
+    },
+    "sortAscending": {
+        "message": "Tăng dần"
+    },
+    "sortDescending": {
+        "message": "Giảm dần"
+    },
+    "sortProgress": {
+        "message": "Tiến độ"
+    },
+    "selectedCount": {
+        "message": "Đã chọn: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Không có torrent nào phù hợp"
+    },
+    "startListed": {
+        "message": "Tiếp tục các torrent đang hiển thị: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Tạm dừng các torrent đang hiển thị: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Torrent mới được tải theo thứ tự, để có thể xem video trước khi tải xong"
+    },
+    "optionYes": {
+        "message": "Có"
+    },
+    "optionNo": {
+        "message": "Không"
+    },
+    "portNotTested": {
+        "message": "Không thể kiểm tra"
+    },
+    "preferredTransports": {
+        "message": "Giao thức truyền tải"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP nhường ưu tiên cho các nhu cầu mạng khác của bạn, TCP thì không"
+    },
+    "transportUtpFirst": {
+        "message": "uTP trước"
+    },
+    "transportTcpFirst": {
+        "message": "TCP trước"
+    },
+    "transportUtpOnly": {
+        "message": "Chỉ uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Chỉ TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Hoàn tất"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Liên hệ gần nhất"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Liên hệ tiếp theo"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Cổng ngẫu nhiên khi khởi động"
+    },
+    "peerPortRandomHint": {
+        "message": "Cổng thay đổi mỗi khi máy chủ khởi động, nên không thể mở thủ công trên bộ định tuyến"
+    },
+    "severalTorrents": {
+        "message": "Trang này có nhiều torrent. Hãy mở trang và chọn đúng torrent"
+    },
+    "torrentLoginNeeded": {
+        "message": "Trang này có vẻ yêu cầu đăng nhập. Hãy đăng nhập rồi thử lại"
+    },
+    "torrentRefused": {
+        "message": "Trang web từ chối cung cấp torrent (lỗi $status$). Hãy mở liên kết một lần trong thẻ rồi thử lại",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Tải lại trang rồi thử lại"
+    },
+    "setSpeedLimit": {
+        "message": "Đặt giới hạn tốc độ"
+    },
+    "removeSpeedLimit": {
+        "message": "Bỏ giới hạn"
+    },
+    "altSpeedDisable": {
+        "message": "Tắt giới hạn tốc độ tạm thời"
+    },
+    "sessionShort": {
+        "message": "Phiên"
+    },
+    "diskSpace": {
+        "message": "Dung lượng đĩa"
+    },
+    "diskSpaceHint": {
+        "message": "Tỷ lệ dung lượng trống mà dưới mức đó sẽ cảnh báo (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Sắp hết dung lượng đĩa"
+    },
+    "diskSpaceCritical": {
+        "message": "Đĩa gần đầy"
+    },
+    "diskLowHint": {
+        "message": "Màu cam ở cuối cửa sổ. 0: không bao giờ"
+    },
+    "diskCriticalHint": {
+        "message": "Màu đỏ ở cuối cửa sổ. 0: không bao giờ"
+    },
+    "diskSpaceNotification": {
+        "message": "Thông báo khi sắp hết dung lượng"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Một lần cho mỗi ngưỡng"
     }
 }

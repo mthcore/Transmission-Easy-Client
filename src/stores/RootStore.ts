@@ -1,9 +1,12 @@
-import { flow, types, Instance, cast } from 'mobx-state-tree';
-import ConfigStore, { IConfigStore } from './ConfigStore';
+import type { Instance } from 'mobx-state-tree';
+import { flow, types, cast } from 'mobx-state-tree';
+import type { IConfigStore } from './ConfigStore';
+import ConfigStore from './ConfigStore';
 import getLogger from '../tools/getLogger';
 import ClientStore from './ClientStore';
 import callApi from '../tools/callApi';
-import FileListStore, { IFileListStore } from './FileListStore';
+import type { IFileListStore } from './FileListStore';
+import FileListStore from './FileListStore';
 import TorrentListStore from './TorrentListStore';
 import PutFilesDialogStore from './PutFilesDialogStore';
 import RemoveConfirmDialogStore from './RemoveConfirmDialogStore';

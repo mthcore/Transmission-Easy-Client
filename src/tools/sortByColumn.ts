@@ -63,8 +63,9 @@ export function createColumnSorter<T extends Sortable>(
   };
 }
 
-// Special handler for ETA column (-1 = infinite, -2 = unknown: both sort last)
-const etaHandler: SpecialHandler = (value) => ((value as number) < 0 ? Infinity : value);
+// Special handler for ETA column (-1 = infinite, -2 = unknown): no estimate is a
+// missing value, so it stays last in both directions
+const etaHandler: SpecialHandler = (value) => ((value as number) < 0 ? null : value);
 
 // Special handler for date columns (0/null/undefined means infinite)
 const dateHandler: SpecialHandler = (value) => (!value ? Infinity : value);

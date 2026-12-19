@@ -35,6 +35,9 @@ const chromeMock = {
     onStartup: {
       addListener: vi.fn(),
     },
+    onInstalled: {
+      addListener: vi.fn(),
+    },
   },
   // Callback-style by default, like the real API on both Chrome and Firefox
   // (the chrome.* namespace has no promise support on Firefox, so production

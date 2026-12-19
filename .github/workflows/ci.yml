@@ -32,7 +32,8 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        # No package here needs its install script, and one could run anything
+        run: npm ci --ignore-scripts
 
       # Cheap invariant checks first: they fail in seconds and their failures
       # are unambiguous, so a broken locale or a version mismatch is not buried

@@ -32,7 +32,8 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        # No package here needs its install script, and one could run anything
+        run: npm ci --ignore-scripts
 
       # This job publishes to three stores. It used to do so without running a
       # single check: ci.yml has the full gate but does not trigger on tags, so

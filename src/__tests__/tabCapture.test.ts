@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { postMessageLikeABrowser } from '../test/browserPostMessage';
 
 /**
@@ -213,5 +213,71 @@ describe('tabCapture relay', () => {
       expect((await capture(true)).error?.code).toBe('NO_TORRENT_CAPTURED');
       expect(clicked).toBe(false);
     });
+  });
+
+  describe('a button next to what was chosen', () => {
+    const DL = '<button class="dl" aria-label="Télécharger le torrent"></button>';
+    const on = (html: string) => {
+      document.body.innerHTML = html;
+      document
+        .querySelectorAll<HTMLElement>('.dl')
+        .forEach((button, index) => wireDownloadButton(button, TORRENT, `${index}.torrent`));
+      window.__tecContextTarget = document.querySelector('#x');
+    };
+    const nameOf = async (linkFailed: boolean) =>
+      ((await capture(linkFailed)).result as { name: string } | undefined)?.name;
+
+    it('clicks the button of the row when the title led to a page without a file', async () => {
+      on(
+        `<div><a href="/t/1">one</a>${DL}</div>` +
+          `<div><a id="x" href="/t/2">two</a><a href="/t?cat=2">film</a>${DL}</div>`
+      );
+      expect(await nameOf(true)).toBe('1.torrent');
+    });
+
+    it('clicks a button put inside the link, not the link', async () => {
+      on(`<a href="/t/1">one <button id="x" class="dl"></button></a>`);
+      expect(await nameOf(true)).toBe('0.torrent');
+    });
+
+    it('leaves the button of another row alone', async () => {
+      on(`<div><a href="/t/1">one</a>${DL}</div><div><a id="x" href="/t/2">two</a></div>`);
+      expect((await capture(true)).error?.code).toBe('NO_TORRENT_CAPTURED');
+    });
+
+    it('finds the button from the text of a page about one torrent', async () => {
+      on(`<h1 id="x">one</h1><p><a href="/shop">Marge de téléchargement : 2 Go</a>${DL}</p>`);
+      expect(await nameOf(false)).toBe('0.torrent');
+    });
+
+    it('hands over the address when the download is a link', async () => {
+      on('<div><a id="x" href="/t/1">one</a><a href="/get/1/file">Download</a></div>');
+      expect((await capture(true)).result).toEqual({
+        url: new URL('/get/1/file', location.href).href,
+      });
+    });
+  });
+
+  it('waits for the answer when the page asks something first', async () => {
+    document.body.innerHTML = '<button id="x"></button><div role="dialog">cookies</div>';
+    const button = document.querySelector('#x') as HTMLElement;
+    window.__tecContextTarget = button;
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    try {
+      button.addEventListener('click', () => {
+        document.body.insertAdjacentHTML('beforeend', '<div role="dialog" id="ask">how?</div>');
+      });
+      let error: string | undefined;
+      const done = capture().then((response) => (error = response.error?.code));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await vi.advanceTimersByTimeAsync(30000);
+      expect(error).toBeUndefined();
+      document.querySelector('#ask')?.remove();
+      await vi.advanceTimersByTimeAsync(9000);
+      await done;
+      expect(error).toBe('NO_TORRENT_CAPTURED');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

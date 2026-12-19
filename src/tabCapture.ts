@@ -1,5 +1,6 @@
 import { serializeError } from 'serialize-error';
 import ErrorWithCode from './tools/ErrorWithCode';
+import findDownloadControl from './tools/findDownloadControl';
 import { findMagnets } from './tools/magnet';
 import type { PageRequest } from './tools/pageRequest';
 
@@ -29,6 +30,9 @@ interface CaptureMessage {
 type CaptureResult = PageRequest | { base64: string; name: string; mime: string };
 
 const CAPTURE_TIMEOUT = 8000;
+/** A question the page asks first is answered by a person, not by a script */
+const DIALOG_TIMEOUT = 120000;
+const WATCH_INTERVAL = 500;
 /** How long an address that may be an advert waits for a better one */
 const UNSURE_DELAY = 1500;
 
@@ -72,6 +76,34 @@ function magnetOn(element: Element): string | undefined {
   return findMagnets(texts.filter((text) => typeof text === 'string').join('\n'))[0];
 }
 
+const DIALOG_SELECTOR = 'dialog[open],[role="dialog"],[role="alertdialog"],[aria-modal="true"]';
+
+const openDialogs = (): Element[] =>
+  [...document.querySelectorAll(DIALOG_SELECTOR)].filter(
+    (dialog) => dialog.checkVisibility?.({ visibilityProperty: true }) ?? true
+  );
+
+/** The page shows a hand over it: it listens for clicks there, button or not */
+const looksClickable = (element: Element): boolean =>
+  getComputedStyle(element).cursor === 'pointer';
+
+/**
+ * What to click for the torrent: the control the user chose or, when they chose
+ * a title or a blank part of its row, the download button that goes with it.
+ */
+function findControl(target: Element, failedLink: HTMLAnchorElement | null): HTMLElement | null {
+  const control = closestAcross(target, CLICKABLE_SELECTOR);
+  if (failedLink) {
+    // A button put inside the link: the address is that of the link around it
+    if (control && control !== failedLink) return resolveClickTarget(target);
+    if (failedLink.matches('[onclick],[download],[role="button"]')) return failedLink;
+    // Clicking a plain link would only open the page that was just read
+    return findDownloadControl(failedLink);
+  }
+  if (control || looksClickable(target)) return resolveClickTarget(target);
+  return findDownloadControl(target) ?? resolveClickTarget(target);
+}
+
 /** '#', 'javascript:' and the like: the address of the link is not the point */
 const leadsNowhere = (href: string): boolean =>
   !/^(https?|magnet):/i.test(href) || href.split('#')[0] === location.href.split('#')[0];
@@ -108,14 +140,7 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
       // An ancestor link: hand the URL back, the normal download path owns it
       const anchor = closestAcross(target, 'a[href]') as HTMLAnchorElement | null;
       const href = anchor?.href || '';
-      if (linkFailed) {
-        // Clicking a plain link would only open the page that was just read
-        if (!anchor?.matches('[onclick],[download],[role="button"]')) {
-          return Promise.reject(new ErrorWithCode('Plain link', 'NO_TORRENT_CAPTURED'));
-        }
-      } else if (href && !leadsNowhere(href)) {
-        return Promise.resolve({ url: href });
-      }
+      if (!linkFailed && href && !leadsNowhere(href)) return Promise.resolve({ url: href });
 
       const magnet = magnetOn(target);
       if (magnet) return Promise.resolve({ url: magnet });
@@ -123,11 +148,18 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
       // Activating the page's own handler is the whole mechanism, so resolve
       // the control up front: failing here is a clean error instead of an
       // 8-second wait for a click that never happened.
-      const clickTarget = resolveClickTarget(target);
+      const clickTarget = findControl(target, linkFailed ? anchor : null);
       if (!clickTarget) {
         return Promise.reject(
-          new ErrorWithCode('Right-clicked element cannot be activated', 'NO_TARGET')
+          linkFailed
+            ? new ErrorWithCode('Plain link', 'NO_TORRENT_CAPTURED')
+            : new ErrorWithCode('Right-clicked element cannot be activated', 'NO_TARGET')
         );
+      }
+      const clickHref = (clickTarget.closest('a[href]') as HTMLAnchorElement | null)?.href || '';
+      // The download button found next to it may be a link like any other
+      if (clickHref !== href && clickTarget.matches('a[href]') && !leadsNowhere(clickHref)) {
+        return Promise.resolve({ url: clickHref });
       }
 
       // Not randomUUID, which plain http pages do not have
@@ -140,7 +172,7 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
         const finish = (fn: () => void) => {
           if (settled) return;
           settled = true;
-          clearTimeout(timer);
+          clearInterval(watch);
           clearTimeout(unsureTimer);
           window.removeEventListener('message', onMessage);
           window.postMessage({ __tecCaptureControl: 'disarm', nonce }, pageOrigin ?? '*');
@@ -171,7 +203,7 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
           switch (data.type) {
             case 'armed':
               // Re-trigger the page's own handler on the control the user chose
-              if (/^javascript:/i.test(href)) {
+              if (/^javascript:/i.test(clickHref)) {
                 // Run from here, it would be an inline script of the
                 // extension, which browsers refuse: the page has to click
                 clickTarget.dispatchEvent(
@@ -210,7 +242,17 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
           }
         };
 
-        const timer = setTimeout(() => {
+        // Some pages ask something before they download. Giving up meanwhile
+        // would let the file go to the disk once the answer is given.
+        const alreadyOpen = new Set(openDialogs());
+        const start = Date.now();
+        let deadline = start + CAPTURE_TIMEOUT;
+        const watch = setInterval(() => {
+          const now = Date.now();
+          if (now - start < DIALOG_TIMEOUT && openDialogs().some((el) => !alreadyOpen.has(el))) {
+            deadline = now + CAPTURE_TIMEOUT;
+          }
+          if (now < deadline) return;
           finish(() =>
             reject(
               new ErrorWithCode(
@@ -219,7 +261,7 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
               )
             )
           );
-        }, CAPTURE_TIMEOUT);
+        }, WATCH_INTERVAL);
 
         window.addEventListener('message', onMessage);
         window.postMessage({ __tecCaptureControl: 'arm', nonce }, pageOrigin ?? '*');

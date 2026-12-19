@@ -2,6 +2,8 @@ import ErrorWithCode from './ErrorWithCode';
 import { base64ToArrayBuffer } from './binaryConversion';
 import type { PageRequest } from './pageRequest';
 
+const KEEP_ALIVE_INTERVAL = 20000;
+
 interface CaptureResponse {
   result?: PageRequest | { base64: string; name: string; mime: string };
   error?: { message: string; code?: string; name?: string };
@@ -33,11 +35,14 @@ async function captureTorrentFromTab(
   await executeScript({ target, files: ['tabCaptureMain.js'], world: 'MAIN' });
   await executeScript({ target, files: ['tabCapture.js'] });
 
+  // The page may ask the user something first. Chrome stops a worker that does
+  // nothing for 30 seconds, and waiting for an answer counts as nothing.
+  const awake = setInterval(() => chrome.runtime.getPlatformInfo(() => {}), KEEP_ALIVE_INTERVAL);
   const response = await tabsSendMessage<CaptureResponse | undefined>(
     tabId,
     { action: 'captureTorrent', linkFailed },
     { frameId }
-  );
+  ).finally(() => clearInterval(awake));
   if (!response) throw new Error('Response is empty');
   if (response.error) {
     const err: ExtendedError = new Error(response.error.message || 'Unknown error');

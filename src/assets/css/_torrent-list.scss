@@ -158,7 +158,7 @@ table.torrent-table-body thead {
 
 // Action buttons
 div.torrent-list-layer table td.actions {
-  padding: 4px 2px;
+  padding: 4px 6px;
 
   div.btns {
     display: flex;
@@ -168,8 +168,8 @@ div.torrent-list-layer table td.actions {
   button {
     @include button-base;
     position: relative;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     padding: 0;
     border-radius: $radius-sm;
     background: transparent;
@@ -186,7 +186,7 @@ div.torrent-list-layer table td.actions {
   }
 
   .start::before {
-    @include icon('../img/play.svg', 11px);
+    @include icon('../img/play.svg', 10px);
   }
 
   .stop::before {

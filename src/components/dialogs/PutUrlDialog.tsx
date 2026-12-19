@@ -108,38 +108,44 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
             <input type="text" name="url" autoFocus required />
           </div>
           <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
-          <div className="nf-subItem">
-            <label>{getMessage('addStartMode')}</label>
-            <select name="startMode" defaultValue="">
-              <option value="">{getMessage('serverDefault')}</option>
-              <option value="start">{getMessage('startNow')}</option>
-              <option value="paused">{getMessage('OV_FL_PAUSED')}</option>
-            </select>
-          </div>
-          <div className="nf-subItem">
-            <label>{getMessage('FI_COL_PRIO')}</label>
-            <select name="bandwidthPriority" defaultValue="0">
-              <option value="1">{getMessage('MF_HIGH')}</option>
-              <option value="0">{getMessage('MF_NORMAL')}</option>
-              <option value="-1">{getMessage('MF_LOW')}</option>
-            </select>
-          </div>
-          {canDownloadInOrder && (
-            <div className="nf-subItem">
-              <label>{getMessage('sequentialDownload')}</label>
-              <select name="sequentialDownload" defaultValue="">
-                <option value="">{getMessage('serverDefault')}</option>
-                <option value="yes">{getMessage('optionYes')}</option>
-                <option value="no">{getMessage('optionNo')}</option>
-              </select>
+          {/* Folded, so the dialog stays as small as a field and two buttons */}
+          <details className="add-options">
+            <summary>{getMessage('options')}</summary>
+            <div className="add-options-grid">
+              <div className="nf-subItem">
+                <label>{getMessage('addStartMode')}</label>
+                <select name="startMode" defaultValue="">
+                  <option value="">{getMessage('serverDefault')}</option>
+                  <option value="start">{getMessage('startNow')}</option>
+                  <option value="paused">{getMessage('OV_FL_PAUSED')}</option>
+                </select>
+              </div>
+              <div className="nf-subItem">
+                <label>{getMessage('FI_COL_PRIO')}</label>
+                <select name="bandwidthPriority" defaultValue="0">
+                  <option value="1">{getMessage('MF_HIGH')}</option>
+                  <option value="0">{getMessage('MF_NORMAL')}</option>
+                  <option value="-1">{getMessage('MF_LOW')}</option>
+                </select>
+              </div>
+              {canDownloadInOrder && (
+                <div className="nf-subItem">
+                  <label>{getMessage('sequentialDownload')}</label>
+                  <select name="sequentialDownload" defaultValue="">
+                    <option value="">{getMessage('serverDefault')}</option>
+                    <option value="yes">{getMessage('optionYes')}</option>
+                    <option value="no">{getMessage('optionNo')}</option>
+                  </select>
+                </div>
+              )}
+              {canAddLabels && (
+                <div className="nf-subItem">
+                  <label>{getMessage('OV_COL_LABEL')}</label>
+                  <input type="text" name="labels" />
+                </div>
+              )}
             </div>
-          )}
-          {canAddLabels && (
-            <div className="nf-subItem">
-              <label>{getMessage('OV_COL_LABEL')}</label>
-              <input type="text" name="labels" />
-            </div>
-          )}
+          </details>
           <div className="nf-subItem">
             <input type="submit" value={getMessage('DLG_BTN_OK')} />
             <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />

@@ -129,6 +129,54 @@ $z-dialog: 2000;
   }
 }
 
+// The system font is taller than the one browsers give to form controls
+:root:not([data-layout='modern']) .nf-notifi .nf-subItem {
+  input,
+  select {
+    padding-block: 7px;
+  }
+
+  input[type='button'],
+  input[type='submit'],
+  button {
+    padding-block: 7px;
+    font-weight: 400;
+  }
+}
+
+.add-options {
+  text-align: start;
+
+  summary {
+    width: fit-content;
+    border-radius: $radius-sm;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    @include focus-ring;
+
+    &:hover {
+      color: var(--text-color);
+    }
+  }
+
+  .add-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    // A long label must not push its field out of line with the one beside it
+    align-items: end;
+  }
+
+  .nf-subItem {
+    margin-bottom: 0;
+
+    select {
+      padding-inline: 6px 2px;
+    }
+  }
+}
+
 // Drag & drop layer
 div.drop_layer {
   top: 0;
@@ -179,11 +227,16 @@ div.loading {
 // Torrent details dialog
 .torrent-details-dialog {
   .nf-notifi {
-    width: 700px;
+    width: 550px;
     max-width: 95%;
     max-height: calc(100vh - 16px);
     display: flex;
     flex-direction: column;
+
+    // Its table has eight columns
+    &:has(.tracker-list-table) {
+      width: 700px;
+    }
   }
 
   .torrent-details-content {

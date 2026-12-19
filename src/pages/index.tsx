@@ -246,6 +246,12 @@ const Index = observer(() => {
     [rootStore]
   );
 
+  // The menus and dialogs are drawn in the body, out of reach of a class here
+  const layout = rootStore.config?.layout ?? 'classic';
+  React.useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-layout', layout);
+  }, [layout]);
+
   if (['idle', 'pending'].includes(rootStore.state)) {
     return (
       <div className="loading-container">

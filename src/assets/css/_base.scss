@@ -15,7 +15,7 @@ html {
 
 body {
   margin: 0;
-  font-family: $font-family;
+  font-family: $font-family-system;
   font-size: $font-size-base;
   @include no-select;
   height: 100%;
@@ -24,6 +24,11 @@ body {
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
   transition: background-color $transition-base, color $transition-base;
+}
+
+// Set by the popup from the chosen layout
+[data-layout='modern'] body {
+  font-family: $font-family;
 }
 
 #root {

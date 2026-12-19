@@ -60,7 +60,10 @@
   // Right now, against the totals before it
   .speed {
     color: var(--text-color);
-    font-weight: 600;
+
+    [data-layout='modern'] & {
+      font-weight: 600;
+    }
   }
 
   .status {

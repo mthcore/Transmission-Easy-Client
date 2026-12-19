@@ -120,16 +120,9 @@ div.torrent-list-layer table {
     text-align: center;
   }
 
-  td.name {
-    font-size: 14px;
-  }
-
-  .status {
-    text-align: start;
-  }
-
   .status div {
     @include text-ellipsis;
+    text-align: center;
 
     .error_icon {
       width: 16px;

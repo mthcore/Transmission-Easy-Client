@@ -141,3 +141,11 @@ tr > th {
     margin-inline-end: 0;
   }
 }
+
+// The classic layout keeps the headings it has always had
+:root:not([data-layout='modern']) :is(.torrent-list-layer, .file-list) th {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}

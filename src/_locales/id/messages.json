@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Sesi"
+    },
+    "diskSpace": {
+        "message": "Ruang disk"
+    },
+    "diskSpaceHint": {
+        "message": "Persentase ruang kosong yang memicu peringatan (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Ruang disk menipis"
+    },
+    "diskSpaceCritical": {
+        "message": "Disk hampir penuh"
+    },
+    "diskLowHint": {
+        "message": "Berwarna oranye di bagian bawah jendela. 0: tidak pernah"
+    },
+    "diskCriticalHint": {
+        "message": "Berwarna merah di bagian bawah jendela. 0: tidak pernah"
+    },
+    "diskSpaceNotification": {
+        "message": "Beri tahu saat ruang hampir habis"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Sekali untuk setiap batas"
     }
 }

@@ -1601,5 +1601,29 @@
     },
     "sessionShort": {
         "message": "Session"
+    },
+    "diskSpace": {
+        "message": "Disk space"
+    },
+    "diskSpaceHint": {
+        "message": "The share of free space under which to warn (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Low disk space"
+    },
+    "diskSpaceCritical": {
+        "message": "Disk almost full"
+    },
+    "diskLowHint": {
+        "message": "In orange at the bottom of the window. 0: never"
+    },
+    "diskCriticalHint": {
+        "message": "In red at the bottom of the window. 0: never"
+    },
+    "diskSpaceNotification": {
+        "message": "Notify when space runs out"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Once for each limit"
     }
 }

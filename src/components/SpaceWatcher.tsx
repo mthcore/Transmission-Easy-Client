@@ -5,6 +5,7 @@ import VisiblePage from './VisiblePage';
 import useRootStore from '../hooks/useRootStore';
 import { SPACE_WATCHER_INTERVAL } from '../constants';
 import { getMessage } from '../tools/i18n';
+import { diskSpaceLevel } from '../tools/diskSpace';
 
 const SpaceWatcher = observer(() => {
   const rootStore = useRootStore();
@@ -34,9 +35,12 @@ const SpaceWatcher = observer(() => {
 
   const { state, downloadDirs } = spaceWatcherStore;
 
-  const level =
-    state !== 'error' &&
-    ['critical', 'low'].find((name) => downloadDirs.some((dir) => dir.level === name));
+  const config = rootStore.config;
+  const levels =
+    state === 'error' || !config
+      ? []
+      : downloadDirs.map((dir) => diskSpaceLevel(dir.available, dir.total, config));
+  const level = (['critical', 'low'] as const).find((name) => levels.includes(name));
 
   // Only before the first answer: it polls every minute, and the bar would jump
   // each time the figure gave way to dots

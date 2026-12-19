@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Relace"
+    },
+    "diskSpace": {
+        "message": "Místo na disku"
+    },
+    "diskSpaceHint": {
+        "message": "Podíl volného místa, pod kterým přijde upozornění (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Málo místa na disku"
+    },
+    "diskSpaceCritical": {
+        "message": "Disk je téměř plný"
+    },
+    "diskLowHint": {
+        "message": "Oranžově dole v okně. 0: nikdy"
+    },
+    "diskCriticalHint": {
+        "message": "Červeně dole v okně. 0: nikdy"
+    },
+    "diskSpaceNotification": {
+        "message": "Oznámit, když dochází místo"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Jednou pro každou hranici"
     }
 }

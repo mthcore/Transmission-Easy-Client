@@ -1561,5 +1561,29 @@
     },
     "sessionShort": {
         "message": "Sesión"
+    },
+    "diskSpace": {
+        "message": "Espacio en disco"
+    },
+    "diskSpaceHint": {
+        "message": "Porcentaje de espacio libre por debajo del cual avisar (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Poco espacio en disco"
+    },
+    "diskSpaceCritical": {
+        "message": "Disco casi lleno"
+    },
+    "diskLowHint": {
+        "message": "En naranja en la parte inferior de la ventana. 0: nunca"
+    },
+    "diskCriticalHint": {
+        "message": "En rojo en la parte inferior de la ventana. 0: nunca"
+    },
+    "diskSpaceNotification": {
+        "message": "Avisar cuando se acabe el espacio"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Una vez por cada límite"
     }
 }

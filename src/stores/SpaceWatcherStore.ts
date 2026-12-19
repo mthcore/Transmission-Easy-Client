@@ -4,10 +4,6 @@ import { formatBytes } from '../tools/format';
 
 const logger = getLogger('SpaceWatcherStore');
 
-// The share of the disk left under which the footer warns, then alarms
-const LOW_SPACE = 0.05;
-const CRITICAL_SPACE = 0.01;
-
 const DownloadDirStore = types
   .model('DownloadDirStore', {
     path: types.string,
@@ -19,12 +15,6 @@ const DownloadDirStore = types
     return {
       get availableStr(): string {
         return formatBytes(self.available);
-      },
-      get level(): 'low' | 'critical' | undefined {
-        if (!self.total) return undefined;
-        const left = self.available / self.total;
-        if (left < CRITICAL_SPACE) return 'critical';
-        return left < LOW_SPACE ? 'low' : undefined;
       },
     };
   });

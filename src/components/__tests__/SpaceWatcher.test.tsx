@@ -21,6 +21,7 @@ const store = vi.hoisted(() => ({
   createSpaceWatcher: vi.fn(),
   destroySpaceWatcher: vi.fn(),
   spaceWatcher: undefined as unknown,
+  config: undefined as unknown,
 }));
 vi.mock('../../hooks/useRootStore', () => ({ default: () => store }));
 
@@ -52,6 +53,7 @@ beforeEach(() => {
     fetchDownloadDirs: vi.fn(),
   };
   store.spaceWatcher = watcher;
+  store.config = { diskLowPercent: 5, diskCriticalPercent: 1 };
 });
 
 const draw = () => render(<SpaceWatcher />);
@@ -158,12 +160,30 @@ describe('SpaceWatcher — what it shows', () => {
 
     cleanup();
     watcher.downloadDirs = [
-      { path: '/a', availableStr: '9 GB', level: 'low' },
-      { path: '/b', availableStr: '1 GB', level: 'critical' },
+      { path: '/a', availableStr: '40 GB', available: 40, total: 1000 },
+      { path: '/b', availableStr: '1 GB', available: 1, total: 1000 },
     ];
     draw();
     expect(readout()).toHaveClass('critical');
     expect(readout()).not.toHaveClass('low');
+  });
+
+  it('follows the limits chosen in the settings', () => {
+    watcher.downloadDirs = [{ path: '/a', availableStr: '40 GB', available: 40, total: 1000 }];
+    draw();
+    expect(readout()).toHaveClass('low');
+
+    cleanup();
+    store.config = { diskLowPercent: 3, diskCriticalPercent: 1 };
+    draw();
+    expect(readout()).not.toHaveClass('low');
+  });
+
+  it('does not colour the dash of a failed request', () => {
+    watcher.state = 'error';
+    watcher.downloadDirs = [{ path: '/a', availableStr: '1 GB', available: 1, total: 1000 }];
+    draw();
+    expect(readout()).not.toHaveClass('critical');
   });
 
   it('shows a dash and the reason when the fetch failed', () => {

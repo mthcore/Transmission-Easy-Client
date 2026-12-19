@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Сесія"
+    },
+    "diskSpace": {
+        "message": "Місце на диску"
+    },
+    "diskSpaceHint": {
+        "message": "Частка вільного місця, нижче якої з’являється попередження (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Мало місця на диску"
+    },
+    "diskSpaceCritical": {
+        "message": "Диск майже заповнений"
+    },
+    "diskLowHint": {
+        "message": "Помаранчевим у нижній частині вікна. 0: ніколи"
+    },
+    "diskCriticalHint": {
+        "message": "Червоним у нижній частині вікна. 0: ніколи"
+    },
+    "diskSpaceNotification": {
+        "message": "Сповіщати, коли закінчується місце"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Один раз для кожного порога"
     }
 }

@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Økt"
+    },
+    "diskSpace": {
+        "message": "Diskplass"
+    },
+    "diskSpaceHint": {
+        "message": "Andelen ledig plass som utløser et varsel (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Lite diskplass"
+    },
+    "diskSpaceCritical": {
+        "message": "Disken er nesten full"
+    },
+    "diskLowHint": {
+        "message": "I oransje nederst i vinduet. 0: aldri"
+    },
+    "diskCriticalHint": {
+        "message": "I rødt nederst i vinduet. 0: aldri"
+    },
+    "diskSpaceNotification": {
+        "message": "Varsle når plassen tar slutt"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Én gang for hver grense"
     }
 }

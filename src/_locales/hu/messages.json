@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Munkamenet"
+    },
+    "diskSpace": {
+        "message": "Lemezterület"
+    },
+    "diskSpaceHint": {
+        "message": "A szabad hely aránya, amely alatt figyelmeztetés jelenik meg (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Kevés a szabad lemezterület"
+    },
+    "diskSpaceCritical": {
+        "message": "A lemez majdnem megtelt"
+    },
+    "diskLowHint": {
+        "message": "Narancssárgával az ablak alján. 0: soha"
+    },
+    "diskCriticalHint": {
+        "message": "Pirossal az ablak alján. 0: soha"
+    },
+    "diskSpaceNotification": {
+        "message": "Értesítés, ha fogy a hely"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Határértékenként egyszer"
     }
 }

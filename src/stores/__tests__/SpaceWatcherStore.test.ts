@@ -92,25 +92,15 @@ describe('SpaceWatcherStore — a normal fetch', () => {
   });
 });
 
-describe('SpaceWatcherStore — running out of space', () => {
-  const levelFor = async (sizeBytes: number, totalSize?: number) => {
-    getFreeSpace.mockResolvedValue({ path: '/downloads', sizeBytes, totalSize });
+describe('SpaceWatcherStore — the size of the disk', () => {
+  it('keeps it when the server gives it, and does without otherwise', async () => {
     const watcher = createWatcher();
     await watcher.fetchDownloadDirs();
-    return watcher.downloadDirs[0].level;
-  };
+    expect(watcher.downloadDirs[0].total).toBeUndefined();
 
-  it('warns under 5% of the disk, and alarms under 1%', async () => {
-    expect(await levelFor(50, 1000)).toBeUndefined();
-    expect(await levelFor(49, 1000)).toBe('low');
-    expect(await levelFor(10, 1000)).toBe('low');
-    expect(await levelFor(9, 1000)).toBe('critical');
-    expect(await levelFor(0, 1000)).toBe('critical');
-  });
-
-  it('says nothing when the server does not give the size of the disk', async () => {
-    // Before Transmission 4.0. Little space left is not little of a small disk.
-    expect(await levelFor(1)).toBeUndefined();
+    getFreeSpace.mockResolvedValue({ path: '/downloads', sizeBytes: 1, totalSize: 1000 });
+    await watcher.fetchDownloadDirs();
+    expect(watcher.downloadDirs[0].total).toBe(1000);
   });
 });
 

@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Session"
+    },
+    "diskSpace": {
+        "message": "Diskutrymme"
+    },
+    "diskSpaceHint": {
+        "message": "Andelen ledigt utrymme som utlöser en varning (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Ont om diskutrymme"
+    },
+    "diskSpaceCritical": {
+        "message": "Disken är nästan full"
+    },
+    "diskLowHint": {
+        "message": "I orange längst ned i fönstret. 0: aldrig"
+    },
+    "diskCriticalHint": {
+        "message": "I rött längst ned i fönstret. 0: aldrig"
+    },
+    "diskSpaceNotification": {
+        "message": "Meddela när utrymmet håller på att ta slut"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "En gång för varje gräns"
     }
 }

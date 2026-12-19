@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Sitzung"
+    },
+    "diskSpace": {
+        "message": "Speicherplatz"
+    },
+    "diskSpaceHint": {
+        "message": "Anteil an freiem Speicher, unter dem gewarnt wird (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Wenig Speicherplatz"
+    },
+    "diskSpaceCritical": {
+        "message": "Festplatte fast voll"
+    },
+    "diskLowHint": {
+        "message": "Orange unten im Fenster. 0: nie"
+    },
+    "diskCriticalHint": {
+        "message": "Rot unten im Fenster. 0: nie"
+    },
+    "diskSpaceNotification": {
+        "message": "Benachrichtigen, wenn der Speicherplatz knapp wird"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Einmal pro Grenze"
     }
 }

@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Sesiune"
+    },
+    "diskSpace": {
+        "message": "Spațiu pe disc"
+    },
+    "diskSpaceHint": {
+        "message": "Procentul de spațiu liber sub care se afișează un avertisment (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Spațiu redus pe disc"
+    },
+    "diskSpaceCritical": {
+        "message": "Disc aproape plin"
+    },
+    "diskLowHint": {
+        "message": "Cu portocaliu în partea de jos a ferestrei. 0: niciodată"
+    },
+    "diskCriticalHint": {
+        "message": "Cu roșu în partea de jos a ferestrei. 0: niciodată"
+    },
+    "diskSpaceNotification": {
+        "message": "Anunță când se termină spațiul"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "O dată pentru fiecare limită"
     }
 }

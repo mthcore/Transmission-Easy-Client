@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Oturum"
+    },
+    "diskSpace": {
+        "message": "Disk alanı"
+    },
+    "diskSpaceHint": {
+        "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Disk alanı az"
+    },
+    "diskSpaceCritical": {
+        "message": "Disk neredeyse dolu"
+    },
+    "diskLowHint": {
+        "message": "Pencerenin altında turuncu. 0: hiçbir zaman"
+    },
+    "diskCriticalHint": {
+        "message": "Pencerenin altında kırmızı. 0: hiçbir zaman"
+    },
+    "diskSpaceNotification": {
+        "message": "Alan azaldığında bildir"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Her sınır için bir kez"
     }
 }

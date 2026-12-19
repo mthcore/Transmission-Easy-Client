@@ -183,6 +183,10 @@ const ConfigStore = types
     badgeColor: types.optional(types.string, '0,0,0,0.40'),
 
     showFreeSpace: types.optional(types.boolean, true),
+    /** In percent of the disk; 0 turns a level off */
+    diskLowPercent: types.optional(types.number, 5),
+    diskCriticalPercent: types.optional(types.number, 1),
+    diskSpaceNotification: types.optional(types.boolean, false),
 
     searchQuery: types.optional(types.string, ''),
     /** A folder of _locales, or '' to follow the browser */

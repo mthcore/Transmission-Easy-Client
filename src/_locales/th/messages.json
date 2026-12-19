@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "เซสชัน"
+    },
+    "diskSpace": {
+        "message": "พื้นที่ดิสก์"
+    },
+    "diskSpaceHint": {
+        "message": "สัดส่วนพื้นที่ว่างที่จะเตือนเมื่อต่ำกว่านี้ (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "พื้นที่ดิสก์เหลือน้อย"
+    },
+    "diskSpaceCritical": {
+        "message": "ดิสก์ใกล้เต็ม"
+    },
+    "diskLowHint": {
+        "message": "แสดงเป็นสีส้มที่ด้านล่างของหน้าต่าง 0: ไม่แสดง"
+    },
+    "diskCriticalHint": {
+        "message": "แสดงเป็นสีแดงที่ด้านล่างของหน้าต่าง 0: ไม่แสดง"
+    },
+    "diskSpaceNotification": {
+        "message": "แจ้งเตือนเมื่อพื้นที่ใกล้หมด"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "หนึ่งครั้งต่อแต่ละเกณฑ์"
     }
 }

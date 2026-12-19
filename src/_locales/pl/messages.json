@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Sesja"
+    },
+    "diskSpace": {
+        "message": "Miejsce na dysku"
+    },
+    "diskSpaceHint": {
+        "message": "Odsetek wolnego miejsca, poniżej którego pojawia się ostrzeżenie (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Mało miejsca na dysku"
+    },
+    "diskSpaceCritical": {
+        "message": "Dysk prawie pełny"
+    },
+    "diskLowHint": {
+        "message": "Na pomarańczowo na dole okna. 0: nigdy"
+    },
+    "diskCriticalHint": {
+        "message": "Na czerwono na dole okna. 0: nigdy"
+    },
+    "diskSpaceNotification": {
+        "message": "Powiadom, gdy kończy się miejsce"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Raz dla każdego progu"
     }
 }

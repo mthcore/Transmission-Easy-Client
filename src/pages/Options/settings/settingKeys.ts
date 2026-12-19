@@ -31,6 +31,9 @@ export interface ConfigValues {
   hideFinishedTorrents: boolean;
   uiUpdateInterval: number;
   showDownloadCompleteNotifications: boolean;
+  diskSpaceNotification: boolean;
+  diskLowPercent: number;
+  diskCriticalPercent: number;
   backgroundUpdateInterval: number;
   showActiveCountBadge: boolean;
   badgeColor: string;
@@ -201,6 +204,9 @@ export const NUMBERS = {
     scale: 1,
     gate: 'seedRatioLimited',
   },
+  // In percent of the disk; 0 turns the level off
+  diskLowPercent: { min: 0, max: 99, step: 1, integer: false, scale: 1 },
+  diskCriticalPercent: { min: 0, max: 99, step: 1, integer: false, scale: 1 },
   // Stored in milliseconds, shown in seconds
   uiUpdateInterval: { min: 0.1, max: 3600, step: 0.5, integer: false, scale: 1000 },
   // Stored in milliseconds, shown in minutes: MV3 alarms cannot run more often

@@ -3,6 +3,7 @@ import React from 'react';
 /** Line icons of the settings page, drawn on a 24 x 24 grid */
 const PATHS = {
   server: 'M4 4h16v7H4zM4 13h16v7H4zM8 7.5h.01M8 16.5h.01',
+  disk: 'M6 5h12l3 9v6H3v-6zM3 14h18M17 17h.01',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   slash: 'M9 4H4v16h5M15 4h5v16h-5M13.5 8l-3 8',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19',

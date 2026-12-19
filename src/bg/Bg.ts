@@ -8,6 +8,8 @@ import updateWebUiAuthRule from './webUiAuthRule';
 import MobxPatchLine from '../tools/MobxPatchLine';
 import { serializeError } from 'serialize-error';
 import stripBidiControls from '../tools/stripBidiControls';
+import { formatBytes } from '../tools/format';
+import type { DiskSpaceWarning } from './DiskSpaceService';
 import type { BgMessage } from '../types';
 import { getSnapshot } from 'mobx-state-tree';
 import { FIRST_LIST_WAIT_MS } from '../constants';
@@ -546,6 +548,18 @@ class Bg {
     const message =
       list.length > 3 ? `${shown}\n${getMessage('andMore', String(list.length - 3))}` : shown;
     showNotification('seedtime-' + Date.now(), icon, title, message);
+  }
+
+  diskSpaceNotify({ level, path, available, percent }: DiskSpaceWarning): void {
+    const title = getMessage(level === 'critical' ? 'diskSpaceCritical' : 'diskSpaceLow');
+    const left = `${getMessage('freeSpace')}: ${formatBytes(available)} (${percent.toFixed(1)}%)`;
+    // An id per level: reusing one would update the old notification in silence
+    showNotification(
+      'disk-' + level,
+      notificationIcons.error,
+      title,
+      `${left}\n${stripBidiControls(path)}`
+    );
   }
 
   torrentErrorNotify(message: string): void {

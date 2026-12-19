@@ -67,8 +67,9 @@ does.
 - **Click a speed to limit it** - the menu only opened with a right-click
 - **Limits show how to lift them** - with a cross, and an icon of their own for
   the temporary ones
-- **Low disk space stands out** - orange under 5% of the disk, red under 1%
-  (Transmission 4.0+)
+- **Low disk space stands out** - orange under 5% of the disk, red under 1%.
+  Both limits can be changed in the settings, and a notification can be turned
+  on for them (Transmission 4.0+)
 - Speeds are greyed out while nothing moves
 - In the modern layout, they come first and the session totals are named
 

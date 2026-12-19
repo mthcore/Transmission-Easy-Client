@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Συνεδρία"
+    },
+    "diskSpace": {
+        "message": "Χώρος στον δίσκο"
+    },
+    "diskSpaceHint": {
+        "message": "Το ποσοστό ελεύθερου χώρου κάτω από το οποίο εμφανίζεται προειδοποίηση (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Λίγος χώρος στον δίσκο"
+    },
+    "diskSpaceCritical": {
+        "message": "Ο δίσκος είναι σχεδόν γεμάτος"
+    },
+    "diskLowHint": {
+        "message": "Με πορτοκαλί στο κάτω μέρος του παραθύρου. 0: ποτέ"
+    },
+    "diskCriticalHint": {
+        "message": "Με κόκκινο στο κάτω μέρος του παραθύρου. 0: ποτέ"
+    },
+    "diskSpaceNotification": {
+        "message": "Ειδοποίηση όταν τελειώνει ο χώρος"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Μία φορά για κάθε όριο"
     }
 }

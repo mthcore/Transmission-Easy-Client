@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Sessie"
+    },
+    "diskSpace": {
+        "message": "Schijfruimte"
+    },
+    "diskSpaceHint": {
+        "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Weinig schijfruimte"
+    },
+    "diskSpaceCritical": {
+        "message": "Schijf bijna vol"
+    },
+    "diskLowHint": {
+        "message": "In oranje onder in het venster. 0: nooit"
+    },
+    "diskCriticalHint": {
+        "message": "In rood onder in het venster. 0: nooit"
+    },
+    "diskSpaceNotification": {
+        "message": "Melden wanneer de ruimte opraakt"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Eén keer per grens"
     }
 }

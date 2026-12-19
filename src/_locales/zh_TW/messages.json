@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "工作階段"
+    },
+    "diskSpace": {
+        "message": "磁碟空間"
+    },
+    "diskSpaceHint": {
+        "message": "可用空間低於此比例時發出警告 (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "磁碟空間不足"
+    },
+    "diskSpaceCritical": {
+        "message": "磁碟幾乎已滿"
+    },
+    "diskLowHint": {
+        "message": "在視窗底部以橘色顯示。0：永不"
+    },
+    "diskCriticalHint": {
+        "message": "在視窗底部以紅色顯示。0：永不"
+    },
+    "diskSpaceNotification": {
+        "message": "空間不足時通知"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "每個門檻通知一次"
     }
 }

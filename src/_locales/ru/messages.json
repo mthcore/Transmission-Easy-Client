@@ -1574,5 +1574,29 @@
     },
     "sessionShort": {
         "message": "Сессия"
+    },
+    "diskSpace": {
+        "message": "Место на диске"
+    },
+    "diskSpaceHint": {
+        "message": "Доля свободного места, ниже которой появляется предупреждение (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Мало места на диске"
+    },
+    "diskSpaceCritical": {
+        "message": "Диск почти заполнен"
+    },
+    "diskLowHint": {
+        "message": "Оранжевым в нижней части окна. 0: никогда"
+    },
+    "diskCriticalHint": {
+        "message": "Красным в нижней части окна. 0: никогда"
+    },
+    "diskSpaceNotification": {
+        "message": "Уведомлять, когда заканчивается место"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Один раз для каждого порога"
     }
 }

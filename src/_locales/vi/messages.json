@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "Phiên"
+    },
+    "diskSpace": {
+        "message": "Dung lượng đĩa"
+    },
+    "diskSpaceHint": {
+        "message": "Tỷ lệ dung lượng trống mà dưới mức đó sẽ cảnh báo (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Sắp hết dung lượng đĩa"
+    },
+    "diskSpaceCritical": {
+        "message": "Đĩa gần đầy"
+    },
+    "diskLowHint": {
+        "message": "Màu cam ở cuối cửa sổ. 0: không bao giờ"
+    },
+    "diskCriticalHint": {
+        "message": "Màu đỏ ở cuối cửa sổ. 0: không bao giờ"
+    },
+    "diskSpaceNotification": {
+        "message": "Thông báo khi sắp hết dung lượng"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Một lần cho mỗi ngưỡng"
     }
 }

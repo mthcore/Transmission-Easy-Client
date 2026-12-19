@@ -1536,5 +1536,29 @@
     },
     "sessionShort": {
         "message": "הפעלה"
+    },
+    "diskSpace": {
+        "message": "שטח דיסק"
+    },
+    "diskSpaceHint": {
+        "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "מעט מקום פנוי בדיסק"
+    },
+    "diskSpaceCritical": {
+        "message": "הדיסק כמעט מלא"
+    },
+    "diskLowHint": {
+        "message": "בכתום בתחתית החלון. 0: אף פעם"
+    },
+    "diskCriticalHint": {
+        "message": "באדום בתחתית החלון. 0: אף פעם"
+    },
+    "diskSpaceNotification": {
+        "message": "הצג התראה כשהמקום אוזל"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "פעם אחת לכל סף"
     }
 }

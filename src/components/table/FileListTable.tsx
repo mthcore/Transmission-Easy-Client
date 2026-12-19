@@ -155,13 +155,15 @@ const FileListTable = observer(() => {
             />
             {directory}
             <div className="space" />
-            <a
+            <button
+              type="button"
               onClick={handleUpdate}
               className="update"
               title={getMessage('refresh')}
               aria-label={getMessage('refresh')}
             />
-            <a
+            <button
+              type="button"
               onClick={handleClose}
               className="close"
               title={getMessage('DLG_BTN_CLOSE')}
@@ -170,7 +172,8 @@ const FileListTable = observer(() => {
           </div>
         </div>
       </div>
-      <div onClick={handleClose} className="file-list-layer-temp" />
+      {/* For the pointer only: Escape and the close button do it from the keyboard */}
+      <div aria-hidden="true" onClick={handleClose} className="file-list-layer-temp" />
     </>
   );
 });

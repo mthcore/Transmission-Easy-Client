@@ -65,10 +65,7 @@ const FileMenuContent = observer(() => {
   // The list is only polled while the torrent is transferring, so on a paused
   // or finished one nothing else would ever show the change: the ticks stayed
   // where they were and the action looked like it had failed.
-  const thenRefresh = (action: Promise<unknown>) =>
-    action.then(() => {
-      fileListStore.fetchFiles?.();
-    });
+  const thenRefresh = (action: Promise<unknown>) => action.then(() => fileListStore.fetchFiles?.());
 
   const handleSetPriority = (priority: number) => {
     report(

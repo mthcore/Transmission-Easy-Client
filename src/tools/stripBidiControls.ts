@@ -1,7 +1,7 @@
 /**
  * Removes Unicode bidirectional control characters from untrusted display
  * text. A torrent named with U+202E (RIGHT-TO-LEFT OVERRIDE) renders
- * "holiday-photos‮gnp.exe" as "holiday-photosexe.png" — the classic
+ * "holiday-photos\u202egnp.exe" as "holiday-photosexe.png" — the classic
  * extension-spoofing trick — in the list, in dialogs, and in OS notifications.
  *
  * Stripped: LRM/RLM (200E/200F), LRE/RLE/PDF/LRO/RLO (202A-202E),

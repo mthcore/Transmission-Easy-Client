@@ -38,7 +38,8 @@ class MobxPatchLine {
     this.idLine = [];
     this.branches = branches;
     this.branchesRe =
-      branches && new RegExp(`^/(${branches.map(escapeStringRegexp).join('|')})(\\/|$)`);
+      branches &&
+      new RegExp(`^/(${branches.map((branch) => escapeStringRegexp(branch)).join('|')})(\\/|$)`);
 
     this.index = 0;
 

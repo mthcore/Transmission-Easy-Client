@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, it, vi, afterEach, beforeEach } from 'vitest';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { applyPatch } from 'mobx-state-tree';
 
 const callApi = vi.hoisted(() =>
@@ -130,5 +130,18 @@ describe('FileListTable — windowing', () => {
     expect(after.length).toBeLessThan(before);
     expect(after).toHaveLength(1);
     expect(screen.getByText(/file-0001\.mkv/)).toBeInTheDocument();
+  });
+});
+
+describe('FileListTable — its two buttons', () => {
+  it('can be reached and used from the keyboard', async () => {
+    const rootStore = await mountWith(1);
+    const close = screen.getByRole('button', { name: 'DLG_BTN_CLOSE' });
+    expect(screen.getByRole('button', { name: 'refresh' })).toBeEnabled();
+
+    close.focus();
+    expect(close).toHaveFocus();
+    fireEvent.click(close);
+    expect(rootStore.fileList).toBeUndefined();
   });
 });

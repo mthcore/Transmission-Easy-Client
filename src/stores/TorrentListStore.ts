@@ -51,7 +51,7 @@ const TorrentListStore = types
           // Add "No Label" filter
           result.push({ label: NO_LABEL, custom: true });
           // Add each unique label as a non-custom filter
-          const sorted = Array.from(labelSet).sort();
+          const sorted = Array.from(labelSet).sort((a, b) => a.localeCompare(b));
           for (const label of sorted) {
             result.push({ label, custom: false });
           }

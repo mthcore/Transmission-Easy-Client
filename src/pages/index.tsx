@@ -100,14 +100,16 @@ const Index = observer(() => {
       if (e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.repeat) {
         if (rootStore.isRefreshing) return;
         rootStore.setRefreshing(true);
-        Promise.all([
-          rootStore.client.updateTorrentList(true).catch((err) => {
-            logger.error('refresh shortcut: updateTorrentList error', err);
-          }),
-          rootStore.client.updateSettings().catch((err) => {
-            logger.error('refresh shortcut: updateSettings error', err);
-          }),
-        ]).finally(() => rootStore.setRefreshing(false));
+        report(
+          Promise.all([
+            rootStore.client.updateTorrentList(true).catch((err) => {
+              logger.error('refresh shortcut: updateTorrentList error', err);
+            }),
+            rootStore.client.updateSettings().catch((err) => {
+              logger.error('refresh shortcut: updateSettings error', err);
+            }),
+          ]).finally(() => rootStore.setRefreshing(false))
+        );
         return;
       }
 

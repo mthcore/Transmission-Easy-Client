@@ -105,6 +105,19 @@ function openSub(label: string) {
 
 const entries = () => screen.getAllByRole('menuitem').map((item) => item.textContent ?? '');
 
+describe('TorrentContextMenu — copying', () => {
+  it.each(['copyName', 'copyHash'])('says when %s could not be written', async (label) => {
+    const refused = new Error('Write permission denied');
+    vi.stubGlobal('navigator', { clipboard: { writeText: vi.fn().mockRejectedValue(refused) } });
+    open();
+    openSub('extra');
+    fireEvent.click(screen.getByText(label));
+
+    await vi.waitFor(() => expect(showError).toHaveBeenCalledWith('OV_FL_ERROR', refused));
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('TorrentContextMenu — removal is always confirmed', () => {
   it('raises the confirm dialog rather than calling the daemon', () => {
     open();

@@ -98,7 +98,7 @@ describe('fileColumns — the name column', () => {
 });
 
 describe('fileColumns — hostile names', () => {
-  const OVERRIDE = '‮';
+  const OVERRIDE = '\u202e';
 
   it('strips a right-to-left override from the file name', () => {
     // Left in, the extension the user reads is not the extension they get.

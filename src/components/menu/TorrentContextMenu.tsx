@@ -185,12 +185,12 @@ const TorrentMenuContent = observer(() => {
 
   const handleCopyName = () => {
     if (!firstTorrent) return;
-    navigator.clipboard.writeText(firstTorrent.name);
+    report(navigator.clipboard.writeText(firstTorrent.name));
   };
 
   const handleCopyHash = () => {
     if (!firstTorrent || !firstTorrent.hash) return;
-    navigator.clipboard.writeText(firstTorrent.hash);
+    report(navigator.clipboard.writeText(firstTorrent.hash));
   };
 
   const handleMove = () => {

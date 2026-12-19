@@ -27,6 +27,16 @@
     &.disk::before {
       @include icon('../img/free_space.svg', 14px);
     }
+
+    &.low {
+      color: var(--warning-color);
+      font-weight: 600;
+    }
+
+    &.critical {
+      color: var(--error-color);
+      font-weight: 600;
+    }
   }
 
   .session-totals {

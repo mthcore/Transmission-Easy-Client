@@ -32,15 +32,21 @@ const SpaceWatcher = observer(() => {
   let title: string | null = null;
   let body: React.ReactNode = null;
 
-  if (spaceWatcherStore.state === 'pending') {
+  const { state, downloadDirs } = spaceWatcherStore;
+
+  const level = ['critical', 'low'].find((name) => downloadDirs.some((dir) => dir.level === name));
+
+  // Only before the first answer: it polls every minute, and the bar would jump
+  // each time the figure gave way to dots
+  if (state === 'pending' && !downloadDirs.length) {
     title = 'Loading...';
     body = '...';
-  } else if (spaceWatcherStore.state === 'error') {
+  } else if (state === 'error') {
     title = spaceWatcherStore.errorMessage;
     body = '-';
-  } else if (spaceWatcherStore.state === 'done') {
+  } else if (state === 'done' || state === 'pending') {
     const status = [`${getMessage('freeSpace')}:`];
-    body = spaceWatcherStore.downloadDirs.map((directory) => {
+    body = downloadDirs.map((directory) => {
       status.push(`${directory.availableStr} (${directory.path})`);
       return <bdi key={directory.path}>{directory.availableStr} </bdi>;
     });
@@ -49,7 +55,11 @@ const SpaceWatcher = observer(() => {
 
   return (
     <>
-      <span className="space disk" onClick={handleUpdate} title={title || undefined}>
+      <span
+        className={['space', 'disk', level].filter(Boolean).join(' ')}
+        onClick={handleUpdate}
+        title={title || undefined}
+      >
         {body}
       </span>
       {/* Gated on visibility: a backgrounded tab kept waking the service worker

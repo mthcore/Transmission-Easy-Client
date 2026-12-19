@@ -552,10 +552,15 @@ const ClientStore = types
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number }> {
-        return callApi<{ path: string; sizeBytes: number }>({ action: 'getFreeSpace', path }).then(
-          ...exceptionLog()
-        ) as Promise<{ path: string; sizeBytes: number }>;
+      getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number; totalSize?: number }> {
+        return callApi<{ path: string; sizeBytes: number; totalSize?: number }>({
+          action: 'getFreeSpace',
+          path,
+        }).then(...exceptionLog()) as Promise<{
+          path: string;
+          sizeBytes: number;
+          totalSize?: number;
+        }>;
       },
       reannounce(ids: (number | string)[]): Promise<unknown> {
         return callApi({ action: 'reannounce', ids: stableIds(ids) }).then(...exceptionLog());

@@ -92,6 +92,28 @@ describe('SpaceWatcherStore — a normal fetch', () => {
   });
 });
 
+describe('SpaceWatcherStore — running out of space', () => {
+  const levelFor = async (sizeBytes: number, totalSize?: number) => {
+    getFreeSpace.mockResolvedValue({ path: '/downloads', sizeBytes, totalSize });
+    const watcher = createWatcher();
+    await watcher.fetchDownloadDirs();
+    return watcher.downloadDirs[0].level;
+  };
+
+  it('warns under 5% of the disk, and alarms under 1%', async () => {
+    expect(await levelFor(50, 1000)).toBeUndefined();
+    expect(await levelFor(49, 1000)).toBe('low');
+    expect(await levelFor(10, 1000)).toBe('low');
+    expect(await levelFor(9, 1000)).toBe('critical');
+    expect(await levelFor(0, 1000)).toBe('critical');
+  });
+
+  it('says nothing when the server does not give the size of the disk', async () => {
+    // Before Transmission 4.0. Little space left is not little of a small disk.
+    expect(await levelFor(1)).toBeUndefined();
+  });
+});
+
 describe('SpaceWatcherStore — the ways it used to stick', () => {
   it('goes idle rather than pending when there is no client yet', async () => {
     // A bg resync after the server config broke leaves client unset;

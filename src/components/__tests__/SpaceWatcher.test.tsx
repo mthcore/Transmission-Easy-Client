@@ -137,9 +137,33 @@ describe('SpaceWatcher — what it shows', () => {
 
   it('shows it is working while the first answer is on its way', () => {
     watcher.state = 'pending';
+    watcher.downloadDirs = [];
     draw();
 
     expect(readout()).toHaveTextContent('...');
+  });
+
+  it('keeps the last figure while it asks again', () => {
+    // It asks every minute: dots in its place made the whole bar jump.
+    watcher.state = 'pending';
+    draw();
+
+    expect(readout()).toHaveTextContent('120 GB');
+  });
+
+  it('is marked when the space runs low, by the worst of the directories', () => {
+    draw();
+    expect(readout()).not.toHaveClass('low');
+    expect(readout()).not.toHaveClass('critical');
+
+    cleanup();
+    watcher.downloadDirs = [
+      { path: '/a', availableStr: '9 GB', level: 'low' },
+      { path: '/b', availableStr: '1 GB', level: 'critical' },
+    ];
+    draw();
+    expect(readout()).toHaveClass('critical');
+    expect(readout()).not.toHaveClass('low');
   });
 
   it('shows a dash and the reason when the fetch failed', () => {

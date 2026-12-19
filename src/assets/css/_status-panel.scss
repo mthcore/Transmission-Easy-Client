@@ -7,7 +7,7 @@
 
 .status-panel {
   border-top: 1px solid var(--border-color);
-  background: var(--bar-bg);
+  background: var(--card-bg);
   padding: 6px 10px;
   font-size: $font-size-sm;
   display: flex;
@@ -19,7 +19,7 @@
   .space {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     color: var(--text-secondary);
     cursor: pointer;
     white-space: nowrap;
@@ -33,7 +33,7 @@
     display: flex;
     gap: 12px;
     color: var(--text-secondary);
-    border-inline-end: 1px solid var(--edge-color);
+    border-inline-end: 1px solid var(--border-color);
     padding-inline-end: 16px;
   }
 
@@ -42,7 +42,7 @@
   .speed {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
   }
 
@@ -57,13 +57,8 @@
     background-color: var(--success-color);
   }
 
-  // Right now, against the totals before it
   .speed {
-    color: var(--text-color);
-
-    [data-layout='modern'] & {
-      font-weight: 600;
-    }
+    color: var(--text-secondary);
   }
 
   .status {
@@ -88,10 +83,29 @@
 // Speed limit badges
 .speed .limit {
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: 8px;
   cursor: pointer;
   color: #fff;
   font-size: $font-size-xs;
-  font-weight: 400;
+  font-weight: 500;
   background-color: var(--primary-color);
+}
+
+[data-layout='modern'] .status-panel {
+  background: var(--bar-bg);
+
+  .session-totals {
+    border-color: var(--edge-color);
+  }
+
+  // Right now, against the totals before it
+  .speed {
+    color: var(--text-color);
+    font-weight: 600;
+  }
+
+  .limit {
+    border-radius: 3px;
+    font-weight: 400;
+  }
 }

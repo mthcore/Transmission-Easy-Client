@@ -1,6 +1,7 @@
 import React, { useCallback, ChangeEvent } from 'react';
 import useRootStore from './useRootStore';
 import { useLoading } from './useLoading';
+import report from '../tools/reportAction';
 import type { Torrent } from '../types/stores';
 
 interface TorrentListStore {
@@ -32,11 +33,11 @@ export function useTorrentRow(torrent: Torrent) {
   );
 
   const handleStart = useCallback(() => {
-    withStartLoading(() => torrent.start());
+    report(withStartLoading(() => torrent.start()));
   }, [torrent, withStartLoading]);
 
   const handleStop = useCallback(() => {
-    withStopLoading(() => torrent.stop());
+    report(withStopLoading(() => torrent.stop()));
   }, [torrent, withStopLoading]);
 
   // Double-clicks bubbling from interactive cells must not open the file

@@ -62,7 +62,7 @@ const DiagnosticPanel = observer(() => {
   const reportRef = useRef<HTMLTextAreaElement>(null);
 
   const load = useCallback(() => {
-    readDiagnosticLog().then(setEntries);
+    void readDiagnosticLog().then(setEntries);
   }, []);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ const DiagnosticPanel = observer(() => {
   }, [report, flagCopied]);
 
   const handleClear = useCallback(() => {
-    clearDiagnosticLog().then(load);
+    void clearDiagnosticLog().then(load);
   }, [load]);
 
   return (

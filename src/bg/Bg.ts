@@ -575,7 +575,7 @@ class Bg {
  * button was right-clicked in them until a reload.
  */
 function watchOpenTabs(): void {
-  chrome.tabs.query({ url: ['http://*/*', 'https://*/*'], discarded: false }, (tabs) => {
+  chrome.tabs.query({ url: '*://*/*', discarded: false }, (tabs) => {
     void chrome.runtime.lastError;
     for (const { id } of tabs ?? []) {
       if (id === undefined) continue;

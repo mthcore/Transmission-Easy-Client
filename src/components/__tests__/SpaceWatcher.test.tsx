@@ -57,7 +57,7 @@ beforeEach(() => {
 });
 
 const draw = () => render(<SpaceWatcher />);
-const readout = () => document.querySelector('span.space.disk');
+const readout = () => document.querySelector('button.space.disk');
 
 describe('SpaceWatcher — the store it owns', () => {
   it('creates the watcher when the footer shows it', () => {

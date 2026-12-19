@@ -85,7 +85,7 @@ const Footer = observer(() => {
     [rootStore]
   );
 
-  const handleOpenTab = useCallback((e: MouseEvent<HTMLDivElement>) => {
+  const handleOpenTab = useCallback((e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     chrome.tabs.create({ url: `${location.origin}${location.pathname}` });
   }, []);
@@ -135,7 +135,13 @@ const Footer = observer(() => {
   let openInTab: React.ReactNode = null;
   if (rootStore.isPopup) {
     openInTab = (
-      <div onClick={handleOpenTab} className="openInTab" title={getMessage('openInTab')} />
+      <button
+        type="button"
+        onClick={handleOpenTab}
+        className="openInTab"
+        title={getMessage('openInTab')}
+        aria-label={getMessage('openInTab')}
+      />
     );
   }
 

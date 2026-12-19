@@ -142,7 +142,7 @@ The built extension will be in the `./dist` folder.
 - **Sorting** from the toolbar, sequential download by default, and port tests over IPv4
   and IPv6
 - **Status bar** — click a speed to limit it, and a warning when the disk fills up
-- 2152 tests (up from 1851)
+- 2154 tests (up from 1851)
 
 ### Version 3.5.0 (September 2026)
 

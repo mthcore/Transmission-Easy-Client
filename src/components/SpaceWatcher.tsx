@@ -21,7 +21,7 @@ const SpaceWatcher = observer(() => {
   }, [spaceWatcherStore]);
 
   const handleUpdate = useCallback(
-    (e: MouseEvent<HTMLSpanElement>) => {
+    (e: MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
       onIntervalFire();
     },
@@ -61,13 +61,14 @@ const SpaceWatcher = observer(() => {
 
   return (
     <>
-      <span
+      <button
+        type="button"
         className={['space', 'disk', level].filter(Boolean).join(' ')}
         onClick={handleUpdate}
         title={title || undefined}
       >
         {body}
-      </span>
+      </button>
       {/* Gated on visibility: a backgrounded tab kept waking the service worker
           with a free-space RPC every minute, forever */}
       <VisiblePage>

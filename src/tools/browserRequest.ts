@@ -109,9 +109,7 @@ export function watchMagnetRedirect(url: string): MagnetWatch {
     }
     return undefined;
   };
-  event.addListener(listener, { urls: ['http://*/*', 'https://*/*'], tabId: -1 }, [
-    'responseHeaders',
-  ]);
+  event.addListener(listener, { urls: ['*://*/*'], tabId: -1 }, ['responseHeaders']);
   return {
     found: () =>
       new Promise((resolve) => {

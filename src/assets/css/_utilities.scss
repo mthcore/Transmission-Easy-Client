@@ -3,6 +3,7 @@
 // ===========================================
 
 @use "variables" as *;
+@use "mixins" as *;
 
 // Settings button
 div.btn.setup {
@@ -27,7 +28,11 @@ div.btn.setup {
 
 // Open in tab button
 .openInTab {
+  @include focus-ring;
   display: inline-block;
+  padding: 0;
+  border: none;
+  background-color: transparent;
   width: 16px;
   height: 16px;
   opacity: 0.5;

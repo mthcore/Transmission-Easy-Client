@@ -17,6 +17,11 @@
   overflow: hidden;
 
   .space {
+    @include focus-ring;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
     display: flex;
     align-items: center;
     gap: 4px;

@@ -36,8 +36,9 @@ const toggle = () => document.querySelector('a.search-icon') as HTMLAnchorElemen
 const field = () => document.querySelector('input[type="text"]') as HTMLInputElement | null;
 const clearButton = () => screen.queryByLabelText('clearSearch');
 
-/** Open the field, as clicking the magnifier does. */
+/** Open the field, as clicking the magnifier does; with a query it is open already. */
 function expand() {
+  if (field()) return;
   act(() => {
     fireEvent.click(toggle());
   });
@@ -48,6 +49,13 @@ describe('SearchBox — opening and closing', () => {
     draw();
 
     expect(field()).toBeNull();
+  });
+
+  it('starts open while a query is filtering the list', () => {
+    store.config.searchQuery = 'ubuntu';
+    draw();
+
+    expect(field()?.value).toBe('ubuntu');
   });
 
   it('opens the field when the icon is clicked', () => {
@@ -139,6 +147,33 @@ describe('SearchBox — typing', () => {
 
     expect(store.config.setSearchQuery).toHaveBeenCalledWith('');
     expect(field()).not.toBeNull();
+  });
+});
+
+describe('SearchBox — pinned', () => {
+  const escape = () => fireEvent.keyDown(field()!, { key: 'Escape' });
+
+  it('is open from the start, with nothing to fold it', () => {
+    render(<SearchBox pinned />);
+
+    expect(field()).not.toBeNull();
+    expect(toggle()).toBeNull();
+  });
+
+  it('clears on Escape and stays open', () => {
+    store.config.searchQuery = 'ubuntu';
+    render(<SearchBox pinned />);
+
+    expect(escape()).toBe(false);
+    expect(store.config.setSearchQuery).toHaveBeenCalledWith('');
+    expect(field()).not.toBeNull();
+  });
+
+  it('lets Escape close the popup when there is nothing to clear', () => {
+    render(<SearchBox pinned />);
+
+    expect(escape()).toBe(true);
+    expect(store.config.setSearchQuery).not.toHaveBeenCalled();
   });
 });
 

@@ -165,4 +165,36 @@ describe('TorrentService rpc-version compat', () => {
     expect(details.fileCount).toBe(12);
     expect(details.primaryMimeType).toBe('video/mp4');
   });
+
+  it('dates a tracker contact only when it happened or is planned', async () => {
+    const { service, sendAction } = createService(18);
+    const tracker = { announce: 'udp://a', lastAnnounceTime: 100, nextAnnounceTime: 200 };
+    sendAction.mockResolvedValue({
+      result: 'success',
+      arguments: {
+        torrents: [
+          {
+            id: 1,
+            trackerStats: [
+              { ...tracker, hasAnnounced: true, announceState: 1, downloadCount: 7 },
+              // Stopped: the daemon leaves the old dates behind
+              { ...tracker, hasAnnounced: false, announceState: 0 },
+            ],
+          },
+        ],
+      },
+    });
+    const { trackerStats } = await service.getTorrentDetails(1);
+
+    expect(trackerStats[0]).toMatchObject({
+      downloadCount: 7,
+      lastAnnounceTime: 100,
+      nextAnnounceTime: 200,
+    });
+    expect(trackerStats[1]).toMatchObject({
+      downloadCount: -1,
+      lastAnnounceTime: 0,
+      nextAnnounceTime: 0,
+    });
+  });
 });

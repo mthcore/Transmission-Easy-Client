@@ -59,7 +59,9 @@ describe('downloadFileFromUrl — redirect guard', () => {
   it('allows a LAN address the user asked for themselves', async () => {
     // Typing a private host is a deliberate act; only a redirect ONTO one is not
     fetchMock.mockResolvedValue(respond('http://192.168.1.10/file.torrent'));
-    const { blob } = await downloadFileFromUrl('http://192.168.1.10/file.torrent');
+    const { blob } = (await downloadFileFromUrl('http://192.168.1.10/file.torrent')) as {
+      blob: Blob;
+    };
     expect(await blob.text()).toBe(TORRENT);
   });
 
@@ -67,7 +69,9 @@ describe('downloadFileFromUrl — redirect guard', () => {
     // The guard is about CROSSING the boundary: a request the user already
     // aimed at the LAN may move around inside it
     fetchMock.mockResolvedValue(respond('http://10.0.0.5/file.torrent'));
-    const { blob } = await downloadFileFromUrl('http://192.168.1.10/file.torrent');
+    const { blob } = (await downloadFileFromUrl('http://192.168.1.10/file.torrent')) as {
+      blob: Blob;
+    };
     expect(await blob.text()).toBe(TORRENT);
   });
 
@@ -81,7 +85,9 @@ describe('downloadFileFromUrl — redirect guard', () => {
 
   it('allows an ordinary public redirect', async () => {
     fetchMock.mockResolvedValue(respond('https://cdn.example/file.torrent'));
-    const { blob } = await downloadFileFromUrl('https://tracker.example/get?id=1');
+    const { blob } = (await downloadFileFromUrl('https://tracker.example/get?id=1')) as {
+      blob: Blob;
+    };
     expect(await blob.text()).toBe(TORRENT);
   });
 

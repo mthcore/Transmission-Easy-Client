@@ -1,8 +1,11 @@
-import { flow, getRoot, isAlive, resolveIdentifier, types, Instance, cast } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { flow, getRoot, isAlive, resolveIdentifier, types, cast } from 'mobx-state-tree';
 import getLogger from '../tools/getLogger';
 import ListSelectStore from './ListSelectStore';
-import FileStore, { IFileStore } from './FileStore';
-import TorrentStore, { ITorrentStore } from './TorrentStore';
+import type { IFileStore } from './FileStore';
+import FileStore from './FileStore';
+import type { ITorrentStore } from './TorrentStore';
+import TorrentStore from './TorrentStore';
 import { createColumnSorter, fileColumnMap } from '../tools/sortByColumn';
 import searchNormalize from '../tools/searchNormalize';
 

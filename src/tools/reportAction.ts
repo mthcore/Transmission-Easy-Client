@@ -1,4 +1,5 @@
 import showError from './showError';
+import { getMessage } from './i18n';
 
 /**
  * Surfaces a failure from a fire-and-forget client action.
@@ -9,6 +10,6 @@ import showError from './showError';
  */
 export default function reportAction(action: Promise<unknown> | undefined): void {
   action?.catch((err) => {
-    showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Action failed', err as Error);
+    showError(getMessage('OV_FL_ERROR') || 'Action failed', err as Error);
   });
 }

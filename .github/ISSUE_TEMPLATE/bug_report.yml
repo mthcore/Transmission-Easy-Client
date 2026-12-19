@@ -1,0 +1,57 @@
+name: Bug report
+description: Something does not work in Transmission Easy Client
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check first that you run this extension and not a fork of it: some forks
+        have the same name with version numbers of their own, and their bugs cannot be
+        fixed here. The settings page shows the version, next to a link to this repository.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the extension
+      description: At the bottom of the menu, on the settings page.
+      placeholder: 4.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you install it from?
+      options:
+        - Chrome Web Store
+        - Firefox Add-ons
+        - Opera add-ons
+        - A release of this repository
+        - Built from source
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and its version
+      placeholder: Firefox 162
+    validations:
+      required: true
+  - type: input
+    id: daemon
+    attributes:
+      label: Version of Transmission
+      description: Under the name of the extension, on the settings page.
+      placeholder: Transmission 4.1.0 (RPC 18)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: With the steps to see it, if you know them.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnostics
+      description: Settings > Diagnostics > Copy. Addresses and passwords are removed, but have a look before you paste.
+      render: text

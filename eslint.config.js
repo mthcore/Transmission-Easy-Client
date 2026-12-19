@@ -56,6 +56,9 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-non-null-assertion': 'warn',
+      // Babel compiles each file alone and keeps an import it cannot tell is a
+      // type: webpack then warns about an export that does not exist
+      '@typescript-eslint/consistent-type-imports': ['error', { disallowTypeAnnotations: false }],
 
       // React rules
       //
@@ -88,6 +91,11 @@ export default [
     rules: {
       'no-restricted-syntax': [
         'error',
+        {
+          selector: "MemberExpression[object.object.name='chrome'][object.property.name='i18n']",
+          message:
+            "chrome.i18n only knows the browser's language. Use tools/i18n.ts, which follows the one chosen in the settings.",
+        },
         // The callee is a member chain of unknown depth (chrome.tabs.create,
         // chrome.storage.local.get, ...), so each depth is matched explicitly.
         ...[1, 2, 3, 4].map((depth) => ({

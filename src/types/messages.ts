@@ -47,6 +47,7 @@ export type BgMessage =
   | ScriptTorrentAddedFilenameMessage
   | ScriptTorrentDoneSeedingFilenameMessage
   | PortTestMessage
+  | PreferredTransportsMessage
   | GetTorrentDetailsMessage
   | SetTrackerListMessage
   // Bandwidth groups
@@ -128,6 +129,7 @@ type SpeedEnabledAction =
   | 'setBlocklistEnabled'
   | 'setSeedRatioLimited'
   | 'setIdleSeedingLimitEnabled'
+  | 'setPeerPortRandomOnStart'
   | 'setPortForwardingEnabled'
   | 'setDhtEnabled'
   | 'setPexEnabled'
@@ -138,6 +140,7 @@ type SpeedEnabledAction =
   | 'setDownloadQueueEnabled'
   | 'setSeedQueueEnabled'
   | 'setQueueStalledEnabled'
+  | 'setSequentialDownloadDefault'
   | 'setStartAddedTorrents'
   | 'setTrashOriginalTorrentFiles'
   | 'setAltSpeedTimeEnabled'
@@ -179,6 +182,12 @@ export interface SessionNumberMessage {
   value: number;
 }
 
+/** The protocols in order of preference, joined by commas: 'utp,tcp' */
+export interface PreferredTransportsMessage {
+  action: 'setPreferredTransports';
+  value: string;
+}
+
 export interface EncryptionMessage {
   action: 'setEncryption';
   mode: string;
@@ -199,7 +208,10 @@ export interface SendFilesMessage {
 }
 
 /** What the add dialog lets the user choose; anything left out is the daemon's default */
-export type SendFilesOptions = Pick<TorrentAddOptions, 'paused' | 'bandwidthPriority' | 'labels'>;
+export type SendFilesOptions = Pick<
+  TorrentAddOptions,
+  'paused' | 'bandwidthPriority' | 'labels' | 'sequentialDownload'
+>;
 
 export interface GetFreeSpaceMessage {
   action: 'getFreeSpace';

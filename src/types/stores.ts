@@ -52,6 +52,7 @@ export interface TorrentViews {
   readonly isCompleted: boolean;
   readonly sizeStr: string;
   readonly sizeWhenDoneStr: string;
+  readonly haveStr: string;
   readonly progress: number;
   readonly progressStr: string;
   readonly recheckProgressStr: string;

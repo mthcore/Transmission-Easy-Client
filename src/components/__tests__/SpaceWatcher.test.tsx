@@ -21,6 +21,7 @@ const store = vi.hoisted(() => ({
   createSpaceWatcher: vi.fn(),
   destroySpaceWatcher: vi.fn(),
   spaceWatcher: undefined as unknown,
+  config: undefined as unknown,
 }));
 vi.mock('../../hooks/useRootStore', () => ({ default: () => store }));
 
@@ -52,10 +53,11 @@ beforeEach(() => {
     fetchDownloadDirs: vi.fn(),
   };
   store.spaceWatcher = watcher;
+  store.config = { diskLowPercent: 5, diskCriticalPercent: 1 };
 });
 
 const draw = () => render(<SpaceWatcher />);
-const readout = () => document.querySelector('span.space.disk');
+const readout = () => document.querySelector('button.space.disk');
 
 describe('SpaceWatcher — the store it owns', () => {
   it('creates the watcher when the footer shows it', () => {
@@ -137,9 +139,51 @@ describe('SpaceWatcher — what it shows', () => {
 
   it('shows it is working while the first answer is on its way', () => {
     watcher.state = 'pending';
+    watcher.downloadDirs = [];
     draw();
 
     expect(readout()).toHaveTextContent('...');
+  });
+
+  it('keeps the last figure while it asks again', () => {
+    // It asks every minute: dots in its place made the whole bar jump.
+    watcher.state = 'pending';
+    draw();
+
+    expect(readout()).toHaveTextContent('120 GB');
+  });
+
+  it('is marked when the space runs low, by the worst of the directories', () => {
+    draw();
+    expect(readout()).not.toHaveClass('low');
+    expect(readout()).not.toHaveClass('critical');
+
+    cleanup();
+    watcher.downloadDirs = [
+      { path: '/a', availableStr: '40 GB', available: 40, total: 1000 },
+      { path: '/b', availableStr: '1 GB', available: 1, total: 1000 },
+    ];
+    draw();
+    expect(readout()).toHaveClass('critical');
+    expect(readout()).not.toHaveClass('low');
+  });
+
+  it('follows the limits chosen in the settings', () => {
+    watcher.downloadDirs = [{ path: '/a', availableStr: '40 GB', available: 40, total: 1000 }];
+    draw();
+    expect(readout()).toHaveClass('low');
+
+    cleanup();
+    store.config = { diskLowPercent: 3, diskCriticalPercent: 1 };
+    draw();
+    expect(readout()).not.toHaveClass('low');
+  });
+
+  it('does not colour the dash of a failed request', () => {
+    watcher.state = 'error';
+    watcher.downloadDirs = [{ path: '/a', availableStr: '1 GB', available: 1, total: 1000 }];
+    draw();
+    expect(readout()).not.toHaveClass('critical');
   });
 
   it('shows a dash and the reason when the fetch failed', () => {

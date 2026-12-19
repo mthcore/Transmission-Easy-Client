@@ -1,6 +1,8 @@
 import React from 'react';
 import type { TorrentDetailData } from '../../../bg/TorrentService';
 import type { MouseEvent } from 'react';
+import { getLocale, getMessage } from '../../../tools/i18n';
+import relativeTime from '../../../tools/relativeTime';
 
 interface ResizeHandleProps {
   onMouseDown: (e: MouseEvent<HTMLDivElement>) => void;
@@ -28,6 +30,16 @@ function trackerHostname(url: string): string {
   }
 }
 
+const fromNow = (time: number): number => time - Math.floor(Date.now() / 1000);
+
+// The server's clock can be ahead of this one: a past contact never reads as
+// one to come, nor the other way round
+const since = (time: number): string => (time ? relativeTime(Math.min(0, fromNow(time))) : '-');
+const until = (time: number): string => (time ? relativeTime(Math.max(0, fromNow(time))) : '-');
+
+const exactTime = (time: number): string | undefined =>
+  time ? new Date(time * 1000).toLocaleString(getLocale()) : undefined;
+
 const TorrentDetailsTrackersTab = ({
   details,
   detailsLoading,
@@ -47,28 +59,45 @@ const TorrentDetailsTrackersTab = ({
           <col style={{ width: trackerWidths.tier }} />
           <col style={{ width: trackerWidths.seeds }} />
           <col style={{ width: trackerWidths.peers }} />
+          <col style={{ width: trackerWidths.completed }} />
+          <col style={{ width: trackerWidths.last }} />
+          <col style={{ width: trackerWidths.next }} />
           <col style={{ width: trackerWidths.status }} />
         </colgroup>
         <thead>
           <tr>
             <th>
-              <div>{chrome.i18n.getMessage('DT_TRACKER_URL')}</div>
+              <div>{getMessage('DT_TRACKER_URL')}</div>
               <div className="resize-el" {...getTrackerResizeProps('url')} />
             </th>
             <th>
-              <div>{chrome.i18n.getMessage('DT_TRACKER_TIER')}</div>
+              <div>{getMessage('DT_TRACKER_TIER')}</div>
               <div className="resize-el" {...getTrackerResizeProps('tier')} />
             </th>
             <th>
-              <div>{chrome.i18n.getMessage('DT_TRACKER_SEEDS')}</div>
+              <div>{getMessage('DT_TRACKER_SEEDS')}</div>
               <div className="resize-el" {...getTrackerResizeProps('seeds')} />
             </th>
             <th>
-              <div>{chrome.i18n.getMessage('DT_TRACKER_PEERS')}</div>
+              <div>{getMessage('DT_TRACKER_PEERS')}</div>
               <div className="resize-el" {...getTrackerResizeProps('peers')} />
             </th>
             <th>
-              <div>{chrome.i18n.getMessage('DT_TRACKER_STATUS')}</div>
+              <div title={getMessage('DT_TRACKER_COMPLETED')}>
+                {getMessage('DT_TRACKER_COMPLETED')}
+              </div>
+              <div className="resize-el" {...getTrackerResizeProps('completed')} />
+            </th>
+            <th>
+              <div title={getMessage('DT_TRACKER_LAST')}>{getMessage('DT_TRACKER_LAST')}</div>
+              <div className="resize-el" {...getTrackerResizeProps('last')} />
+            </th>
+            <th>
+              <div title={getMessage('DT_TRACKER_NEXT')}>{getMessage('DT_TRACKER_NEXT')}</div>
+              <div className="resize-el" {...getTrackerResizeProps('next')} />
+            </th>
+            <th>
+              <div>{getMessage('DT_TRACKER_STATUS')}</div>
               <div className="resize-el" {...getTrackerResizeProps('status')} />
             </th>
           </tr>
@@ -80,7 +109,10 @@ const TorrentDetailsTrackersTab = ({
               <td>{ts.tier}</td>
               <td>{ts.seederCount >= 0 ? ts.seederCount : '-'}</td>
               <td>{ts.leecherCount >= 0 ? ts.leecherCount : '-'}</td>
-              <td>{ts.lastAnnounceResult || '-'}</td>
+              <td>{ts.downloadCount >= 0 ? ts.downloadCount : '-'}</td>
+              <td title={exactTime(ts.lastAnnounceTime)}>{since(ts.lastAnnounceTime)}</td>
+              <td title={exactTime(ts.nextAnnounceTime)}>{until(ts.nextAnnounceTime)}</td>
+              <td title={ts.lastAnnounceResult}>{ts.lastAnnounceResult || '-'}</td>
             </tr>
           ))}
         </tbody>
@@ -91,8 +123,8 @@ const TorrentDetailsTrackersTab = ({
 
     {details && canEditTrackers && (
       <div className="tracker-list-edit">
-        <label>{chrome.i18n.getMessage('DT_TRACKER_LIST')}</label>
-        <div className="tracker-list-help">{chrome.i18n.getMessage('DT_TRACKER_LIST_HELP')}</div>
+        <label>{getMessage('DT_TRACKER_LIST')}</label>
+        <div className="tracker-list-help">{getMessage('DT_TRACKER_LIST_HELP')}</div>
         <textarea
           className="tracker-list-textarea"
           value={trackerListText}
@@ -100,7 +132,7 @@ const TorrentDetailsTrackersTab = ({
         />
         <div className="torrent-details-buttons">
           <button onClick={onApplyTrackers} disabled={trackerSaving}>
-            {chrome.i18n.getMessage('DT_APPLY')}
+            {getMessage('DT_APPLY')}
           </button>
         </div>
       </div>

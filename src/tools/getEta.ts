@@ -1,4 +1,7 @@
-const timeAgoList: string[] = JSON.parse(chrome.i18n.getMessage('timeOutList'));
+import { getMessageList } from './i18n';
+
+/** Suffixes for weeks, days, hours, minutes and seconds */
+export const timeUnits = (): string[] => getMessageList('timeOutList', ['w', 'd', 'h', 'm', 's']);
 
 const getEta = (eta: number): string => {
   // Transmission sentinels: -1 = not available / infinite, -2 = unknown
@@ -13,6 +16,7 @@ const getEta = (eta: number): string => {
   if (week > 10) {
     return '∞';
   }
+  const timeAgoList = timeUnits();
   let result = '';
   if (week > 0) {
     result = week + timeAgoList[0] + ' ' + day + timeAgoList[1];

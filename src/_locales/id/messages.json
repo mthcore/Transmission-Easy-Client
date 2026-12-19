@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Port"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Lanjutan"
-    },
     "enterNewLabel": {
         "message": "Masukkan label baru untuk torrent yang dipilih"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Perbarui"
-    },
-    "deleteSelected": {
-        "message": "Hapus yang dipilih"
     },
     "torrentAdded": {
         "message": "Torrent ditambahkan!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Buka di tab"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Utama"
-    },
-    "optNotify": {
-        "message": "Notifikasi"
-    },
     "optCtx": {
         "message": "Menu konteks"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Pulihkan"
-    },
-    "backupRestore": {
-        "message": "Cadangan & Pemulihan"
-    },
-    "backupHint": {
-        "message": "Ekspor pengaturan Anda untuk disimpan atau disinkronkan ke cloud"
     },
     "restoreHint": {
         "message": "Impor pengaturan dari cadangan sebelumnya atau dari cloud"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Tampilkan grafik kecepatan"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Interval pembaruan daftar torrent"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Opsi"
-    },
-    "subPath": {
-        "message": "Sub-jalur"
     },
     "optSaveInCloud": {
         "message": "Simpan di cloud"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Nama pendek"
     },
-    "portIncorrect": {
-        "message": "Port tidak valid"
-    },
     "search": {
         "message": "Cari"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Aturan"
     },
-    "blocklistUpdateNow": {
-        "message": "Perbarui daftar blokir sekarang"
-    },
     "peerFlags": {
         "message": "Flag"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Maksimum peer per torrent"
-    },
-    "seedingSettings": {
-        "message": "Penyemaian"
     },
     "seedRatioLimited": {
         "message": "Berhenti menyemai pada rasio"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Tanpa label"
-    },
-    "generalSettings": {
-        "message": "Umum"
     },
     "startAddedTorrents": {
         "message": "Mulai torrent yang ditambahkan"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Kesalahan tidak diketahui"
+    },
+    "navExtension": {
+        "message": "Ekstensi"
+    },
+    "navTools": {
+        "message": "Alat"
+    },
+    "navConnection": {
+        "message": "Koneksi"
+    },
+    "navDisplay": {
+        "message": "Tampilan"
+    },
+    "navNotifications": {
+        "message": "Notifikasi"
+    },
+    "navDownloads": {
+        "message": "Unduhan"
+    },
+    "navSpeed": {
+        "message": "Kecepatan"
+    },
+    "settingsSearch": {
+        "message": "Cari pengaturan"
+    },
+    "settingsNoResult": {
+        "message": "Tidak ada pengaturan yang cocok dengan “$query$”.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Simpan"
+    },
+    "settingsSaved": {
+        "message": "Tersimpan"
+    },
+    "settingsChangedCount": {
+        "message": "Pengaturan yang diubah: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "diubah"
+    },
+    "saveFirst": {
+        "message": "Simpan perubahan Anda terlebih dahulu"
+    },
+    "numberRange": {
+        "message": "Masukkan bilangan bulat dari $min$ hingga $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Masukkan angka dari $min$ hingga $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Tambah"
+    },
+    "decrease": {
+        "message": "Kurangi"
+    },
+    "showPassword": {
+        "message": "Tampilkan kata sandi"
+    },
+    "hidePassword": {
+        "message": "Sembunyikan kata sandi"
+    },
+    "removeItem": {
+        "message": "Hapus $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "dtk"
+    },
+    "panelAccount": {
+        "message": "Masuk"
+    },
+    "panelPaths": {
+        "message": "Jalur"
+    },
+    "panelWindow": {
+        "message": "Jendela"
+    },
+    "panelTorrentList": {
+        "message": "Daftar torrent"
+    },
+    "panelBackground": {
+        "message": "Di latar belakang"
+    },
+    "panelIcon": {
+        "message": "Ikon ekstensi"
+    },
+    "panelAdding": {
+        "message": "Penambahan"
+    },
+    "panelLimits": {
+        "message": "Batas"
+    },
+    "panelPort": {
+        "message": "Port dan transportasi"
+    },
+    "panelDiscovery": {
+        "message": "Pencarian peer"
+    },
+    "panelRunProgram": {
+        "message": "Jalankan program"
+    },
+    "panelLog": {
+        "message": "Log"
+    },
+    "addressAndPort": {
+        "message": "Alamat dan port"
+    },
+    "addressMissing": {
+        "message": "Masukkan alamat server."
+    },
+    "rpcPath": {
+        "message": "Jalur server"
+    },
+    "scheduleRange": {
+        "message": "Mulai dan selesai"
+    },
+    "folderPath": {
+        "message": "Jalur di server"
+    },
+    "foldersEmpty": {
+        "message": "Belum ada folder: menu konteks menambahkan ke folder bawaan."
+    },
+    "restorePlaceholder": {
+        "message": "Tempelkan cadangan di sini."
+    },
+    "groupDuplicate": {
+        "message": "Sudah ada grup dengan nama ini."
+    },
+    "groupSpeedInvalid": {
+        "message": "Masukkan kecepatan dalam bilangan bulat, atau kosongkan jika tanpa batas."
+    },
+    "addressHint": {
+        "message": "IP atau nama host. Port bawaannya 9091."
+    },
+    "sslHint": {
+        "message": "Mengenkripsi komunikasi dengan server"
+    },
+    "authHint": {
+        "message": "Server meminta nama pengguna dan kata sandi"
+    },
+    "rpcPathHint": {
+        "message": "Bawaannya /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Untuk membuka antarmuka web dari ekstensi"
+    },
+    "themeHint": {
+        "message": "Terang, gelap, atau mengikuti sistem"
+    },
+    "speedGraphHint": {
+        "message": "Di bagian atas jendela"
+    },
+    "freeSpaceHint": {
+        "message": "Di bagian bawah jendela"
+    },
+    "hideSeedingHint": {
+        "message": "Tetap aktif, tetapi tidak lagi muncul di daftar"
+    },
+    "hideFinishedHint": {
+        "message": "Agar hanya yang sedang berjalan yang terlihat"
+    },
+    "uiIntervalHint": {
+        "message": "Lebih singkat: daftar lebih hidup, tetapi server bekerja lebih berat"
+    },
+    "notifyDoneHint": {
+        "message": "Notifikasi peramban"
+    },
+    "bgIntervalHint": {
+        "message": "Saat jendela ekstensi ditutup"
+    },
+    "badgeHint": {
+        "message": "Pada ikon, di bilah alat peramban"
+    },
+    "treeViewHint": {
+        "message": "Submenu, bukan satu daftar tunggal"
+    },
+    "defaultFolderHint": {
+        "message": "Menambahkan folder milik server ke daftar"
+    },
+    "openDownloadsHint": {
+        "message": "Menampilkan kategori ini setiap kali torrent ditambahkan"
+    },
+    "startAddedHint": {
+        "message": "Jika tidak, torrent baru menunggu dalam keadaan jeda"
+    },
+    "trashHint": {
+        "message": "Setelah torrent ditambahkan"
+    },
+    "incompleteHint": {
+        "message": "Berkas dipindahkan setelah unduhan selesai"
+    },
+    "partHint": {
+        "message": "Untuk mengenali berkas yang belum selesai"
+    },
+    "downloadQueueHint": {
+        "message": "Jumlah torrent yang diunduh bersamaan"
+    },
+    "seedQueueHint": {
+        "message": "Jumlah torrent yang dibagikan bersamaan"
+    },
+    "stalledHint": {
+        "message": "Torrent yang diam melepaskan tempatnya di antrean"
+    },
+    "ratioHint": {
+        "message": "Pada 2, Anda telah mengunggah dua kali ukuran torrent"
+    },
+    "idleHint": {
+        "message": "Saat tidak ada lagi yang mengunduhnya"
+    },
+    "peerPortHint": {
+        "message": "Harus dibuka di router Anda"
+    },
+    "upnpHint": {
+        "message": "Membuka port di router secara otomatis"
+    },
+    "utpHint": {
+        "message": "Mendahulukan penggunaan koneksi Anda yang lain"
+    },
+    "peerGlobalHint": {
+        "message": "Untuk semua torrent sekaligus"
+    },
+    "peerTorrentHint": {
+        "message": "Koneksi untuk satu torrent"
+    },
+    "encryptionHint": {
+        "message": "Untuk komunikasi dengan peer lain"
+    },
+    "dhtHint": {
+        "message": "Menemukan peer tanpa tracker"
+    },
+    "pexHint": {
+        "message": "Para peer saling berbagi kontak"
+    },
+    "lpdHint": {
+        "message": "Menemukan peer di jaringan lokal Anda"
+    },
+    "blocklistHint": {
+        "message": "Menolak alamat yang ada di daftar"
+    },
+    "scheduleHint": {
+        "message": "Mengaktifkan batas kecepatan sementara pada jam tertentu"
+    },
+    "scheduleRangeHint": {
+        "message": "Dapat melewati tengah malam"
+    },
+    "groupsHint": {
+        "message": "Satu batas bersama untuk beberapa torrent"
+    },
+    "scriptHint": {
+        "message": "Jalur di komputer server"
+    },
+    "language": {
+        "message": "Bahasa"
+    },
+    "languageBrowser": {
+        "message": "Bahasa peramban"
+    },
+    "layout": {
+        "message": "Tata letak"
+    },
+    "layoutHint": {
+        "message": "Tabel, atau dua baris per torrent beserta kecepatannya"
+    },
+    "layoutClassic": {
+        "message": "Klasik"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
+    "sortBy": {
+        "message": "Urutkan menurut"
+    },
+    "sortAscending": {
+        "message": "Naik"
+    },
+    "sortDescending": {
+        "message": "Turun"
+    },
+    "sortProgress": {
+        "message": "Kemajuan"
+    },
+    "selectedCount": {
+        "message": "Dipilih: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Tidak ada torrent yang cocok"
+    },
+    "startListed": {
+        "message": "Lanjutkan torrent yang ditampilkan: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Jeda torrent yang ditampilkan: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Torrent baru diunduh berurutan, sehingga video bisa diputar sebelum selesai"
+    },
+    "optionYes": {
+        "message": "Ya"
+    },
+    "optionNo": {
+        "message": "Tidak"
+    },
+    "portNotTested": {
+        "message": "Tidak dapat diuji"
+    },
+    "preferredTransports": {
+        "message": "Protokol transport"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP mendahulukan penggunaan koneksi Anda yang lain, TCP tidak"
+    },
+    "transportUtpFirst": {
+        "message": "uTP dulu"
+    },
+    "transportTcpFirst": {
+        "message": "TCP dulu"
+    },
+    "transportUtpOnly": {
+        "message": "Hanya uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Hanya TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Selesai"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Kontak terakhir"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Kontak berikutnya"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Port acak saat mulai"
+    },
+    "peerPortRandomHint": {
+        "message": "Port berubah setiap kali server dimulai, jadi tidak bisa dibuka manual di router"
+    },
+    "severalTorrents": {
+        "message": "Halaman ini menawarkan beberapa torrent. Buka lalu pilih yang benar"
+    },
+    "torrentLoginNeeded": {
+        "message": "Situs ini tampaknya meminta login. Masuk di sana, lalu coba lagi"
+    },
+    "torrentRefused": {
+        "message": "Situs menolak memberikan torrent (galat $status$). Buka tautan sekali di tab, lalu coba lagi",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Muat ulang halaman, lalu coba lagi"
+    },
+    "setSpeedLimit": {
+        "message": "Atur batas kecepatan"
+    },
+    "removeSpeedLimit": {
+        "message": "Hapus batas"
+    },
+    "altSpeedDisable": {
+        "message": "Matikan batas kecepatan sementara"
+    },
+    "sessionShort": {
+        "message": "Sesi"
+    },
+    "diskSpace": {
+        "message": "Ruang disk"
+    },
+    "diskSpaceHint": {
+        "message": "Persentase ruang kosong yang memicu peringatan (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Ruang disk menipis"
+    },
+    "diskSpaceCritical": {
+        "message": "Disk hampir penuh"
+    },
+    "diskLowHint": {
+        "message": "Berwarna oranye di bagian bawah jendela. 0: tidak pernah"
+    },
+    "diskCriticalHint": {
+        "message": "Berwarna merah di bagian bawah jendela. 0: tidak pernah"
+    },
+    "diskSpaceNotification": {
+        "message": "Beri tahu saat ruang hampir habis"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Sekali untuk setiap batas"
     }
 }

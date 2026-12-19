@@ -11,6 +11,7 @@ import useRootStore from '../../hooks/useRootStore';
 import { useScrollSync } from '../../hooks/useScrollSync';
 import { useVirtualRows, type VirtualRows } from '../../hooks/useVirtualRows';
 import type { FileEntry } from '../../types/stores';
+import { getMessage } from '../../tools/i18n';
 
 const logger = getLogger('FileListTable');
 
@@ -149,22 +150,22 @@ const FileListTable = observer(() => {
               className="fl-search"
               value={fileListStore.nameQuery}
               onChange={(e) => fileListStore.setNameQuery(e.target.value)}
-              placeholder={chrome.i18n.getMessage('search')}
-              aria-label={chrome.i18n.getMessage('search')}
+              placeholder={getMessage('search')}
+              aria-label={getMessage('search')}
             />
             {directory}
             <div className="space" />
             <a
               onClick={handleUpdate}
               className="update"
-              title={chrome.i18n.getMessage('refresh')}
-              aria-label={chrome.i18n.getMessage('refresh')}
+              title={getMessage('refresh')}
+              aria-label={getMessage('refresh')}
             />
             <a
               onClick={handleClose}
               className="close"
-              title={chrome.i18n.getMessage('DLG_BTN_CLOSE')}
-              aria-label={chrome.i18n.getMessage('DLG_BTN_CLOSE')}
+              title={getMessage('DLG_BTN_CLOSE')}
+              aria-label={getMessage('DLG_BTN_CLOSE')}
             />
           </div>
         </div>

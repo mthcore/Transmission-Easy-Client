@@ -1,18 +1,20 @@
-import React, {
-  useState,
-  useRef,
-  useCallback,
-  ChangeEvent,
-  KeyboardEvent,
-  MouseEvent,
-} from 'react';
+import type { ChangeEvent, KeyboardEvent, MouseEvent } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { observer } from 'mobx-react';
 import useRootStore from '../hooks/useRootStore';
+import { getMessage } from '../tools/i18n';
 
-const SearchBox = observer(() => {
+interface SearchBoxProps {
+  /** Always open, with nothing to fold it away */
+  pinned?: boolean;
+}
+
+const SearchBox = observer(({ pinned = false }: SearchBoxProps) => {
   const rootStore = useRootStore();
   const config = rootStore?.config;
-  const [expanded, setExpanded] = useState(false);
+  // A query survives a change of layout: never filter from a folded field
+  const [unfolded, setExpanded] = useState(() => !!config?.searchQuery);
+  const expanded = pinned || unfolded;
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleToggle = useCallback(
@@ -52,19 +54,21 @@ const SearchBox = observer(() => {
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Escape') {
+      // With nothing to undo in a pinned field, Escape closes the popup as usual
+      if (e.key === 'Escape' && !(pinned && !config?.searchQuery)) {
+        e.preventDefault();
         e.stopPropagation();
         config?.setSearchQuery('');
         setExpanded(false);
       }
     },
-    [config]
+    [config, pinned]
   );
 
   const query = config?.searchQuery || '';
 
   return (
-    <li className={`search ${expanded ? 'expanded' : ''}`}>
+    <li className={`search ${expanded ? 'expanded' : ''}${pinned ? ' pinned' : ''}`}>
       {expanded && (
         <input
           ref={inputRef}
@@ -72,22 +76,24 @@ const SearchBox = observer(() => {
           value={query}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          placeholder={chrome.i18n.getMessage('search')}
-          aria-label={chrome.i18n.getMessage('search')}
+          placeholder={getMessage('search')}
+          aria-label={getMessage('search')}
         />
       )}
-      <a
-        onClick={handleToggle}
-        title={chrome.i18n.getMessage('search')}
-        aria-label={chrome.i18n.getMessage('search')}
-        className="btn search-icon"
-        href="#search"
-      />
+      {!pinned && (
+        <a
+          onClick={handleToggle}
+          title={getMessage('search')}
+          aria-label={getMessage('search')}
+          className="btn search-icon"
+          href="#search"
+        />
+      )}
       {expanded && query && (
         <a
           onClick={handleClear}
           className="btn clear-icon"
-          aria-label={chrome.i18n.getMessage('clearSearch')}
+          aria-label={getMessage('clearSearch')}
           href="#clear"
         />
       )}

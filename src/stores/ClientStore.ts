@@ -1,7 +1,9 @@
-import { getRoot, types, Instance, cast, type SnapshotIn } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types, cast, type SnapshotIn } from 'mobx-state-tree';
 import SpeedRollStore from './SpeedRollStore';
 import { speedToStr, formatBytes } from '../tools/format';
-import TorrentStore, { ITorrentStore } from './TorrentStore';
+import type { ITorrentStore } from './TorrentStore';
+import TorrentStore from './TorrentStore';
 import callApi from '../tools/callApi';
 import { describeSetting } from '../protocol/settings';
 import getLogger from '../tools/getLogger';
@@ -11,6 +13,7 @@ import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
 import type { SendFilesOptions } from '../types/messages';
 import normalizeDirectory from '../tools/normalizeDirectory';
 import { MAX_KNOWN_DIRECTORIES } from '../constants';
+import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('ClientStore');
 
@@ -53,6 +56,7 @@ const SettingsStore = types
     idleSeedingLimit: types.optional(types.number, 30),
     idleSeedingLimitEnabled: types.optional(types.boolean, false),
     peerPort: types.optional(types.number, 51413),
+    peerPortRandomOnStart: types.optional(types.boolean, false),
     portForwardingEnabled: types.optional(types.boolean, false),
     encryption: types.optional(types.string, 'preferred'),
     dhtEnabled: types.optional(types.boolean, true),
@@ -81,6 +85,8 @@ const SettingsStore = types
     scriptTorrentDoneSeedingEnabled: types.optional(types.boolean, false),
     scriptTorrentDoneSeedingFilename: types.optional(types.string, ''),
     defaultTrackers: types.maybe(types.string),
+    sequentialDownloadDefault: types.optional(types.boolean, false),
+    preferredTransports: types.maybe(types.string),
     rpcVersion: types.optional(types.number, 0),
     rpcVersionSemver: types.maybe(types.string),
     version: types.maybe(types.string),
@@ -282,8 +288,8 @@ const ClientStore = types
       get currentSpeedStr(): { downloadSpeedStr: string; uploadSpeedStr: string } {
         const { downloadSpeed, uploadSpeed } = this.currentSpeed;
         return {
-          downloadSpeedStr: downloadSpeed === 0 ? '-' : speedToStr(downloadSpeed),
-          uploadSpeedStr: uploadSpeed === 0 ? '-' : speedToStr(uploadSpeed),
+          downloadSpeedStr: speedToStr(downloadSpeed),
+          uploadSpeedStr: speedToStr(uploadSpeed),
         };
       },
       get sessionTotals(): { downloaded: number; uploaded: number } {
@@ -317,10 +323,7 @@ const ClientStore = types
         const total = self.torrents.size;
         if (total === 0) return '';
         // "active"/"paused" are about the run state, not about completion
-        return chrome.i18n.getMessage('sessionStats', [
-          String(this.activeCount),
-          String(this.pausedCount),
-        ]);
+        return getMessage('sessionStats', [String(this.activeCount), String(this.pausedCount)]);
       },
     };
   })
@@ -415,10 +418,12 @@ const ClientStore = types
       setBlocklistUrl: createSetting<string>('setBlocklistUrl'),
       setSeedRatioLimited: createSetting<boolean>('setSeedRatioLimited'),
       setIdleSeedingLimitEnabled: createSetting<boolean>('setIdleSeedingLimitEnabled'),
+      setPeerPortRandomOnStart: createSetting<boolean>('setPeerPortRandomOnStart'),
       setPortForwardingEnabled: createSetting<boolean>('setPortForwardingEnabled'),
       setDhtEnabled: createSetting<boolean>('setDhtEnabled'),
       setPexEnabled: createSetting<boolean>('setPexEnabled'),
       setLpdEnabled: createSetting<boolean>('setLpdEnabled'),
+      setPreferredTransports: createSetting<string>('setPreferredTransports'),
       setUtpEnabled: createSetting<boolean>('setUtpEnabled'),
       setIncompleteDirEnabled: createSetting<boolean>('setIncompleteDirEnabled'),
       setIncompleteDir: createSetting<string>('setIncompleteDir'),
@@ -429,6 +434,7 @@ const ClientStore = types
       setSeedQueueSize: createSetting<number>('setSeedQueueSize'),
       setQueueStalledEnabled: createSetting<boolean>('setQueueStalledEnabled'),
       setQueueStalledMinutes: createSetting<number>('setQueueStalledMinutes'),
+      setSequentialDownloadDefault: createSetting<boolean>('setSequentialDownloadDefault'),
       setStartAddedTorrents: createSetting<boolean>('setStartAddedTorrents'),
       setTrashOriginalTorrentFiles: createSetting<boolean>('setTrashOriginalTorrentFiles'),
       setAltSpeedTimeEnabled: createSetting<boolean>('setAltSpeedTimeEnabled'),
@@ -445,8 +451,10 @@ const ClientStore = types
       setScriptTorrentDoneSeedingFilename: createSetting<string>(
         'setScriptTorrentDoneSeedingFilename'
       ),
-      portTest(): Promise<boolean> {
-        return callApi<boolean>({ action: 'portTest' }).then(...exceptionLog()) as Promise<boolean>;
+      portTest(ipProtocol?: 'ipv4' | 'ipv6'): Promise<boolean> {
+        return callApi<boolean>({ action: 'portTest', ipProtocol }).then(
+          ...exceptionLog()
+        ) as Promise<boolean>;
       },
       setPeerLimitGlobal: createSetting<number>('setPeerLimitGlobal'),
       setPeerLimitPerTorrent: createSetting<number>('setPeerLimitPerTorrent'),
@@ -546,10 +554,15 @@ const ClientStore = types
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number }> {
-        return callApi<{ path: string; sizeBytes: number }>({ action: 'getFreeSpace', path }).then(
-          ...exceptionLog()
-        ) as Promise<{ path: string; sizeBytes: number }>;
+      getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number; totalSize?: number }> {
+        return callApi<{ path: string; sizeBytes: number; totalSize?: number }>({
+          action: 'getFreeSpace',
+          path,
+        }).then(...exceptionLog()) as Promise<{
+          path: string;
+          sizeBytes: number;
+          totalSize?: number;
+        }>;
       },
       reannounce(ids: (number | string)[]): Promise<unknown> {
         return callApi({ action: 'reannounce', ids: stableIds(ids) }).then(...exceptionLog());

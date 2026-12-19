@@ -1,4 +1,5 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 import type { ITorrentStore } from './TorrentStore';
 

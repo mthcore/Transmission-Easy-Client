@@ -1,6 +1,7 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import relativeTime from '../../../tools/relativeTime';
 import TorrentDetailsTrackersTab from '../tabs/TorrentDetailsTrackersTab';
 
 /**
@@ -28,6 +29,9 @@ function tracker(overrides: Record<string, unknown> = {}) {
     leecherCount: 3,
     lastAnnounceResult: 'Success',
     isBackup: false,
+    downloadCount: 40,
+    lastAnnounceTime: 0,
+    nextAnnounceTime: 0,
     ...overrides,
   };
 }
@@ -43,7 +47,7 @@ function draw(props: Record<string, unknown> = {}) {
       onTrackerListChange={onTrackerListChange}
       onApplyTrackers={onApplyTrackers}
       trackerSaving={false}
-      trackerWidths={{ url: 160, tier: 40, seeds: 50, peers: 50, status: 80 }}
+      trackerWidths={{}}
       getTrackerResizeProps={() => ({ onMouseDown: vi.fn(), onClick: vi.fn() })}
       canEditTrackers
       {...props}
@@ -99,7 +103,29 @@ describe('TorrentDetailsTrackersTab — the table', () => {
   it('shows a dash when the tracker has said nothing yet', () => {
     draw({ details: { trackerStats: [tracker({ lastAnnounceResult: '' })] } });
 
-    expect(cells()[4]).toBe('-');
+    expect(cells()[7]).toBe('-');
+  });
+
+  it('shows how many finished, and when the tracker was and will be contacted', () => {
+    const now = Math.floor(Date.now() / 1000);
+    const times = { lastAnnounceTime: now - 300, nextAnnounceTime: now + 1500 + 30 };
+    draw({ details: { trackerStats: [tracker(times)] } });
+
+    expect(cells().slice(4, 7)).toEqual(['40', relativeTime(-300), relativeTime(1500)]);
+  });
+
+  it('never dates a past contact in the future when the clocks disagree', () => {
+    const now = Math.floor(Date.now() / 1000);
+    const times = { lastAnnounceTime: now + 120, nextAnnounceTime: now - 120 };
+    draw({ details: { trackerStats: [tracker(times)] } });
+
+    expect(cells().slice(5, 7)).toEqual([relativeTime(0), relativeTime(0)]);
+  });
+
+  it('shows a dash for what never happened or is not planned', () => {
+    draw({ details: { trackerStats: [tracker({ downloadCount: -1 })] } });
+
+    expect(cells().slice(4, 7)).toEqual(['-', '-', '-']);
   });
 
   it('marks a backup tracker, which is not being announced to', () => {

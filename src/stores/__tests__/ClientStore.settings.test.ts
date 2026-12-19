@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { types, destroy, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy } from 'mobx-state-tree';
 
 const callApi = vi.hoisted(() =>
   vi.fn((_message: Record<string, unknown>) => Promise.resolve({} as unknown))

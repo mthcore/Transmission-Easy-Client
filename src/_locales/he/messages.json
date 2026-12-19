@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "פורט"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "מתקדם"
-    },
     "enterNewLabel": {
         "message": "הזן את התווית החדשה לטורנט הנבחר"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "עדכן"
-    },
-    "deleteSelected": {
-        "message": "מחק נבחרים"
     },
     "torrentAdded": {
         "message": "הטורנט נוסף!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "פתח בלשונית"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "ראשי"
-    },
-    "optNotify": {
-        "message": "התראות"
-    },
     "optCtx": {
         "message": "תפריט הקשר"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "שחזור"
-    },
-    "backupRestore": {
-        "message": "גיבוי ושחזור"
-    },
-    "backupHint": {
-        "message": "ייצא את ההגדרות שלך לשמירה או סנכרון לענן"
     },
     "restoreHint": {
         "message": "ייבא הגדרות מגיבוי קודם או מהענן"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "הצג גרף מהירות"
-    },
-    "ms": {
-        "message": "מ\"ש"
     },
     "popupUpdateInterval": {
         "message": "מרווח עדכון רשימת טורנטים"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "אפשרויות"
-    },
-    "subPath": {
-        "message": "תת-נתיב"
     },
     "optSaveInCloud": {
         "message": "שמור בענן"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "שם קצר"
     },
-    "portIncorrect": {
-        "message": "הפורט שגוי"
-    },
     "search": {
         "message": "חיפוש"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "כללים"
     },
-    "blocklistUpdateNow": {
-        "message": "עדכן את רשימת החסימה עכשיו"
-    },
     "peerFlags": {
         "message": "דגלים"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "מספר עמיתים מרבי לטורנט"
-    },
-    "seedingSettings": {
-        "message": "זריעה"
     },
     "seedRatioLimited": {
         "message": "הפסק זריעה ביחס שיתוף"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "ללא תווית"
-    },
-    "generalSettings": {
-        "message": "כללי"
     },
     "startAddedTorrents": {
         "message": "התחל טורנטים שנוספו"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "שגיאה לא ידועה"
+    },
+    "navExtension": {
+        "message": "תוסף"
+    },
+    "navTools": {
+        "message": "כלים"
+    },
+    "navConnection": {
+        "message": "חיבור"
+    },
+    "navDisplay": {
+        "message": "תצוגה"
+    },
+    "navNotifications": {
+        "message": "התראות"
+    },
+    "navDownloads": {
+        "message": "הורדות"
+    },
+    "navSpeed": {
+        "message": "מהירות"
+    },
+    "settingsSearch": {
+        "message": "חיפוש בהגדרות"
+    },
+    "settingsNoResult": {
+        "message": "אין הגדרה שמתאימה ל־\"$query$\".",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "שמירה"
+    },
+    "settingsSaved": {
+        "message": "נשמר"
+    },
+    "settingsChangedCount": {
+        "message": "הגדרות ששונו: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "שונה"
+    },
+    "saveFirst": {
+        "message": "יש לשמור תחילה את השינויים"
+    },
+    "numberRange": {
+        "message": "יש להזין מספר שלם מ־$min$ עד $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "יש להזין מספר מ־$min$ עד $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "הגדלה"
+    },
+    "decrease": {
+        "message": "הקטנה"
+    },
+    "showPassword": {
+        "message": "הצגת הסיסמה"
+    },
+    "hidePassword": {
+        "message": "הסתרת הסיסמה"
+    },
+    "removeItem": {
+        "message": "הסרת $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "שנ׳"
+    },
+    "panelAccount": {
+        "message": "הזדהות"
+    },
+    "panelPaths": {
+        "message": "נתיבים"
+    },
+    "panelWindow": {
+        "message": "חלון"
+    },
+    "panelTorrentList": {
+        "message": "רשימת הטורנטים"
+    },
+    "panelBackground": {
+        "message": "ברקע"
+    },
+    "panelIcon": {
+        "message": "סמל התוסף"
+    },
+    "panelAdding": {
+        "message": "הוספה"
+    },
+    "panelLimits": {
+        "message": "מגבלות"
+    },
+    "panelPort": {
+        "message": "פורט ותעבורה"
+    },
+    "panelDiscovery": {
+        "message": "איתור עמיתים"
+    },
+    "panelRunProgram": {
+        "message": "הפעלת תוכנית"
+    },
+    "panelLog": {
+        "message": "יומן"
+    },
+    "addressAndPort": {
+        "message": "כתובת ופורט"
+    },
+    "addressMissing": {
+        "message": "יש להזין את כתובת השרת."
+    },
+    "rpcPath": {
+        "message": "נתיב השרת"
+    },
+    "scheduleRange": {
+        "message": "התחלה וסיום"
+    },
+    "folderPath": {
+        "message": "נתיב בשרת"
+    },
+    "foldersEmpty": {
+        "message": "אין עדיין תיקיות: תפריט ההקשר מוסיף לתיקיית ברירת המחדל."
+    },
+    "restorePlaceholder": {
+        "message": "יש להדביק כאן גיבוי."
+    },
+    "groupDuplicate": {
+        "message": "כבר קיימת קבוצה בשם הזה."
+    },
+    "groupSpeedInvalid": {
+        "message": "יש להזין מהירויות כמספרים שלמים, או להשאיר את השדה ריק ללא הגבלה."
+    },
+    "addressHint": {
+        "message": "כתובת IP או שם מארח. פורט ברירת המחדל הוא 9091."
+    },
+    "sslHint": {
+        "message": "מצפין את התקשורת עם השרת"
+    },
+    "authHint": {
+        "message": "השרת מבקש שם משתמש וסיסמה"
+    },
+    "rpcPathHint": {
+        "message": "ברירת המחדל היא ‎/transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "לפתיחת ממשק הרשת מתוך התוסף"
+    },
+    "themeHint": {
+        "message": "בהיר, כהה או כמו במערכת"
+    },
+    "speedGraphHint": {
+        "message": "בראש החלון"
+    },
+    "freeSpaceHint": {
+        "message": "בתחתית החלון"
+    },
+    "hideSeedingHint": {
+        "message": "הם נשארים פעילים, אך אינם מופיעים ברשימה"
+    },
+    "hideFinishedHint": {
+        "message": "כדי לראות רק את מה שמתבצע כעת"
+    },
+    "uiIntervalHint": {
+        "message": "קצר יותר: רשימה עדכנית יותר, אך עומס גדול יותר על השרת"
+    },
+    "notifyDoneHint": {
+        "message": "התראה של הדפדפן"
+    },
+    "bgIntervalHint": {
+        "message": "כאשר חלון התוסף סגור"
+    },
+    "badgeHint": {
+        "message": "על הסמל, בסרגל הכלים של הדפדפן"
+    },
+    "treeViewHint": {
+        "message": "תפריטי משנה במקום רשימה אחת"
+    },
+    "defaultFolderHint": {
+        "message": "מוסיף לרשימה את התיקייה של השרת"
+    },
+    "openDownloadsHint": {
+        "message": "מציג את הקטגוריה הזו בכל הוספה של טורנט"
+    },
+    "startAddedHint": {
+        "message": "אחרת, טורנטים חדשים ממתינים במצב מושהה"
+    },
+    "trashHint": {
+        "message": "לאחר הוספת הטורנט"
+    },
+    "incompleteHint": {
+        "message": "הקבצים מועברים בסיום ההורדה"
+    },
+    "partHint": {
+        "message": "לזיהוי קבצים שטרם הושלמו"
+    },
+    "downloadQueueHint": {
+        "message": "כמה טורנטים יורדים בו־זמנית"
+    },
+    "seedQueueHint": {
+        "message": "כמה טורנטים משותפים בו־זמנית"
+    },
+    "stalledHint": {
+        "message": "טורנט לא פעיל מפנה את מקומו בתור"
+    },
+    "ratioHint": {
+        "message": "ביחס 2, העלית פי שניים מגודל הטורנט"
+    },
+    "idleHint": {
+        "message": "כאשר איש אינו מוריד אותו יותר"
+    },
+    "peerPortHint": {
+        "message": "יש לפתוח אותו בנתב"
+    },
+    "upnpHint": {
+        "message": "פותח את הפורט בנתב באופן אוטומטי"
+    },
+    "utpHint": {
+        "message": "נותן קדימות לשאר השימושים בחיבור"
+    },
+    "peerGlobalHint": {
+        "message": "לכל הטורנטים יחד"
+    },
+    "peerTorrentHint": {
+        "message": "חיבורים לטורנט יחיד"
+    },
+    "encryptionHint": {
+        "message": "לתקשורת עם עמיתים אחרים"
+    },
+    "dhtHint": {
+        "message": "מוצא עמיתים ללא טראקר"
+    },
+    "pexHint": {
+        "message": "העמיתים מעבירים זה לזה את אנשי הקשר שלהם"
+    },
+    "lpdHint": {
+        "message": "מוצא עמיתים ברשת המקומית"
+    },
+    "blocklistHint": {
+        "message": "דוחה את הכתובות שברשימה"
+    },
+    "scheduleHint": {
+        "message": "מפעיל את מגבלת המהירות הזמנית בשעות קבועות"
+    },
+    "scheduleRangeHint": {
+        "message": "יכול להימשך אחרי חצות"
+    },
+    "groupsHint": {
+        "message": "מגבלה משותפת לכמה טורנטים"
+    },
+    "scriptHint": {
+        "message": "נתיב במחשב של השרת"
+    },
+    "language": {
+        "message": "שפה"
+    },
+    "languageBrowser": {
+        "message": "שפת הדפדפן"
+    },
+    "layout": {
+        "message": "פריסה"
+    },
+    "layoutHint": {
+        "message": "טבלה, או שתי שורות לכל טורנט עם המהירויות"
+    },
+    "layoutClassic": {
+        "message": "קלאסית"
+    },
+    "layoutModern": {
+        "message": "מודרנית"
+    },
+    "sortBy": {
+        "message": "מיון לפי"
+    },
+    "sortAscending": {
+        "message": "סדר עולה"
+    },
+    "sortDescending": {
+        "message": "סדר יורד"
+    },
+    "sortProgress": {
+        "message": "התקדמות"
+    },
+    "selectedCount": {
+        "message": "נבחרו: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "אין טורנט מתאים"
+    },
+    "startListed": {
+        "message": "המשך את הטורנטים המוצגים: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "השהה את הטורנטים המוצגים: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "טורנטים חדשים יורדים לפי הסדר, כך שאפשר לנגן סרטון לפני שההורדה הסתיימה"
+    },
+    "optionYes": {
+        "message": "כן"
+    },
+    "optionNo": {
+        "message": "לא"
+    },
+    "portNotTested": {
+        "message": "לא ניתן היה לבדוק"
+    },
+    "preferredTransports": {
+        "message": "פרוטוקול תעבורה"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP נותן קדימות לשאר השימושים בחיבור, TCP לא"
+    },
+    "transportUtpFirst": {
+        "message": "קודם uTP"
+    },
+    "transportTcpFirst": {
+        "message": "קודם TCP"
+    },
+    "transportUtpOnly": {
+        "message": "רק uTP"
+    },
+    "transportTcpOnly": {
+        "message": "רק TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "הושלמו"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "קשר אחרון"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "הקשר הבא"
+    },
+    "peerPortRandomOnStart": {
+        "message": "פורט אקראי בהפעלה"
+    },
+    "peerPortRandomHint": {
+        "message": "הפורט משתנה בכל הפעלה של השרת, ולכן אי אפשר לפתוח אותו ידנית בנתב"
+    },
+    "severalTorrents": {
+        "message": "הדף הזה מציע כמה טורנטים. פתחו אותו ובחרו את הנכון"
+    },
+    "torrentLoginNeeded": {
+        "message": "נראה שהאתר דורש התחברות. התחברו אליו ונסו שוב"
+    },
+    "torrentRefused": {
+        "message": "האתר סירב למסור את הטורנט (שגיאה $status$). פתחו את הקישור פעם אחת בלשונית ונסו שוב",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "טענו את הדף מחדש ונסו שוב"
+    },
+    "setSpeedLimit": {
+        "message": "הגדרת מגבלת מהירות"
+    },
+    "removeSpeedLimit": {
+        "message": "הסרת המגבלה"
+    },
+    "altSpeedDisable": {
+        "message": "כיבוי הגבלות המהירות הזמניות"
+    },
+    "sessionShort": {
+        "message": "הפעלה"
+    },
+    "diskSpace": {
+        "message": "שטח דיסק"
+    },
+    "diskSpaceHint": {
+        "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "מעט מקום פנוי בדיסק"
+    },
+    "diskSpaceCritical": {
+        "message": "הדיסק כמעט מלא"
+    },
+    "diskLowHint": {
+        "message": "בכתום בתחתית החלון. 0: אף פעם"
+    },
+    "diskCriticalHint": {
+        "message": "באדום בתחתית החלון. 0: אף פעם"
+    },
+    "diskSpaceNotification": {
+        "message": "הצג התראה כשהמקום אוזל"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "פעם אחת לכל סף"
     }
 }

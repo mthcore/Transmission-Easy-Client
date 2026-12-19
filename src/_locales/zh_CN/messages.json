@@ -255,9 +255,6 @@
     "PRS_COL_PORT": {
         "message": "端口"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "高级"
-    },
     "enterNewLabel": {
         "message": "为选定的 Torrent 输入新的标签",
         "originalKey": "OV_NEWLABEL_TEXT",
@@ -290,11 +287,6 @@
         "originalKey": "DLG_RSSDOWNLOADER_22",
         "modifed": 1
     },
-    "deleteSelected": {
-        "message": "删除所选",
-        "originalKey": "DLG_RSSDOWNLOADER_35",
-        "modifed": 1
-    },
     "torrentAdded": {
         "message": "Torrent 已添加！"
     },
@@ -316,15 +308,6 @@
     "openInTab": {
         "message": "在标签页中打开"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "主要"
-    },
-    "optNotify": {
-        "message": "通知"
-    },
     "optCtx": {
         "message": "上下文菜单"
     },
@@ -333,12 +316,6 @@
     },
     "restore": {
         "message": "恢复"
-    },
-    "backupRestore": {
-        "message": "备份与恢复"
-    },
-    "backupHint": {
-        "message": "导出当前设置以保存或同步到云端"
     },
     "restoreHint": {
         "message": "从之前的备份或云端导入设置"
@@ -367,9 +344,6 @@
     },
     "showSpeedGraph": {
         "message": "显示速度图"
-    },
-    "ms": {
-        "message": "毫秒"
     },
     "popupUpdateInterval": {
         "message": "种子列表更新间隔"
@@ -400,9 +374,6 @@
     },
     "options": {
         "message": "选项"
-    },
-    "subPath": {
-        "message": "子路径"
     },
     "optSaveInCloud": {
         "message": "保存在云"
@@ -491,9 +462,6 @@
     "shortName": {
         "message": "简称"
     },
-    "portIncorrect": {
-        "message": "端口不正确"
-    },
     "search": {
         "message": "搜索"
     },
@@ -560,9 +528,6 @@
     "blocklistRules": {
         "message": "规则数"
     },
-    "blocklistUpdateNow": {
-        "message": "立即更新屏蔽列表"
-    },
     "peerFlags": {
         "message": "标志"
     },
@@ -574,9 +539,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "单个种子最大连接用户数"
-    },
-    "seedingSettings": {
-        "message": "做种"
     },
     "seedRatioLimited": {
         "message": "达到分享率后停止做种"
@@ -628,9 +590,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "无标签"
-    },
-    "generalSettings": {
-        "message": "常规"
     },
     "startAddedTorrents": {
         "message": "添加种子后自动开始"
@@ -1183,5 +1142,448 @@
     },
     "torrentErrorUnknown": {
         "message": "未知错误"
+    },
+    "navExtension": {
+        "message": "扩展"
+    },
+    "navTools": {
+        "message": "工具"
+    },
+    "navConnection": {
+        "message": "连接"
+    },
+    "navDisplay": {
+        "message": "显示"
+    },
+    "navNotifications": {
+        "message": "通知"
+    },
+    "navDownloads": {
+        "message": "下载"
+    },
+    "navSpeed": {
+        "message": "速度"
+    },
+    "settingsSearch": {
+        "message": "搜索设置"
+    },
+    "settingsNoResult": {
+        "message": "没有与“$query$”匹配的设置。",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "保存"
+    },
+    "settingsSaved": {
+        "message": "已保存"
+    },
+    "settingsChangedCount": {
+        "message": "已更改的设置：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "已更改"
+    },
+    "saveFirst": {
+        "message": "请先保存更改"
+    },
+    "numberRange": {
+        "message": "请输入 $min$ 到 $max$ 之间的整数。",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "请输入 $min$ 到 $max$ 之间的数字。",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "增加"
+    },
+    "decrease": {
+        "message": "减少"
+    },
+    "showPassword": {
+        "message": "显示密码"
+    },
+    "hidePassword": {
+        "message": "隐藏密码"
+    },
+    "removeItem": {
+        "message": "删除 $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "秒"
+    },
+    "panelAccount": {
+        "message": "登录"
+    },
+    "panelPaths": {
+        "message": "路径"
+    },
+    "panelWindow": {
+        "message": "窗口"
+    },
+    "panelTorrentList": {
+        "message": "种子列表"
+    },
+    "panelBackground": {
+        "message": "后台"
+    },
+    "panelIcon": {
+        "message": "扩展图标"
+    },
+    "panelAdding": {
+        "message": "添加"
+    },
+    "panelLimits": {
+        "message": "限制"
+    },
+    "panelPort": {
+        "message": "端口与传输"
+    },
+    "panelDiscovery": {
+        "message": "查找用户"
+    },
+    "panelRunProgram": {
+        "message": "运行程序"
+    },
+    "panelLog": {
+        "message": "日志"
+    },
+    "addressAndPort": {
+        "message": "地址和端口"
+    },
+    "addressMissing": {
+        "message": "请输入服务器地址。"
+    },
+    "rpcPath": {
+        "message": "服务器路径"
+    },
+    "scheduleRange": {
+        "message": "开始和结束"
+    },
+    "folderPath": {
+        "message": "服务器上的路径"
+    },
+    "foldersEmpty": {
+        "message": "还没有文件夹：右键菜单会添加到默认文件夹。"
+    },
+    "restorePlaceholder": {
+        "message": "在此粘贴备份。"
+    },
+    "groupDuplicate": {
+        "message": "已存在同名的组。"
+    },
+    "groupSpeedInvalid": {
+        "message": "请以整数输入速度，留空表示不限制。"
+    },
+    "addressHint": {
+        "message": "IP 或主机名。默认端口为 9091。"
+    },
+    "sslHint": {
+        "message": "加密与服务器的通信"
+    },
+    "authHint": {
+        "message": "服务器要求输入用户名和密码"
+    },
+    "rpcPathHint": {
+        "message": "默认为 /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "用于从扩展打开网页界面"
+    },
+    "themeHint": {
+        "message": "浅色、深色或跟随系统"
+    },
+    "speedGraphHint": {
+        "message": "位于窗口顶部"
+    },
+    "freeSpaceHint": {
+        "message": "位于窗口底部"
+    },
+    "hideSeedingHint": {
+        "message": "它们仍然活动，但不再显示在列表中"
+    },
+    "hideFinishedHint": {
+        "message": "只查看正在进行的内容"
+    },
+    "uiIntervalHint": {
+        "message": "越短列表越及时，但服务器负担越重"
+    },
+    "notifyDoneHint": {
+        "message": "浏览器通知"
+    },
+    "bgIntervalHint": {
+        "message": "扩展窗口关闭时"
+    },
+    "badgeHint": {
+        "message": "显示在浏览器工具栏的图标上"
+    },
+    "treeViewHint": {
+        "message": "使用子菜单代替单一列表"
+    },
+    "defaultFolderHint": {
+        "message": "将服务器自己的文件夹加入列表"
+    },
+    "openDownloadsHint": {
+        "message": "每次添加种子时显示此类别"
+    },
+    "startAddedHint": {
+        "message": "否则新种子会暂停等待"
+    },
+    "trashHint": {
+        "message": "种子添加完成后"
+    },
+    "incompleteHint": {
+        "message": "下载完成后移动文件"
+    },
+    "partHint": {
+        "message": "便于识别未完成的文件"
+    },
+    "downloadQueueHint": {
+        "message": "同时下载的种子数量"
+    },
+    "seedQueueHint": {
+        "message": "同时做种的种子数量"
+    },
+    "stalledHint": {
+        "message": "不活动的种子会让出队列位置"
+    },
+    "ratioHint": {
+        "message": "为 2 时，您已上传种子大小的两倍"
+    },
+    "idleHint": {
+        "message": "当不再有人下载它时"
+    },
+    "peerPortHint": {
+        "message": "需要在路由器上打开"
+    },
+    "upnpHint": {
+        "message": "自动在路由器上打开端口"
+    },
+    "utpHint": {
+        "message": "优先让给您的其他网络用途"
+    },
+    "peerGlobalHint": {
+        "message": "所有种子合计"
+    },
+    "peerTorrentHint": {
+        "message": "单个种子的连接数"
+    },
+    "encryptionHint": {
+        "message": "用于与其他用户的通信"
+    },
+    "dhtHint": {
+        "message": "无需 Tracker 即可找到用户"
+    },
+    "pexHint": {
+        "message": "用户之间互相交换联系人"
+    },
+    "lpdHint": {
+        "message": "在本地网络中查找用户"
+    },
+    "blocklistHint": {
+        "message": "拒绝列表中的地址"
+    },
+    "scheduleHint": {
+        "message": "在固定时间启用临时速度限制"
+    },
+    "scheduleRangeHint": {
+        "message": "可以跨越午夜"
+    },
+    "groupsHint": {
+        "message": "多个种子共用一个限制"
+    },
+    "scriptHint": {
+        "message": "服务器所在机器上的路径"
+    },
+    "language": {
+        "message": "语言"
+    },
+    "languageBrowser": {
+        "message": "浏览器语言"
+    },
+    "layout": {
+        "message": "布局"
+    },
+    "layoutHint": {
+        "message": "表格，或每个种子两行并显示速度"
+    },
+    "layoutClassic": {
+        "message": "经典"
+    },
+    "layoutModern": {
+        "message": "现代"
+    },
+    "sortBy": {
+        "message": "排序方式"
+    },
+    "sortAscending": {
+        "message": "升序"
+    },
+    "sortDescending": {
+        "message": "降序"
+    },
+    "sortProgress": {
+        "message": "进度"
+    },
+    "selectedCount": {
+        "message": "已选择：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "没有匹配的种子"
+    },
+    "startListed": {
+        "message": "继续显示的种子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "暂停显示的种子：$count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "新种子按顺序下载，视频未下完即可播放"
+    },
+    "optionYes": {
+        "message": "是"
+    },
+    "optionNo": {
+        "message": "否"
+    },
+    "portNotTested": {
+        "message": "无法测试"
+    },
+    "preferredTransports": {
+        "message": "传输协议"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP 会优先让给您的其他网络用途，TCP 不会"
+    },
+    "transportUtpFirst": {
+        "message": "优先 uTP"
+    },
+    "transportTcpFirst": {
+        "message": "优先 TCP"
+    },
+    "transportUtpOnly": {
+        "message": "仅 uTP"
+    },
+    "transportTcpOnly": {
+        "message": "仅 TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "完成数"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "上次连接"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "下次连接"
+    },
+    "peerPortRandomOnStart": {
+        "message": "启动时使用随机端口"
+    },
+    "peerPortRandomHint": {
+        "message": "服务器每次启动都会更换端口，因此无法在路由器上手动开放"
+    },
+    "severalTorrents": {
+        "message": "此页面提供多个种子。请打开页面并选择正确的种子"
+    },
+    "torrentLoginNeeded": {
+        "message": "该网站似乎需要登录。请先登录，然后重试"
+    },
+    "torrentRefused": {
+        "message": "网站拒绝提供种子（错误 $status$）。请先在标签页中打开一次链接，然后重试",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "请重新加载页面，然后重试"
+    },
+    "setSpeedLimit": {
+        "message": "设置速度限制"
+    },
+    "removeSpeedLimit": {
+        "message": "取消限制"
+    },
+    "altSpeedDisable": {
+        "message": "关闭临时限速"
+    },
+    "sessionShort": {
+        "message": "会话"
+    },
+    "diskSpace": {
+        "message": "磁盘空间"
+    },
+    "diskSpaceHint": {
+        "message": "可用空间低于此比例时发出警告 (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "磁盘空间不足"
+    },
+    "diskSpaceCritical": {
+        "message": "磁盘几乎已满"
+    },
+    "diskLowHint": {
+        "message": "在窗口底部以橙色显示。0：从不"
+    },
+    "diskCriticalHint": {
+        "message": "在窗口底部以红色显示。0：从不"
+    },
+    "diskSpaceNotification": {
+        "message": "空间不足时通知"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "每个阈值通知一次"
     }
 }

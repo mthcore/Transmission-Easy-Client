@@ -3,6 +3,8 @@ import { speedToStr, formatBytes } from '../../../tools/format';
 import { SPEED_LIMIT_UNIT } from '../../../stores/ClientStore';
 import type { PeerData, TorrentDetailData } from '../../../bg/TorrentService';
 import type { MouseEvent } from 'react';
+import { timeUnits } from '../../../tools/getEta';
+import { getLocale, getMessage } from '../../../tools/i18n';
 
 interface ResizeHandleProps {
   onMouseDown: (e: MouseEvent<HTMLDivElement>) => void;
@@ -49,39 +51,23 @@ interface TorrentDetailsInfoTabProps {
   getPeerResizeProps: (key: string) => ResizeHandleProps;
 }
 
-// Same locale-provided unit suffixes ([w, d, h, m, s]) as getEta, so the
-// durations here match the ETA row instead of hardcoding English units.
-// Guarded: this runs at IMPORT time, and getMessage returns '' for a missing
-// key — JSON.parse('') would throw before the module ever rendered. A short
-// array from a translator is filled out rather than indexed past its end.
-const DEFAULT_TIME_UNITS = ['w', 'd', 'h', 'm', 's'];
-const timeUnits: string[] = (() => {
-  try {
-    const parsed: unknown = JSON.parse(chrome.i18n.getMessage('timeOutList'));
-    if (!Array.isArray(parsed)) return DEFAULT_TIME_UNITS;
-    return DEFAULT_TIME_UNITS.map((fallback, index) =>
-      typeof parsed[index] === 'string' ? (parsed[index] as string) : fallback
-    );
-  } catch {
-    return DEFAULT_TIME_UNITS;
-  }
-})();
-
 function formatDuration(seconds: number): string {
   if (seconds <= 0) return '-';
+  // The units of the ETA row, so that both read the same
+  const units = timeUnits();
   const d = Math.floor(seconds / 86400);
   const h = Math.floor((seconds % 86400) / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const parts: string[] = [];
-  if (d > 0) parts.push(`${d}${timeUnits[1]}`);
-  if (h > 0) parts.push(`${h}${timeUnits[2]}`);
-  if (m > 0) parts.push(`${m}${timeUnits[3]}`);
-  return parts.length > 0 ? parts.join(' ') : `< 1${timeUnits[3]}`;
+  if (d > 0) parts.push(`${d}${units[1]}`);
+  if (h > 0) parts.push(`${h}${units[2]}`);
+  if (m > 0) parts.push(`${m}${units[3]}`);
+  return parts.length > 0 ? parts.join(' ') : `< 1${units[3]}`;
 }
 
 function formatDate(timestamp: number): string {
   if (timestamp <= 0) return '-';
-  return new Date(timestamp * 1000).toLocaleDateString();
+  return new Date(timestamp * 1000).toLocaleDateString(getLocale());
 }
 
 const TorrentDetailsInfoTab = ({
@@ -124,47 +110,47 @@ const TorrentDetailsInfoTab = ({
     <>
       <div className="torrent-details-grid">
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_SIZE')}</label>
+          <label>{getMessage('OV_COL_SIZE')}</label>
           <span>
             {torrent.sizeStr}
             {showEffectiveSize && (
               <span className="detail-secondary">
                 {' '}
-                ({chrome.i18n.getMessage('OV_COL_SIZE_WHEN_DONE')}: {torrent.sizeWhenDoneStr})
+                ({getMessage('OV_COL_SIZE_WHEN_DONE')}: {torrent.sizeWhenDoneStr})
               </span>
             )}
           </span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_DONE')}</label>
+          <label>{getMessage('OV_COL_DONE')}</label>
           <span>{torrent.progressStr}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_DOWNLOADED')}</label>
+          <label>{getMessage('OV_COL_DOWNLOADED')}</label>
           <span>{torrent.downloadedStr}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_UPPED')}</label>
+          <label>{getMessage('OV_COL_UPPED')}</label>
           <span>{torrent.uploadedStr}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_SHARED')}</label>
+          <label>{getMessage('OV_COL_SHARED')}</label>
           <span>{ratio}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_SEEDS')}</label>
+          <label>{getMessage('OV_COL_SEEDS')}</label>
           <span>
             {torrent.activeSeeds} / {swarm.seeds}
           </span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_PEERS')}</label>
+          <label>{getMessage('OV_COL_PEERS')}</label>
           <span>
             {torrent.activePeers} / {swarm.peers}
             {torrent.peersConnected != null && ` (${torrent.peersConnected})`}
@@ -172,58 +158,58 @@ const TorrentDetailsInfoTab = ({
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_DOWNSPD')}</label>
+          <label>{getMessage('OV_COL_DOWNSPD')}</label>
           <span>{torrent.downloadSpeedStr || '-'}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_UPSPD')}</label>
+          <label>{getMessage('OV_COL_UPSPD')}</label>
           <span>{torrent.uploadSpeedStr || '-'}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_ETA')}</label>
+          <label>{getMessage('OV_COL_ETA')}</label>
           <span>
             {torrent.etaStr}
             {torrent.etaIdleStr && (
               <span className="detail-secondary">
                 {' '}
-                ({chrome.i18n.getMessage('DT_ETA_IDLE')}: {torrent.etaIdleStr})
+                ({getMessage('DT_ETA_IDLE')}: {torrent.etaIdleStr})
               </span>
             )}
           </span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_STATUS')}</label>
+          <label>{getMessage('OV_COL_STATUS')}</label>
           <span>
             {torrent.stateText}
             {torrent.isPrivate && (
-              <span className="torrent-badge private" title={chrome.i18n.getMessage('DT_PRIVATE')}>
-                {chrome.i18n.getMessage('DT_PRIVATE')}
+              <span className="torrent-badge private" title={getMessage('DT_PRIVATE')}>
+                {getMessage('DT_PRIVATE')}
               </span>
             )}
           </span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_DATE_ADDED')}</label>
+          <label>{getMessage('OV_COL_DATE_ADDED')}</label>
           <span>{torrent.addedTimeStr}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_DATE_COMPLETED')}</label>
+          <label>{getMessage('OV_COL_DATE_COMPLETED')}</label>
           <span>{torrent.completedTimeStr}</span>
         </div>
 
         <div className="nf-subItem">
-          <label>{chrome.i18n.getMessage('OV_COL_ACTIVITY')}</label>
+          <label>{getMessage('OV_COL_ACTIVITY')}</label>
           <span>{torrent.activityDateStr}</span>
         </div>
 
         {torrent.startDateStr !== '-' && (
           <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('OV_COL_STARTED')}</label>
+            <label>{getMessage('OV_COL_STARTED')}</label>
             <span>{torrent.startDateStr}</span>
           </div>
         )}
@@ -232,21 +218,21 @@ const TorrentDetailsInfoTab = ({
           <>
             {details.creator && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('DT_CREATOR')}</label>
+                <label>{getMessage('DT_CREATOR')}</label>
                 <span>{details.creator}</span>
               </div>
             )}
 
             {details.dateCreated > 0 && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('DT_DATE_CREATED')}</label>
+                <label>{getMessage('DT_DATE_CREATED')}</label>
                 <span>{formatDate(details.dateCreated)}</span>
               </div>
             )}
 
             {details.pieceCount > 0 && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('DT_PIECES')}</label>
+                <label>{getMessage('DT_PIECES')}</label>
                 <span>
                   {details.pieceCount} × {formatBytes(details.pieceSize)}
                 </span>
@@ -255,56 +241,56 @@ const TorrentDetailsInfoTab = ({
 
             {details.fileCount !== undefined && details.fileCount > 0 && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('fileCount')}</label>
+                <label>{getMessage('fileCount')}</label>
                 <span>{details.fileCount}</span>
               </div>
             )}
 
             {details.primaryMimeType && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('primaryMimeType')}</label>
+                <label>{getMessage('primaryMimeType')}</label>
                 <span>{details.primaryMimeType}</span>
               </div>
             )}
 
             {details.corruptEver > 0 && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('DT_CORRUPT')}</label>
+                <label>{getMessage('DT_CORRUPT')}</label>
                 <span>{formatBytes(details.corruptEver)}</span>
               </div>
             )}
 
             {details.secondsDownloading > 0 && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('DT_TIME_DOWNLOADING')}</label>
+                <label>{getMessage('DT_TIME_DOWNLOADING')}</label>
                 <span>{formatDuration(details.secondsDownloading)}</span>
               </div>
             )}
 
             {details.secondsSeeding > 0 && (
               <div className="nf-subItem">
-                <label>{chrome.i18n.getMessage('DT_TIME_SEEDING')}</label>
+                <label>{getMessage('DT_TIME_SEEDING')}</label>
                 <span>{formatDuration(details.secondsSeeding)}</span>
               </div>
             )}
 
             {(details.downloadLimited || details.uploadLimited) && (
               <div className="nf-subItem torrent-details-full-width">
-                <label>{chrome.i18n.getMessage('DT_DOWNLOAD_LIMIT')}</label>
+                <label>{getMessage('DT_DOWNLOAD_LIMIT')}</label>
                 <span>
                   {details.downloadLimited
                     ? `${speedToStr(details.downloadLimit * SPEED_LIMIT_UNIT)}`
-                    : chrome.i18n.getMessage('DT_DISABLED')}
+                    : getMessage('DT_DISABLED')}
                   {' / '}
-                  {chrome.i18n.getMessage('DT_UPLOAD_LIMIT')}:{' '}
+                  {getMessage('DT_UPLOAD_LIMIT')}:{' '}
                   {details.uploadLimited
                     ? `${speedToStr(details.uploadLimit * SPEED_LIMIT_UNIT)}`
-                    : chrome.i18n.getMessage('DT_DISABLED')}
+                    : getMessage('DT_DISABLED')}
                   {' — '}
-                  {chrome.i18n.getMessage('DT_HONORS_SESSION_LIMITS')}:{' '}
+                  {getMessage('DT_HONORS_SESSION_LIMITS')}:{' '}
                   {details.honorsSessionLimits
-                    ? chrome.i18n.getMessage('DT_ENABLED')
-                    : chrome.i18n.getMessage('DT_DISABLED')}
+                    ? getMessage('DT_ENABLED')
+                    : getMessage('DT_DISABLED')}
                 </span>
               </div>
             )}
@@ -314,27 +300,23 @@ const TorrentDetailsInfoTab = ({
                 const pf = details.peersFrom;
                 const sources: string[] = [];
                 if (pf.fromTracker > 0)
-                  sources.push(
-                    `${chrome.i18n.getMessage('DT_PEERS_FROM_TRACKER')}: ${pf.fromTracker}`
-                  );
+                  sources.push(`${getMessage('DT_PEERS_FROM_TRACKER')}: ${pf.fromTracker}`);
                 if (pf.fromDht > 0)
-                  sources.push(`${chrome.i18n.getMessage('DT_PEERS_FROM_DHT')}: ${pf.fromDht}`);
+                  sources.push(`${getMessage('DT_PEERS_FROM_DHT')}: ${pf.fromDht}`);
                 if (pf.fromPex > 0)
-                  sources.push(`${chrome.i18n.getMessage('DT_PEERS_FROM_PEX')}: ${pf.fromPex}`);
+                  sources.push(`${getMessage('DT_PEERS_FROM_PEX')}: ${pf.fromPex}`);
                 if (pf.fromLpd > 0)
-                  sources.push(`${chrome.i18n.getMessage('DT_PEERS_FROM_LPD')}: ${pf.fromLpd}`);
+                  sources.push(`${getMessage('DT_PEERS_FROM_LPD')}: ${pf.fromLpd}`);
                 if (pf.fromLtep > 0)
-                  sources.push(`${chrome.i18n.getMessage('DT_PEERS_FROM_LTEP')}: ${pf.fromLtep}`);
+                  sources.push(`${getMessage('DT_PEERS_FROM_LTEP')}: ${pf.fromLtep}`);
                 if (pf.fromIncoming > 0)
-                  sources.push(
-                    `${chrome.i18n.getMessage('DT_PEERS_FROM_INCOMING')}: ${pf.fromIncoming}`
-                  );
+                  sources.push(`${getMessage('DT_PEERS_FROM_INCOMING')}: ${pf.fromIncoming}`);
                 if (pf.fromCache > 0)
-                  sources.push(`${chrome.i18n.getMessage('DT_PEERS_FROM_CACHE')}: ${pf.fromCache}`);
+                  sources.push(`${getMessage('DT_PEERS_FROM_CACHE')}: ${pf.fromCache}`);
                 if (sources.length === 0) return null;
                 return (
                   <div className="nf-subItem torrent-details-full-width">
-                    <label>{chrome.i18n.getMessage('DT_PEERS_FROM')}</label>
+                    <label>{getMessage('DT_PEERS_FROM')}</label>
                     <span>{sources.join(' \u2022 ')}</span>
                   </div>
                 );
@@ -342,14 +324,14 @@ const TorrentDetailsInfoTab = ({
 
             {details.comment && (
               <div className="nf-subItem torrent-details-full-width">
-                <label>{chrome.i18n.getMessage('DT_COMMENT')}</label>
+                <label>{getMessage('DT_COMMENT')}</label>
                 <span>{details.comment}</span>
               </div>
             )}
 
             {details.webseeds.length > 0 && (
               <div className="nf-subItem torrent-details-full-width">
-                <label>{chrome.i18n.getMessage('DT_WEBSEEDS')}</label>
+                <label>{getMessage('DT_WEBSEEDS')}</label>
                 <span>{details.webseeds.join(', ')}</span>
               </div>
             )}
@@ -358,21 +340,21 @@ const TorrentDetailsInfoTab = ({
 
         {torrent.hash && (
           <div className="nf-subItem torrent-details-full-width">
-            <label>{chrome.i18n.getMessage('copyHash')}</label>
+            <label>{getMessage('copyHash')}</label>
             <span className="torrent-details-path">{torrent.hash}</span>
           </div>
         )}
 
         {torrent.directory && (
           <div className="nf-subItem torrent-details-full-width">
-            <label>{chrome.i18n.getMessage('path')}</label>
+            <label>{getMessage('path')}</label>
             <span className="torrent-details-path">{torrent.directory}</span>
           </div>
         )}
 
         {torrent.errorMessage && (
           <div className="nf-subItem torrent-details-full-width torrent-details-error">
-            <label>{chrome.i18n.getMessage('OV_FL_ERROR')}</label>
+            <label>{getMessage('OV_FL_ERROR')}</label>
             <span>{torrent.errorMessage}</span>
           </div>
         )}
@@ -381,7 +363,7 @@ const TorrentDetailsInfoTab = ({
       {peers.length > 0 && (
         <div className="torrent-details-peers">
           <div className="torrent-details-peers-header">
-            {chrome.i18n.getMessage('OV_COL_PEERS')} ({peers.length})
+            {getMessage('OV_COL_PEERS')} ({peers.length})
           </div>
           <div className="peer-list-scroll">
             <table className="peer-list-table">
@@ -396,7 +378,7 @@ const TorrentDetailsInfoTab = ({
               <thead>
                 <tr>
                   <th>
-                    <div>{chrome.i18n.getMessage('PRS_COL_IP')}</div>
+                    <div>{getMessage('PRS_COL_IP')}</div>
                     <div className="resize-el" {...getPeerResizeProps('ip')} />
                   </th>
                   <th>
@@ -408,15 +390,15 @@ const TorrentDetailsInfoTab = ({
                     <div className="resize-el" {...getPeerResizeProps('pct')} />
                   </th>
                   <th>
-                    <div>{chrome.i18n.getMessage('OV_COL_DOWNSPD')}</div>
+                    <div>{getMessage('OV_COL_DOWNSPD')}</div>
                     <div className="resize-el" {...getPeerResizeProps('dl')} />
                   </th>
                   <th>
-                    <div>{chrome.i18n.getMessage('OV_COL_UPSPD')}</div>
+                    <div>{getMessage('OV_COL_UPSPD')}</div>
                     <div className="resize-el" {...getPeerResizeProps('ul')} />
                   </th>
                   <th>
-                    <div>{chrome.i18n.getMessage('peerFlags')}</div>
+                    <div>{getMessage('peerFlags')}</div>
                     <div className="resize-el" {...getPeerResizeProps('flags')} />
                   </th>
                 </tr>
@@ -444,9 +426,7 @@ const TorrentDetailsInfoTab = ({
 
       {peersLoading && peers.length === 0 && (
         <div className="torrent-details-peers">
-          <div className="torrent-details-peers-header">
-            {chrome.i18n.getMessage('OV_COL_PEERS')}...
-          </div>
+          <div className="torrent-details-peers-header">{getMessage('OV_COL_PEERS')}...</div>
         </div>
       )}
 

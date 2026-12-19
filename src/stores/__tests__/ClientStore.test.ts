@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { types, destroy, isAlive, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy, isAlive } from 'mobx-state-tree';
 import ClientStore from '../ClientStore';
 
 // ClientStore.syncClient() delegates to getRoot(self).syncClient(), so it
@@ -155,10 +156,10 @@ describe('ClientStore', () => {
       expect(r.client.currentSpeed).toEqual({ downloadSpeed: 300, uploadSpeed: 30 });
     });
 
-    it('currentSpeedStr shows "-" when a direction is idle', () => {
+    it('currentSpeedStr says zero when a direction is idle', () => {
       const r = createRoot([makeTorrent({ id: 1, downloadSpeed: 0, uploadSpeed: 0 })]);
-      expect(r.client.currentSpeedStr.downloadSpeedStr).toBe('-');
-      expect(r.client.currentSpeedStr.uploadSpeedStr).toBe('-');
+      expect(r.client.currentSpeedStr.downloadSpeedStr).toMatch(/^0 /);
+      expect(r.client.currentSpeedStr.uploadSpeedStr).toMatch(/^0 /);
     });
 
     it('sessionTotals sums downloaded/uploaded across torrents', () => {

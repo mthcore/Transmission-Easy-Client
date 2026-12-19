@@ -1,4 +1,5 @@
-import React, { useCallback, useState, useRef, useEffect, DragEvent, ChangeEvent } from 'react';
+import type { DragEvent, ChangeEvent } from 'react';
+import React, { useCallback, useState, useRef, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import ComponentLoader from '../ComponentLoader';
 import showError from '../../tools/showError';
@@ -7,7 +8,10 @@ import VisiblePage from '../VisiblePage';
 import useRootStore from '../../hooks/useRootStore';
 import isTextEntry from '../../tools/isTextEntry';
 import SearchBox from '../SearchBox';
+import SortMenu from '../SortMenu';
 import LabelSelect from '../LabelSelect';
+import logo from '../../assets/icons/icon_128.png';
+import { getMessage } from '../../tools/i18n';
 
 const Menu = observer(() => {
   const rootStore = useRootStore();
@@ -92,10 +96,10 @@ const Menu = observer(() => {
     try {
       await Promise.all([
         client?.updateTorrentList(true).catch((err) => {
-          showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to refresh', err);
+          showError(getMessage('OV_FL_ERROR') || 'Failed to refresh', err);
         }),
         client?.updateSettings().catch((err) => {
-          showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to update settings', err);
+          showError(getMessage('OV_FL_ERROR') || 'Failed to update settings', err);
         }),
       ]);
     } finally {
@@ -142,19 +146,26 @@ const Menu = observer(() => {
   // was an unhandled rejection and the toolbar simply did nothing — the same
   // defect the context menus were fixed for, missed here because this file
   // already imported showError for its refresh handler.
+  //
+  // Under a category or a search they act on what is listed, no more. Without
+  // one, "all" means all: also the torrents the settings keep out of the list.
+  const listedIds = rootStore?.torrentList.isNarrowed
+    ? rootStore.torrentList.sortedTorrentIds
+    : null;
+
   const handleStartAll = useCallback(() => {
-    const ids = client?.torrentIds;
+    const ids = listedIds ?? client?.torrentIds;
     if (ids && client) {
       report(client.torrentsStart(ids));
     }
-  }, [client]);
+  }, [client, listedIds]);
 
   const handleStopAll = useCallback(() => {
-    const ids = client?.torrentIds;
+    const ids = listedIds ?? client?.torrentIds;
     if (ids && client) {
       report(client.torrentsStop(ids));
     }
-  }, [client]);
+  }, [client, listedIds]);
 
   const handleToggleAltSpeed = useCallback(() => {
     if (client?.settings) {
@@ -192,6 +203,16 @@ const Menu = observer(() => {
     );
   }
 
+  const isModern = config.layout === 'modern';
+
+  const listedCount = [String(listedIds?.length ?? 0)];
+  const startAllText = listedIds
+    ? getMessage('startListed', listedCount)
+    : getMessage('STM_TORRENTS_RESUMEALL');
+  const stopAllText = listedIds
+    ? getMessage('stopListed', listedCount)
+    : getMessage('STM_TORRENTS_PAUSEALL');
+
   const altSpeedClassList = ['btn alt_speed'];
   if (client && client.settings) {
     if (client.settings.altSpeedEnabled) {
@@ -201,13 +222,18 @@ const Menu = observer(() => {
 
   return (
     <>
-      <ul className="menu">
+      <ul className={isModern ? 'menu modern' : 'menu'}>
+        {isModern && (
+          <li className="logo">
+            <img src={logo} alt="" />
+          </li>
+        )}
         <li>
           <button
             onClick={handleRefresh}
-            title={chrome.i18n.getMessage('refresh')}
+            title={getMessage('refresh')}
             className="btn refresh"
-            aria-label={chrome.i18n.getMessage('refresh')}
+            aria-label={getMessage('refresh')}
             type="button"
             disabled={isRefreshing}
           />
@@ -217,8 +243,8 @@ const Menu = observer(() => {
             href={config.webUiUrl}
             target="_blank"
             rel="noopener noreferrer"
-            title={chrome.i18n.getMessage('ST_CAPT_WEBUI')}
-            aria-label={chrome.i18n.getMessage('ST_CAPT_WEBUI')}
+            title={getMessage('ST_CAPT_WEBUI')}
+            aria-label={getMessage('ST_CAPT_WEBUI')}
             className="btn wui"
           />
         </li>
@@ -226,9 +252,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleAddFile}
-            title={chrome.i18n.getMessage('Open_file')}
+            title={getMessage('Open_file')}
             className="btn add_file"
-            aria-label={chrome.i18n.getMessage('Open_file')}
+            aria-label={getMessage('Open_file')}
             type="button"
           />
           {/* The .torrent fallback in accept matters: without a desktop
@@ -246,8 +272,8 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleAddUrl}
-            title={chrome.i18n.getMessage('MM_FILE_ADD_URL')}
-            aria-label={chrome.i18n.getMessage('MM_FILE_ADD_URL')}
+            title={getMessage('MM_FILE_ADD_URL')}
+            aria-label={getMessage('MM_FILE_ADD_URL')}
             className="btn add_magnet"
             type="button"
           />
@@ -256,8 +282,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleToggleAltSpeed}
-            title={chrome.i18n.getMessage('altSpeedEnable')}
-            aria-label={chrome.i18n.getMessage('altSpeedEnable')}
+            title={getMessage('altSpeedEnable')}
+            aria-label={getMessage('altSpeedEnable')}
+            aria-pressed={!!client?.settings?.altSpeedEnabled}
             className={altSpeedClassList.join(' ')}
             type="button"
           />
@@ -266,8 +293,9 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleStartAll}
-            title={chrome.i18n.getMessage('STM_TORRENTS_RESUMEALL')}
-            aria-label={chrome.i18n.getMessage('STM_TORRENTS_RESUMEALL')}
+            title={startAllText}
+            aria-label={startAllText}
+            disabled={listedIds?.length === 0}
             className="btn start_all"
             type="button"
           />
@@ -275,14 +303,21 @@ const Menu = observer(() => {
         <li>
           <button
             onClick={handleStopAll}
-            title={chrome.i18n.getMessage('STM_TORRENTS_PAUSEALL')}
-            aria-label={chrome.i18n.getMessage('STM_TORRENTS_PAUSEALL')}
+            title={stopAllText}
+            aria-label={stopAllText}
+            disabled={listedIds?.length === 0}
             className="btn pause_all"
             type="button"
           />
         </li>
         <li className="graph">{graph}</li>
-        <SearchBox />
+        {/* Keyed: the field folds in one layout and not in the other */}
+        <SearchBox key={config.layout} pinned={isModern} />
+        {!isModern && (
+          <li>
+            <SortMenu />
+          </li>
+        )}
         <LabelSelect />
       </ul>
 

@@ -1,5 +1,7 @@
 import { serializeError } from 'serialize-error';
 import ErrorWithCode from './tools/ErrorWithCode';
+import { findMagnets } from './tools/magnet';
+import type { PageRequest } from './tools/pageRequest';
 
 /**
  * Isolated-world relay for "Add to Transmission" on a NON-link element.
@@ -20,11 +22,15 @@ declare global {
 
 interface CaptureMessage {
   action: string;
+  /** The link itself led nowhere: see what its click does */
+  linkFailed?: boolean;
 }
 
-type CaptureResult = { url: string } | { base64: string; name: string; mime: string };
+type CaptureResult = PageRequest | { base64: string; name: string; mime: string };
 
 const CAPTURE_TIMEOUT = 8000;
+/** How long an address that may be an advert waits for a better one */
+const UNSURE_DELAY = 1500;
 
 // What the user right-clicked is almost never the control itself: it is the
 // icon or the label inside it. An <svg>/<path> has no click() at all (that
@@ -34,10 +40,41 @@ const CAPTURE_TIMEOUT = 8000;
 const CLICKABLE_SELECTOR =
   'a[href],button,[role="button"],input[type="button"],input[type="submit"],[onclick]';
 
-function resolveClickTarget(element: Element): HTMLElement | null {
-  const control = element.closest(CLICKABLE_SELECTOR) ?? element;
-  return typeof (control as HTMLElement).click === 'function' ? (control as HTMLElement) : null;
+/** closest(), out of the web components the element is in as well */
+function closestAcross(element: Element, selector: string): Element | null {
+  let current: Element | null = element;
+  while (current) {
+    const found = current.closest(selector);
+    if (found) return found;
+    const root = current.getRootNode();
+    current = root instanceof ShadowRoot ? root.host : null;
+  }
+  return null;
 }
+
+function resolveClickTarget(element: Element): HTMLElement | null {
+  let control: Element | null = closestAcross(element, CLICKABLE_SELECTOR) ?? element;
+  // A drawing inside a <div> the page listens on: the click has to start from
+  // something that can be clicked
+  while (control && typeof (control as HTMLElement).click !== 'function') {
+    control = control.parentElement;
+  }
+  return control as HTMLElement | null;
+}
+
+/** A 'copy the magnet' button, or a field showing one, holds it in plain sight */
+function magnetOn(element: Element): string | undefined {
+  const control = closestAcross(element, CLICKABLE_SELECTOR) ?? element;
+  const texts = [element, control].flatMap((node) => [
+    ...Array.from(node.attributes, ({ value }) => value),
+    (node as HTMLInputElement).value,
+  ]);
+  return findMagnets(texts.filter((text) => typeof text === 'string').join('\n'))[0];
+}
+
+/** '#', 'javascript:' and the like: the address of the link is not the point */
+const leadsNowhere = (href: string): boolean =>
+  !/^(https?|magnet):/i.test(href) || href.split('#')[0] === location.href.split('#')[0];
 
 !window.tabCapture &&
   (() => {
@@ -50,7 +87,7 @@ function resolveClickTarget(element: Element): HTMLElement | null {
         respond: (result: { result?: CaptureResult; error?: unknown }) => void
       ) => {
         if (!message || message.action !== 'captureTorrent') return;
-        captureTorrent().then(
+        captureTorrent(Boolean(message.linkFailed)).then(
           (result) => respond({ result }),
           (err) => respond({ error: serializeError(err) })
         );
@@ -58,18 +95,26 @@ function resolveClickTarget(element: Element): HTMLElement | null {
       }
     );
 
-    function captureTorrent(): Promise<CaptureResult> {
+    function captureTorrent(linkFailed: boolean): Promise<CaptureResult> {
       const target = window.__tecContextTarget;
       if (!target || !target.isConnected) {
         return Promise.reject(new ErrorWithCode('No right-clicked element', 'NO_TARGET'));
       }
 
       // An ancestor link: hand the URL back, the normal download path owns it
-      const anchor = (target.closest('a[href]') as HTMLAnchorElement | null) ?? null;
+      const anchor = closestAcross(target, 'a[href]') as HTMLAnchorElement | null;
       const href = anchor?.href || '';
-      if (/^(https?|magnet):/i.test(href)) {
+      if (linkFailed) {
+        // Clicking a plain link would only open the page that was just read
+        if (!anchor?.matches('[onclick],[download],[role="button"]')) {
+          return Promise.reject(new ErrorWithCode('Plain link', 'NO_TORRENT_CAPTURED'));
+        }
+      } else if (href && !leadsNowhere(href)) {
         return Promise.resolve({ url: href });
       }
+
+      const magnet = magnetOn(target);
+      if (magnet) return Promise.resolve({ url: magnet });
 
       // Activating the page's own handler is the whole mechanism, so resolve
       // the control up front: failing here is a clean error instead of an
@@ -85,10 +130,13 @@ function resolveClickTarget(element: Element): HTMLElement | null {
 
       return new Promise<CaptureResult>((resolve, reject) => {
         let settled = false;
+        let unsure = false;
+        let unsureTimer: ReturnType<typeof setTimeout> | undefined;
         const finish = (fn: () => void) => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
+          clearTimeout(unsureTimer);
           window.removeEventListener('message', onMessage);
           window.postMessage({ __tecCaptureControl: 'disarm', nonce }, '*');
           fn();
@@ -108,18 +156,43 @@ function resolveClickTarget(element: Element): HTMLElement | null {
             name?: string;
             mime?: string;
             message?: string;
+            url?: string;
+            sure?: boolean;
+            fields?: [string, string][];
+            multipart?: boolean;
           } | null;
           if (!data || !data.__tecCapture || data.nonce !== nonce) return;
           switch (data.type) {
             case 'armed':
               // Re-trigger the page's own handler on the control the user chose
-              clickTarget.click();
+              if (/^javascript:/i.test(href)) {
+                // Run from here, it would be an inline script of the
+                // extension, which browsers refuse: the page has to click
+                clickTarget.dispatchEvent(
+                  new CustomEvent('__tecClick', { bubbles: true, composed: true, detail: nonce })
+                );
+              } else {
+                clickTarget.click();
+              }
               break;
             case 'captured':
               finish(() =>
                 resolve({ base64: data.base64 || '', name: data.name || '', mime: data.mime || '' })
               );
               break;
+            case 'url': {
+              const { url = '', fields, multipart, sure } = data;
+              // Known already, and known not to be one
+              if (linkFailed && !fields && url === href) break;
+              const request = { url, fields, multipart };
+              if (sure) {
+                finish(() => resolve(request));
+              } else if (!unsure) {
+                unsure = true;
+                unsureTimer = setTimeout(() => finish(() => resolve(request)), UNSURE_DELAY);
+              }
+              break;
+            }
             case 'notTorrent':
               finish(() =>
                 reject(new ErrorWithCode('The download was not a torrent file', 'NOT_A_TORRENT'))

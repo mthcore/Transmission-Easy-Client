@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
 import Select, { Option } from 'rc-select';
 import useRootStore from '../hooks/useRootStore';
+import { getMessage } from '../tools/i18n';
 
 const LabelSelect = observer(() => {
   const rootStore = useRootStore();
@@ -44,7 +45,7 @@ const LabelSelect = observer(() => {
       // untranslated entry rendered as an empty line — the very blankness this
       // whole mechanism exists to prevent.
       const key = label === 'SEEDING' ? 'OV_FL_' + label : 'OV_CAT_' + label;
-      text = chrome.i18n.getMessage(key) || label;
+      text = getMessage(key) || label;
     } else {
       text = label;
     }
@@ -80,7 +81,7 @@ const LabelSelect = observer(() => {
         optionLabelProp="children"
         virtual={false}
         listHeight={500}
-        aria-label={chrome.i18n.getMessage('OV_CAT_ALL')}
+        aria-label={getMessage('OV_CAT_ALL')}
       >
         {options}
       </Select>

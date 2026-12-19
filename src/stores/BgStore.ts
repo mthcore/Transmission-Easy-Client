@@ -1,4 +1,5 @@
-import { flow, types, Instance, cast } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { flow, types, cast } from 'mobx-state-tree';
 import ConfigStore, {
   configKeys,
   defaultFileListColumnList,

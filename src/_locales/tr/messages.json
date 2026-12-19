@@ -242,9 +242,6 @@
     "PRS_COL_PORT": {
         "message": "Port"
     },
-    "ST_CAPT_ADVANCED": {
-        "message": "Gelişmiş"
-    },
     "enterNewLabel": {
         "message": "Seçili torrent için yeni etiket girin"
     },
@@ -265,9 +262,6 @@
     },
     "update": {
         "message": "Güncelle"
-    },
-    "deleteSelected": {
-        "message": "Seçilenleri sil"
     },
     "torrentAdded": {
         "message": "Torrent eklendi!"
@@ -290,15 +284,6 @@
     "openInTab": {
         "message": "Sekmede aç"
     },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Genel"
-    },
-    "optNotify": {
-        "message": "Bildirimler"
-    },
     "optCtx": {
         "message": "Sağ tık menüsü"
     },
@@ -307,12 +292,6 @@
     },
     "restore": {
         "message": "Geri yükle"
-    },
-    "backupRestore": {
-        "message": "Yedekleme ve Geri Yükleme"
-    },
-    "backupHint": {
-        "message": "Ayarlarınızı kaydetmek veya buluta senkronize etmek için dışa aktarın"
     },
     "restoreHint": {
         "message": "Önceki yedekten veya buluttan ayarları içe aktarın"
@@ -340,9 +319,6 @@
     },
     "showSpeedGraph": {
         "message": "Hız grafiğini göster"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Torrent listesi güncelleme aralığı"
@@ -373,9 +349,6 @@
     },
     "options": {
         "message": "Seçenekler"
-    },
-    "subPath": {
-        "message": "Alt klasör"
     },
     "optSaveInCloud": {
         "message": "Buluta kaydet"
@@ -464,9 +437,6 @@
     "shortName": {
         "message": "Kısa ad"
     },
-    "portIncorrect": {
-        "message": "Port geçersiz"
-    },
     "search": {
         "message": "Ara"
     },
@@ -533,9 +503,6 @@
     "blocklistRules": {
         "message": "Kurallar"
     },
-    "blocklistUpdateNow": {
-        "message": "Engel listesini şimdi güncelle"
-    },
     "peerFlags": {
         "message": "Bayraklar"
     },
@@ -547,9 +514,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Torrent başına en fazla peer"
-    },
-    "seedingSettings": {
-        "message": "Paylaşım"
     },
     "seedRatioLimited": {
         "message": "Şu oranda paylaşımı durdur"
@@ -601,9 +565,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Etiketsiz"
-    },
-    "generalSettings": {
-        "message": "Genel"
     },
     "startAddedTorrents": {
         "message": "Eklenen torrentleri başlat"
@@ -1156,5 +1117,448 @@
     },
     "torrentErrorUnknown": {
         "message": "Bilinmeyen hata"
+    },
+    "navExtension": {
+        "message": "Uzantı"
+    },
+    "navTools": {
+        "message": "Araçlar"
+    },
+    "navConnection": {
+        "message": "Bağlantı"
+    },
+    "navDisplay": {
+        "message": "Görünüm"
+    },
+    "navNotifications": {
+        "message": "Bildirimler"
+    },
+    "navDownloads": {
+        "message": "İndirmeler"
+    },
+    "navSpeed": {
+        "message": "Hız"
+    },
+    "settingsSearch": {
+        "message": "Ayarlarda ara"
+    },
+    "settingsNoResult": {
+        "message": "“$query$” ile eşleşen ayar yok.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Kaydet"
+    },
+    "settingsSaved": {
+        "message": "Kaydedildi"
+    },
+    "settingsChangedCount": {
+        "message": "Değiştirilen ayarlar: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "değiştirildi"
+    },
+    "saveFirst": {
+        "message": "Önce değişikliklerinizi kaydedin"
+    },
+    "numberRange": {
+        "message": "$min$ ile $max$ arasında bir tam sayı girin.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "$min$ ile $max$ arasında bir sayı girin.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Artır"
+    },
+    "decrease": {
+        "message": "Azalt"
+    },
+    "showPassword": {
+        "message": "Parolayı göster"
+    },
+    "hidePassword": {
+        "message": "Parolayı gizle"
+    },
+    "removeItem": {
+        "message": "Kaldır: $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "sn"
+    },
+    "panelAccount": {
+        "message": "Oturum açma"
+    },
+    "panelPaths": {
+        "message": "Yollar"
+    },
+    "panelWindow": {
+        "message": "Pencere"
+    },
+    "panelTorrentList": {
+        "message": "Torrent listesi"
+    },
+    "panelBackground": {
+        "message": "Arka planda"
+    },
+    "panelIcon": {
+        "message": "Uzantı simgesi"
+    },
+    "panelAdding": {
+        "message": "Ekleme"
+    },
+    "panelLimits": {
+        "message": "Sınırlar"
+    },
+    "panelPort": {
+        "message": "Bağlantı noktası ve aktarım"
+    },
+    "panelDiscovery": {
+        "message": "Peer bulma"
+    },
+    "panelRunProgram": {
+        "message": "Program çalıştır"
+    },
+    "panelLog": {
+        "message": "Günlük"
+    },
+    "addressAndPort": {
+        "message": "Adres ve bağlantı noktası"
+    },
+    "addressMissing": {
+        "message": "Sunucunun adresini girin."
+    },
+    "rpcPath": {
+        "message": "Sunucu yolu"
+    },
+    "scheduleRange": {
+        "message": "Başlangıç ve bitiş"
+    },
+    "folderPath": {
+        "message": "Sunucudaki yol"
+    },
+    "foldersEmpty": {
+        "message": "Henüz klasör yok: bağlam menüsü varsayılan klasöre ekler."
+    },
+    "restorePlaceholder": {
+        "message": "Buraya bir yedek yapıştırın."
+    },
+    "groupDuplicate": {
+        "message": "Bu adda bir grup zaten var."
+    },
+    "groupSpeedInvalid": {
+        "message": "Hızları tam sayı olarak girin veya sınır olmaması için alanı boş bırakın."
+    },
+    "addressHint": {
+        "message": "IP veya ana bilgisayar adı. Varsayılan bağlantı noktası 9091."
+    },
+    "sslHint": {
+        "message": "Sunucuyla iletişimi şifreler"
+    },
+    "authHint": {
+        "message": "Sunucu kullanıcı adı ve parola ister"
+    },
+    "rpcPathHint": {
+        "message": "Varsayılan: /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Web arayüzünü uzantıdan açmak için"
+    },
+    "themeHint": {
+        "message": "Açık, koyu veya sistemle aynı"
+    },
+    "speedGraphHint": {
+        "message": "Pencerenin üstünde"
+    },
+    "freeSpaceHint": {
+        "message": "Pencerenin altında"
+    },
+    "hideSeedingHint": {
+        "message": "Etkin kalırlar ama artık listede görünmezler"
+    },
+    "hideFinishedHint": {
+        "message": "Yalnızca sürenleri görmek için"
+    },
+    "uiIntervalHint": {
+        "message": "Daha kısa: daha canlı liste, ama sunucuya daha çok iş"
+    },
+    "notifyDoneHint": {
+        "message": "Bir tarayıcı bildirimi"
+    },
+    "bgIntervalHint": {
+        "message": "Uzantı penceresi kapalıyken"
+    },
+    "badgeHint": {
+        "message": "Simgenin üzerinde, tarayıcı araç çubuğunda"
+    },
+    "treeViewHint": {
+        "message": "Tek bir liste yerine alt menüler"
+    },
+    "defaultFolderHint": {
+        "message": "Sunucunun kendi klasörünü listeye ekler"
+    },
+    "openDownloadsHint": {
+        "message": "Her torrent eklendiğinde bu kategoriyi gösterir"
+    },
+    "startAddedHint": {
+        "message": "Aksi halde yeni torrentler duraklatılmış bekler"
+    },
+    "trashHint": {
+        "message": "Torrent eklendikten sonra"
+    },
+    "incompleteHint": {
+        "message": "Dosyalar indirme bitince taşınır"
+    },
+    "partHint": {
+        "message": "Bitmemiş dosyaları tanımak için"
+    },
+    "downloadQueueHint": {
+        "message": "Aynı anda indirilen torrent sayısı"
+    },
+    "seedQueueHint": {
+        "message": "Aynı anda paylaşılan torrent sayısı"
+    },
+    "stalledHint": {
+        "message": "Boşta kalan bir torrent kuyruktaki yerini bırakır"
+    },
+    "ratioHint": {
+        "message": "2 değerinde, torrent boyutunun iki katını göndermiş olursunuz"
+    },
+    "idleHint": {
+        "message": "Artık kimse indirmediğinde"
+    },
+    "peerPortHint": {
+        "message": "Yönlendiricinizde açılmalıdır"
+    },
+    "upnpHint": {
+        "message": "Yönlendiricideki bağlantı noktasını otomatik açar"
+    },
+    "utpHint": {
+        "message": "Önceliği bağlantının diğer kullanımlarına bırakır"
+    },
+    "peerGlobalHint": {
+        "message": "Tüm torrentlerin toplamı için"
+    },
+    "peerTorrentHint": {
+        "message": "Tek bir torrent için bağlantılar"
+    },
+    "encryptionHint": {
+        "message": "Diğer peerlerle iletişim için"
+    },
+    "dhtHint": {
+        "message": "İzleyici olmadan peer bulur"
+    },
+    "pexHint": {
+        "message": "Peerler bağlantılarını birbirine iletir"
+    },
+    "lpdHint": {
+        "message": "Yerel ağınızdaki peerleri bulur"
+    },
+    "blocklistHint": {
+        "message": "Listedeki adresleri reddeder"
+    },
+    "scheduleHint": {
+        "message": "Geçici hız sınırını belirli saatlerde açar"
+    },
+    "scheduleRangeHint": {
+        "message": "Gece yarısını geçebilir"
+    },
+    "groupsHint": {
+        "message": "Birkaç torrent için ortak sınır"
+    },
+    "scriptHint": {
+        "message": "Sunucu makinesindeki yol"
+    },
+    "language": {
+        "message": "Dil"
+    },
+    "languageBrowser": {
+        "message": "Tarayıcı dili"
+    },
+    "layout": {
+        "message": "Düzen"
+    },
+    "layoutHint": {
+        "message": "Tablo veya torrent başına hızlarıyla iki satır"
+    },
+    "layoutClassic": {
+        "message": "Klasik"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
+    "sortBy": {
+        "message": "Sıralama"
+    },
+    "sortAscending": {
+        "message": "Artan"
+    },
+    "sortDescending": {
+        "message": "Azalan"
+    },
+    "sortProgress": {
+        "message": "İlerleme"
+    },
+    "selectedCount": {
+        "message": "Seçilen: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Eşleşen torrent yok"
+    },
+    "startListed": {
+        "message": "Gösterilen torrentleri devam ettir: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Gösterilen torrentleri duraklat: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Yeni torrentler sırayla indirilir, böylece bir video bitmeden oynatılabilir"
+    },
+    "optionYes": {
+        "message": "Evet"
+    },
+    "optionNo": {
+        "message": "Hayır"
+    },
+    "portNotTested": {
+        "message": "Test edilemedi"
+    },
+    "preferredTransports": {
+        "message": "Aktarım protokolü"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP önceliği bağlantının diğer kullanımlarına bırakır, TCP bırakmaz"
+    },
+    "transportUtpFirst": {
+        "message": "Önce uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Önce TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Yalnızca uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Yalnızca TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Tamamlayan"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Son bağlantı"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Sonraki bağlantı"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Başlangıçta rastgele port"
+    },
+    "peerPortRandomHint": {
+        "message": "Port sunucu her başladığında değişir, bu yüzden yönlendiricide elle açılamaz"
+    },
+    "severalTorrents": {
+        "message": "Bu sayfada birden çok torrent var. Sayfayı açıp doğru olanı seçin"
+    },
+    "torrentLoginNeeded": {
+        "message": "Site oturum açmanızı istiyor gibi görünüyor. Oturum açıp yeniden deneyin"
+    },
+    "torrentRefused": {
+        "message": "Site torrenti vermeyi reddetti (hata $status$). Bağlantıyı bir kez sekmede açıp yeniden deneyin",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Sayfayı yenileyip yeniden deneyin"
+    },
+    "setSpeedLimit": {
+        "message": "Hız sınırını ayarla"
+    },
+    "removeSpeedLimit": {
+        "message": "Sınırı kaldır"
+    },
+    "altSpeedDisable": {
+        "message": "Geçici hız limitlerini kapat"
+    },
+    "sessionShort": {
+        "message": "Oturum"
+    },
+    "diskSpace": {
+        "message": "Disk alanı"
+    },
+    "diskSpaceHint": {
+        "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Disk alanı az"
+    },
+    "diskSpaceCritical": {
+        "message": "Disk neredeyse dolu"
+    },
+    "diskLowHint": {
+        "message": "Pencerenin altında turuncu. 0: hiçbir zaman"
+    },
+    "diskCriticalHint": {
+        "message": "Pencerenin altında kırmızı. 0: hiçbir zaman"
+    },
+    "diskSpaceNotification": {
+        "message": "Alan azaldığında bildir"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Her sınır için bir kez"
     }
 }

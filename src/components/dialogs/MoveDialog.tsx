@@ -1,4 +1,5 @@
-import React, { useCallback, useState, FormEvent, ChangeEvent, useMemo } from 'react';
+import type { FormEvent, ChangeEvent } from 'react';
+import React, { useCallback, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
@@ -7,6 +8,7 @@ import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
 import type { Folder } from '../../types/bg';
+import { getMessage } from '../../tools/i18n';
 
 interface MoveDialogStore {
   close: () => void;
@@ -53,14 +55,14 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
 
       if (!location) {
         showError(
-          chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to move torrent',
+          getMessage('OV_FL_ERROR') || 'Failed to move torrent',
           new Error('No destination selected')
         );
         return;
       }
 
       client?.torrentSetLocation(targetIds, location).catch((err) => {
-        showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to move torrent', err);
+        showError(getMessage('OV_FL_ERROR') || 'Failed to move torrent', err);
       });
 
       dialogStore.close();
@@ -79,7 +81,7 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
   if (showCustomLocation) {
     customLocation = (
       <div className="nf-subItem">
-        <label>{chrome.i18n.getMessage('moveNewPath')}</label>
+        <label>{getMessage('moveNewPath')}</label>
         <input type="text" name="location" defaultValue={dialogStore.directory} autoFocus />
       </div>
     );
@@ -98,12 +100,8 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
             onChange={handleChange}
           />
           <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_APPLY')} />
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
+            <input type="submit" value={getMessage('DLG_BTN_APPLY')} />
+            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
           </div>
         </form>
       </div>

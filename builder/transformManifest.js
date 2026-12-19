@@ -62,6 +62,14 @@ function transformManifest(manifest, browser, env = process.env) {
     },
   };
 
+  // Left out, Firefox applies its own MV3 policy, which adds
+  // upgrade-insecure-requests: every http:// request of the extension is then
+  // turned into https://, and a server on the local network never answers
+  // (localhost is exempt, which hides it during development)
+  result.content_security_policy = {
+    extension_pages: "script-src 'self'; object-src 'self'",
+  };
+
   // navigator.clipboard.writeText outside a user gesture needs this on Firefox
   // (Chrome grants it implicitly to extension pages)
   result.permissions = [...manifest.permissions, 'clipboardWrite'];

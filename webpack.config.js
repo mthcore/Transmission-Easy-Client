@@ -1,9 +1,7 @@
 require('./builder/defaultBuildEnv');
 const {DefinePlugin, ProvidePlugin} = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const {CleanWebpackPlugin} = require('clean-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
@@ -30,7 +28,7 @@ const config = {
     filename: '[name].js',
     chunkFilename: '[name].chunk.js',
     path: path.join(outputPath, 'src'),
-    clean: false,
+    clean: true,
     environment: {
       // Every browser this ships to has globalThis, so webpack can stop
       // emitting its `new Function("return this")` fallback — which AMO's
@@ -40,6 +38,8 @@ const config = {
   },
   mode: mode,
   devtool: devtool,
+  // The files are read from the disk, not downloaded: advice on size is for sites
+  performance: { hints: false },
   optimization: {
     // Enable module concatenation for smaller bundles
     concatenateModules: true,
@@ -93,14 +93,6 @@ const config = {
         },
         extractComments: false,
       }),
-      new CssMinimizerPlugin({
-        minimizerOptions: {
-          preset: ['default', {
-            discardComments: { removeAll: true },
-            normalizeWhitespace: true,
-          }],
-        },
-      }),
     ],
   },
   module: {
@@ -145,6 +137,7 @@ const config = {
         use: [
           MiniCssExtractPlugin.loader,
           'css-loader',
+          // Also what minifies the CSS: Sass compresses it in production
           'sass-loader'
         ]
       },
@@ -156,6 +149,13 @@ const config = {
             maxSize: 8192
           }
         }
+      },
+      {
+        test: /\.woff2$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'assets/fonts/[name][ext]',
+        },
       },
     ]
   },
@@ -172,12 +172,6 @@ const config = {
     }
   },
   plugins: [
-    new CleanWebpackPlugin({
-      cleanStaleWebpackAssets: false,
-      cleanOnceBeforeBuildPatterns: [
-        outputPath,
-      ]
-    }),
     new CopyWebpackPlugin({
       patterns: [
         {
@@ -191,6 +185,8 @@ const config = {
         {from: './src/assets/icons', to: './assets/icons'},
         {from: './src/assets/img/notification_*.png', to: './assets/img/[name][ext]'},
         {from: './src/_locales', to: './_locales'},
+        // The font licence has to travel with the font files
+        {from: './src/assets/fonts/fira-sans/OFL.txt', to: './assets/fonts/OFL.txt'},
       ]
     }),
     new MiniCssExtractPlugin({

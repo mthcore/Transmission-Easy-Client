@@ -12,7 +12,7 @@ const store = vi.hoisted(() => ({
 
 type Client = {
   sendFiles: ReturnType<typeof vi.fn>;
-  settings?: { features: { addLabels: boolean } };
+  settings?: { features: { addLabels: boolean; sequentialDownload: boolean } };
   knownDirectories?: string[];
 };
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
@@ -35,7 +35,7 @@ beforeEach(() => {
   showError.mockClear();
   client = {
     sendFiles: vi.fn().mockResolvedValue(undefined),
-    settings: { features: { addLabels: true } },
+    settings: { features: { addLabels: true, sequentialDownload: true } },
   };
   store.client = client;
   store.config = { folders: [] };
@@ -246,8 +246,28 @@ describe('PutUrlDialog — add options', () => {
     expect(options()).toEqual({ labels: ['films', '4k'] });
   });
 
+  it.each([
+    ['yes', true],
+    ['no', false],
+  ])('sends the download order chosen: %s', (value, sequentialDownload) => {
+    open();
+    type('https://example.org/a.torrent');
+    const select = document.querySelector('select[name="sequentialDownload"]')!;
+    fireEvent.change(select, { target: { value } });
+    submit();
+
+    expect(client.sendFiles.mock.calls[0][2]).toEqual({ sequentialDownload });
+  });
+
+  it('offers no download order to a daemon older than 4.1', () => {
+    client.settings = { features: { addLabels: true, sequentialDownload: false } };
+    open();
+
+    expect(document.querySelector('select[name="sequentialDownload"]')).toBeNull();
+  });
+
   it('offers no label field to a daemon whose torrent-add does not take labels', () => {
-    client.settings = { features: { addLabels: false } };
+    client.settings = { features: { addLabels: false, sequentialDownload: true } };
     open();
 
     expect(document.querySelector('input[name="labels"]')).toBeNull();

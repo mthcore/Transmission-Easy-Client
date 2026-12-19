@@ -12,7 +12,7 @@
   z-index: 1000;
   padding: 4px 0;
   min-width: 180px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--edge-color);
   animation: contextMenuFadeIn 0.15s ease;
 
   &.context-menu--grid {

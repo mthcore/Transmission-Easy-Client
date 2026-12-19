@@ -19,12 +19,15 @@ describe('findDownloadControl', () => {
     expect(find(`<p id="x">t</p><button id="ok">${label}</button>`)).toBe('ok');
   });
 
-  it.each(['Downloads: 12', 'Download NFO', 'Télécharger le MediaInfo', 'Marge de téléchargement'])(
-    'is not taken in by %s',
-    (label) => {
-      expect(find(`<p id="x">t</p><button id="no">${label}</button>`)).toBeUndefined();
-    }
-  );
+  it.each([
+    'Downloads: 12',
+    'Download NFO',
+    'Télécharger les sous-titres',
+    'Télécharger le MediaInfo',
+    'Marge de téléchargement',
+  ])('is not taken in by %s', (label) => {
+    expect(find(`<p id="x">t</p><button id="no">${label}</button>`)).toBeUndefined();
+  });
 
   it('reads the name of a picture', () => {
     expect(find('<p id="x">t</p><a id="ok" href="/g"><img alt="Download"></a>')).toBe('ok');

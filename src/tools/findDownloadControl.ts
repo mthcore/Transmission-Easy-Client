@@ -57,8 +57,38 @@ const saysDownload = (label: string): boolean => {
   );
 };
 /** Offered next to the torrent, and not it */
-const OTHER_FILE =
-  /\b(?:nfo|srt|subtitles?|sous-titres?|media ?info|apps?|application|clients?|software|vpn|zip|csv|pdf|images?|screenshots?|all|tout|manager)\b/i;
+const OTHER_FILES = new Set([
+  'nfo',
+  'srt',
+  'subtitle',
+  'subtitles',
+  'titre',
+  'titres',
+  'media',
+  'mediainfo',
+  'app',
+  'apps',
+  'application',
+  'client',
+  'clients',
+  'software',
+  'vpn',
+  'zip',
+  'csv',
+  'pdf',
+  'image',
+  'images',
+  'screenshot',
+  'screenshots',
+  'all',
+  'tout',
+  'manager',
+]);
+const saysOtherFile = (label: string): boolean =>
+  label
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .some((word) => OTHER_FILES.has(word));
 const MAX_LABEL = 60;
 
 /** What the control is called, starting with what it is called for a screen reader */
@@ -89,11 +119,7 @@ function downloadsIn(root: Element, except: Element): HTMLElement[] {
     if (control === except || href === '') return false;
     if (href !== undefined && href === (except as HTMLAnchorElement).href) return false;
     const labels = labelsOf(control);
-    return (
-      labels.some(saysDownload) &&
-      !labels.some((label) => OTHER_FILE.test(label)) &&
-      isUsable(control)
-    );
+    return labels.some(saysDownload) && !labels.some(saysOtherFile) && isUsable(control);
   });
   // A button in a link says the same as the link: the button is the control
   return found.filter(

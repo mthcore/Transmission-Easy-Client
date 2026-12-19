@@ -119,6 +119,12 @@ describe('TorrentListStore', () => {
       expect(labelIndex('movies')).toBeLessThan(labelIndex('music'));
     });
 
+    it('sorts the labels as a reader would, whatever their case', () => {
+      const r = createRoot({}, [makeTorrent({ id: 1, labels: ['Zoo', 'movies', 'été', 'fun'] })]);
+      const labels = r.torrentList.filters.filter((f) => !f.custom).map((f) => f.label);
+      expect(labels).toEqual(['été', 'fun', 'movies', 'Zoo']);
+    });
+
     it('marks torrent labels as non-custom', () => {
       const r = createRoot({}, [makeTorrent({ id: 1, labels: ['test'] })]);
       const testFilter = r.torrentList.filters.find((f) => f.label === 'test');

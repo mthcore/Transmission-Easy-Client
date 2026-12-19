@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
+import { postMessageLikeABrowser, sendFrom } from '../test/browserPostMessage';
 
 /**
  * The MAIN-world hooks: armed with a nonce, they must catch the page's own
@@ -47,6 +48,7 @@ describe('tabCaptureMain hooks', () => {
     HTMLAnchorElement.prototype.click = function () {
       clicks++;
     };
+    postMessageLikeABrowser();
     await import('../tabCaptureMain');
   });
 
@@ -105,6 +107,16 @@ describe('tabCaptureMain hooks', () => {
     expect(clicks).toBe(before + 1);
   });
 
+  it('is not armed by a message from another origin', async () => {
+    const before = clicks;
+    sendFrom({ __tecCaptureControl: 'arm', nonce: 'n4' }, 'https://elsewhere.example');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([TORRENT], { type: 'application/x-bittorrent' }));
+    a.download = 'x.torrent';
+    a.click();
+    expect(clicks).toBe(before + 1);
+  });
+
   it('ignores a disarm carrying the wrong nonce', async () => {
     const nonce = 'n3';
     const armed = waitForMessage((d) => d.__tecCapture === true && d.type === 'armed');
@@ -119,7 +131,7 @@ describe('tabCaptureMain hooks', () => {
     a.href = URL.createObjectURL(blob);
     a.download = 'y.torrent';
     a.click();
-    await captured; // still armed
+    expect((await captured).nonce).toBe(nonce); // still armed
     window.postMessage({ __tecCaptureControl: 'disarm', nonce }, '*');
     await new Promise((r) => setTimeout(r, 20));
   });

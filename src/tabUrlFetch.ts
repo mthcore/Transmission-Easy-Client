@@ -44,7 +44,7 @@ declare global {
         response: (result: { result?: FetchResult; error?: unknown }) => void
       ) => {
         // No initialiser: the cases assign and the default returns.
-        let promise: Promise<FetchResult> | null;
+        let promise: Promise<FetchResult>;
 
         switch (message && message.action) {
           case 'fetchUrl': {
@@ -63,21 +63,19 @@ declare global {
           }
         }
 
-        if (promise) {
-          promise
-            .then(
-              (result) => {
-                response({ result });
-              },
-              (err) => {
-                response({ error: serializeError(err) });
-              }
-            )
-            .catch((err) => {
-              logger.error('Send response error', err);
-            });
-          return true;
-        }
+        promise
+          .then(
+            (result) => {
+              response({ result });
+            },
+            (err) => {
+              response({ error: serializeError(err) });
+            }
+          )
+          .catch((err) => {
+            logger.error('Send response error', err);
+          });
+        return true;
       }
     );
 

@@ -8,7 +8,7 @@ import TorrentName from '../TorrentName';
  * boundary where hostile text meets the page.
  *
  * A right-to-left override (U+202E) placed inside a name reverses everything
- * after it when rendered: "photo‮gnp.exe" reads as "photo.exe" backwards —
+ * after it when rendered: "photo\u202egnp.exe" reads as "photo.exe" backwards —
  * on screen it looks like photo.png, and the user clicks a .exe. Stripping
  * those controls is the whole defence, and it applies to the tooltip too,
  * which is the copy people read when the row is too narrow.
@@ -21,7 +21,7 @@ import TorrentName from '../TorrentName';
 
 afterEach(cleanup);
 
-const OVERRIDE = '‮';
+const OVERRIDE = '\u202e';
 const styleCount = () => document.querySelectorAll('style[class^="mv_"]').length;
 
 beforeEach(() => {

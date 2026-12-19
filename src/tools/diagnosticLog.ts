@@ -157,7 +157,7 @@ function flush(): Promise<void> {
     .then((stored) => {
       const existing = stored?.[DIAGNOSTIC_STORAGE_KEY];
       const entries = Array.isArray(existing) ? (existing as DiagnosticEntry[]) : [];
-      const next = batch.reduce(foldEntry, entries);
+      const next = batch.reduce((folded, arrival) => foldEntry(folded, arrival), entries);
       return storageSet({ [DIAGNOSTIC_STORAGE_KEY]: next });
     })
     // Swallowed on purpose. This runs inside the logger: a rejection here would

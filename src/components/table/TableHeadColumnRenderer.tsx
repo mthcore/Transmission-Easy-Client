@@ -32,23 +32,16 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
     onToggleSelectAll,
   } = props;
 
-  const {
-    refTh,
-    handleDragStart,
-    handleDragOver,
-    handleDrop,
-    handleResizeClick,
-    handleResizeMouseDown,
-    handleSort,
-  } = useTableHeadColumn({
-    type,
-    column,
-    onMoveColumn,
-    onSaveColumns,
-    onSort,
-    isSorted,
-    sortDirection,
-  });
+  const { refTh, handleDragStart, handleDragOver, handleDrop, handleResizeMouseDown, handleSort } =
+    useTableHeadColumn({
+      type,
+      column,
+      onMoveColumn,
+      onSaveColumns,
+      onSort,
+      isSorted,
+      sortDirection,
+    });
 
   const handleSelectAll = useCallback(
     (_e: ChangeEvent<HTMLInputElement>) => {
@@ -121,7 +114,6 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
           role="separator"
           aria-orientation="vertical"
           draggable={false}
-          onClick={handleResizeClick}
           onMouseDown={handleResizeMouseDown}
         />
       )}

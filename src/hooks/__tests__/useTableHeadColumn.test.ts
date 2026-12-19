@@ -58,6 +58,7 @@ const th = () => document.createElement('th');
 function mouse(clientX: number, extra: Record<string, unknown> = {}) {
   return {
     clientX,
+    target: th(),
     button: 0,
     stopPropagation: vi.fn(),
     preventDefault: vi.fn(),
@@ -286,13 +287,12 @@ describe('useTableHeadColumn — sorting', () => {
   });
 
   it('does not let a click on the resize handle sort the column', () => {
-    const { result } = setup();
-    const event = mouse(0);
+    const { result, onSort } = setup();
+    const handle = document.createElement('div');
+    handle.className = 'resize-el';
 
-    act(() => result.current.handleResizeClick(event));
+    act(() => result.current.handleSort(mouse(0, { target: handle })));
 
-    expect(
-      (event as unknown as { stopPropagation: ReturnType<typeof vi.fn> }).stopPropagation
-    ).toHaveBeenCalled();
+    expect(onSort).not.toHaveBeenCalled();
   });
 });

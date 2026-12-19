@@ -121,7 +121,7 @@ div.file-list div.bottom-menu {
     flex-grow: 1;
   }
 
-  a {
+  button {
     @include icon-button(28px);
     background-color: transparent;
 

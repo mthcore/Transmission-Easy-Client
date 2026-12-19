@@ -1,7 +1,6 @@
 import { getSnapshot, onPatch } from 'mobx-state-tree';
 import type { IJsonPatch, IDisposer } from 'mobx-state-tree';
 import ErrorWithCode from './ErrorWithCode';
-import escapeStringRegexp from 'escape-string-regexp';
 
 const INDEX_LIMIT = 1e9;
 
@@ -19,7 +18,6 @@ class MobxPatchLine {
   timeLine: number[];
   idLine: number[];
   branches: string[] | null;
-  branchesRe: RegExp | null;
   index: number;
   store: Record<string, unknown>;
   patchDisposer: IDisposer | null;
@@ -37,8 +35,6 @@ class MobxPatchLine {
     this.timeLine = [];
     this.idLine = [];
     this.branches = branches;
-    this.branchesRe =
-      branches && new RegExp(`^/(${branches.map(escapeStringRegexp).join('|')})(\\/|$)`);
 
     this.index = 0;
 
@@ -133,8 +129,9 @@ class MobxPatchLine {
   }
 
   handlePath = (patch: IJsonPatch) => {
-    if (this.branchesRe) {
-      if (!this.branchesRe.test(patch.path)) return;
+    if (this.branches) {
+      // '/client/torrents/7' belongs to the branch 'client'
+      if (!this.branches.includes(patch.path.split('/')[1])) return;
       patch = { ...patch, path: '.' + patch.path };
     }
     this.patchLine.push(patch);

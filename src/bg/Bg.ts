@@ -260,9 +260,8 @@ class Bg {
       );
     }
 
-    // No initialiser: every case below assigns, the default one included, so
-    // a null here was a value nothing could read.
-    let promise: Promise<unknown> | null;
+    // No initialiser: every case below assigns, the default one included
+    let promise: Promise<unknown>;
 
     // Type narrowing happens automatically in each case block
     switch (message.action) {
@@ -277,13 +276,13 @@ class Bg {
           const outlivedWorker =
             typeof message.id === 'number' && message.id !== this.bgStorePathLine.id;
           if (!outlivedWorker) return getDelta();
-          return new Promise<void>((resolve) => {
-            const timer = setTimeout(resolve, FIRST_LIST_WAIT_MS);
-            this.firstListSettled.then(() => {
-              clearTimeout(timer);
-              resolve();
-            });
-          }).then(getDelta);
+          let timer: ReturnType<typeof setTimeout>;
+          const waitedEnough = new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, FIRST_LIST_WAIT_MS);
+          });
+          return Promise.race([this.firstListSettled, waitedEnough])
+            .finally(() => clearTimeout(timer))
+            .then(getDelta);
         });
         break;
       }
@@ -458,7 +457,7 @@ class Bg {
       }
     }
 
-    if (promise) return this.respond(promise, response);
+    return this.respond(promise, response);
   };
 
   /** Answer one message once the promise settles, and keep the port open */

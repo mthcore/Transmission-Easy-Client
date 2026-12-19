@@ -36,7 +36,6 @@
   },
   "dependencies": {
     "@radix-ui/react-context-menu": "^2.5.1",
-    "escape-string-regexp": "^5.0.0",
     "filesize": "^11.0.38",
     "mobx": "^7.1.8",
     "mobx-react": "^10.0.4",

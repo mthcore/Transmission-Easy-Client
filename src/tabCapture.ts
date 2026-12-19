@@ -79,8 +79,6 @@ const leadsNowhere = (href: string): boolean =>
 // Not window.origin, which a page may redefine. A sandboxed page has none to
 // name ('null'): there the nonce alone tells the messages apart.
 const pageOrigin = location.origin === 'null' ? null : location.origin;
-const fromThisPage = (event: MessageEvent): boolean =>
-  pageOrigin === null || event.origin === pageOrigin;
 
 !window.tabCapture &&
   (() => {
@@ -155,7 +153,7 @@ const fromThisPage = (event: MessageEvent): boolean =>
           // this payload trustworthy — it crosses the page's own world, so the
           // page can forge it. ContextMenu.addData re-validates the bytes.
           if (event.source !== window && event.source !== null) return;
-          if (!fromThisPage(event)) return;
+          if (pageOrigin !== null && event.origin !== pageOrigin) return;
           const data = event.data as {
             __tecCapture?: boolean;
             nonce?: string;

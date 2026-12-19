@@ -14,15 +14,13 @@ interface ExtendedError extends Error {
 }
 
 /**
- * "Add to Transmission" on an element that is not a link: the tracker's own
- * JavaScript download button. Installs the MAIN-world hooks, then the isolated
- * relay, and asks it to resolve the right-clicked element into a URL or the
- * captured torrent bytes.
+ * Clicks what was right-clicked and catches what comes out of it. Installs the
+ * MAIN-world hooks, then the isolated relay, and asks it for the bytes of the
+ * torrent or for the address the click was about to open.
  */
 async function captureTorrentFromTab(
   tabId: number,
-  frameId?: number,
-  linkFailed = false
+  frameId?: number
 ): Promise<{ blob: Blob } | { request: PageRequest }> {
   const target: chrome.scripting.InjectionTarget = { tabId };
   if (frameId !== undefined) {
@@ -40,7 +38,7 @@ async function captureTorrentFromTab(
   const awake = setInterval(() => chrome.runtime.getPlatformInfo(() => {}), KEEP_ALIVE_INTERVAL);
   const response = await tabsSendMessage<CaptureResponse | undefined>(
     tabId,
-    { action: 'captureTorrent', linkFailed },
+    { action: 'captureTorrent' },
     { frameId }
   ).finally(() => clearInterval(awake));
   if (!response) throw new Error('Response is empty');

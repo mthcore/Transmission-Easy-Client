@@ -142,6 +142,12 @@
   const captureAnchor = (a: HTMLAnchorElement, blob: Blob) =>
     capture(blob, a.getAttribute('download') || '', () => origAnchorClick.call(a));
 
+  interface Announced {
+    fields?: [string, string][];
+    multipart?: boolean;
+    sure?: boolean;
+  }
+
   const site = (host: string) => host.split('.').slice(-2).join('.');
 
   /**
@@ -149,7 +155,10 @@
    * `sure` is what tells the file from the advert many sites open on the first
    * click: the relay waits a little for something better than an unsure one.
    */
-  const announce = (address: string | URL, fields?: [string, string][], multipart?: boolean) => {
+  const announce = (
+    address: string | URL,
+    { fields, multipart, sure: known }: Announced = {}
+  ): boolean => {
     let url: URL;
     try {
       url = new URL(address, document.baseURI);
@@ -158,18 +167,19 @@
     }
     if (!/^(https?|magnet):$/.test(url.protocol)) return false;
     const sure =
-      url.protocol === 'magnet:' ||
-      /\.torrent$/i.test(url.pathname) ||
-      site(url.hostname) === site(location.hostname);
+      known ??
+      (url.protocol === 'magnet:' ||
+        /\.torrent$/i.test(url.pathname) ||
+        site(url.hostname) === site(location.hostname));
     post({ type: 'url', url: url.href, sure, fields, multipart });
     return true;
   };
 
   /** True when the address was taken over, so the page must not open it */
-  const takeOver = (address: string | URL): boolean => {
+  const takeOver = (address: string | URL, sure?: boolean): boolean => {
     if (!armedNonce) return false;
     const file = fileAt(String(address));
-    if (!file) return announce(address);
+    if (!file) return announce(address, { sure });
     void capture(file, '', () => {});
     return true;
   };
@@ -203,7 +213,7 @@
     );
     const url = new URL(setting('action') || location.href, document.baseURI);
     if (/^post$/i.test(setting('method'))) {
-      return announce(url, fields, /multipart/i.test(setting('enctype')));
+      return announce(url, { fields, multipart: /multipart/i.test(setting('enctype')) });
     }
     url.search = new URLSearchParams(fields).toString();
     return announce(url);
@@ -234,13 +244,49 @@
     if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
     if (sendForm(event.target, event.submitter)) event.preventDefault();
   };
-  const onWindowClick = (event: MouseEvent) => {
-    if (event.defaultPrevented) return;
-    const a = event
+  const samePage = (a: HTMLAnchorElement) => a.href.split('#')[0] === location.href.split('#')[0];
+  const linkOf = (event: Event): HTMLAnchorElement | undefined =>
+    event
       .composedPath()
       .find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
-    if (!a || a.href.split('#')[0] === location.href.split('#')[0]) return;
-    if (takeOver(a.href)) event.preventDefault();
+
+  /** The link the user chose, when it is one: wherever it leads, it is no advert */
+  let chosen: HTMLAnchorElement | null | undefined;
+  /** The link around a button that was chosen: following it is not the point */
+  let around: HTMLAnchorElement | null = null;
+  const onFirstClick = (event: MouseEvent) => {
+    if (chosen !== undefined) return;
+    const link = linkOf(event) ?? null;
+    const path = event.composedPath();
+    const inButton = path
+      .slice(0, link ? path.indexOf(link) : 0)
+      .some((node) => node instanceof Element && node.matches('button,input,[role="button"]'));
+    chosen = inButton ? null : link;
+    around = inButton ? link : null;
+    if (!link || samePage(link)) return;
+    // A page that keeps the click to itself would let the browser follow the
+    // link before onWindowClick is told about it
+    const { stopPropagation, stopImmediatePropagation, preventDefault } = event;
+    let handled = inButton;
+    event.preventDefault = () => {
+      handled = true;
+      preventDefault.call(event);
+    };
+    const keepHere = (stop: () => void) => () => {
+      stop.call(event);
+      if (event.defaultPrevented) return;
+      preventDefault.call(event);
+      // Once the page is done: it may still say it handles the click itself
+      setTimeout(() => handled || takeOver(link.href, false));
+    };
+    event.stopPropagation = keepHere(stopPropagation);
+    event.stopImmediatePropagation = keepHere(stopImmediatePropagation);
+  };
+  const onWindowClick = (event: MouseEvent) => {
+    if (event.defaultPrevented) return;
+    const a = linkOf(event);
+    if (!a || samePage(a)) return;
+    if (a === around || takeOver(a.href, a === chosen || undefined)) event.preventDefault();
   };
 
   const onClickRequest = (event: Event) => {
@@ -272,6 +318,7 @@
     HTMLFormElement.prototype.submit = hookedSubmit;
     if (hookedFrameSrc) Object.defineProperty(HTMLIFrameElement.prototype, 'src', hookedFrameSrc);
     window.addEventListener('submit', onWindowSubmit);
+    window.addEventListener('click', onFirstClick, true);
     window.addEventListener('click', onWindowClick);
     window.addEventListener('__tecClick', onClickRequest);
     navigation?.addEventListener('navigate', onNavigate);
@@ -299,6 +346,7 @@
       Object.defineProperty(HTMLIFrameElement.prototype, 'src', frameSrc);
     }
     window.removeEventListener('submit', onWindowSubmit);
+    window.removeEventListener('click', onFirstClick, true);
     window.removeEventListener('click', onWindowClick);
     window.removeEventListener('__tecClick', onClickRequest);
     navigation?.removeEventListener('navigate', onNavigate);
@@ -327,6 +375,8 @@
     if (data.__tecCaptureControl === 'arm' && typeof data.nonce === 'string') {
       armedNonce = data.nonce;
       blobs.clear();
+      chosen = undefined;
+      around = null;
       installHooks();
       post({ type: 'armed' });
     } else if (data.__tecCaptureControl === 'disarm' && data.nonce === armedNonce) {

@@ -1,6 +1,6 @@
 import { serializeError } from 'serialize-error';
 import ErrorWithCode from './tools/ErrorWithCode';
-import findDownloadControl from './tools/findDownloadControl';
+import findDownloadControl, { isDownloadLink } from './tools/findDownloadControl';
 import { findMagnets } from './tools/magnet';
 import type { PageRequest } from './tools/pageRequest';
 
@@ -23,8 +23,6 @@ declare global {
 
 interface CaptureMessage {
   action: string;
-  /** The link itself led nowhere: see what its click does */
-  linkFailed?: boolean;
 }
 
 type CaptureResult = PageRequest | { base64: string; name: string; mime: string };
@@ -90,17 +88,13 @@ const looksClickable = (element: Element): boolean =>
 /**
  * What to click for the torrent: the control the user chose or, when they chose
  * a title or a blank part of its row, the download button that goes with it.
+ * Null for a title without one: its click would only open another page.
  */
-function findControl(target: Element, failedLink: HTMLAnchorElement | null): HTMLElement | null {
-  const control = closestAcross(target, CLICKABLE_SELECTOR);
-  if (failedLink) {
-    // A button put inside the link: the address is that of the link around it
-    if (control && control !== failedLink) return resolveClickTarget(target);
-    if (failedLink.matches('[onclick],[download],[role="button"]')) return failedLink;
-    // Clicking a plain link would only open the page that was just read
-    return findDownloadControl(failedLink);
+function findControl(target: Element, title: boolean): HTMLElement | null {
+  if (title) return findDownloadControl(closestAcross(target, 'a[href]') as Element);
+  if (closestAcross(target, CLICKABLE_SELECTOR) || looksClickable(target)) {
+    return resolveClickTarget(target);
   }
-  if (control || looksClickable(target)) return resolveClickTarget(target);
   return findDownloadControl(target) ?? resolveClickTarget(target);
 }
 
@@ -123,7 +117,7 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
         respond: (result: { result?: CaptureResult; error?: unknown }) => void
       ) => {
         if (!message || message.action !== 'captureTorrent') return;
-        captureTorrent(Boolean(message.linkFailed)).then(
+        captureTorrent().then(
           (result) => respond({ result }),
           (err) => respond({ error: serializeError(err) })
         );
@@ -131,36 +125,33 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
       }
     );
 
-    function captureTorrent(linkFailed: boolean): Promise<CaptureResult> {
+    function captureTorrent(): Promise<CaptureResult> {
       const target = window.__tecContextTarget;
       if (!target || !target.isConnected) {
         return Promise.reject(new ErrorWithCode('No right-clicked element', 'NO_TARGET'));
       }
 
-      // An ancestor link: hand the URL back, the normal download path owns it
-      const anchor = closestAcross(target, 'a[href]') as HTMLAnchorElement | null;
-      const href = anchor?.href || '';
-      if (!linkFailed && href && !leadsNowhere(href)) return Promise.resolve({ url: href });
+      const link = closestAcross(target, 'a[href]') as HTMLAnchorElement | null;
+      const isReal = link !== null && !leadsNowhere(link.href);
 
-      const magnet = magnetOn(target);
+      const magnet = isReal ? undefined : magnetOn(target);
       if (magnet) return Promise.resolve({ url: magnet });
 
+      // A button put inside the link is the control, not the link around it
+      const isTitle =
+        isReal && closestAcross(target, CLICKABLE_SELECTOR) === link && !isDownloadLink(link);
       // Activating the page's own handler is the whole mechanism, so resolve
       // the control up front: failing here is a clean error instead of an
       // 8-second wait for a click that never happened.
-      const clickTarget = findControl(target, linkFailed ? anchor : null);
+      const clickTarget = findControl(target, isTitle);
       if (!clickTarget) {
+        // The page it leads to may say where the torrent is
+        if (isTitle) return Promise.resolve({ url: link.href });
         return Promise.reject(
-          linkFailed
-            ? new ErrorWithCode('Plain link', 'NO_TORRENT_CAPTURED')
-            : new ErrorWithCode('Right-clicked element cannot be activated', 'NO_TARGET')
+          new ErrorWithCode('Right-clicked element cannot be activated', 'NO_TARGET')
         );
       }
       const clickHref = (clickTarget.closest('a[href]') as HTMLAnchorElement | null)?.href || '';
-      // The download button found next to it may be a link like any other
-      if (clickHref !== href && clickTarget.matches('a[href]') && !leadsNowhere(clickHref)) {
-        return Promise.resolve({ url: clickHref });
-      }
 
       // Not randomUUID, which plain http pages do not have
       const nonce = crypto.getRandomValues(new Uint32Array(4)).join('-');
@@ -220,8 +211,6 @@ const pageOrigin = location.origin === 'null' ? null : location.origin;
               break;
             case 'url': {
               const { url = '', fields, multipart, sure } = data;
-              // Known already, and known not to be one
-              if (linkFailed && !fields && url === href) break;
               const request = { url, fields, multipart };
               if (sure) {
                 finish(() => resolve(request));

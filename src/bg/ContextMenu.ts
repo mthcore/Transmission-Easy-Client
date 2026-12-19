@@ -3,13 +3,9 @@ import downloadFileFromTab from '../tools/downloadFileFromTab';
 import downloadFileFromUrl from '../tools/downloadFileFromUrl';
 import captureTorrentFromTab from '../tools/captureTorrentFromTab';
 import { looksLikeTorrentBuffer } from '../tools/isTorrentData';
-import { findTorrentLinksInText } from '../tools/magnet';
+import { findTorrentLinksInText, magnetFromUrl } from '../tools/magnet';
 import type { PageRequest } from '../tools/pageRequest';
-import resolveTorrent, {
-  describeTorrentError,
-  isNotTorrentAnswer,
-  type TorrentSource,
-} from '../tools/resolveTorrent';
+import resolveTorrent, { describeTorrentError, type TorrentSource } from '../tools/resolveTorrent';
 import type { IBgForContextMenu, Folder } from '../types';
 import { getMessage } from '../tools/i18n';
 
@@ -140,45 +136,54 @@ class ContextMenu {
     this.bg.torrentErrorNotify(describeTorrentError(err));
   }
 
+  /** An address that needs no click: a magnet, or one found in a selected text */
   async onSendLink(request: PageRequest, place: ClickPlace, directory?: string): Promise<void> {
     // Download phase. The torrent service never sees these failures, so this
     // is the only place that can tell the user a dead link did nothing.
-    let data: TorrentSource;
-    try {
-      data = await this.fetchTorrent(request, place);
-    } catch (err: unknown) {
-      const clicked = isNotTorrentAnswer(err) && (await this.clickLink(place));
-      if (!clicked) {
-        this.fail(err);
-        return;
-      }
-      data = clicked;
-    }
-
-    await this.addData(data, directory);
-  }
-
-  /** For a link whose click does something else than open its address */
-  private async clickLink(place: ClickPlace): Promise<TorrentSource | undefined> {
-    try {
-      const found = await captureTorrentFromTab(place.tabId, place.frameId, true);
-      return 'blob' in found ? found : await this.fetchTorrent(found.request, place);
-    } catch {
-      // The first answer is the one worth reporting
-      return undefined;
-    }
+    await this.addFound(() => this.fetchTorrent(request, place), directory);
   }
 
   /**
-   * "Add to Transmission" chosen on something that is NOT a link — a tracker's
-   * JavaScript download button. The page's own download is captured and its
-   * bytes added; an address goes through the normal URL path.
+   * "Add to Transmission" on something in the page: what was chosen is clicked
+   * there, as the user would, and the torrent or magnet that comes out of it is
+   * taken before the browser saves or opens it.
    */
-  async onCapture(place: ClickPlace, directory?: string): Promise<void> {
-    let data: TorrentSource;
+  async onCapture(place: ClickPlace, directory?: string, linkUrl?: string): Promise<void> {
+    await this.addFound(() => this.clickAndCatch(place, linkUrl), directory);
+  }
+
+  /** The address of a link is only read by itself when its click gave nothing */
+  private async clickAndCatch(place: ClickPlace, linkUrl?: string): Promise<TorrentSource> {
+    let request: PageRequest | undefined;
+    let failure: unknown;
     try {
       const found = await captureTorrentFromTab(place.tabId, place.frameId);
-      data = 'blob' in found ? found : await this.fetchTorrent(found.request, place);
+      if ('blob' in found) return found;
+      request = found.request;
+    } catch (err: unknown) {
+      if (!linkUrl) throw err;
+      logger.error('clickAndCatch: reading the address instead', err);
+    }
+    if (request) {
+      try {
+        return await this.fetchTorrent(request, place);
+      } catch (err: unknown) {
+        if (!linkUrl || request.url === linkUrl) throw err;
+        failure = err;
+      }
+    }
+    try {
+      return await this.fetchTorrent({ url: linkUrl as string }, place);
+    } catch (err: unknown) {
+      // What the download itself answered is the one worth reporting
+      throw failure ?? err;
+    }
+  }
+
+  private async addFound(find: () => Promise<TorrentSource>, directory?: string): Promise<void> {
+    let data: TorrentSource;
+    try {
+      data = await find();
     } catch (err: unknown) {
       this.fail(err);
       return;
@@ -203,8 +208,12 @@ class ContextMenu {
         (cookieStoreId !== undefined && cookieStoreId !== 'firefox-default'),
     };
 
-    if (linkUrl && !leadsNowhere(linkUrl, pageUrl)) {
+    if (linkUrl && magnetFromUrl(linkUrl)) {
       await this.onSendLink({ url: linkUrl }, place, directory);
+      return;
+    }
+    if (linkUrl && !leadsNowhere(linkUrl, pageUrl)) {
+      await this.onCapture(place, directory, linkUrl);
       return;
     }
     const selected = linkUrl ? [] : findTorrentLinksInText(selectionText ?? '');

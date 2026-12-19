@@ -28,11 +28,9 @@ function wireDownloadButton(button: HTMLElement, body: string, name = 'black-box
   });
 }
 
-function capture(
-  linkFailed = false
-): Promise<{ result?: unknown; error?: { code?: string; message?: string } }> {
+function capture(): Promise<{ result?: unknown; error?: { code?: string; message?: string } }> {
   return new Promise((resolve) => {
-    listener({ action: 'captureTorrent', linkFailed }, {}, resolve);
+    listener({ action: 'captureTorrent' }, {}, resolve);
   });
 }
 
@@ -52,6 +50,12 @@ describe('tabCapture relay', () => {
     clicks = 0;
     HTMLAnchorElement.prototype.click = function () {
       clicks++;
+      // jsdom would go on and complain that it cannot open the address
+      if (this.isConnected) {
+        this.dispatchEvent(
+          new MouseEvent('click', { bubbles: true, cancelable: true, composed: true })
+        );
+      }
     };
 
     postMessageLikeABrowser();
@@ -104,7 +108,7 @@ describe('tabCapture relay', () => {
     expect((response.result as { name: string }).name).toBe('from-icon.torrent');
   });
 
-  it('hands an ancestor link back as a url instead of capturing', async () => {
+  it('hands over the address the click of a link was about to open', async () => {
     const link = document.createElement('a');
     link.href = 'https://tracker.example/file.torrent';
     const label = document.createElement('span');
@@ -113,7 +117,7 @@ describe('tabCapture relay', () => {
     window.__tecContextTarget = label;
 
     const response = await capture();
-    expect(response.result).toEqual({ url: 'https://tracker.example/file.torrent' });
+    expect(response.result).toMatchObject({ url: 'https://tracker.example/file.torrent' });
   });
 
   it('reports NOT_A_TORRENT when the button produces something else', async () => {
@@ -207,11 +211,41 @@ describe('tabCapture relay', () => {
       expect(clicked).toBe(false);
     });
 
-    it('never clicks a plain link again once its page was read', async () => {
+    it('does not click a title without a button: it would only open its page', async () => {
       let clicked = false;
       on('<a id="x" href="/page">title</a>', () => (clicked = true));
-      expect((await capture(true)).error?.code).toBe('NO_TORRENT_CAPTURED');
+      expect((await capture()).result).toEqual({ url: at('/page') });
       expect(clicked).toBe(false);
+    });
+
+    it('takes the address a link is given when it is clicked', async () => {
+      on('<a id="x" href="/dl/wait">go</a>', () => {
+        document.querySelector('#x')?.setAttribute('href', '/dl?token=1');
+      });
+      expect((await capture()).result).toMatchObject({ url: at('/dl?token=1') });
+    });
+
+    it('prefers the link that was chosen to an advert, even on another site', async () => {
+      on('<a id="x" href="https://cdn.example/7.torrent">go</a>', () => {
+        window.open('https://ads.example/');
+      });
+      expect((await capture()).result).toMatchObject({ url: 'https://cdn.example/7.torrent' });
+    });
+
+    it('takes a link whose page keeps the click to itself', async () => {
+      on('<a id="x" href="/dl?id=7" target="_blank">go</a>');
+      document.querySelector('#x')?.addEventListener('click', (event) => event.stopPropagation());
+      expect((await capture()).result).toMatchObject({ url: at('/dl?id=7') });
+    });
+
+    it('lets a page that handles the click do it', async () => {
+      on('<a id="x" href="/dl/7">go</a>');
+      document.querySelector('#x')?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        event.preventDefault();
+        setTimeout(() => window.open('/file?id=7'), 50);
+      });
+      expect((await capture()).result).toMatchObject({ url: at('/file?id=7') });
     });
   });
 
@@ -224,35 +258,34 @@ describe('tabCapture relay', () => {
         .forEach((button, index) => wireDownloadButton(button, TORRENT, `${index}.torrent`));
       window.__tecContextTarget = document.querySelector('#x');
     };
-    const nameOf = async (linkFailed: boolean) =>
-      ((await capture(linkFailed)).result as { name: string } | undefined)?.name;
+    const nameOf = async () => ((await capture()).result as { name: string } | undefined)?.name;
 
-    it('clicks the button of the row when the title led to a page without a file', async () => {
+    it('clicks the button of its row for a title', async () => {
       on(
         `<div><a href="/t/1">one</a>${DL}</div>` +
           `<div><a id="x" href="/t/2">two</a><a href="/t?cat=2">film</a>${DL}</div>`
       );
-      expect(await nameOf(true)).toBe('1.torrent');
+      expect(await nameOf()).toBe('1.torrent');
     });
 
     it('clicks a button put inside the link, not the link', async () => {
       on(`<a href="/t/1">one <button id="x" class="dl"></button></a>`);
-      expect(await nameOf(true)).toBe('0.torrent');
+      expect(await nameOf()).toBe('0.torrent');
     });
 
     it('leaves the button of another row alone', async () => {
       on(`<div><a href="/t/1">one</a>${DL}</div><div><a id="x" href="/t/2">two</a></div>`);
-      expect((await capture(true)).error?.code).toBe('NO_TORRENT_CAPTURED');
+      expect((await capture()).result).toEqual({ url: new URL('/t/2', location.href).href });
     });
 
     it('finds the button from the text of a page about one torrent', async () => {
       on(`<h1 id="x">one</h1><p><a href="/shop">Marge de téléchargement : 2 Go</a>${DL}</p>`);
-      expect(await nameOf(false)).toBe('0.torrent');
+      expect(await nameOf()).toBe('0.torrent');
     });
 
     it('hands over the address when the download is a link', async () => {
       on('<div><a id="x" href="/t/1">one</a><a href="/get/1/file">Download</a></div>');
-      expect((await capture(true)).result).toEqual({
+      expect((await capture()).result).toMatchObject({
         url: new URL('/get/1/file', location.href).href,
       });
     });

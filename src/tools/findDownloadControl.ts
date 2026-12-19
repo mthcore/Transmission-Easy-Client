@@ -127,6 +127,19 @@ function downloadsIn(root: Element, except: Element): HTMLElement[] {
   );
 }
 
+const DOWNLOAD_ADDRESS = /(?:^|[^a-z])(?:download|dl)(?:[^a-z]|$)/i;
+
+/**
+ * True for a link whose click downloads, false for one that opens a page: on a
+ * site built by scripts, clicking the latter would take the user away.
+ */
+export function isDownloadLink(link: HTMLAnchorElement): boolean {
+  if (link.matches('[onclick],[download],[role="button"]')) return true;
+  const { pathname, search } = link;
+  if (/\.torrent$/i.test(pathname) || DOWNLOAD_ADDRESS.test(pathname + search)) return true;
+  return labelsOf(link).some(saysDownload);
+}
+
 /** What the addresses of two torrents of one list have in common, and what tells them apart */
 function addressOf(link: Element): { kind: string; page: string } | null {
   try {

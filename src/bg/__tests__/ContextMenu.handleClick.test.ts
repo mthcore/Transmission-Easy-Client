@@ -22,9 +22,9 @@ import captureTorrentFromTab from '../../tools/captureTorrentFromTab';
  * silent and wrong, so it is reported instead.
  */
 
-/** A right-clicked LINK is fetched through the tab that holds it. */
+/** An address is fetched through the tab it was found in. */
 const fetchLink = downloadFileFromTab as unknown as ReturnType<typeof vi.fn>;
-/** A right-clicked page is captured from the tab's own download. */
+/** What was right-clicked is clicked in its tab, and its download caught. */
 const capture = captureTorrentFromTab as unknown as ReturnType<typeof vi.fn>;
 
 const TORRENT = 'd8:announce9:http://a/4:infod6:lengthi1e4:name1:aee';
@@ -76,15 +76,52 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks());
 
 describe('ContextMenu.handleClick — the default entry', () => {
-  it('fetches a right-clicked link', async () => {
-    const menu = createMenu();
-    await click(
-      menu,
-      { menuItemId: id({ type: 'action', name: 'default' }), linkUrl: 'https://x/a.torrent' },
-      TAB
-    );
+  const linkUrl = 'https://x/t/1';
+  const menuItemId = id({ type: 'action', name: 'default' });
 
-    expect(fetchLink).toHaveBeenCalledWith({ url: 'https://x/a.torrent' }, 12, undefined);
+  it('clicks a right-clicked link, and adds what the click gives', async () => {
+    capture.mockResolvedValue({ blob: new Blob([TORRENT]) });
+    await click(createMenu(), { menuItemId, linkUrl }, TAB);
+
+    expect(capture).toHaveBeenCalledWith(12, undefined);
+    expect(putTorrent).toHaveBeenCalledTimes(1);
+    // One download: a second one would count twice on some trackers
+    expect(fetchLink).not.toHaveBeenCalled();
+  });
+
+  it('reads the address of the link when the click gave nothing', async () => {
+    capture.mockRejectedValue(new Error('No torrent file was produced'));
+    await click(createMenu(), { menuItemId, linkUrl }, TAB);
+
+    expect(fetchLink).toHaveBeenCalledWith({ url: linkUrl }, 12, undefined);
+    expect(putTorrent).toHaveBeenCalledTimes(1);
+  });
+
+  it('reads it too when the click opened something else than a torrent', async () => {
+    fetchLink.mockResolvedValueOnce({ blob: new Blob(['<p>advert</p>']) });
+    await click(createMenu(), { menuItemId, linkUrl }, TAB);
+
+    expect(fetchLink.mock.calls.map(([request]) => request.url)).toEqual([
+      'https://x/captured.torrent',
+      linkUrl,
+    ]);
+    expect(putTorrent).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not ask twice for the same address', async () => {
+    capture.mockResolvedValue({ request: { url: linkUrl } });
+    fetchLink.mockResolvedValue({ blob: new Blob(['<p>page</p>']) });
+    await click(createMenu(), { menuItemId, linkUrl }, TAB);
+
+    expect(fetchLink).toHaveBeenCalledTimes(1);
+    expect(torrentErrorNotify).toHaveBeenCalledWith('notATorrentFile');
+  });
+
+  it('adds a magnet link without clicking it', async () => {
+    const magnet = `magnet:?xt=urn:btih:${'1'.repeat(40)}`;
+    await click(createMenu(), { menuItemId, linkUrl: magnet }, TAB);
+
+    expect(putTorrent).toHaveBeenCalledWith({ url: magnet }, undefined);
     expect(capture).not.toHaveBeenCalled();
   });
 
@@ -232,6 +269,7 @@ describe('ContextMenu.handleClick — where the request is made from', () => {
   it('asks another site from the background, with its cookies and the page as referer', async () => {
     fetchHere.mockResolvedValue(file());
     const linkUrl = 'https://dl.t.example/1';
+    capture.mockResolvedValue({ request: { url: linkUrl } });
     await click(createMenu(), { menuItemId, linkUrl, pageUrl }, TAB);
 
     expect(fetchHere).toHaveBeenCalledWith({ url: linkUrl }, { pageUrl, credentials: 'include' });
@@ -245,6 +283,7 @@ describe('ContextMenu.handleClick — where the request is made from', () => {
       fetchLink.mockRejectedValue(new Error('Failed to fetch'));
       fetchHere.mockResolvedValue(file());
       const linkUrl = 'https://dl.t.example/1';
+      capture.mockResolvedValue({ request: { url: linkUrl } });
       await click(createMenu(), { menuItemId, linkUrl, pageUrl }, {
         ...TAB,
         ...kind,

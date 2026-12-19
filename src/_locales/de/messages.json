@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Laden Sie die Seite neu und versuchen Sie es erneut"
+    },
+    "setSpeedLimit": {
+        "message": "Geschwindigkeitslimit festlegen"
+    },
+    "removeSpeedLimit": {
+        "message": "Limit aufheben"
+    },
+    "altSpeedDisable": {
+        "message": "Temporäre Geschwindigkeitslimits ausschalten"
+    },
+    "sessionShort": {
+        "message": "Sitzung"
     }
 }

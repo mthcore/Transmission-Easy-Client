@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Tải lại trang rồi thử lại"
+    },
+    "setSpeedLimit": {
+        "message": "Đặt giới hạn tốc độ"
+    },
+    "removeSpeedLimit": {
+        "message": "Bỏ giới hạn"
+    },
+    "altSpeedDisable": {
+        "message": "Tắt giới hạn tốc độ tạm thời"
+    },
+    "sessionShort": {
+        "message": "Phiên"
     }
 }

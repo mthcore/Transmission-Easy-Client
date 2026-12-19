@@ -49,7 +49,8 @@
 
   .total-dl,
   .total-up,
-  .speed {
+  .speed,
+  .speed-value {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -57,23 +58,54 @@
   }
 
   .total-dl::before,
-  .download::before {
+  .download .speed-value::before {
     @include icon('../img/arrowDown.svg', 12px);
   }
 
   .total-up::before,
-  .upload::before {
+  .upload .speed-value::before {
     @include icon('../img/arrowUp.svg', 12px);
     background-color: var(--success-color);
   }
 
   // Right now, against the totals before it
   .speed {
+    gap: 8px;
+  }
+
+  // Room around it for the hover, taken back by the margin: nothing moves
+  .speed-value {
+    @include focus-ring;
+    padding: 3px 4px;
+    margin: 0 -4px;
+    border: none;
+    border-radius: $radius-sm;
+    background: none;
+    font: inherit;
     color: var(--text-color);
+    cursor: pointer;
+
+    &:hover,
+    &:is([data-state='open'] > *) {
+      background-color: var(--selected-bg);
+    }
+
+    &.idle {
+      color: var(--text-secondary);
+
+      &::before {
+        background-color: currentcolor;
+        opacity: 0.55;
+      }
+    }
 
     // Wider, so not in the classic layout
-    [data-layout='modern'] & {
+    [data-layout='modern'] &:not(.idle) {
       font-weight: 600;
+    }
+
+    [data-layout='modern'] & {
+      font-size: $font-size-base;
     }
   }
 
@@ -88,6 +120,30 @@
     flex-shrink: 0;
     margin-inline-start: auto;
   }
+
+  // The modern layout: everything but the speeds. Short of room, the counts give
+  // way first; their tooltip has them whole.
+  .details {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-inline-start: auto;
+    min-width: 0;
+
+    .torrent-counts {
+      min-width: 0;
+      @include text-ellipsis;
+    }
+
+    .session-totals {
+      border: none;
+      padding: 0;
+    }
+
+    + .openInTab {
+      margin-inline-start: 0;
+    }
+  }
 }
 
 // Torrent counts in footer
@@ -97,7 +153,15 @@
 }
 
 // Speed limit badges
+// A click on one lifts the limit, hence the cross
 .speed .limit {
+  @include focus-ring;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  font-family: inherit;
+  line-height: inherit;
   padding: 1px 5px;
   border-radius: 3px;
   cursor: pointer;
@@ -105,4 +169,17 @@
   font-size: $font-size-xs;
   font-weight: 400;
   background-color: var(--primary-color);
+
+  &.alt::before {
+    @include icon('../img/alt_speed.svg', 12px);
+  }
+
+  &::after {
+    @include icon('../img/close.svg', 7px);
+    opacity: 0.75;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
 }

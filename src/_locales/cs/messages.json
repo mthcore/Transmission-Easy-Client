@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Načtěte stránku znovu a zkuste to ještě jednou"
+    },
+    "setSpeedLimit": {
+        "message": "Nastavit omezení rychlosti"
+    },
+    "removeSpeedLimit": {
+        "message": "Zrušit omezení"
+    },
+    "altSpeedDisable": {
+        "message": "Vypnout dočasné omezení rychlosti"
+    },
+    "sessionShort": {
+        "message": "Relace"
     }
 }

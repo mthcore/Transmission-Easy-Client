@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Ladda om sidan och försök igen"
+    },
+    "setSpeedLimit": {
+        "message": "Ange hastighetsgränsen"
+    },
+    "removeSpeedLimit": {
+        "message": "Ta bort gränsen"
+    },
+    "altSpeedDisable": {
+        "message": "Stäng av tillfälliga hastighetsbegränsningar"
+    },
+    "sessionShort": {
+        "message": "Session"
     }
 }

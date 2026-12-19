@@ -1549,5 +1549,17 @@
     },
     "reloadPageFirst": {
         "message": "请重新加载页面，然后重试"
+    },
+    "setSpeedLimit": {
+        "message": "设置速度限制"
+    },
+    "removeSpeedLimit": {
+        "message": "取消限制"
+    },
+    "altSpeedDisable": {
+        "message": "关闭临时限速"
+    },
+    "sessionShort": {
+        "message": "会话"
     }
 }

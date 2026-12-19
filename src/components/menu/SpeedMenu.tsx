@@ -8,6 +8,9 @@ import { SPEED_LIMIT_UNIT } from '../../stores/ClientStore';
 import report from '../../tools/reportAction';
 import { getMessage } from '../../tools/i18n';
 
+// Keeps the menu off the bar it is opened from
+const ABOVE_FOOTER = { bottom: 36 };
+
 type SpeedType = 'download' | 'upload';
 
 interface SpeedContextMenuProps {
@@ -102,7 +105,7 @@ const SpeedMenuContent = observer(({ type }: SpeedMenuContentProps) => {
   const speedLimitEnabled = getSpeedLimitEnabled();
 
   return (
-    <ContextMenu.Content className="context-menu">
+    <ContextMenu.Content className="context-menu" collisionPadding={ABOVE_FOOTER}>
       <ContextMenu.Item className="context-menu-item" onSelect={handleUnlimited}>
         {settings && !speedLimitEnabled && <span className="context-menu-check">●</span>}
         {getMessage('MENU_UNLIMITED')}

@@ -286,8 +286,8 @@ const ClientStore = types
       get currentSpeedStr(): { downloadSpeedStr: string; uploadSpeedStr: string } {
         const { downloadSpeed, uploadSpeed } = this.currentSpeed;
         return {
-          downloadSpeedStr: downloadSpeed === 0 ? '-' : speedToStr(downloadSpeed),
-          uploadSpeedStr: uploadSpeed === 0 ? '-' : speedToStr(uploadSpeed),
+          downloadSpeedStr: speedToStr(downloadSpeed),
+          uploadSpeedStr: speedToStr(uploadSpeed),
         };
       },
       get sessionTotals(): { downloaded: number; uploaded: number } {

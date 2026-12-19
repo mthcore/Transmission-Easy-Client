@@ -34,7 +34,9 @@ const SpaceWatcher = observer(() => {
 
   const { state, downloadDirs } = spaceWatcherStore;
 
-  const level = ['critical', 'low'].find((name) => downloadDirs.some((dir) => dir.level === name));
+  const level =
+    state !== 'error' &&
+    ['critical', 'low'].find((name) => downloadDirs.some((dir) => dir.level === name));
 
   // Only before the first answer: it polls every minute, and the bar would jump
   // each time the figure gave way to dots

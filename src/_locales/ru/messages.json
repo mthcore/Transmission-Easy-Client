@@ -1562,5 +1562,17 @@
     },
     "reloadPageFirst": {
         "message": "Перезагрузите страницу и повторите попытку"
+    },
+    "setSpeedLimit": {
+        "message": "Задать ограничение скорости"
+    },
+    "removeSpeedLimit": {
+        "message": "Снять ограничение"
+    },
+    "altSpeedDisable": {
+        "message": "Отключить временное ограничение скорости"
+    },
+    "sessionShort": {
+        "message": "Сессия"
     }
 }

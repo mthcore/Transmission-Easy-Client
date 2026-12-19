@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Töltse újra az oldalt, majd próbálja újra"
+    },
+    "setSpeedLimit": {
+        "message": "Sebességkorlát beállítása"
+    },
+    "removeSpeedLimit": {
+        "message": "Korlát eltávolítása"
+    },
+    "altSpeedDisable": {
+        "message": "Ideiglenes sebességkorlátok kikapcsolása"
+    },
+    "sessionShort": {
+        "message": "Munkamenet"
     }
 }

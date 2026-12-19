@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Muat ulang halaman, lalu coba lagi"
+    },
+    "setSpeedLimit": {
+        "message": "Atur batas kecepatan"
+    },
+    "removeSpeedLimit": {
+        "message": "Hapus batas"
+    },
+    "altSpeedDisable": {
+        "message": "Matikan batas kecepatan sementara"
+    },
+    "sessionShort": {
+        "message": "Sesi"
     }
 }

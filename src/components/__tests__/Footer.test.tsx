@@ -48,6 +48,7 @@ let client: Record<string, unknown>;
 function makeClient(settings: Record<string, unknown> | undefined = { ...SETTINGS }) {
   return {
     settings,
+    currentSpeed: { downloadSpeed: 1.2e6, uploadSpeed: 3e5 },
     currentSpeedStr: { downloadSpeedStr: '1.2 MB/s', uploadSpeedStr: '300 kB/s' },
     sessionTotalsStr: { downloadedStr: '4 GB', uploadedStr: '2 GB' },
     torrentCountsStr: '3 / 12',
@@ -179,6 +180,70 @@ describe('Footer — the limit badge', () => {
 
     expect(badge('dl')).toBeNull();
     expect(badge('up')).toBeNull();
+  });
+});
+
+describe('Footer — the two layouts', () => {
+  const order = () =>
+    [
+      ...document.querySelectorAll(
+        '[data-testid="space"], .torrent-counts, .session-totals, .speed'
+      ),
+    ]
+      .map((e) => e.className || 'space')
+      .join(' > ');
+
+  it('keeps the order it has always had in the classic one', () => {
+    store.config = { showFreeSpace: true, layout: 'classic' };
+    draw();
+
+    expect(order()).toBe('space > torrent-counts > session-totals > speed download > speed upload');
+    expect(screen.queryByText('sessionShort')).not.toBeInTheDocument();
+  });
+
+  it('puts the speeds first in the modern one, and names the totals', () => {
+    store.config = { showFreeSpace: true, layout: 'modern' };
+    draw();
+
+    expect(order()).toBe('speed download > speed upload > torrent-counts > session-totals > space');
+    expect(screen.getByText('sessionShort')).toBeInTheDocument();
+  });
+});
+
+describe('Footer — the speeds', () => {
+  const value = (text: string) => screen.getByText(text).closest('button')!;
+
+  it('opens the limits with a plain click, as a right-click does', () => {
+    const onContextMenu = vi.fn();
+    render(
+      <div onContextMenu={onContextMenu}>
+        <Footer />
+      </div>
+    );
+    fireEvent.click(value('1.2 MB/s'));
+
+    expect(onContextMenu).toHaveBeenCalledTimes(1);
+  });
+
+  it('greys out only the direction where nothing moves', () => {
+    client.currentSpeed = { downloadSpeed: 0, uploadSpeed: 3e5 };
+    draw();
+
+    expect(value('1.2 MB/s')).toHaveClass('idle');
+    expect(value('300 kB/s')).not.toHaveClass('idle');
+  });
+
+  it('tells the temporary limits from the ordinary ones', () => {
+    client.settings = { ...SETTINGS, downloadSpeedLimitEnabled: true };
+    draw();
+    expect(badge('dl')).not.toHaveClass('alt');
+    expect(badge('dl')).toHaveAttribute('title', 'removeSpeedLimit');
+
+    cleanup();
+    client.settings = { ...SETTINGS, altSpeedEnabled: true };
+    draw();
+    expect(badge('dl')).toHaveClass('alt');
+    expect(badge('dl')).toHaveAttribute('title', 'altSpeedDisable');
   });
 });
 

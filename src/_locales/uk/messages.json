@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Перезавантажте сторінку та спробуйте ще раз"
+    },
+    "setSpeedLimit": {
+        "message": "Встановити обмеження швидкості"
+    },
+    "removeSpeedLimit": {
+        "message": "Зняти обмеження"
+    },
+    "altSpeedDisable": {
+        "message": "Вимкнути тимчасові обмеження швидкості"
+    },
+    "sessionShort": {
+        "message": "Сесія"
     }
 }

@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "請重新載入頁面，然後重試"
+    },
+    "setSpeedLimit": {
+        "message": "設定速度限制"
+    },
+    "removeSpeedLimit": {
+        "message": "移除限制"
+    },
+    "altSpeedDisable": {
+        "message": "關閉暫時速度限制"
+    },
+    "sessionShort": {
+        "message": "工作階段"
     }
 }

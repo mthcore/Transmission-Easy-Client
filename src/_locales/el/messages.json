@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Ανανεώστε τη σελίδα και δοκιμάστε ξανά"
+    },
+    "setSpeedLimit": {
+        "message": "Ορισμός ορίου ταχύτητας"
+    },
+    "removeSpeedLimit": {
+        "message": "Κατάργηση ορίου"
+    },
+    "altSpeedDisable": {
+        "message": "Απενεργοποίηση προσωρινών ορίων ταχύτητας"
+    },
+    "sessionShort": {
+        "message": "Συνεδρία"
     }
 }

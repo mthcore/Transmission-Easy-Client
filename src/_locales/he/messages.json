@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "טענו את הדף מחדש ונסו שוב"
+    },
+    "setSpeedLimit": {
+        "message": "הגדרת מגבלת מהירות"
+    },
+    "removeSpeedLimit": {
+        "message": "הסרת המגבלה"
+    },
+    "altSpeedDisable": {
+        "message": "כיבוי הגבלות המהירות הזמניות"
+    },
+    "sessionShort": {
+        "message": "הפעלה"
     }
 }

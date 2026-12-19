@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Last inn siden på nytt, og prøv igjen"
+    },
+    "setSpeedLimit": {
+        "message": "Angi hastighetsgrensen"
+    },
+    "removeSpeedLimit": {
+        "message": "Fjern grensen"
+    },
+    "altSpeedDisable": {
+        "message": "Slå av midlertidige hastighetsbegrensninger"
+    },
+    "sessionShort": {
+        "message": "Økt"
     }
 }

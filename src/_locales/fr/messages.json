@@ -1549,5 +1549,17 @@
     },
     "reloadPageFirst": {
         "message": "Rechargez la page, puis réessayez"
+    },
+    "setSpeedLimit": {
+        "message": "Régler la limite de vitesse"
+    },
+    "removeSpeedLimit": {
+        "message": "Enlever la limite"
+    },
+    "altSpeedDisable": {
+        "message": "Désactiver les limites de vitesse temporaires"
+    },
+    "sessionShort": {
+        "message": "Session"
     }
 }

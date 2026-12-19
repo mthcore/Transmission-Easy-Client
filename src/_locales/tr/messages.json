@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Sayfayı yenileyip yeniden deneyin"
+    },
+    "setSpeedLimit": {
+        "message": "Hız sınırını ayarla"
+    },
+    "removeSpeedLimit": {
+        "message": "Sınırı kaldır"
+    },
+    "altSpeedDisable": {
+        "message": "Geçici hız limitlerini kapat"
+    },
+    "sessionShort": {
+        "message": "Oturum"
     }
 }

@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "Reîncărcați pagina, apoi încercați din nou"
+    },
+    "setSpeedLimit": {
+        "message": "Setează limita de viteză"
+    },
+    "removeSpeedLimit": {
+        "message": "Elimină limita"
+    },
+    "altSpeedDisable": {
+        "message": "Dezactivează limitele temporare de viteză"
+    },
+    "sessionShort": {
+        "message": "Sesiune"
     }
 }

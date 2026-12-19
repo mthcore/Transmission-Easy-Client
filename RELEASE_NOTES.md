@@ -62,6 +62,16 @@ does.
 - **Paused filter** in the torrent list
 - **Waiting to verify and waiting to download** are now told apart
 
+**Status bar**
+
+- **Click a speed to limit it** - the menu only opened with a right-click
+- **Limits show how to lift them** - with a cross, and an icon of their own for
+  the temporary ones
+- **Low disk space stands out** - orange under 5% of the disk, red under 1%
+  (Transmission 4.0+)
+- Speeds are greyed out while nothing moves
+- In the modern layout, they come first and the session totals are named
+
 **Fixes**
 
 - On Firefox, a server reached over `http://` did not answer unless it was on

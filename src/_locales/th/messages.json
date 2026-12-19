@@ -1524,5 +1524,17 @@
     },
     "reloadPageFirst": {
         "message": "โหลดหน้าใหม่แล้วลองอีกครั้ง"
+    },
+    "setSpeedLimit": {
+        "message": "ตั้งขีดจำกัดความเร็ว"
+    },
+    "removeSpeedLimit": {
+        "message": "ลบขีดจำกัด"
+    },
+    "altSpeedDisable": {
+        "message": "ปิดการจำกัดความเร็วชั่วคราว"
+    },
+    "sessionShort": {
+        "message": "เซสชัน"
     }
 }

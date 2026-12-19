@@ -83,7 +83,8 @@ function distinct(urls: URL[]): URL[] {
 }
 
 export default function findTorrentInPage(source: string, pageUrl: string): PageFindings {
-  // The expressions below are bounded, and so is the page. nosemgrep
+  // The expressions below are bounded, and so is the page
+  // nosemgrep
   const html = source.slice(0, MAX_PAGE_LENGTH);
   const page = new URL(pageUrl);
   let base = pageUrl;

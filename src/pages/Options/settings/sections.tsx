@@ -193,7 +193,8 @@ export const SECTIONS: SectionDef[] = [
             {
               label: 'DLG_SETTINGS_4_CONN_18',
               keys: ['password'],
-              // The name of a field, not a password. nosemgrep
+              // The name of a field, not a password
+              // nosemgrep
               control: <PasswordField name="password" />,
               dependent: true,
               hidden: !auth,

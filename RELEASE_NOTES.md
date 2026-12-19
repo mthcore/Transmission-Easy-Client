@@ -1,6 +1,10 @@
 # Release Notes - Transmission Easy Client
 
-## Version 3.6.0 (December 2026)
+## Version 4.0.0 (December 2026)
+
+**A modern layout, next to the classic one.** The popup has a second look, with
+two lines per torrent. The classic one stays the default, at its former size, and
+the choice is in the settings, under Display.
 
 **A new settings page.** Every setting is still there, sorted by what it is for
 rather than by where it is stored, with a line under each one saying what it

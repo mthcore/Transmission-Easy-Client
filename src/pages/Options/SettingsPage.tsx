@@ -134,14 +134,18 @@ const Menu = observer(({ searching, onNavigate }: MenuProps) => {
       </nav>
       <div className="menu-foot">
         <LanguageSelect />
-        <a
-          className="github"
-          href="https://github.com/mthcore/transmission_extension"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
+        {/* Forks under the same name have numbers of their own: the version goes
+            with the repository it comes from */}
+        <div className="about">
+          <a
+            href="https://github.com/mthcore/Transmission-Easy-Client"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <span>v{chrome.runtime.getManifest().version}</span>
+        </div>
       </div>
     </div>
   );

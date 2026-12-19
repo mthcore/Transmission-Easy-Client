@@ -303,15 +303,20 @@ main {
   }
 }
 
-.menu .github {
-  display: inline-block;
+.menu .about {
+  display: flex;
+  justify-content: space-between;
   margin-top: 16px;
   color: $menu-text-soft;
   font-size: 13px;
 
-  &:hover {
-    color: #fff;
-    text-decoration: underline;
+  a {
+    color: inherit;
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
   }
 }
 
@@ -1092,7 +1097,7 @@ main {
     }
 
     h2,
-    .github {
+    .about {
       display: none;
     }
 

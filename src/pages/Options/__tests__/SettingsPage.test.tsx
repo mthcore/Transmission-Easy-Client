@@ -603,6 +603,15 @@ describe('settings page — the search', () => {
   });
 });
 
+describe('settings page — where it comes from', () => {
+  it('shows the version next to the repository', async () => {
+    await draw('/');
+    const link = screen.getByRole('link', { name: 'GitHub' });
+    expect(link).toHaveAttribute('href', 'https://github.com/mthcore/Transmission-Easy-Client');
+    expect(link.parentElement).toHaveTextContent('v0.0.0-test');
+  });
+});
+
 describe('settings page — the colour of the badge', () => {
   it('is picked with the browser’s own picker, and keeps its alpha', async () => {
     const { setOptions } = await draw('/notify');

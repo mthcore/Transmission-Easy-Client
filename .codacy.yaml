@@ -1,0 +1,30 @@
+---
+# Codacy reads this file, but cannot switch a tool off from it: a tool that does
+# not fit the project is told to skip every file instead. Opengrep, Trivy and
+# Checkov, which look for security problems, keep running on the code we ship.
+engines:
+  # Its rule set forbids `const`, arrow functions and modules, and expects Flow
+  # and Salesforce code. The project's own eslint.config.js runs in CI.
+  eslint-8:
+    exclude_paths:
+      - "**"
+  # PMD 6 only knows ES5: it reports trailing commas as errors
+  pmd:
+    exclude_paths:
+      - "**"
+  # Run without the Sass syntax: @use, @include and @mixin are unknown to it
+  stylelint:
+    exclude_paths:
+      - "**.scss"
+  # SonarCloud already checks complexity on every pull request
+  lizard:
+    exclude_paths:
+      - "**"
+  # It wants exact versions: package-lock.json pins them, and CI uses npm ci
+  opengrep:
+    exclude_paths:
+      - "package.json"
+exclude_paths:
+  # Pages written as strings and fake servers: not code that ships
+  - "**/__tests__/**"
+  - "src/test/**"

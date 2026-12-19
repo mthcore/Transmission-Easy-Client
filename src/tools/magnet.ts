@@ -21,7 +21,7 @@ export function findMagnets(text: string): string[] {
 /** The magnet an address is, or carries: 'https://out.example/?url=magnet%3A…' */
 export function magnetFromUrl(url: string): string | undefined {
   if (/^magnet:/i.test(url)) return url;
-  if (!/magnet(:|%3A)/i.test(url)) return undefined;
+  if (!/magnet(?::|%3A)/i.test(url)) return undefined;
   const direct = findMagnets(url)[0];
   try {
     for (const value of new URL(url).searchParams.values()) {

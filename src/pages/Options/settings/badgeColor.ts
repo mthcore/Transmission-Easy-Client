@@ -2,12 +2,11 @@
 export function badgeToHex(stored: string): string {
   const channels = stored.split(',').slice(0, 3);
   while (channels.length < 3) channels.push('0');
-  return `#${channels
-    .map((channel) => {
-      const value = Math.min(255, Math.max(0, parseInt(channel, 10) || 0));
-      return value.toString(16).padStart(2, '0');
-    })
-    .join('')}`;
+  const pairs = channels.map((channel) => {
+    const value = Math.min(255, Math.max(0, parseInt(channel, 10) || 0));
+    return value.toString(16).padStart(2, '0');
+  });
+  return `#${pairs.join('')}`;
 }
 
 /** Writes a picked colour back, keeping the stored alpha: the input only edits RGB */

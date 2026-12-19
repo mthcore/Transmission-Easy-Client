@@ -21,7 +21,7 @@ export function formatNumber(value: number): string {
 /** Reads a number typed with a comma or a point; NaN for anything else */
 export function parseNumber(text: string): number {
   const trimmed = text.trim();
-  return /^\d+([.,]\d+)?$/.test(trimmed) ? Number(trimmed.replace(',', '.')) : NaN;
+  return /^\d+(?:[.,]\d+)?$/.test(trimmed) ? Number(trimmed.replace(',', '.')) : NaN;
 }
 
 export function isInRange(value: number, spec: NumberSpec): boolean {

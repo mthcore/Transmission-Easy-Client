@@ -70,7 +70,8 @@ const isSameOrigin = (url: string, other: string): boolean => {
  * in its place ('about:blank#blocked'). Its click does the work.
  */
 const leadsNowhere = (url: string, pageUrl?: string): boolean =>
-  /^(javascript|about|blob|data):/i.test(url) ||
+  // A fixed prefix: nothing to backtrack on. nosemgrep
+  /^(?:javascript|about|blob|data):/i.test(url) ||
   (pageUrl !== undefined && url.split('#')[0] === pageUrl.split('#')[0]);
 
 class ContextMenu {

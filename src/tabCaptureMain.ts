@@ -116,7 +116,7 @@
       if (!looksLikeTorrent(bytes)) {
         // Not a torrent after all: let the page's download proceed. It ends the
         // wait only if it claimed to be one; a page can save something else too
-        if (/\.torrent$/i.test(name) || /bittorrent/i.test(blob.type)) {
+        if (name.toLowerCase().endsWith('.torrent') || /bittorrent/i.test(blob.type)) {
           post({ type: 'notTorrent' });
         }
         proceed();

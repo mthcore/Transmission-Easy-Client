@@ -8,5 +8,7 @@
 export default function normalizeFolderPath(input: string): string {
   const path = input.trim();
   if (/^[a-zA-Z]:[\\/]$/.test(path)) return path;
-  return path.replace(/[/\\]+$/, '') || path;
+  let end = path.length;
+  while (end > 0 && '/\\'.includes(path[end - 1])) end--;
+  return path.slice(0, end) || path;
 }

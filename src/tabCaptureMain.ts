@@ -26,6 +26,12 @@
   if (w[FLAG]) return;
   w[FLAG] = true;
 
+  // Not window.origin, which a page may redefine. A sandboxed page has none to
+  // name ('null'): there the nonce alone tells the messages apart.
+  const pageOrigin = location.origin === 'null' ? null : location.origin;
+  const fromThisPage = (event: MessageEvent): boolean =>
+    pageOrigin === null || event.origin === pageOrigin;
+
   // Mirrors MAX_FETCH_SIZE from ../constants; the MAIN world can't import
   const MAX_BYTES = 10 * 1024 * 1024;
   let armedNonce: string | null = null;
@@ -74,7 +80,7 @@
   // and the background re-checks them with looksLikeTorrentBuffer before the
   // daemon is handed anything.
   const post = (payload: Record<string, unknown>) => {
-    window.postMessage({ __tecCapture: true, nonce: armedNonce, ...payload }, '*');
+    window.postMessage({ __tecCapture: true, nonce: armedNonce, ...payload }, pageOrigin ?? '*');
   };
 
   const hookedCreateObjectURL = ((obj: Blob | MediaSource) => {
@@ -317,6 +323,7 @@
     // Same-window messages only (jsdom reports source as null; the nonce is
     // the actual guard against unrelated messages)
     if (event.source !== window && event.source !== null) return;
+    if (!fromThisPage(event)) return;
     const data = event.data as { __tecCaptureControl?: string; nonce?: string } | null;
     if (!data || !data.__tecCaptureControl) return;
     if (data.__tecCaptureControl === 'arm' && typeof data.nonce === 'string') {

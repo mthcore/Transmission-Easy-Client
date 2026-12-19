@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
+import { postMessageLikeABrowser } from '../test/browserPostMessage';
 
 /**
  * The isolated-world relay, driven end to end against the MAIN-world hooks it
@@ -53,6 +54,7 @@ describe('tabCapture relay', () => {
       clicks++;
     };
 
+    postMessageLikeABrowser();
     await import('../tabCaptureMain');
     await import('../tabCapture');
 

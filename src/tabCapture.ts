@@ -76,6 +76,12 @@ function magnetOn(element: Element): string | undefined {
 const leadsNowhere = (href: string): boolean =>
   !/^(https?|magnet):/i.test(href) || href.split('#')[0] === location.href.split('#')[0];
 
+// Not window.origin, which a page may redefine. A sandboxed page has none to
+// name ('null'): there the nonce alone tells the messages apart.
+const pageOrigin = location.origin === 'null' ? null : location.origin;
+const fromThisPage = (event: MessageEvent): boolean =>
+  pageOrigin === null || event.origin === pageOrigin;
+
 !window.tabCapture &&
   (() => {
     window.tabCapture = true;
@@ -126,7 +132,8 @@ const leadsNowhere = (href: string): boolean =>
         );
       }
 
-      const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      // Not randomUUID, which plain http pages do not have
+      const nonce = crypto.getRandomValues(new Uint32Array(4)).join('-');
 
       return new Promise<CaptureResult>((resolve, reject) => {
         let settled = false;
@@ -138,7 +145,7 @@ const leadsNowhere = (href: string): boolean =>
           clearTimeout(timer);
           clearTimeout(unsureTimer);
           window.removeEventListener('message', onMessage);
-          window.postMessage({ __tecCaptureControl: 'disarm', nonce }, '*');
+          window.postMessage({ __tecCaptureControl: 'disarm', nonce }, pageOrigin ?? '*');
           fn();
         };
 
@@ -148,6 +155,7 @@ const leadsNowhere = (href: string): boolean =>
           // this payload trustworthy — it crosses the page's own world, so the
           // page can forge it. ContextMenu.addData re-validates the bytes.
           if (event.source !== window && event.source !== null) return;
+          if (!fromThisPage(event)) return;
           const data = event.data as {
             __tecCapture?: boolean;
             nonce?: string;
@@ -216,7 +224,7 @@ const leadsNowhere = (href: string): boolean =>
         }, CAPTURE_TIMEOUT);
 
         window.addEventListener('message', onMessage);
-        window.postMessage({ __tecCaptureControl: 'arm', nonce }, '*');
+        window.postMessage({ __tecCaptureControl: 'arm', nonce }, pageOrigin ?? '*');
       });
     }
   })();

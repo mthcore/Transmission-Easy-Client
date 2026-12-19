@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import updateWebUiAuthRule, {
   RPC_SUBRESOURCE_RULE_ID,
   WEB_UI_MAIN_FRAME_RULE_ID,

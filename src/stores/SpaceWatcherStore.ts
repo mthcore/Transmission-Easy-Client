@@ -1,4 +1,5 @@
-import { flow, getRoot, isAlive, types, Instance, cast } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { flow, getRoot, isAlive, types, cast } from 'mobx-state-tree';
 import getLogger from '../tools/getLogger';
 import { formatBytes } from '../tools/format';
 

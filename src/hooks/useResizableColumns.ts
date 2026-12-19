@@ -1,4 +1,5 @@
-import { useState, useRef, useCallback, useEffect, useMemo, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { MIN_COLUMN_WIDTH } from '../constants';
 
 interface UseResizableColumnsProps {

@@ -1,4 +1,5 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types } from 'mobx-state-tree';
 import { formatBytes } from '../tools/format';
 import { getMessage } from '../tools/i18n';
 

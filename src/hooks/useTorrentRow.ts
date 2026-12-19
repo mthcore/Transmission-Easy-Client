@@ -1,4 +1,6 @@
-import React, { useCallback, ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import type React from 'react';
+import { useCallback } from 'react';
 import useRootStore from './useRootStore';
 import { useLoading } from './useLoading';
 import report from '../tools/reportAction';

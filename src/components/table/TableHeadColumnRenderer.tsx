@@ -1,6 +1,7 @@
-import React, { useCallback, ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
-import { Column } from './TableHeadColumn';
+import type { Column } from './TableHeadColumn';
 import { useTableHeadColumn } from '../../hooks/useTableHeadColumn';
 import { getMessage } from '../../tools/i18n';
 

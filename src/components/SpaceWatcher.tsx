@@ -1,5 +1,6 @@
 import { observer } from 'mobx-react';
-import React, { useEffect, useCallback, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import Interval from './Interval';
 import VisiblePage from './VisiblePage';
 import useRootStore from '../hooks/useRootStore';

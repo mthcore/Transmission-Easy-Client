@@ -1,4 +1,5 @@
-import { types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
 const RenameDialogStore = types

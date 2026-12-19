@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { types, destroy, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy } from 'mobx-state-tree';
 import FileListStore from '../FileListStore';
 import TorrentStore from '../TorrentStore';
 

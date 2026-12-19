@@ -56,6 +56,9 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-non-null-assertion': 'warn',
+      // Babel compiles each file alone and keeps an import it cannot tell is a
+      // type: webpack then warns about an export that does not exist
+      '@typescript-eslint/consistent-type-imports': ['error', { disallowTypeAnnotations: false }],
 
       // React rules
       //

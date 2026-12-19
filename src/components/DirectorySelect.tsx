@@ -1,4 +1,5 @@
-import React, { ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React from 'react';
 import { CUSTOM_PATH_INDEX, DEFAULT_PATH_INDEX } from '../constants';
 import normalizeDirectory from '../tools/normalizeDirectory';
 import type { Folder } from '../types/bg';

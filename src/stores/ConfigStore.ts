@@ -1,11 +1,5 @@
-import {
-  getPropertyMembers,
-  getSnapshot,
-  resolveIdentifier,
-  types,
-  Instance,
-  cast,
-} from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getPropertyMembers, getSnapshot, resolveIdentifier, types, cast } from 'mobx-state-tree';
 import { storageSet } from '../tools/chromeStorage';
 import getLogger from '../tools/getLogger';
 import { BG_UPDATE_INTERVAL, UI_UPDATE_INTERVAL } from '../constants';

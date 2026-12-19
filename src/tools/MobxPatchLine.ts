@@ -1,5 +1,5 @@
-import { getSnapshot, onPatch, IDisposer } from 'mobx-state-tree';
-import type { IJsonPatch } from 'mobx-state-tree';
+import { getSnapshot, onPatch } from 'mobx-state-tree';
+import type { IJsonPatch, IDisposer } from 'mobx-state-tree';
 import ErrorWithCode from './ErrorWithCode';
 import escapeStringRegexp from 'escape-string-regexp';
 

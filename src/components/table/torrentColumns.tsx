@@ -1,4 +1,5 @@
-import React, { ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React from 'react';
 import TorrentName from '../TorrentName';
 import ProgressBar from '../ProgressBar';
 import progressClass from '../../tools/progressClass';

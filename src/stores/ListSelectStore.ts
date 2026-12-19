@@ -1,5 +1,7 @@
-import { types, Instance, cast } from 'mobx-state-tree';
-import { autorun, IReactionDisposer } from 'mobx';
+import type { Instance } from 'mobx-state-tree';
+import { types, cast } from 'mobx-state-tree';
+import type { IReactionDisposer } from 'mobx';
+import { autorun } from 'mobx';
 
 // Interface for self-references within actions/views
 // Using a separate interface to avoid circular reference issues

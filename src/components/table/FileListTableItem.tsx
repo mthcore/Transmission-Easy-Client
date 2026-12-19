@@ -1,8 +1,10 @@
 import { observer } from 'mobx-react';
-import React, { useCallback, ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React, { useCallback } from 'react';
 import useRootStore from '../../hooks/useRootStore';
 import FileContextMenu from '../menu/FileContextMenu';
-import fileColumnRenderers, { FileColumnCtx } from './fileColumns';
+import type { FileColumnCtx } from './fileColumns';
+import fileColumnRenderers from './fileColumns';
 import type { FileEntry } from '../../types/stores';
 
 interface FileListStore {

@@ -1,4 +1,5 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types } from 'mobx-state-tree';
 import { speedToStr, formatBytes } from '../tools/format';
 import getEta from '../tools/getEta';
 import translateTorrentError from '../tools/torrentError';

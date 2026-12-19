@@ -1,7 +1,8 @@
 import getLogger from '../tools/getLogger';
 import Daemon, { ALARM_NAME } from './Daemon';
 import ContextMenu from './ContextMenu';
-import BgStore, { IBgStore } from '../stores/BgStore';
+import type { IBgStore } from '../stores/BgStore';
+import BgStore from '../stores/BgStore';
 import { autorun } from 'mobx';
 import TransmissionClient from './TransmissionClient';
 import updateWebUiAuthRule from './webUiAuthRule';

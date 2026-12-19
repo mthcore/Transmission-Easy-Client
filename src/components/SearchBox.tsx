@@ -1,11 +1,5 @@
-import React, {
-  useState,
-  useRef,
-  useCallback,
-  ChangeEvent,
-  KeyboardEvent,
-  MouseEvent,
-} from 'react';
+import type { ChangeEvent, KeyboardEvent, MouseEvent } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { observer } from 'mobx-react';
 import useRootStore from '../hooks/useRootStore';
 import { getMessage } from '../tools/i18n';

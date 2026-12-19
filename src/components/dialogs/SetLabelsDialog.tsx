@@ -1,4 +1,5 @@
-import React, { useCallback, FormEvent } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import useRootStore from '../../hooks/useRootStore';

@@ -1,4 +1,5 @@
-import React, { useCallback, FormEvent, useMemo } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';

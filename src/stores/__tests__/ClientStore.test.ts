@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { types, destroy, isAlive, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy, isAlive } from 'mobx-state-tree';
 import ClientStore from '../ClientStore';
 
 // ClientStore.syncClient() delegates to getRoot(self).syncClient(), so it

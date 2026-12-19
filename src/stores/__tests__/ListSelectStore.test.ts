@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types } from 'mobx-state-tree';
 import ListSelectStore from '../ListSelectStore';
 
 /**

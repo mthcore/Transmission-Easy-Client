@@ -1,4 +1,5 @@
-import React, { useCallback, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
 import SpeedContextMenu from './menu/SpeedMenu';
 import SpaceWatcher from './SpaceWatcher';

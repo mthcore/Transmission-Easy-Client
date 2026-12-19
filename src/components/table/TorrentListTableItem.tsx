@@ -2,7 +2,8 @@ import { observer } from 'mobx-react';
 import React from 'react';
 import useRootStore from '../../hooks/useRootStore';
 import TorrentContextMenu from '../menu/TorrentContextMenu';
-import torrentColumnRenderers, { TorrentColumnCtx } from './torrentColumns';
+import type { TorrentColumnCtx } from './torrentColumns';
+import torrentColumnRenderers from './torrentColumns';
 import { useTorrentRow } from '../../hooks/useTorrentRow';
 import type { Torrent } from '../../types/stores';
 

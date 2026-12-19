@@ -1,7 +1,9 @@
-import { getRoot, types, Instance, cast, type SnapshotIn } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types, cast, type SnapshotIn } from 'mobx-state-tree';
 import SpeedRollStore from './SpeedRollStore';
 import { speedToStr, formatBytes } from '../tools/format';
-import TorrentStore, { ITorrentStore } from './TorrentStore';
+import type { ITorrentStore } from './TorrentStore';
+import TorrentStore from './TorrentStore';
 import callApi from '../tools/callApi';
 import { describeSetting } from '../protocol/settings';
 import getLogger from '../tools/getLogger';

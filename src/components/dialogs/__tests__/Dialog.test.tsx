@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import React from 'react';
-import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import Dialog from '../Dialog';
 import DialogSubject from '../DialogSubject';
 import RootStoreCtx from '../../../tools/rootStoreCtx';
@@ -42,12 +42,12 @@ describe('Dialog', () => {
     render(<Dialog onClose={onClose} title="Rename" />);
     const veil = screen.getByRole('dialog');
 
-    // The listeners attach on a timeout
-    await waitFor(() => {
-      fireEvent.mouseDown(veil);
-      fireEvent.click(veil);
-      expect(onClose).toHaveBeenCalled();
-    });
+    // The listeners attach on a timeout, set before this one
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fireEvent.mouseDown(veil);
+    fireEvent.click(veil);
+
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -250,7 +250,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     ['limits', getMessage('panelLimits')],
   ];
 
-  const handleTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+  const handleTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const forward = (e.key === 'ArrowRight') === (document.documentElement.dir !== 'rtl');
     const index = tabs.findIndex(([id]) => id === activeTab);
@@ -281,12 +281,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
       title={stripBidiControls(torrent.name)}
       className="torrent-details-dialog"
     >
-      <div
-        className="props-tabs"
-        role="tablist"
-        aria-label={getMessage('properties')}
-        onKeyDown={handleTabKey}
-      >
+      <div className="props-tabs" role="tablist" aria-label={getMessage('properties')}>
         {tabs.map(([id, label]) => (
           <button
             key={id}
@@ -297,6 +292,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
             aria-controls={`${tabsId}-panel`}
             tabIndex={activeTab === id ? 0 : -1}
             onClick={() => setActiveTab(id)}
+            onKeyDown={handleTabKey}
           >
             {label}
           </button>

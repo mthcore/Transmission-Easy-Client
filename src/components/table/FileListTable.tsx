@@ -94,7 +94,7 @@ const FileListTable = observer(() => {
   return (
     <>
       <div className="file-list-warpper">
-        <div className="file-list" role="dialog" aria-labelledby={titleId}>
+        <dialog open className="file-list" aria-labelledby={titleId}>
           {/* Gated on visibility: a hidden tab kept refetching every file path
               once a second for as long as the tab existed */}
           <VisiblePage>
@@ -132,9 +132,7 @@ const FileListTable = observer(() => {
               <FileListTableFiles virtual={virtual} />
             </table>
             {fileListStore.nameQuery !== '' && rowCount === 0 && (
-              <p className="fl-empty" role="status">
-                {getMessage('noMatchingFiles')}
-              </p>
+              <output className="fl-empty">{getMessage('noMatchingFiles')}</output>
             )}
           </div>
           <div className="fl-foot">
@@ -151,7 +149,7 @@ const FileListTable = observer(() => {
               </>
             )}
           </div>
-        </div>
+        </dialog>
       </div>
       {/* For the pointer only: Escape and the close button do it from the keyboard */}
       <div aria-hidden="true" onClick={handleClose} className="file-list-layer-temp" />
@@ -180,9 +178,9 @@ const FileListBar = observer(() => {
           aria-label={getMessage('search')}
         />
       </label>
-      <span className="fl-count" role="status">
+      <output className="fl-count">
         {!isIdle && getMessage('selectedCount', [String(selection.length)])}
-      </span>
+      </output>
       <button type="button" disabled={isIdle} onClick={() => setWanted(selection, true)}>
         {getMessage('downloadFile')}
       </button>

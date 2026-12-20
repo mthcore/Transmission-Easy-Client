@@ -38,6 +38,6 @@ export function setSpeedLimit(client: Setters, type: SpeedType, isAlt: boolean, 
  * daemon that is not "no limit" but a limit that stalls every transfer.
  */
 export function getSpeedChoices(current: number): number[] {
-  if (!(current > 0) || SPEED_PRESETS.includes(current)) return SPEED_PRESETS;
+  if (current <= 0 || SPEED_PRESETS.includes(current)) return SPEED_PRESETS;
   return [...SPEED_PRESETS, current].sort((a, b) => a - b);
 }

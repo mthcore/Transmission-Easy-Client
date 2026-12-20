@@ -50,9 +50,8 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
 
   const { deleteData } = dialogStore;
   const several = dialogStore.torrentIds.length > 1;
-  const title = deleteData
-    ? getMessage(several ? 'removeDataMany' : 'removeDataOne')
-    : getMessage(several ? 'removeMany' : 'removeOne');
+  let title = getMessage(several ? 'removeMany' : 'removeOne');
+  if (deleteData) title = getMessage(several ? 'removeDataMany' : 'removeDataOne');
 
   return (
     <Dialog onClose={handleClose} title={title} isAlert>

@@ -20,6 +20,13 @@ div.file-list-layer-temp {
 }
 
 .file-list {
+  // What the browser gives a <dialog>
+  position: static;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -129,6 +136,7 @@ $file-columns: checkbox, size, downloaded, done, prio;
   }
 
   .fl-empty {
+    display: block;
     margin: 24px;
     color: var(--text-secondary);
   }

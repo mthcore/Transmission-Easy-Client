@@ -29,7 +29,7 @@ A modern layout, a new settings page, and every window redone. If you come from 
 - In the list of files, Shift + click adds to the selection instead of replacing it.
 - The columns of that list have a new default order. If you had arranged yours, they stay as they are.
 
-### New
+### New in 4.0.0
 
 **Layouts and icons**
 
@@ -75,12 +75,12 @@ A modern layout, a new settings page, and every window redone. If you come from 
 - Low disk space turns orange, then red. You choose both levels, and can ask for a notification
   (Transmission 4.0+).
 
-### Changed
+### Changed in 4.0.0
 
 - Every window has a title, a close button and one main button, which is red when it deletes.
 - Giving a folder a priority on its row also resumes the files in it that were marked "Don't download".
 
-### Fixed
+### Fixed in 4.0.0
 
 - On Firefox, a server reached over `http://` did not answer unless it was on the same computer.
 - On Firefox, the window opened from the toolbar did not use its full height, so a long list did not scroll well.
@@ -93,7 +93,7 @@ A modern layout, a new settings page, and every window redone. If you come from 
 
 _Prepared in September 2026 and never released on its own. It is part of 4.0.0._
 
-### New
+### New in 3.5.0
 
 - Bandwidth groups: create them in the settings, and assign a torrent from its menu (Transmission 4.0+).
 - Speed and peer limits for each torrent.
@@ -103,11 +103,11 @@ _Prepared in September 2026 and never released on its own. It is part of 4.0.0._
 - A Diagnostics page lists the recent warnings and errors, without your address or password, ready to paste into a
   report.
 
-### Changed
+### Changed in 3.5.0
 
 - Excluding a file from the download no longer resets its priority.
 
-### Fixed
+### Fixed in 3.5.0
 
 - Keyboard shortcuts stopped working after a click on the checkbox of a row.
 - Actions refused by the server did nothing, without a word. They now show an error.
@@ -117,7 +117,7 @@ _Prepared in September 2026 and never released on its own. It is part of 4.0.0._
 - The settings page showed the wrong theme for a moment, and Hebrew from left to right.
 - Four messages were missing in every language but English and French.
 
-### Security
+### Security in 3.5.0
 
 - A redirect can no longer lead the extension to an address of your local network.
 - The background only answers the pages of the extension.
@@ -129,7 +129,7 @@ _August 22, 2026_
 
 A full review of the extension, with about 150 bugs fixed.
 
-### Fixed
+### Fixed in 3.4.0
 
 - **Firefox:** the extension could not be installed.
 - **Adding:** the chosen folder was ignored, and torrents went to the default one.
@@ -145,7 +145,7 @@ A full review of the extension, with about 150 bugs fixed.
 - **Start-up:** a failure left a blank screen. It now offers to try again.
 - **Display:** dark theme, keyboard focus, right-to-left for Hebrew, and the "reduce motion" setting of the system.
 
-### Security
+### Security in 3.4.0
 
 - Your login is only sent to Transmission, and no longer to other applications on the same address.
 - Redirects to private addresses are refused, and the size of downloads is limited.
@@ -154,7 +154,7 @@ A full review of the extension, with about 150 bugs fixed.
 
 _August 21, 2026_
 
-### Fixed
+### Fixed in 3.3.1
 
 - Cloud backup.
 
@@ -162,14 +162,14 @@ _August 21, 2026_
 
 _August 15, 2026_
 
-### New
+### New in 3.3.0
 
 - Support for Transmission 4.0 to 4.2. Versions 2.x and 3.x work as before.
 - Sequential download, from the menu of a torrent (Transmission 4.1+).
 - Version of the server in the settings, number and type of files in the properties (Transmission 4.0+).
 - The 24 languages are fully translated. More than a third of the texts used to appear in English.
 
-### Fixed
+### Fixed in 3.3.0
 
 - The web interface opened from the popup showed an empty list the first time.
 - The server settings could crash on a new installation.
@@ -177,7 +177,7 @@ _August 15, 2026_
 - Port test over IPv6, remaining time of stalled torrents, rounding of the ratio.
 - Some actions waited forever after a browser restart.
 
-### Security
+### Security in 3.3.0
 
 - The password no longer appears in the address bar or in the history.
 
@@ -185,7 +185,7 @@ _August 15, 2026_
 
 _February 19, 2026_
 
-### Fixed
+### Fixed in 3.2.1
 
 - Removing a torrent with its files, with Transmission 4.1 and later.
 
@@ -193,7 +193,7 @@ _February 19, 2026_
 
 _February 14, 2026_
 
-### New
+### New in 3.2.0
 
 - A properties window for each torrent: information, trackers and seeding limits.
 - State of each tracker, and editing of their list.
@@ -203,7 +203,7 @@ _February 14, 2026_
   download.
 - The tables of peers and trackers can be resized, and the details can be copied.
 
-### Changed
+### Changed in 3.2.0
 
 - A request that fails because of the network is tried again.
 
@@ -211,7 +211,7 @@ _February 14, 2026_
 
 _February 3, 2026_
 
-### Fixed
+### Fixed in 3.1.1
 
 - **Rename**, in the menu of a torrent, did not open its window.
 
@@ -219,13 +219,13 @@ _February 3, 2026_
 
 _January 2026_
 
-### New
+### New in 3.1.0
 
 - Dark theme, following the system or not.
 - Search by name.
 - Keyboard shortcuts.
 
-### Changed
+### Changed in 3.1.0
 
 - The code moved to TypeScript.
 
@@ -235,7 +235,7 @@ _January 2026_
 
 First version of this project, based on the original one.
 
-### Changed
+### Changed in 3.0.0
 
 - Manifest V3, which browsers now require.
 - New context menus and sharper icons.

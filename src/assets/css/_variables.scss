@@ -29,17 +29,6 @@ $transition-fast: 0.1s ease;
 $transition-base: 0.15s ease;
 $transition-slow: 0.2s ease;
 
-// Folder colors
-$folder-colors: (
-  0: #bfdbfe,
-  1: #bbf7d0,
-  2: #fed7aa,
-  3: #fef08a,
-  4: #e9d5ff,
-  5: #fca5a5,
-  6: #d1d5db
-);
-
 // ===========================================
 // CSS Custom Properties (for theming)
 // ===========================================
@@ -62,6 +51,7 @@ $folder-colors: (
   --hover-bg: #f0f0ed;
   --selected-bg: #dededa;
   --success-color: #15703a;
+  --magnet-color: #d32f2f;
   --error-color: #{$error-color};
   --warning-color: #8a5a00;
   --progress-bg: #e6e6e2;
@@ -75,8 +65,6 @@ $folder-colors: (
   --focus-ring: #262625;
   // Backing RGB triplet for the translucent refresh overlay
   --bg-color-rgb: 255, 255, 255;
-  // Text that sits on a light pastel, whatever the theme (folder chips)
-  --on-accent-color: #262625;
 }
 
 @mixin dark {
@@ -97,6 +85,7 @@ $folder-colors: (
   --hover-bg: #363633;
   --selected-bg: #42423e;
   --success-color: #6fcf8d;
+  --magnet-color: #f0625d;
   --error-color: #ff9a94;
   --warning-color: #f0b849;
   --progress-bg: #41413e;

@@ -62,8 +62,8 @@ const DirectorySelect = ({
   }
 
   return (
-    <div className="nf-subItem">
-      <label>{label || getMessage('path')}</label>
+    <label className="dialog-field">
+      <span>{label || getMessage('folder')}</span>
       <select name={name} defaultValue={defaultValue} onChange={onChange}>
         {/* This option was rendered with no text at all, and it is the
             pre-selected one in the Move dialog: the user saw a blank line
@@ -85,7 +85,7 @@ const DirectorySelect = ({
           </optgroup>
         )}
       </select>
-    </div>
+    </label>
   );
 };
 

@@ -15,6 +15,7 @@ const sizePsList = () =>
  * matches the speeds displayed everywhere else.
  */
 export const kilobytesPerSecond = (): string => sizePsList()[1];
+export const megabytesPerSecond = (): string => sizePsList()[2];
 
 export const formatBytes = (bytes: number): string => {
   return filesize(bytes, { fullform: true, fullforms: sizeList() }) as string;

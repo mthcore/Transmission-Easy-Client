@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Đóng"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Bạn có chắc chắn muốn xóa torrent đã chọn?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Bạn có chắc chắn muốn xóa %d torrent đã chọn?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Bạn có chắc chắn muốn xóa torrent đã chọn VÀ xóa tất cả dữ liệu đã tải?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Bạn có chắc chắn muốn xóa %d torrent đã chọn VÀ xóa tất cả dữ liệu đã tải?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Có"
-    },
-    "DLG_BTN_NO": {
-        "message": "Không"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Hủy"
     },
     "DLG_BTN_APPLY": {
         "message": "Áp dụng"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Dán URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Tên đăng nhập"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Cổng"
-    },
-    "enterNewLabel": {
-        "message": "Nhập nhãn mới cho torrent đã chọn"
     },
     "defaultPath": {
         "message": "Thư mục mặc định"
@@ -429,7 +402,7 @@
         "message": "Màu huy hiệu biểu tượng"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Liên kết magnet"
     },
     "copy": {
         "message": "Sao chép"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Giới hạn chia sẻ"
-    },
     "DT_COMMENT": {
         "message": "Bình luận"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seed"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Bậc"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Trạng thái"
     },
     "DT_TRACKER_LIST": {
         "message": "Danh sách tracker"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Mỗi dòng một URL, dòng trống ngăn cách các bậc"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Chế độ tỷ lệ chia sẻ"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Giới hạn tỷ lệ chia sẻ"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Chế độ chia sẻ khi không hoạt động"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Giới hạn không hoạt động (phút)"
     },
     "DT_USE_GLOBAL": {
         "message": "Dùng cài đặt chung"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Không giới hạn"
-    },
-    "DT_APPLY": {
-        "message": "Áp dụng"
     },
     "OV_COL_ACTIVITY": {
         "message": "Hoạt động gần nhất"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Giới hạn tải lên"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Tuân theo giới hạn phiên"
-    },
-    "DT_ENABLED": {
-        "message": "Đã bật"
-    },
-    "DT_DISABLED": {
-        "message": "Đã tắt"
     },
     "DT_ETA_IDLE": {
         "message": "Thời gian chờ không hoạt động"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Tracker mặc định"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Băng thông"
     },
     "DT_PEER_LIMIT": {
         "message": "Số peer tối đa"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Một lần cho mỗi ngưỡng"
+    },
+    "torrentAddress": {
+        "message": "Địa chỉ tệp torrent hoặc liên kết magnet"
+    },
+    "labelsHint": {
+        "message": "Phân tách bằng dấu phẩy"
+    },
+    "removeOne": {
+        "message": "Xóa torrent?"
+    },
+    "removeMany": {
+        "message": "Xóa các torrent này?"
+    },
+    "removeDataOne": {
+        "message": "Xóa torrent cùng các tệp của nó?"
+    },
+    "removeDataMany": {
+        "message": "Xóa các torrent này cùng tệp của chúng?"
+    },
+    "removeKeepsData": {
+        "message": "Các tệp đã tải vẫn được giữ trên máy chủ."
+    },
+    "removeErasesData": {
+        "message": "Tất cả dữ liệu đã tải sẽ bị xóa khỏi máy chủ."
+    },
+    "folder": {
+        "message": "Thư mục"
+    },
+    "groupTransfer": {
+        "message": "Truyền tải"
+    },
+    "groupDates": {
+        "message": "Ngày tháng"
+    },
+    "groupContent": {
+        "message": "Nội dung"
+    },
+    "groupSpeed": {
+        "message": "Tốc độ và kết nối"
+    },
+    "partOf": {
+        "message": "$part$ trên $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Cần tải"
+    },
+    "noMatchingFiles": {
+        "message": "Không có tệp nào phù hợp"
+    },
+    "mixedPriority": {
+        "message": "Hỗn hợp"
     }
 }

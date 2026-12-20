@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Închide"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Sigur doriți să eliminați torrentul selectat?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Sigur doriți să eliminați cele %d torrente selectate?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Sigur doriți să eliminați torrentul selectat ȘI să ștergeți toate datele descărcate?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Sigur doriți să eliminați cele %d torrente selectate ȘI să ștergeți toate datele descărcate?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Da"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nu"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Anulează"
     },
     "DLG_BTN_APPLY": {
         "message": "Aplică"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Lipiți un URL de torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Nume utilizator"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Introduceți noua etichetă pentru torrentul selectat"
     },
     "defaultPath": {
         "message": "Director implicit"
@@ -429,7 +402,7 @@
         "message": "Culoarea insignei pictogramei"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Link magnet"
     },
     "copy": {
         "message": "Copiază"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackere"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limite seeding"
-    },
     "DT_COMMENT": {
         "message": "Comentariu"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivel"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Stare"
     },
     "DT_TRACKER_LIST": {
         "message": "Listă de trackere"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Un URL pe linie, linie goală între niveluri"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Mod raport seeding"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limită raport seeding"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Mod seeding inactiv"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limită seeding inactiv (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Folosește setările globale"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Nelimitat"
-    },
-    "DT_APPLY": {
-        "message": "Aplică"
     },
     "OV_COL_ACTIVITY": {
         "message": "Ultima activitate"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limită de încărcare"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respectă limitele sesiunii"
-    },
-    "DT_ENABLED": {
-        "message": "Activat"
-    },
-    "DT_DISABLED": {
-        "message": "Dezactivat"
     },
     "DT_ETA_IDLE": {
         "message": "Timp limită de inactivitate"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Trackere implicite"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Lățime de bandă"
     },
     "DT_PEER_LIMIT": {
         "message": "Număr maxim de parteneri"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "O dată pentru fiecare limită"
+    },
+    "torrentAddress": {
+        "message": "Adresa fișierului torrent sau link magnet"
+    },
+    "labelsHint": {
+        "message": "Separate prin virgule"
+    },
+    "removeOne": {
+        "message": "Elimini torrentul?"
+    },
+    "removeMany": {
+        "message": "Elimini torrentele?"
+    },
+    "removeDataOne": {
+        "message": "Elimini torrentul și fișierele lui?"
+    },
+    "removeDataMany": {
+        "message": "Elimini torrentele și fișierele lor?"
+    },
+    "removeKeepsData": {
+        "message": "Fișierele descărcate rămân pe server."
+    },
+    "removeErasesData": {
+        "message": "Toate datele descărcate vor fi șterse de pe server."
+    },
+    "folder": {
+        "message": "Dosar"
+    },
+    "groupTransfer": {
+        "message": "Transfer"
+    },
+    "groupDates": {
+        "message": "Date"
+    },
+    "groupContent": {
+        "message": "Conținut"
+    },
+    "groupSpeed": {
+        "message": "Viteză și conexiuni"
+    },
+    "partOf": {
+        "message": "$part$ din $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "De descărcat"
+    },
+    "noMatchingFiles": {
+        "message": "Niciun fișier nu corespunde"
+    },
+    "mixedPriority": {
+        "message": "Mixtă"
     }
 }

@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Zavřít"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Opravdu chcete odebrat vybraný torrent?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Opravdu chcete odebrat %d vybraných torrentů?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Opravdu chcete odebrat vybraný torrent A smazat všechna stažená data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Opravdu chcete odebrat %d vybraných torrentů A smazat všechna stažená data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ano"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ne"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Zrušit"
     },
     "DLG_BTN_APPLY": {
         "message": "Použít"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Vložte URL torrentu"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Uživatelské jméno"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Zadejte nový štítek pro vybraný torrent"
     },
     "defaultPath": {
         "message": "Výchozí složka"
@@ -429,7 +402,7 @@
         "message": "Barva odznaku ikony"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet odkaz"
     },
     "copy": {
         "message": "Kopírovat"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackery"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limity sdílení"
-    },
     "DT_COMMENT": {
         "message": "Komentář"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webové seedy"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Úroveň"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedy"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Stav"
     },
     "DT_TRACKER_LIST": {
         "message": "Seznam trackerů"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Jedna URL na řádek, prázdný řádek mezi úrovněmi"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Režim poměru sdílení"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limit poměru sdílení"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Režim sdílení při nečinnosti"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limit nečinnosti sdílení (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Použít globální nastavení"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Bez omezení"
-    },
-    "DT_APPLY": {
-        "message": "Použít"
     },
     "OV_COL_ACTIVITY": {
         "message": "Naposledy aktivní"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limit odesílání"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respektuje limity relace"
-    },
-    "DT_ENABLED": {
-        "message": "Povoleno"
-    },
-    "DT_DISABLED": {
-        "message": "Zakázáno"
     },
     "DT_ETA_IDLE": {
         "message": "Časový limit nečinnosti"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Výchozí trackery"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Šířka pásma"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximální počet protějšků"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Jednou pro každou hranici"
+    },
+    "torrentAddress": {
+        "message": "Adresa torrent souboru nebo magnet odkaz"
+    },
+    "labelsHint": {
+        "message": "Oddělené čárkami"
+    },
+    "removeOne": {
+        "message": "Odebrat torrent?"
+    },
+    "removeMany": {
+        "message": "Odebrat torrenty?"
+    },
+    "removeDataOne": {
+        "message": "Odebrat torrent i jeho soubory?"
+    },
+    "removeDataMany": {
+        "message": "Odebrat torrenty i jejich soubory?"
+    },
+    "removeKeepsData": {
+        "message": "Stažené soubory zůstanou na serveru."
+    },
+    "removeErasesData": {
+        "message": "Všechna stažená data budou ze serveru smazána."
+    },
+    "folder": {
+        "message": "Složka"
+    },
+    "groupTransfer": {
+        "message": "Přenos"
+    },
+    "groupDates": {
+        "message": "Data a časy"
+    },
+    "groupContent": {
+        "message": "Obsah"
+    },
+    "groupSpeed": {
+        "message": "Rychlost a připojení"
+    },
+    "partOf": {
+        "message": "$part$ z $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Ke stažení"
+    },
+    "noMatchingFiles": {
+        "message": "Žádný soubor neodpovídá"
+    },
+    "mixedPriority": {
+        "message": "Smíšená"
     }
 }

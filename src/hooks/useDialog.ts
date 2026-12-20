@@ -51,12 +51,15 @@ export function useDialog(onClose: () => void): RefObject<HTMLDivElement | null>
     // <body> as its target and used to close the dialog, losing the input.
     // Only a press that STARTED outside counts as an outside click.
     let pressedInside = false;
+    // The wrapper itself is the veil over the page, so it counts as outside
+    const isInside = (target: EventTarget | null) =>
+      target !== refDialog.current && !!refDialog.current?.contains(target as Node);
     const handleBodyPointerDown = (e: MouseEvent) => {
-      pressedInside = !!refDialog.current?.contains(e.target as Node);
+      pressedInside = isInside(e.target);
     };
     const handleBodyClick = (e: MouseEvent) => {
       if (pressedInside) return;
-      if (isTopmost() && refDialog.current && !refDialog.current.contains(e.target as Node)) {
+      if (isTopmost() && refDialog.current && !isInside(e.target)) {
         onClose();
       }
     };
@@ -104,7 +107,10 @@ export function useDialog(onClose: () => void): RefObject<HTMLDivElement | null>
     const focusableElements = getFocusable();
     if (focusableElements.length === 0) return;
 
-    const firstElement = focusableElements[0];
+    // The close button of the header comes first in the document, but a window
+    // is opened for what is below it
+    const firstElement =
+      focusableElements.find((el) => !el.closest('[data-dialog-head]')) ?? focusableElements[0];
 
     // Respect an explicit focus target: this effect runs after the child's
     // commit, so blindly focusing the first element steals focus from the safe

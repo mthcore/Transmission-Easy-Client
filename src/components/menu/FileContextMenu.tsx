@@ -3,56 +3,48 @@ import React from 'react';
 import * as ContextMenu from '@radix-ui/react-context-menu';
 import { observer } from 'mobx-react';
 import useRootStore from '../../hooks/useRootStore';
-import report from '../../tools/reportAction';
-import { useContextMenuSelection } from '../../hooks/useContextMenuSelection';
-import type { FileEntry } from '../../types/stores';
+import { useFileActions } from '../../hooks/useFileActions';
+import { FILE_PRIORITIES } from '../../tools/filePriorities';
 import { getMessage } from '../../tools/i18n';
 
 interface FileContextMenuProps {
   children: ReactNode;
-  fileId: string;
+  /** The files the row stands for */
+  ids: string[];
+  /** The row itself, file or folder, as the daemon names it */
+  path: string;
 }
 
-interface FileListStore {
-  selectedIds: (string | number)[];
-  resetSelectedIds: () => void;
-  addSelectedId: (id: string | number) => void;
-  getFileById: (id: string) => FileEntry | undefined;
-  fetchFiles?: () => Promise<unknown> | void;
-  id: number;
-  selectedIndexes: number[];
-  visibleIndexes: number[];
-  filter: string;
-}
+const FileContextMenu = observer(({ children, ids, path }: FileContextMenuProps) => {
+  const { fileList } = useRootStore();
 
-const FileContextMenu = observer(({ children, fileId }: FileContextMenuProps) => {
-  const rootStore = useRootStore();
-  const fileListStore = rootStore?.fileList as FileListStore | undefined;
-  const handleOpenChange = useContextMenuSelection(fileListStore, fileId);
+  // The menu acts on the selection, so it always has to hold what was pointed at
+  const handleOpenChange = (open: boolean) => {
+    if (!open || !fileList || ids.every((id) => fileList.isSelectedFile(id))) return;
+    fileList.resetSelectedIds();
+    fileList.selectFiles(ids);
+  };
 
   return (
     <ContextMenu.Root onOpenChange={handleOpenChange}>
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
       <ContextMenu.Portal>
-        <FileMenuContent />
+        <FileMenuContent path={path} />
       </ContextMenu.Portal>
     </ContextMenu.Root>
   );
 });
 
-const FileMenuContent = observer(() => {
+const FileMenuContent = observer(({ path }: { path: string }) => {
   const rootStore = useRootStore();
-  const fileListStore = rootStore?.fileList as FileListStore | undefined;
-  const client = rootStore?.client;
-  const selectedIds = (fileListStore?.selectedIds as string[]) || [];
+  const { fileList, client } = rootStore;
+  const { setPriority, setWanted } = useFileActions();
 
-  if (!selectedIds.length || !fileListStore || !client) return null;
+  if (!fileList?.selectedIds.length || !client) return null;
 
   // A tick is only shown when the whole selection agrees; a mixed selection
   // has no single current value to display.
-  const files = selectedIds
-    .map((id) => fileListStore.getFileById(id))
-    .filter((file): file is NonNullable<typeof file> => Boolean(file));
+  const files = fileList.selectedFiles;
   const agreedPriority =
     files.length && files.every((file) => file.priority === files[0].priority)
       ? files[0].priority
@@ -60,104 +52,61 @@ const FileMenuContent = observer(() => {
   const allWanted = files.length > 0 && files.every((file) => file.wanted);
   const noneWanted = files.length > 0 && files.every((file) => !file.wanted);
 
-  const firstFile = selectedIds.length > 0 ? fileListStore.getFileById(selectedIds[0]) : null;
-
-  // The list is only polled while the torrent is transferring, so on a paused
-  // or finished one nothing else would ever show the change: the ticks stayed
-  // where they were and the action looked like it had failed.
-  const thenRefresh = (action: Promise<unknown>) => action.then(() => fileListStore.fetchFiles?.());
-
-  const handleSetPriority = (priority: number) => {
-    report(
-      thenRefresh(
-        client.filesSetPriority(fileListStore.id, fileListStore.selectedIndexes, priority)
-      )
-    );
-  };
-
-  // Independent of priority: excluding a file leaves the priority it will have
-  // if it is included again.
-  const handleSetWanted = (wanted: boolean) => {
-    report(
-      thenRefresh(client.filesSetWanted(fileListStore.id, fileListStore.selectedIndexes, wanted))
-    );
-  };
-
-  // The list is flat: drilling into a folder sets a filter rather than showing
-  // folder rows, so "this folder" means everything the folder and search
-  // filters currently leave visible. Applying to it without making the user
-  // select several thousand rows first is the whole point.
-  const visible = fileListStore.visibleIndexes;
-  const handleFolderPriority = (priority: number) => {
-    report(thenRefresh(client.filesSetPriority(fileListStore.id, visible, priority)));
-  };
-  const handleFolderWanted = (wanted: boolean) => {
-    report(thenRefresh(client.filesSetWanted(fileListStore.id, visible, wanted)));
-  };
+  const selection = fileList.selectedIndexes;
+  // All that the search leaves in the list, without selecting it first
+  const shown = fileList.visibleIndexes;
 
   const handleRename = () => {
-    const id = fileListStore.id;
-    if (!firstFile) return;
-
-    rootStore.createDialog({
-      type: 'rename',
-      path: firstFile.name,
-      torrentIds: [id],
-    });
+    rootStore.createDialog({ type: 'rename', path, torrentIds: [fileList.id] });
   };
 
   return (
     <ContextMenu.Content className="context-menu">
-      <ContextMenu.Item className="context-menu-item" onSelect={() => handleSetWanted(true)}>
+      <ContextMenu.Item className="context-menu-item" onSelect={() => setWanted(selection, true)}>
         {(allWanted ? '✓ ' : '') + getMessage('downloadFile')}
       </ContextMenu.Item>
-      <ContextMenu.Item className="context-menu-item" onSelect={() => handleSetWanted(false)}>
+      <ContextMenu.Item className="context-menu-item" onSelect={() => setWanted(selection, false)}>
         {(noneWanted ? '✓ ' : '') + getMessage('MF_DONT')}
       </ContextMenu.Item>
 
       <ContextMenu.Separator className="context-menu-separator" />
 
-      <PriorityItem
-        level={3}
-        selected={agreedPriority === 3}
-        onSelect={() => handleSetPriority(3)}
-      />
-      <PriorityItem
-        level={2}
-        selected={agreedPriority === 2}
-        onSelect={() => handleSetPriority(2)}
-      />
-      <PriorityItem
-        level={1}
-        selected={agreedPriority === 1}
-        onSelect={() => handleSetPriority(1)}
-      />
+      {FILE_PRIORITIES.map(({ level, lang }) => (
+        <PriorityItem
+          key={level}
+          lang={lang}
+          selected={agreedPriority === level}
+          onSelect={() => setPriority(selection, level)}
+        />
+      ))}
 
       <ContextMenu.Separator className="context-menu-separator" />
 
       <ContextMenu.Sub>
         <ContextMenu.SubTrigger className="context-menu-item context-menu-subtrigger">
-          {`${getMessage('applyToShownFiles')} (${visible.length})`}
+          {`${getMessage('applyToShownFiles')} (${shown.length})`}
           <span className="context-menu-arrow">›</span>
         </ContextMenu.SubTrigger>
         <ContextMenu.Portal>
           <ContextMenu.SubContent className="context-menu">
-            <ContextMenu.Item
-              className="context-menu-item"
-              onSelect={() => handleFolderWanted(true)}
-            >
+            <ContextMenu.Item className="context-menu-item" onSelect={() => setWanted(shown, true)}>
               {getMessage('downloadFile')}
             </ContextMenu.Item>
             <ContextMenu.Item
               className="context-menu-item"
-              onSelect={() => handleFolderWanted(false)}
+              onSelect={() => setWanted(shown, false)}
             >
               {getMessage('MF_DONT')}
             </ContextMenu.Item>
             <ContextMenu.Separator className="context-menu-separator" />
-            <PriorityItem level={3} selected={false} onSelect={() => handleFolderPriority(3)} />
-            <PriorityItem level={2} selected={false} onSelect={() => handleFolderPriority(2)} />
-            <PriorityItem level={1} selected={false} onSelect={() => handleFolderPriority(1)} />
+            {FILE_PRIORITIES.map(({ level, lang }) => (
+              <PriorityItem
+                key={level}
+                lang={lang}
+                selected={false}
+                onSelect={() => setPriority(shown, level)}
+              />
+            ))}
           </ContextMenu.SubContent>
         </ContextMenu.Portal>
       </ContextMenu.Sub>
@@ -172,33 +121,16 @@ const FileMenuContent = observer(() => {
 });
 
 interface PriorityItemProps {
-  level: number;
+  lang: string;
   selected: boolean;
   onSelect: () => void;
 }
 
-const PriorityItem = ({ level, selected, onSelect }: PriorityItemProps) => {
-  let name: string;
-  switch (level) {
-    case 3:
-      name = getMessage('MF_HIGH');
-      break;
-    case 2:
-      name = getMessage('MF_NORMAL');
-      break;
-    case 1:
-      name = getMessage('MF_LOW');
-      break;
-    default:
-      name = '';
-  }
-
-  return (
-    <ContextMenu.Item className="context-menu-item" onSelect={onSelect}>
-      {selected && <span className="context-menu-check">●</span>}
-      {name}
-    </ContextMenu.Item>
-  );
-};
+const PriorityItem = ({ lang, selected, onSelect }: PriorityItemProps) => (
+  <ContextMenu.Item className="context-menu-item" onSelect={onSelect}>
+    {selected && <span className="context-menu-check">●</span>}
+    {getMessage(lang)}
+  </ContextMenu.Item>
+);
 
 export default FileContextMenu;

@@ -211,37 +211,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Close"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Are you sure you want to remove the selected torrent?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Are you sure you want to remove the %d selected torrents?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Are you sure you want to remove the selected torrent AND delete all downloaded data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Are you sure you want to remove the %d selected torrents AND delete all downloaded data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Yes"
-    },
-    "DLG_BTN_NO": {
-        "message": "No"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Cancel"
     },
     "DLG_BTN_APPLY": {
         "message": "Apply"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Paste a torrent URL",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Username"
@@ -254,11 +228,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Enter the new label for the selected torrent",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "Default directory",
@@ -454,7 +423,7 @@
         "message": "Icon badge color"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet link"
     },
     "copy": {
         "message": "Copy"
@@ -693,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed Limits"
-    },
     "DT_COMMENT": {
         "message": "Comment"
     },
@@ -720,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tier"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker List"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "One URL per line, blank line between tiers"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed Ratio Mode"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed Ratio Limit"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Idle Seeding Mode"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Idle Seeding Limit (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Use Global Settings"
@@ -761,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Unlimited"
-    },
-    "DT_APPLY": {
-        "message": "Apply"
     },
     "OV_COL_ACTIVITY": {
         "message": "Last Active"
@@ -812,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Upload Limit"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Honors Session Limits"
-    },
-    "DT_ENABLED": {
-        "message": "Enabled"
-    },
-    "DT_DISABLED": {
-        "message": "Disabled"
     },
     "DT_ETA_IDLE": {
         "message": "Idle Timeout"
@@ -909,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "Default trackers"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandwidth"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximum peers"
@@ -1625,5 +1552,81 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Once for each limit"
+    },
+    "torrentAddress": {
+        "message": "Address of the torrent file, or magnet link",
+        "description": "Label of the field in the add by URL window"
+    },
+    "labelsHint": {
+        "message": "Separated by commas",
+        "description": "Label of the field where labels are typed"
+    },
+    "removeOne": {
+        "message": "Remove the torrent?",
+        "description": "Title of the window that confirms a removal"
+    },
+    "removeMany": {
+        "message": "Remove the torrents?",
+        "description": "Same, for several torrents"
+    },
+    "removeDataOne": {
+        "message": "Remove the torrent and its files?",
+        "description": "Title of the window that confirms a removal with the downloaded files"
+    },
+    "removeDataMany": {
+        "message": "Remove the torrents and their files?",
+        "description": "Same, for several torrents"
+    },
+    "removeKeepsData": {
+        "message": "The downloaded files stay on the server.",
+        "description": "Shown in the window that confirms a removal"
+    },
+    "removeErasesData": {
+        "message": "All downloaded data will be erased from the server.",
+        "description": "Shown in the window that confirms a removal with the downloaded files"
+    },
+    "folder": {
+        "message": "Folder",
+        "description": "Label of the list where the destination folder is chosen"
+    },
+    "groupTransfer": {
+        "message": "Transfer",
+        "description": "Heading in the properties: what was exchanged with peers"
+    },
+    "groupDates": {
+        "message": "Dates",
+        "description": "Heading in the properties"
+    },
+    "groupContent": {
+        "message": "Content",
+        "description": "Heading in the properties: what the torrent is made of"
+    },
+    "groupSpeed": {
+        "message": "Speed and connections",
+        "description": "Heading in the properties: speed limits and number of peers"
+    },
+    "partOf": {
+        "message": "$part$ of $whole$",
+        "description": "Such as: 1.2 GB of 4 GB, or 3 of 128",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "To download",
+        "description": "Size of the files that are wanted"
+    },
+    "noMatchingFiles": {
+        "message": "No file matches",
+        "description": "Shown in the file list when the search finds nothing"
+    },
+    "mixedPriority": {
+        "message": "Mixed",
+        "description": "Priority of a folder whose files do not all have the same one"
     }
 }

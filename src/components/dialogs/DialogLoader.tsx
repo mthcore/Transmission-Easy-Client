@@ -12,6 +12,7 @@ const dialogComponents = {
   copyMagnetUrl: React.lazy(() => import('./CopyMagnetUrlDialog')),
   move: React.lazy(() => import('./MoveDialog')),
   setLabels: React.lazy(() => import('./SetLabelsDialog')),
+  speedLimit: React.lazy(() => import('./SpeedLimitDialog')),
   torrentDetails: React.lazy(() => import('./TorrentDetailsDialog')),
 };
 

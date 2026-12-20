@@ -24,12 +24,12 @@ afterEach(cleanup);
 
 const LINK = 'magnet:?xt=urn:btih:deadbeef';
 
-let dialogStore: { close: ReturnType<typeof vi.fn>; magnetLink: string };
+let dialogStore: { close: ReturnType<typeof vi.fn>; magnetLink: string; torrentIds: number[] };
 let writeText: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   showError.mockClear();
-  dialogStore = { close: vi.fn(), magnetLink: LINK };
+  dialogStore = { close: vi.fn(), magnetLink: LINK, torrentIds: [7] };
   writeText = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(navigator, 'clipboard', {
     value: { writeText },

@@ -212,37 +212,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Закрыть"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Вы действительно хотите удалить выбранный торрент?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Вы действительно хотите удалить %d выбранных торрента(ов)?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Вы действительно хотите удалить выбранный торрент И удалить все загруженные данные?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Вы действительно хотите удалить %d выбранных торрента(ов) И удалить все загруженные данные?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Да"
-    },
-    "DLG_BTN_NO": {
-        "message": "Нет"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Отмена"
     },
     "DLG_BTN_APPLY": {
         "message": "Применить"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Вставьте URL торрента",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Логин"
@@ -255,11 +229,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Порт"
-    },
-    "enterNewLabel": {
-        "message": "Введите название метки",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "Путь по умолчанию",
@@ -455,7 +424,7 @@
         "message": "Цвет значка"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-ссылка"
     },
     "copy": {
         "message": "Копировать"
@@ -694,9 +663,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Трекеры"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Лимиты раздачи"
-    },
     "DT_COMMENT": {
         "message": "Комментарий"
     },
@@ -721,38 +687,14 @@
     "DT_WEBSEEDS": {
         "message": "Веб-сиды"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Уровень"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Сиды"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Пиры"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Статус"
     },
     "DT_TRACKER_LIST": {
         "message": "Список трекеров"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Один URL на строку, пустая строка между уровнями"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Режим рейтинга раздачи"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Лимит рейтинга раздачи"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Режим простоя раздачи"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Лимит простоя раздачи (мин)"
     },
     "DT_USE_GLOBAL": {
         "message": "Использовать общие настройки"
@@ -762,9 +704,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Без ограничений"
-    },
-    "DT_APPLY": {
-        "message": "Применить"
     },
     "OV_COL_ACTIVITY": {
         "message": "Последняя активность"
@@ -813,15 +752,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Ограничение отдачи"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Учитывать ограничения сессии"
-    },
-    "DT_ENABLED": {
-        "message": "Включено"
-    },
-    "DT_DISABLED": {
-        "message": "Выключено"
     },
     "DT_ETA_IDLE": {
         "message": "Тайм-аут простоя"
@@ -922,9 +852,6 @@
     },
     "defaultTrackers": {
         "message": "Трекеры по умолчанию"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Пропускная способность"
     },
     "DT_PEER_LIMIT": {
         "message": "Максимум участников"
@@ -1598,5 +1525,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Один раз для каждого порога"
+    },
+    "torrentAddress": {
+        "message": "Адрес торрент-файла или magnet-ссылка"
+    },
+    "labelsHint": {
+        "message": "Через запятую"
+    },
+    "removeOne": {
+        "message": "Удалить торрент?"
+    },
+    "removeMany": {
+        "message": "Удалить торренты?"
+    },
+    "removeDataOne": {
+        "message": "Удалить торрент и его файлы?"
+    },
+    "removeDataMany": {
+        "message": "Удалить торренты и их файлы?"
+    },
+    "removeKeepsData": {
+        "message": "Загруженные файлы останутся на сервере."
+    },
+    "removeErasesData": {
+        "message": "Все загруженные данные будут удалены с сервера."
+    },
+    "folder": {
+        "message": "Папка"
+    },
+    "groupTransfer": {
+        "message": "Обмен"
+    },
+    "groupDates": {
+        "message": "Даты"
+    },
+    "groupContent": {
+        "message": "Содержимое"
+    },
+    "groupSpeed": {
+        "message": "Скорость и соединения"
+    },
+    "partOf": {
+        "message": "$part$ из $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "К загрузке"
+    },
+    "noMatchingFiles": {
+        "message": "Нет подходящих файлов"
+    },
+    "mixedPriority": {
+        "message": "Разный"
     }
 }

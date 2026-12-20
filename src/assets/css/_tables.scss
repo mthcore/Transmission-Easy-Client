@@ -143,7 +143,7 @@ tr > th {
 }
 
 // The classic layout keeps the headings it has always had
-:root:not([data-layout='modern']) :is(.torrent-list-layer, .file-list) th {
+:root:not([data-layout='modern']) .torrent-list-layer th {
   font-size: $font-size-sm;
   font-weight: 600;
   text-transform: uppercase;

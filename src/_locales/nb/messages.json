@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Lukk"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten OG slette alle nedlastede data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene OG slette alle nedlastede data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nei"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Avbryt"
     },
     "DLG_BTN_APPLY": {
         "message": "Bruk"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Lim inn en torrent-URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Brukernavn"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Skriv inn den nye etiketten for den valgte torrenten"
     },
     "defaultPath": {
         "message": "Standardmappe"
@@ -429,7 +402,7 @@
         "message": "Ikonmerke-farge"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlenke"
     },
     "copy": {
         "message": "Kopier"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackere"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedegrenser"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web-seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivå"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedere"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerliste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Én URL per linje, tom linje mellom nivåer"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modus for delingsforhold"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Grense for delingsforhold"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modus for inaktiv seeding"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Grense for inaktiv seeding (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Bruk globale innstillinger"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ubegrenset"
-    },
-    "DT_APPLY": {
-        "message": "Bruk"
     },
     "OV_COL_ACTIVITY": {
         "message": "Sist aktiv"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Opplastingsgrense"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Følger øktgrensene"
-    },
-    "DT_ENABLED": {
-        "message": "Aktivert"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktivert"
     },
     "DT_ETA_IDLE": {
         "message": "Tidsgrense for inaktivitet"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standardsporere"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Båndbredde"
     },
     "DT_PEER_LIMIT": {
         "message": "Maksimalt antall peers"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Én gang for hver grense"
+    },
+    "torrentAddress": {
+        "message": "Adressen til torrentfilen eller magnetlenke"
+    },
+    "labelsHint": {
+        "message": "Atskilt med komma"
+    },
+    "removeOne": {
+        "message": "Fjerne torrenten?"
+    },
+    "removeMany": {
+        "message": "Fjerne torrentene?"
+    },
+    "removeDataOne": {
+        "message": "Fjerne torrenten og filene?"
+    },
+    "removeDataMany": {
+        "message": "Fjerne torrentene og filene?"
+    },
+    "removeKeepsData": {
+        "message": "De nedlastede filene blir på serveren."
+    },
+    "removeErasesData": {
+        "message": "Alle nedlastede data slettes fra serveren."
+    },
+    "folder": {
+        "message": "Mappe"
+    },
+    "groupTransfer": {
+        "message": "Overføring"
+    },
+    "groupDates": {
+        "message": "Datoer"
+    },
+    "groupContent": {
+        "message": "Innhold"
+    },
+    "groupSpeed": {
+        "message": "Hastighet og tilkoblinger"
+    },
+    "partOf": {
+        "message": "$part$ av $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Skal lastes ned"
+    },
+    "noMatchingFiles": {
+        "message": "Ingen fil samsvarer"
+    },
+    "mixedPriority": {
+        "message": "Blandet"
     }
 }

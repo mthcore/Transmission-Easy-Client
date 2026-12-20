@@ -2,6 +2,7 @@ import type { FormEvent } from 'react';
 import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
+import DialogSubject from './DialogSubject';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
@@ -42,19 +43,24 @@ const SetLabelsDialog = observer(({ dialogStore }: SetLabelsDialogProps) => {
   );
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          <div className="nf-subItem">
-            <label>{getMessage('enterNewLabel')}</label>
-            <input type="text" name="labels" defaultValue={dialogStore.currentLabels} autoFocus />
-          </div>
-          <div className="nf-subItem">
-            <input type="submit" value={getMessage('DLG_BTN_APPLY')} />
-            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
-          </div>
-        </form>
-      </div>
+    <Dialog onClose={handleClose} title={getMessage('OV_COL_LABEL')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <DialogSubject torrentIds={dialogStore.torrentIds} />
+          <label className="dialog-field">
+            <span>{getMessage('labelsHint')}</span>
+            <input type="text" name="labels" defaultValue={dialogStore.currentLabels} />
+          </label>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary">
+            {getMessage('DLG_BTN_APPLY')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Kapat"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Seçili torrenti kaldırmak istediğinizden emin misiniz?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Seçili %d torrenti kaldırmak istediğinizden emin misiniz?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Seçili torrenti kaldırmak VE tüm indirilen verileri silmek istediğinizden emin misiniz?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Seçili %d torrenti kaldırmak VE tüm indirilen verileri silmek istediğinizden emin misiniz?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Evet"
-    },
-    "DLG_BTN_NO": {
-        "message": "Hayır"
-    },
     "DLG_BTN_CANCEL": {
         "message": "İptal"
     },
     "DLG_BTN_APPLY": {
         "message": "Uygula"
-    },
-    "DLG_BTN_OK": {
-        "message": "Tamam"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Torrent URL'si yapıştır"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Kullanıcı adı"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Seçili torrent için yeni etiket girin"
     },
     "defaultPath": {
         "message": "Varsayılan klasör"
@@ -429,7 +402,7 @@
         "message": "Simge rozet rengi"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet bağlantısı"
     },
     "copy": {
         "message": "Kopyala"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker'lar"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Paylaşım Sınırları"
-    },
     "DT_COMMENT": {
         "message": "Yorum"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seed'ler"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Katman"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Durum"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker Listesi"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Her satıra bir URL, katmanlar arasına boş satır"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Paylaşım Oranı Modu"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Paylaşım Oranı Sınırı"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Boşta Paylaşım Modu"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Boşta Paylaşım Sınırı (dk)"
     },
     "DT_USE_GLOBAL": {
         "message": "Genel Ayarları Kullan"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Sınırsız"
-    },
-    "DT_APPLY": {
-        "message": "Uygula"
     },
     "OV_COL_ACTIVITY": {
         "message": "Son Etkinlik"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Yükleme Sınırı"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Oturum Sınırlarına Uyar"
-    },
-    "DT_ENABLED": {
-        "message": "Etkin"
-    },
-    "DT_DISABLED": {
-        "message": "Devre dışı"
     },
     "DT_ETA_IDLE": {
         "message": "Boşta Kalma Süresi"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Varsayılan izleyiciler"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bant genişliği"
     },
     "DT_PEER_LIMIT": {
         "message": "En fazla eş sayısı"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Her sınır için bir kez"
+    },
+    "torrentAddress": {
+        "message": "Torrent dosyasının adresi veya magnet bağlantısı"
+    },
+    "labelsHint": {
+        "message": "Virgülle ayrılmış"
+    },
+    "removeOne": {
+        "message": "Torrent kaldırılsın mı?"
+    },
+    "removeMany": {
+        "message": "Torrentler kaldırılsın mı?"
+    },
+    "removeDataOne": {
+        "message": "Torrent ve dosyaları kaldırılsın mı?"
+    },
+    "removeDataMany": {
+        "message": "Torrentler ve dosyaları kaldırılsın mı?"
+    },
+    "removeKeepsData": {
+        "message": "İndirilen dosyalar sunucuda kalır."
+    },
+    "removeErasesData": {
+        "message": "İndirilen tüm veriler sunucudan silinir."
+    },
+    "folder": {
+        "message": "Klasör"
+    },
+    "groupTransfer": {
+        "message": "Aktarım"
+    },
+    "groupDates": {
+        "message": "Tarihler"
+    },
+    "groupContent": {
+        "message": "İçerik"
+    },
+    "groupSpeed": {
+        "message": "Hız ve bağlantılar"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "İndirilecek"
+    },
+    "noMatchingFiles": {
+        "message": "Eşleşen dosya yok"
+    },
+    "mixedPriority": {
+        "message": "Karışık"
     }
 }

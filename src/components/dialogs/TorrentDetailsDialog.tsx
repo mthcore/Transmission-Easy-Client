@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import type { KeyboardEvent } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useId } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import { useDialogClose } from '../../hooks/useDialogClose';
@@ -6,13 +7,13 @@ import useRootStore from '../../hooks/useRootStore';
 import { useResizableColumns } from '../../hooks/useResizableColumns';
 import type { PeerData, TorrentDetailData } from '../../bg/TorrentService';
 import TorrentDetailsInfoTab from './tabs/TorrentDetailsInfoTab';
+import TorrentDetailsPeersTab from './tabs/TorrentDetailsPeersTab';
 import TorrentDetailsTrackersTab from './tabs/TorrentDetailsTrackersTab';
-import TorrentDetailsSeedLimitsTab from './tabs/TorrentDetailsSeedLimitsTab';
-import TorrentDetailsBandwidthTab, {
-  type BandwidthTabValues,
-} from './tabs/TorrentDetailsBandwidthTab';
+import TorrentDetailsLimitsTab, { type TorrentLimits } from './tabs/TorrentDetailsLimitsTab';
 import showError from '../../tools/showError';
+import stripBidiControls from '../../tools/stripBidiControls';
 import type { TorrentId } from '../../types';
+import type { Torrent } from '../../types/stores';
 import { getMessage } from '../../tools/i18n';
 
 interface RootStore {
@@ -28,47 +29,12 @@ interface RootStore {
       seedIdleMode: number,
       seedIdleLimit: number
     ) => Promise<void>;
-    setTorrentLimits: (ids: TorrentId[], limits: BandwidthTabValues) => Promise<void>;
+    setTorrentLimits: (ids: TorrentId[], limits: SpeedLimits) => Promise<void>;
   };
   config: {
     detailPeerWidths: Record<string, number>;
-    detailTrackerWidths: Record<string, number>;
     setDetailPeerWidths: (widths: Record<string, number>) => void;
-    setDetailTrackerWidths: (widths: Record<string, number>) => void;
   };
-}
-
-interface Torrent {
-  id: number;
-  hashString?: string;
-  name: string;
-  sizeStr: string;
-  sizeWhenDoneStr: string;
-  progressStr: string;
-  downloadedStr: string;
-  uploadedStr: string;
-  downloaded: number;
-  uploaded: number;
-  activeSeeds: number;
-  seeds: number;
-  activePeers: number;
-  peers: number;
-  downloadSpeedStr: string;
-  uploadSpeedStr: string;
-  etaStr: string;
-  etaIdleStr: string;
-  stateText: string;
-  addedTimeStr: string;
-  completedTimeStr: string;
-  activityDateStr: string;
-  startDateStr: string;
-  directory?: string;
-  errorMessage?: string;
-  hash?: string | null;
-  peersConnected?: number;
-  isPrivate?: boolean;
-  size: number;
-  sizeWhenDone?: number;
 }
 
 interface TorrentDetailsDialogStore {
@@ -80,7 +46,26 @@ interface TorrentDetailsDialogProps {
   dialogStore: TorrentDetailsDialogStore;
 }
 
-type TabId = 'info' | 'trackers' | 'seedLimits' | 'bandwidth';
+type TabId = 'info' | 'peers' | 'trackers' | 'limits';
+
+/** The daemon takes the limits in two requests; only the one that changed is sent */
+const SPEED_KEYS = [
+  'honorsSessionLimits',
+  'downloadLimited',
+  'downloadLimit',
+  'uploadLimited',
+  'uploadLimit',
+  'peerLimit',
+] as const;
+const SEED_KEYS = ['seedRatioMode', 'seedRatioLimit', 'seedIdleMode', 'seedIdleLimit'] as const;
+
+type SpeedLimits = Pick<TorrentLimits, (typeof SPEED_KEYS)[number]>;
+
+const pick = <K extends keyof TorrentLimits>(
+  source: TorrentLimits,
+  keys: readonly K[]
+): Pick<TorrentLimits, K> =>
+  Object.fromEntries(keys.map((key) => [key, source[key]])) as Pick<TorrentLimits, K>;
 
 const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProps) => {
   const torrent = dialogStore.torrent;
@@ -93,45 +78,17 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState(false);
 
-  // Tracker edit state
+  // What the server holds, and what is being edited: the two tabs that can be
+  // applied compare them, so that there is nothing to apply until a change
+  const [savedTrackers, setSavedTrackers] = useState('');
   const [trackerListText, setTrackerListText] = useState('');
-  const [trackerSaving, setTrackerSaving] = useState(false);
-
-  // Seed limits state
-  const [seedRatioMode, setSeedRatioMode] = useState(0);
-  const [seedRatioLimit, setSeedRatioLimit] = useState(0);
-  const [seedIdleMode, setSeedIdleMode] = useState(0);
-  const [seedIdleLimit, setSeedIdleLimit] = useState(0);
-  const [seedSaving, setSeedSaving] = useState(false);
-
-  // Per-torrent bandwidth state. One object rather than six useStates, because
-  // they are applied as one request and re-seeded as one unit.
-  const [bandwidth, setBandwidth] = useState<BandwidthTabValues>({
-    honorsSessionLimits: true,
-    downloadLimited: false,
-    downloadLimit: 0,
-    uploadLimited: false,
-    uploadLimit: 0,
-    peerLimit: 0,
-  });
-  const [bandwidthSaving, setBandwidthSaving] = useState(false);
+  const [savedLimits, setSavedLimits] = useState<TorrentLimits | null>(null);
+  const [limits, setLimits] = useState<TorrentLimits | null>(null);
+  const [saving, setSaving] = useState(false);
 
   // Resizable columns
   const defaultPeerWidths = useMemo(
-    () => ({ ip: 100, client: 90, pct: 38, dl: 70, ul: 70, flags: 55 }),
-    []
-  );
-  const defaultTrackerWidths = useMemo(
-    () => ({
-      url: 130,
-      tier: 58,
-      seeds: 50,
-      peers: 52,
-      completed: 84,
-      last: 94,
-      next: 98,
-      status: 100,
-    }),
+    () => ({ ip: 150, client: 156, pct: 56, dl: 92, ul: 92, flags: 80 }),
     []
   );
   const peerResize = useResizableColumns({
@@ -139,12 +96,6 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     savedWidths: rootStore.config.detailPeerWidths,
     onSave: (w) => rootStore.config.setDetailPeerWidths(w),
   });
-  const trackerResize = useResizableColumns({
-    defaultWidths: defaultTrackerWidths,
-    savedWidths: rootStore.config.detailTrackerWidths,
-    onSave: (w) => rootStore.config.setDetailTrackerWidths(w),
-  });
-
   const torrentId = torrent?.id;
 
   // The torrent was removed elsewhere while the dialog was open: destroy the
@@ -199,25 +150,20 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
           // The edit fields only re-seed on load/retry — a background refetch
           // (after Apply) must not clobber what the user is typing
           if (initFields) {
+            const current: TorrentLimits = {
+              ...pick(data, SPEED_KEYS),
+              ...pick(data, SEED_KEYS),
+            };
+            setSavedTrackers(data.trackerList);
             setTrackerListText(data.trackerList);
-            setSeedRatioMode(data.seedRatioMode);
-            setSeedRatioLimit(data.seedRatioLimit);
-            setSeedIdleMode(data.seedIdleMode);
-            setSeedIdleLimit(data.seedIdleLimit);
-            setBandwidth({
-              honorsSessionLimits: data.honorsSessionLimits,
-              downloadLimited: data.downloadLimited,
-              downloadLimit: data.downloadLimit,
-              uploadLimited: data.uploadLimited,
-              uploadLimit: data.uploadLimit,
-              peerLimit: data.peerLimit,
-            });
+            setSavedLimits(current);
+            setLimits(current);
           }
           setDetailsError(false);
           setDetailsLoading(false);
         },
         () => {
-          // Without an error state the Trackers and Seed-limit tabs rendered
+          // Without an error state the Trackers and Limits tabs rendered
           // permanently blank with no explanation and no way to retry
           setDetailsError(true);
           setDetailsLoading(false);
@@ -231,170 +177,190 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     fetchDetails(true);
   }, [fetchDetails]);
 
-  const handleApplyTrackers = useCallback(() => {
-    if (torrentId == null) return;
-    setTrackerSaving(true);
-    rootStore.client?.setTrackerList(writeIds, trackerListText).then(
-      () => {
-        setTrackerSaving(false);
-        // The tracker table above the editor reads the one-shot details
-        // snapshot: without a refetch it kept showing the pre-edit trackers,
-        // making a successful apply look like a failure
-        fetchDetails(false);
-      },
-      (err) => {
-        setTrackerSaving(false);
-        showError(getMessage('OV_FL_ERROR') || 'Apply failed', err as Error);
-      }
-    );
-  }, [torrentId, writeIds, trackerListText, rootStore.client, fetchDetails]);
+  const changed = (keys: readonly (keyof TorrentLimits)[]) =>
+    !!limits && !!savedLimits && keys.some((key) => limits[key] !== savedLimits[key]);
 
-  const handleApplySeedLimits = useCallback(() => {
-    if (torrentId == null) return;
-    setSeedSaving(true);
-    rootStore.client
-      ?.setSeedLimits(writeIds, seedRatioMode, seedRatioLimit, seedIdleMode, seedIdleLimit)
-      .then(
-        () => setSeedSaving(false),
-        (err) => {
-          setSeedSaving(false);
-          showError(getMessage('OV_FL_ERROR') || 'Apply failed', err as Error);
-        }
-      );
-  }, [
-    torrentId,
-    writeIds,
-    seedRatioMode,
-    seedRatioLimit,
-    seedIdleMode,
-    seedIdleLimit,
-    rootStore.client,
-  ]);
-
-  const handleBandwidthChange = useCallback((patch: Partial<BandwidthTabValues>) => {
-    setBandwidth((current) => ({ ...current, ...patch }));
+  const handleLimitsChange = useCallback((patch: Partial<TorrentLimits>) => {
+    setLimits((current) => current && { ...current, ...patch });
   }, []);
 
-  const handleApplyBandwidth = useCallback(() => {
-    if (torrentId == null) return;
-    setBandwidthSaving(true);
-    rootStore.client?.setTorrentLimits(writeIds, bandwidth).then(
-      () => setBandwidthSaving(false),
-      (err) => {
-        setBandwidthSaving(false);
+  const save = (request: Promise<unknown>, onSaved?: () => void) => {
+    setSaving(true);
+    request
+      .then(onSaved, (err) => {
         showError(getMessage('OV_FL_ERROR') || 'Apply failed', err as Error);
-      }
-    );
-  }, [torrentId, writeIds, bandwidth, rootStore.client]);
+      })
+      .finally(() => setSaving(false));
+  };
+
+  const handleApplyTrackers = () => {
+    if (!rootStore.client) return;
+    save(rootStore.client.setTrackerList(writeIds, trackerListText), () => {
+      setSavedTrackers(trackerListText);
+      // The trackers above the editor come from the one-shot details snapshot:
+      // without a refetch they stayed as before the edit, making a successful
+      // apply look like a failure
+      fetchDetails(false);
+    });
+  };
+
+  const handleApplyLimits = () => {
+    const { client } = rootStore;
+    if (!client || !limits) return;
+    // Each request is remembered on its own: when only one of the two is
+    // refused, the other must not be offered again as a change
+    const requests: Promise<unknown>[] = [];
+    const remember = (part: Partial<TorrentLimits>) => () =>
+      setSavedLimits((current) => current && { ...current, ...part });
+    if (changed(SPEED_KEYS)) {
+      const part = pick(limits, SPEED_KEYS);
+      requests.push(client.setTorrentLimits(writeIds, part).then(remember(part)));
+    }
+    if (changed(SEED_KEYS)) {
+      const part = pick(limits, SEED_KEYS);
+      requests.push(
+        client
+          .setSeedLimits(
+            writeIds,
+            part.seedRatioMode,
+            part.seedRatioLimit,
+            part.seedIdleMode,
+            part.seedIdleLimit
+          )
+          .then(remember(part))
+      );
+    }
+    save(Promise.all(requests));
+  };
+
+  const tabsId = useId();
 
   if (!torrent) {
     return null;
   }
 
+  const canEditTrackers = rootStore.client?.settings?.features.trackerList ?? false;
+  const tabs: [TabId, string][] = [
+    ['info', getMessage('DT_TAB_INFO')],
+    ['peers', getMessage('OV_COL_PEERS') + (peersLoading ? '' : ` (${peers.length})`)],
+    [
+      'trackers',
+      getMessage('DT_TAB_TRACKERS') + (details ? ` (${details.trackerStats.length})` : ''),
+    ],
+    ['limits', getMessage('panelLimits')],
+  ];
+
+  const handleTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const forward = (e.key === 'ArrowRight') === (document.documentElement.dir !== 'rtl');
+    const index = tabs.findIndex(([id]) => id === activeTab);
+    const [next] = tabs[(index + (forward ? 1 : tabs.length - 1)) % tabs.length];
+    setActiveTab(next);
+    document.getElementById(`${tabsId}-${next}`)?.focus();
+  };
+
+  // The two tabs that can be applied, and only once there is something in them
+  let form: { dirty: boolean; undo: () => void; apply: () => void } | null = null;
+  if (activeTab === 'trackers' && details && canEditTrackers) {
+    form = {
+      dirty: trackerListText !== savedTrackers,
+      undo: () => setTrackerListText(savedTrackers),
+      apply: handleApplyTrackers,
+    };
+  } else if (activeTab === 'limits' && limits) {
+    form = {
+      dirty: changed(SPEED_KEYS) || changed(SEED_KEYS),
+      undo: () => setLimits(savedLimits),
+      apply: handleApplyLimits,
+    };
+  }
+
   return (
-    <Dialog onClose={handleClose} className="torrent-details-dialog">
-      <div className="nf-notifi">
-        <div className="nf-subItem torrent-details-header">
-          <strong>{torrent.name}</strong>
-        </div>
-
-        <div className="torrent-details-tabs">
+    <Dialog
+      onClose={handleClose}
+      title={stripBidiControls(torrent.name)}
+      className="torrent-details-dialog"
+    >
+      <div className="props-tabs" role="tablist" aria-label={getMessage('properties')}>
+        {tabs.map(([id, label]) => (
           <button
-            className={activeTab === 'info' ? 'active' : ''}
-            onClick={() => setActiveTab('info')}
+            key={id}
+            id={`${tabsId}-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === id}
+            aria-controls={`${tabsId}-panel`}
+            tabIndex={activeTab === id ? 0 : -1}
+            onClick={() => setActiveTab(id)}
+            onKeyDown={handleTabKey}
           >
-            {getMessage('DT_TAB_INFO')}
+            {label}
           </button>
-          <button
-            className={activeTab === 'trackers' ? 'active' : ''}
-            onClick={() => setActiveTab('trackers')}
-          >
-            {getMessage('DT_TAB_TRACKERS')}
-          </button>
-          <button
-            className={activeTab === 'seedLimits' ? 'active' : ''}
-            onClick={() => setActiveTab('seedLimits')}
-          >
-            {getMessage('DT_TAB_SEED_LIMITS')}
-          </button>
-          <button
-            className={activeTab === 'bandwidth' ? 'active' : ''}
-            onClick={() => setActiveTab('bandwidth')}
-          >
-            {getMessage('DT_TAB_BANDWIDTH')}
-          </button>
-        </div>
-
-        <div className="torrent-details-content">
-          {/* A failed details fetch used to leave the Trackers and Seed-limit
-              tabs permanently blank with no explanation */}
-          {detailsError && !detailsLoading && (
-            <div className="dialog-error-inline" role="alert">
-              <span>{getMessage('OV_FL_ERROR')}</span>{' '}
-              <button type="button" onClick={() => fetchDetails(true)}>
-                {getMessage('errorRetry')}
-              </button>
-            </div>
-          )}
-          {activeTab === 'info' && (
-            <TorrentDetailsInfoTab
-              torrent={torrent}
-              details={details}
-              detailsLoading={detailsLoading}
-              peers={peers}
-              peersLoading={peersLoading}
-              peerWidths={peerResize.widths}
-              getPeerResizeProps={peerResize.getResizeProps}
-            />
-          )}
-
-          {activeTab === 'trackers' && (
-            <TorrentDetailsTrackersTab
-              details={details}
-              detailsLoading={detailsLoading}
-              trackerListText={trackerListText}
-              onTrackerListChange={setTrackerListText}
-              onApplyTrackers={handleApplyTrackers}
-              trackerSaving={trackerSaving}
-              trackerWidths={trackerResize.widths}
-              getTrackerResizeProps={trackerResize.getResizeProps}
-              canEditTrackers={rootStore.client?.settings?.features.trackerList ?? false}
-            />
-          )}
-
-          {activeTab === 'seedLimits' && (
-            <TorrentDetailsSeedLimitsTab
-              detailsLoading={detailsLoading}
-              hasDetails={details !== null}
-              seedRatioMode={seedRatioMode}
-              onSeedRatioModeChange={setSeedRatioMode}
-              seedRatioLimit={seedRatioLimit}
-              onSeedRatioLimitChange={setSeedRatioLimit}
-              seedIdleMode={seedIdleMode}
-              onSeedIdleModeChange={setSeedIdleMode}
-              seedIdleLimit={seedIdleLimit}
-              onSeedIdleLimitChange={setSeedIdleLimit}
-              onApplySeedLimits={handleApplySeedLimits}
-              seedSaving={seedSaving}
-            />
-          )}
-
-          {activeTab === 'bandwidth' && (
-            <TorrentDetailsBandwidthTab
-              detailsLoading={detailsLoading}
-              hasDetails={details !== null}
-              values={bandwidth}
-              onChange={handleBandwidthChange}
-              onApply={handleApplyBandwidth}
-              saving={bandwidthSaving}
-            />
-          )}
-        </div>
-
-        <div className="nf-subItem">
-          <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CLOSE')} />
-        </div>
+        ))}
       </div>
+
+      <div
+        className="props-panel"
+        role="tabpanel"
+        id={`${tabsId}-panel`}
+        aria-labelledby={`${tabsId}-${activeTab}`}
+      >
+        {/* A failed details fetch used to leave the Trackers and Limits tabs
+            permanently blank with no explanation */}
+        {detailsError && !detailsLoading && (
+          <div className="dialog-error-inline" role="alert">
+            <span>{getMessage('OV_FL_ERROR')}</span>{' '}
+            <button type="button" onClick={() => fetchDetails(true)}>
+              {getMessage('errorRetry')}
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'info' && <TorrentDetailsInfoTab torrent={torrent} details={details} />}
+
+        {activeTab === 'peers' && (
+          <TorrentDetailsPeersTab
+            peers={peers}
+            loading={peersLoading}
+            peersFrom={details?.peersFrom ?? null}
+            widths={peerResize.widths}
+            getResizeProps={peerResize.getResizeProps}
+          />
+        )}
+
+        {activeTab === 'trackers' && details && (
+          <TorrentDetailsTrackersTab
+            trackers={details.trackerStats}
+            trackerListText={trackerListText}
+            onTrackerListChange={setTrackerListText}
+            canEditTrackers={canEditTrackers}
+          />
+        )}
+
+        {activeTab === 'limits' && limits && (
+          <TorrentDetailsLimitsTab values={limits} onChange={handleLimitsChange} />
+        )}
+
+        {detailsLoading && !details && activeTab !== 'peers' && (
+          <p className="props-note">{getMessage('loading')}</p>
+        )}
+      </div>
+
+      {form && (
+        <div className="dialog-foot">
+          <button type="button" disabled={!form.dirty || saving} onClick={form.undo}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button
+            type="button"
+            className="primary"
+            disabled={!form.dirty || saving}
+            onClick={form.apply}
+          >
+            {getMessage('DLG_BTN_APPLY')}
+          </button>
+        </div>
+      )}
     </Dialog>
   );
 });

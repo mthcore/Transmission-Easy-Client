@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Schließen"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Möchten Sie den ausgewählten Torrent wirklich entfernen?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Möchten Sie die %d ausgewählten Torrents wirklich entfernen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Möchten Sie den ausgewählten Torrent wirklich entfernen UND alle heruntergeladenen Daten löschen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Möchten Sie die %d ausgewählten Torrents wirklich entfernen UND alle heruntergeladenen Daten löschen?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nein"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Abbrechen"
     },
     "DLG_BTN_APPLY": {
         "message": "Anwenden"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Torrent-URL einfügen"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Benutzername"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Neues Label für den ausgewählten Torrent eingeben"
     },
     "defaultPath": {
         "message": "Standardverzeichnis"
@@ -429,7 +402,7 @@
         "message": "Symbol-Badge-Farbe"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-Link"
     },
     "copy": {
         "message": "Kopieren"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed-Limits"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webseeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Ebene"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker-Liste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Eine URL pro Zeile, Leerzeile zwischen Ebenen"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed-Verhältnis-Modus"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed-Verhältnis-Limit"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Inaktivitäts-Seeding-Modus"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Inaktivitätslimit (Min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Globale Einstellungen verwenden"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Unbegrenzt"
-    },
-    "DT_APPLY": {
-        "message": "Übernehmen"
     },
     "OV_COL_ACTIVITY": {
         "message": "Zuletzt aktiv"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Upload-Limit"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Beachtet Sitzungslimits"
-    },
-    "DT_ENABLED": {
-        "message": "Aktiviert"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktiviert"
     },
     "DT_ETA_IDLE": {
         "message": "Inaktivitäts-Timeout"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standard-Tracker"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandbreite"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximale Anzahl Peers"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Einmal pro Grenze"
+    },
+    "torrentAddress": {
+        "message": "Adresse der Torrent-Datei oder Magnet-Link"
+    },
+    "labelsHint": {
+        "message": "Durch Kommas getrennt"
+    },
+    "removeOne": {
+        "message": "Torrent entfernen?"
+    },
+    "removeMany": {
+        "message": "Torrents entfernen?"
+    },
+    "removeDataOne": {
+        "message": "Torrent und seine Dateien entfernen?"
+    },
+    "removeDataMany": {
+        "message": "Torrents und ihre Dateien entfernen?"
+    },
+    "removeKeepsData": {
+        "message": "Die heruntergeladenen Dateien bleiben auf dem Server."
+    },
+    "removeErasesData": {
+        "message": "Alle heruntergeladenen Daten werden vom Server gelöscht."
+    },
+    "folder": {
+        "message": "Ordner"
+    },
+    "groupTransfer": {
+        "message": "Übertragung"
+    },
+    "groupDates": {
+        "message": "Zeitangaben"
+    },
+    "groupContent": {
+        "message": "Inhalt"
+    },
+    "groupSpeed": {
+        "message": "Geschwindigkeit und Verbindungen"
+    },
+    "partOf": {
+        "message": "$part$ von $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Herunterzuladen"
+    },
+    "noMatchingFiles": {
+        "message": "Keine passende Datei"
+    },
+    "mixedPriority": {
+        "message": "Gemischt"
     }
 }

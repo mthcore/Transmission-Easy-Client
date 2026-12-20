@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Bezárás"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott torrentet?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott %d torrentet?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott torrentet ÉS törölni az összes letöltött adatot?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott %d torrentet ÉS törölni az összes letöltött adatot?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Igen"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nem"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Mégse"
     },
     "DLG_BTN_APPLY": {
         "message": "Alkalmaz"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Illessz be egy torrent URL-t"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Felhasználónév"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Add meg az új címkét a kiválasztott torrenthez"
     },
     "defaultPath": {
         "message": "Alapértelmezett mappa"
@@ -429,7 +402,7 @@
         "message": "Ikon jelvény színe"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet link"
     },
     "copy": {
         "message": "Másolás"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackerek"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed korlátok"
-    },
     "DT_COMMENT": {
         "message": "Megjegyzés"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seedek"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Szint"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedek"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peerek"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Állapot"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker lista"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Soronként egy URL, a szinteket üres sor választja el"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed arány mód"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed arány korlát"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Tétlen seedelés mód"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Tétlen seedelés korlátja (perc)"
     },
     "DT_USE_GLOBAL": {
         "message": "Globális beállítások használata"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Korlátlan"
-    },
-    "DT_APPLY": {
-        "message": "Alkalmaz"
     },
     "OV_COL_ACTIVITY": {
         "message": "Utolsó aktivitás"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Feltöltési korlát"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Globális korlátok betartása"
-    },
-    "DT_ENABLED": {
-        "message": "Engedélyezve"
-    },
-    "DT_DISABLED": {
-        "message": "Letiltva"
     },
     "DT_ETA_IDLE": {
         "message": "Tétlenségi időkorlát"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Alapértelmezett követők"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Sávszélesség"
     },
     "DT_PEER_LIMIT": {
         "message": "Partnerek maximális száma"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Határértékenként egyszer"
+    },
+    "torrentAddress": {
+        "message": "A torrentfájl címe vagy magnet link"
+    },
+    "labelsHint": {
+        "message": "Vesszővel elválasztva"
+    },
+    "removeOne": {
+        "message": "Eltávolítod a torrentet?"
+    },
+    "removeMany": {
+        "message": "Eltávolítod a torrenteket?"
+    },
+    "removeDataOne": {
+        "message": "Eltávolítod a torrentet és a fájljait?"
+    },
+    "removeDataMany": {
+        "message": "Eltávolítod a torrenteket és a fájljaikat?"
+    },
+    "removeKeepsData": {
+        "message": "A letöltött fájlok a szerveren maradnak."
+    },
+    "removeErasesData": {
+        "message": "Az összes letöltött adat törlődik a szerverről."
+    },
+    "folder": {
+        "message": "Mappa"
+    },
+    "groupTransfer": {
+        "message": "Adatforgalom"
+    },
+    "groupDates": {
+        "message": "Dátumok"
+    },
+    "groupContent": {
+        "message": "Tartalom"
+    },
+    "groupSpeed": {
+        "message": "Sebesség és kapcsolatok"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Letöltendő"
+    },
+    "noMatchingFiles": {
+        "message": "Nincs megfelelő fájl"
+    },
+    "mixedPriority": {
+        "message": "Vegyes"
     }
 }

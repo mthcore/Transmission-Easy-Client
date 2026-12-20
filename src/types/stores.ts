@@ -109,10 +109,9 @@ export interface FileViews {
   readonly progressStr: string;
   readonly sizeStr: string;
   readonly downloadedStr: string;
-  readonly priorityStr: string;
+  readonly level: number;
   readonly selected: boolean;
   readonly nameParts: string[];
-  readonly normalizedName: string;
 }
 
 // Combined File type (named FileEntry to avoid collision with DOM File)

@@ -211,37 +211,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Fechar"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Tem certeza que deseja excluir o torrent selecionado?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Tem certeza que deseja excluir os %d torrents selecionados?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Tem certeza que deseja excluir o torrent selecionado E apagar todos os dados baixados?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Tem certeza que deseja excluir os %d torrents selecionados E apagar todos os dados baixados?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Sim"
-    },
-    "DLG_BTN_NO": {
-        "message": "Não"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Cancelar"
     },
     "DLG_BTN_APPLY": {
         "message": "Aplicar"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Cole uma URL de torrent",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Usuário"
@@ -254,11 +228,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Porta"
-    },
-    "enterNewLabel": {
-        "message": "Informe a nova categoria para os torrent selecionado",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "Diretório padrão",
@@ -454,7 +423,7 @@
         "message": "Cor do emblema"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Link magnet"
     },
     "copy": {
         "message": "Copiar"
@@ -693,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limites de envio"
-    },
     "DT_COMMENT": {
         "message": "Comentário"
     },
@@ -720,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Camada"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Lista de trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Uma URL por linha, linha em branco entre camadas"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modo de ratio de envio"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limite de ratio de envio"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modo de envio inativo"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limite de inatividade de envio (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Usar configurações globais"
@@ -761,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ilimitado"
-    },
-    "DT_APPLY": {
-        "message": "Aplicar"
     },
     "OV_COL_ACTIVITY": {
         "message": "Última atividade"
@@ -812,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limite de upload"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respeita os limites da sessão"
-    },
-    "DT_ENABLED": {
-        "message": "Ativado"
-    },
-    "DT_DISABLED": {
-        "message": "Desativado"
     },
     "DT_ETA_IDLE": {
         "message": "Tempo limite de inatividade"
@@ -909,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "Rastreadores padrão"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Largura de banda"
     },
     "DT_PEER_LIMIT": {
         "message": "Máximo de pares"
@@ -1585,5 +1512,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Uma vez para cada limite"
+    },
+    "torrentAddress": {
+        "message": "Endereço do arquivo torrent ou link magnet"
+    },
+    "labelsHint": {
+        "message": "Separadas por vírgulas"
+    },
+    "removeOne": {
+        "message": "Remover o torrent?"
+    },
+    "removeMany": {
+        "message": "Remover os torrents?"
+    },
+    "removeDataOne": {
+        "message": "Remover o torrent e seus arquivos?"
+    },
+    "removeDataMany": {
+        "message": "Remover os torrents e seus arquivos?"
+    },
+    "removeKeepsData": {
+        "message": "Os arquivos baixados permanecem no servidor."
+    },
+    "removeErasesData": {
+        "message": "Todos os dados baixados serão apagados do servidor."
+    },
+    "folder": {
+        "message": "Pasta"
+    },
+    "groupTransfer": {
+        "message": "Transferência"
+    },
+    "groupDates": {
+        "message": "Datas"
+    },
+    "groupContent": {
+        "message": "Conteúdo"
+    },
+    "groupSpeed": {
+        "message": "Velocidade e conexões"
+    },
+    "partOf": {
+        "message": "$part$ de $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "A baixar"
+    },
+    "noMatchingFiles": {
+        "message": "Nenhum arquivo corresponde"
+    },
+    "mixedPriority": {
+        "message": "Mista"
     }
 }

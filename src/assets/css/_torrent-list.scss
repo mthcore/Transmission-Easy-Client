@@ -186,11 +186,12 @@ div.torrent-list-layer table td.actions {
   }
 
   .start::before {
-    @include icon('../img/play.svg', 10px);
+    @include icon('../img/play.svg', 14px);
+    background-color: var(--success-color);
   }
 
   .stop::before {
-    @include icon('../img/stop.svg', 10px);
+    @include icon('../img/stop.svg', 14px);
   }
 }
 

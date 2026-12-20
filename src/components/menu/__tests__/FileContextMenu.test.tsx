@@ -23,10 +23,9 @@ import FileContextMenu from '../FileContextMenu';
  * it again silently returned it to normal. Nothing here may set one while
  * meaning the other.
  *
- * "All shown files" applies to what the folder and search filters currently
- * leave visible — never to the whole torrent. The list is flat, so a folder is
- * a filter rather than a row, and an action reaching past the filter would act
- * on files the user cannot see and did not choose.
+ * "All shown files" applies to what the search leaves in the list — never to
+ * the whole torrent: an action reaching past it would act on files the user
+ * cannot see and did not choose.
  */
 
 afterEach(cleanup);
@@ -36,19 +35,23 @@ function file(overrides: Record<string, unknown> = {}) {
 }
 
 function makeFileList(files: Record<string, ReturnType<typeof file>>, extra = {}) {
+  const ids = Object.keys(files);
   return {
     id: 7,
-    selectedIds: Object.keys(files),
+    selectedIds: ids,
+    selectedFiles: Object.values(files),
     selectedIndexes: Object.keys(files).map((_, index) => index),
     visibleIndexes: [0, 1, 2, 3, 4],
-    filter: '',
     resetSelectedIds: vi.fn(),
-    addSelectedId: vi.fn(),
-    getFileById: (id: string) => files[id],
+    selectFiles: vi.fn(),
+    isSelectedFile: (id: string) => ids.includes(id),
+    fetchFiles: vi.fn(),
     ...extra,
   };
 }
 
+let rowIds: string[];
+let rowPath: string;
 let client: {
   filesSetPriority: ReturnType<typeof vi.fn>;
   filesSetWanted: ReturnType<typeof vi.fn>;
@@ -63,11 +66,13 @@ beforeEach(() => {
   };
   store.client = client;
   store.fileList = makeFileList({ a: file() });
+  rowIds = ['a'];
+  rowPath = 'ep01.mkv';
 });
 
 function open() {
   render(
-    <FileContextMenu fileId="a">
+    <FileContextMenu ids={rowIds} path={rowPath}>
       <span data-testid="row">row</span>
     </FileContextMenu>
   );
@@ -182,7 +187,7 @@ describe('FileContextMenu — "all shown files"', () => {
   });
 
   it('never reaches a file the filters are hiding', () => {
-    // Narrowing the folder or the search narrows what this can touch.
+    // Narrowing the search narrows what this can touch.
     store.fileList = makeFileList({ a: file() }, { visibleIndexes: [2, 3] });
     open();
     const items = subItems('applyToShownFiles');
@@ -210,25 +215,33 @@ describe('FileContextMenu — "all shown files"', () => {
   });
 });
 
-describe('FileContextMenu — renaming', () => {
-  it('renames the first selected file within its torrent', () => {
+describe('FileContextMenu — what was pointed at', () => {
+  const list = () => store.fileList as Record<string, ReturnType<typeof vi.fn>>;
+
+  it('is selected first when it was not', () => {
+    rowIds = ['b', 'c'];
+    open();
+
+    expect(list().resetSelectedIds).toHaveBeenCalled();
+    expect(list().selectFiles).toHaveBeenCalledWith(['b', 'c']);
+  });
+
+  it('leaves a selection that already holds it alone', () => {
+    open();
+
+    expect(list().resetSelectedIds).not.toHaveBeenCalled();
+  });
+
+  it('is what gets renamed, file or folder, whatever else is selected', () => {
+    rowPath = 'Pack/Subs';
     open();
     fireEvent.click(byText('rename')!);
 
     expect(store.createDialog).toHaveBeenCalledWith({
       type: 'rename',
-      path: 'ep01.mkv',
+      path: 'Pack/Subs',
       torrentIds: [7],
     });
-  });
-
-  it('opens no dialog when the file is gone from the store', () => {
-    store.fileList = makeFileList({}, { selectedIds: ['missing'] });
-    open();
-    const item = byText('rename');
-    if (item) fireEvent.click(item);
-
-    expect(store.createDialog).not.toHaveBeenCalled();
   });
 });
 

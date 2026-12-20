@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Закрити"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент І всі завантажені дані?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів І всі завантажені дані?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Так"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ні"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Скасувати"
     },
     "DLG_BTN_APPLY": {
         "message": "Застосувати"
-    },
-    "DLG_BTN_OK": {
-        "message": "ОК"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Вставте URL торента"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Ім'я користувача"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Порт"
-    },
-    "enterNewLabel": {
-        "message": "Введіть нову мітку для вибраного торента"
     },
     "defaultPath": {
         "message": "Типова тека"
@@ -429,7 +402,7 @@
         "message": "Колір значка іконки"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-посилання"
     },
     "copy": {
         "message": "Копіювати"
@@ -668,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Трекери"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Ліміти роздачі"
-    },
     "DT_COMMENT": {
         "message": "Коментар"
     },
@@ -695,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Вебсіди"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Рівень"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Сіди"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Піри"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Статус"
     },
     "DT_TRACKER_LIST": {
         "message": "Список трекерів"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Один URL на рядок, порожній рядок між рівнями"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Режим рейтингу роздачі"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Ліміт рейтингу роздачі"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Режим роздачі при бездіяльності"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Ліміт бездіяльності (хв)"
     },
     "DT_USE_GLOBAL": {
         "message": "Використовувати глобальні налаштування"
@@ -736,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Без обмежень"
-    },
-    "DT_APPLY": {
-        "message": "Застосувати"
     },
     "OV_COL_ACTIVITY": {
         "message": "Остання активність"
@@ -787,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Ліміт віддачі"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Дотримуватися лімітів сесії"
-    },
-    "DT_ENABLED": {
-        "message": "Увімкнено"
-    },
-    "DT_DISABLED": {
-        "message": "Вимкнено"
     },
     "DT_ETA_IDLE": {
         "message": "Тайм-аут бездіяльності"
@@ -884,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Трекери за замовчуванням"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Пропускна здатність"
     },
     "DT_PEER_LIMIT": {
         "message": "Максимум учасників"
@@ -1560,5 +1491,64 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Один раз для кожного порога"
+    },
+    "torrentAddress": {
+        "message": "Адреса торент-файлу або magnet-посилання"
+    },
+    "labelsHint": {
+        "message": "Через кому"
+    },
+    "removeOne": {
+        "message": "Видалити торент?"
+    },
+    "removeMany": {
+        "message": "Видалити торенти?"
+    },
+    "removeDataOne": {
+        "message": "Видалити торент і його файли?"
+    },
+    "removeDataMany": {
+        "message": "Видалити торенти та їхні файли?"
+    },
+    "removeKeepsData": {
+        "message": "Завантажені файли залишаться на сервері."
+    },
+    "removeErasesData": {
+        "message": "Усі завантажені дані буде видалено із сервера."
+    },
+    "folder": {
+        "message": "Папка"
+    },
+    "groupTransfer": {
+        "message": "Обмін"
+    },
+    "groupDates": {
+        "message": "Дати"
+    },
+    "groupContent": {
+        "message": "Вміст"
+    },
+    "groupSpeed": {
+        "message": "Швидкість і з'єднання"
+    },
+    "partOf": {
+        "message": "$part$ з $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "До завантаження"
+    },
+    "noMatchingFiles": {
+        "message": "Немає відповідних файлів"
+    },
+    "mixedPriority": {
+        "message": "Різний"
     }
 }

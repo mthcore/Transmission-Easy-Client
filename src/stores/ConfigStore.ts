@@ -91,12 +91,13 @@ const defaultTorrentListColumnListPopup: ColumnDef[] = [
 ];
 
 const defaultFileListColumnList: ColumnDef[] = [
-  { column: 'checkbox', display: 1, order: 0, width: 33, lang: 'selectAll' },
-  { column: 'size', display: 1, order: 1, width: 62, lang: 'FI_COL_SIZE' },
-  { column: 'downloaded', display: 1, order: 1, width: 101, lang: 'OV_COL_DOWNLOADED' },
-  { column: 'done', display: 1, order: 1, width: 100, lang: 'OV_COL_DONE' },
-  { column: 'name', display: 1, order: 1, width: 342, lang: 'FI_COL_NAME' },
-  { column: 'prio', display: 1, order: 1, width: 100, lang: 'FI_COL_PRIO' },
+  { column: 'checkbox', display: 1, order: 0, width: 34, lang: 'selectAll' },
+  // The least it is given: it takes all the room the others leave
+  { column: 'name', display: 1, order: 1, width: 260, lang: 'FI_COL_NAME' },
+  { column: 'size', display: 1, order: 1, width: 82, lang: 'FI_COL_SIZE' },
+  { column: 'downloaded', display: 1, order: 1, width: 82, lang: 'OV_COL_DOWNLOADED' },
+  { column: 'done', display: 1, order: 1, width: 98, lang: 'OV_COL_DONE' },
+  { column: 'prio', display: 1, order: 1, width: 156, lang: 'FI_COL_PRIO' },
 ];
 
 const ColumnStore = types
@@ -215,13 +216,12 @@ const ConfigStore = types
         by: types.string,
         direction: types.optional(types.number, 1),
       }),
-      { by: 'size' }
+      { by: 'name' }
     ),
 
     selectedLabel: types.optional(SelectedLabelStore, { label: 'ALL', custom: true }),
 
     detailPeerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
-    detailTrackerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
 
     configVersion: types.optional(types.number, 2),
   })
@@ -339,10 +339,6 @@ const ConfigStore = types
       setDetailPeerWidths(widths: Record<string, number>) {
         self.detailPeerWidths = widths;
         return storageSet({ detailPeerWidths: widths });
-      },
-      setDetailTrackerWidths(widths: Record<string, number>) {
-        self.detailTrackerWidths = widths;
-        return storageSet({ detailTrackerWidths: widths });
       },
     };
   })

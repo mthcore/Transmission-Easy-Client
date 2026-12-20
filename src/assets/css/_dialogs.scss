@@ -17,23 +17,42 @@
   }
 }
 
+// Modals must sit above context menus and dropdowns (both z-index 1000),
+// otherwise a right-click opens a menu straight over an open dialog.
+$z-dialog: 2000;
+
+@mixin dialog-panel {
+  position: fixed;
+  inset: min(72px, 12vh) 0 auto;
+  margin: 0 auto;
+  z-index: $z-dialog;
+  width: 460px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100vh - 2 * min(72px, 12vh));
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  line-height: 20px;
+}
+
+// The page behind, until the window is closed. Fixed itself rather than its
+// wrapper being so: the wrapper has no box, and useDialog counts on it.
+.dialog__body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: $z-dialog;
+  background-color: rgba(0, 0, 0, 0.36);
+}
+
 // Fallback rendered when a dialog fails to load or throws while rendering.
 // It replaces the whole dialog (including its portal), so it has to look like
 // a modal on its own — it is the only way for the user to dismiss the entry.
 .dialog-error {
-  position: fixed;
-  right: 0;
-  left: 0;
-  top: 0;
-  margin: auto;
-  z-index: 2000;
-  width: 400px;
-  max-width: 90%;
-  background-color: var(--card-bg);
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--border-color);
-  border-radius: 0 0 $radius $radius;
-  border-top-width: 0;
+  @include dialog-panel;
   padding: 16px;
   text-align: center;
 
@@ -41,139 +60,144 @@
     margin: 0 0 12px;
     color: var(--error-color);
   }
-}
 
-// Modals must sit above context menus and dropdowns (both z-index 1000),
-// otherwise a right-click opens a menu straight over an open dialog.
-$z-dialog: 2000;
+  button {
+    @include dialog-button;
+  }
+}
 
 .nf-notifi {
-  position: fixed;
-  right: 0;
-  left: 0;
-  top: 0;
-  margin: auto;
-  z-index: $z-dialog;
-  width: 400px;
-  max-width: 90%;
-  background-color: var(--card-bg);
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--border-color);
-  border-radius: 0 0 $radius $radius;
-  padding: 16px;
-  border-top-width: 0;
-  text-align: center;
+  @include dialog-panel;
+  display: flex;
+  flex-direction: column;
 
-  .nf-subItem {
-    margin: 12px 0;
-
-    label {
-      display: block;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-      text-align: left;
-      font-weight: 500;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: $radius-sm;
-      font-size: $font-size-base;
-      background-color: var(--input-bg);
-      color: var(--text-color);
-
-      &:focus {
-        @include input-focus;
-      }
-    }
-
-    input[type="button"],
-    input[type="submit"],
-    button {
-      width: auto;
-      min-width: 100px;
-      padding: 8px 16px;
-      background-color: var(--primary-color);
-      color: #fff;
-      border: none;
-      border-radius: $radius-sm;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color $transition-base;
-
-      &:hover {
-        background-color: var(--primary-hover);
-      }
-    }
-
-    input[type="button"]:first-child,
-    input[type="submit"]:first-child,
-    button:first-child {
-      float: left;
-    }
-
-    input[type="button"]:last-child,
-    input[type="submit"]:last-child,
-    button:last-child {
-      float: right;
-    }
-
-    .fileName {
-      word-wrap: break-word;
-      color: var(--text-color);
-      font-weight: 500;
-    }
+  form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
 }
 
-// The system font is taller than the one browsers give to form controls
-:root:not([data-layout='modern']) .nf-notifi .nf-subItem {
-  input,
-  select {
-    padding-block: 7px;
+.dialog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 16px 8px;
+
+  h2 {
+    @include text-ellipsis;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.dialog-close {
+  @include button-base;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: inherit;
+
+  &::before {
+    @include icon('../img/close.svg', 16px);
   }
 
-  input[type='button'],
-  input[type='submit'],
+  &:hover {
+    background-color: var(--hover-bg);
+  }
+}
+
+.dialog-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 16px 18px;
+
+  p {
+    margin: 0;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  .dialog-subject {
+    @include text-ellipsis;
+    flex: none;
+    font-weight: 600;
+  }
+}
+
+.dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+
+  > span {
+    color: var(--text-secondary);
+  }
+
+  input,
+  select {
+    @include dialog-field;
+  }
+}
+
+// A number and its unit
+.dialog-field.speed-limit {
+  flex-direction: row;
+  gap: 8px;
+
+  select {
+    flex: none;
+    width: 92px;
+  }
+}
+
+.dialog-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 52px;
+  padding: 0 16px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bar-bg);
+
   button {
-    padding-block: 7px;
-    font-weight: 400;
+    @include dialog-button;
   }
 }
 
 .add-options {
-  text-align: start;
-
   summary {
     width: fit-content;
     border-radius: $radius-sm;
-    color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     @include focus-ring;
-
-    &:hover {
-      color: var(--text-color);
-    }
   }
 
   .add-options-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 12px;
+    gap: 12px 14px;
     // A long label must not push its field out of line with the one beside it
     align-items: end;
-  }
-
-  .nf-subItem {
-    margin-bottom: 0;
-
-    select {
-      padding-inline: 6px 2px;
-    }
+    margin-top: 10px;
   }
 }
 
@@ -224,322 +248,352 @@ div.loading {
   z-index: 3;
 }
 
-// Torrent details dialog
+// Properties of a torrent: one size for its four tabs, so that nothing moves
+// when going from one to the next
 .torrent-details-dialog {
   .nf-notifi {
-    width: 550px;
-    max-width: 95%;
-    max-height: calc(100vh - 16px);
-    display: flex;
-    flex-direction: column;
+    inset-block-start: min(24px, 4vh);
+    width: 660px;
+    height: 552px;
+    max-height: calc(100vh - 2 * min(24px, 4vh));
+  }
 
-    // Its table has eight columns
-    &:has(.tracker-list-table) {
-      width: 700px;
+  .props-tabs {
+    flex: none;
+    display: flex;
+    gap: 4px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--border-color);
+
+    button {
+      @include focus-ring;
+      height: 34px;
+      padding: 0 10px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: none;
+      color: var(--text-secondary);
+      font: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--text-color);
+      }
+
+      &[aria-selected='true'] {
+        border-bottom-color: var(--text-color);
+        color: var(--text-color);
+        font-weight: 600;
+      }
     }
   }
 
-  .torrent-details-content {
+  .props-panel {
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
+    overflow: auto;
+    padding: 14px 16px;
     -webkit-user-select: text;
     -moz-user-select: text;
     user-select: text;
-  }
-
-  .torrent-details-header {
-    word-break: break-word;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-color);
 
     strong {
-      font-size: $font-size-base;
-      color: var(--text-color);
+      font-weight: 600;
     }
   }
 
-  .torrent-details-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 16px;
-    text-align: left;
-    margin-bottom: 16px;
-
-    .nf-subItem {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-
-      label {
-        margin-bottom: 0;
-        font-size: 0.75rem;
-      }
-
-      span {
-        font-size: $font-size-base;
-        color: var(--text-color);
-      }
-    }
-
-    .torrent-details-full-width {
-      grid-column: 1 / -1;
-    }
-
-    .detail-secondary {
-      color: var(--text-muted, #999);
-      font-size: 0.8rem;
-    }
-
-    .torrent-details-path {
-      word-break: break-all;
-      font-family: monospace;
-      font-size: 0.85rem;
-    }
-
-    .torrent-details-error {
-      span {
-        color: var(--error-color);
-      }
-    }
+  .props-panel > section + section {
+    margin-top: 18px;
   }
 
-  .torrent-details-peers {
-    text-align: left;
-    margin-bottom: 16px;
+  .props-groups + section {
+    margin-top: 14px;
   }
 
-  .torrent-details-peers-header {
-    font-weight: 500;
-    font-size: $font-size-sm;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
+  h3 {
+    margin: 0 0 4px;
     padding-bottom: 4px;
     border-bottom: 1px solid var(--border-color);
+    font-size: $font-size-base;
+    font-weight: 600;
   }
 
-  .peer-list-scroll {
-    max-height: 200px;
-    overflow-y: auto;
+  .props-note {
+    margin: 12px 8px 0;
+    color: var(--text-secondary);
   }
 
-  .torrent-details-tabs {
-    display: flex;
-    gap: 0;
-    margin-bottom: 16px;
-    border-bottom: 2px solid var(--border-color);
-
-    button {
-      flex: 1;
-      padding: 8px 12px;
-      border: none;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -2px;
-      background: none;
-      color: var(--text-secondary);
-      font-size: $font-size-sm;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color $transition-base, border-color $transition-base;
-
-      &:hover {
-        color: var(--text-color);
-      }
-
-      &.active {
-        color: var(--text-color);
-        border-bottom-color: var(--text-color);
-      }
-    }
+  .props-error {
+    margin: 0 0 12px;
+    color: var(--error-color);
+    overflow-wrap: anywhere;
   }
 
-  .tracker-list-table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    font-size: $font-size-sm;
-    margin-bottom: 12px;
+  // Info
+  .props-summary {
+    margin-bottom: 14px;
 
-    th,
-    td {
-      padding: 3px 6px;
-      text-align: left;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    th {
-      position: relative;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-color);
-      vertical-align: bottom;
-
-      // Two words over a narrow column: cut, they would not say which contact
-      div {
-        white-space: normal;
-      }
-    }
-
-    td {
-      color: var(--text-color);
-    }
-
-    .tracker-backup {
-      opacity: 0.5;
-    }
-  }
-
-  .tracker-list-edit {
-    text-align: left;
-    margin-top: 12px;
-
-    label {
-      display: block;
-      font-size: $font-size-sm;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-
-    .tracker-list-help {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-  }
-
-  .tracker-list-textarea {
-    width: 100%;
-    min-height: 80px;
-    resize: vertical;
-    font-family: $font-family-mono;
-    font-size: $font-size-sm;
-    padding: 6px 8px;
-    border: 1px solid var(--border-color);
-    border-radius: $radius-sm;
-    background-color: var(--input-bg);
-    color: var(--text-color);
-    margin-bottom: 8px;
-
-    &:focus {
-      @include input-focus;
-    }
-  }
-
-  .seed-limits-form {
-    text-align: left;
-
-    .seed-limit-row {
+    .line {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 16px;
+    }
 
-      label {
-        flex: 0 0 auto;
-        font-size: $font-size-sm;
-        color: var(--text-secondary);
-        font-weight: 500;
-        min-width: 100px;
-        margin-bottom: 0;
+    .figures {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      min-width: 0;
+      color: var(--text-secondary);
+    }
+
+    .rate {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+
+      &.down::before {
+        @include icon('../img/arrowDown.svg', 13px);
       }
 
-      select,
-      input[type="number"] {
-        flex: 1;
-        min-width: 0;
-        padding: 6px 8px;
-        border: 1px solid var(--border-color);
-        border-radius: $radius-sm;
-        font-size: $font-size-sm;
-        background-color: var(--input-bg);
-        color: var(--text-color);
+      &.up {
+        color: var(--success-color);
 
-        &:focus {
-          @include input-focus;
+        &::before {
+          @include icon('../img/arrowUp.svg', 13px);
         }
       }
     }
-  }
 
-  .tracker-scroll,
-  .seed-limits-scroll {
-    max-height: 250px;
-    overflow-y: auto;
-  }
+    .bar {
+      height: 6px;
+      margin-top: 6px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--progress-bg);
 
-  .torrent-details-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 8px;
-
-    button {
-      min-width: 100px;
-      padding: 8px 16px;
-      background-color: var(--primary-color);
-      color: #fff;
-      border: none;
-      border-radius: $radius-sm;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color $transition-base;
-
-      &:hover {
-        background-color: var(--primary-hover);
+      div {
+        height: 100%;
+        background: var(--text-secondary);
       }
+    }
 
-      &:disabled {
-        opacity: 0.6;
-        cursor: default;
+    &.seeding,
+    &.complete {
+      .bar div {
+        background: #2f9e57;
       }
+    }
+
+    &.error .bar div {
+      background: #d6473d;
     }
   }
 
+  .props-groups,
+  .props-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+
+  dl {
+    margin: 0;
+
+    > div {
+      display: grid;
+      grid-template-columns: 122px minmax(0, 1fr);
+      gap: 0 8px;
+      padding: 1px 0;
+    }
+
+    > .wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  dt {
+    color: var(--text-secondary);
+  }
+
+  dd {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+
+    bdi {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      @include dialog-button;
+      flex: none;
+      height: 26px;
+      min-width: 0;
+      margin-block: -3px;
+      padding: 0 10px;
+    }
+  }
+
+  // Trackers
+  .tracker-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    > strong {
+      flex: 1;
+    }
+  }
+
+  .tracker-backup {
+    opacity: 0.6;
+  }
+
+  .tracker-ok {
+    color: var(--success-color);
+  }
+
+  .tracker-failed {
+    color: var(--error-color);
+  }
+
+  .tracker-counts,
+  .tracker-contacts {
+    flex-basis: 100%;
+    color: var(--text-secondary);
+  }
+
+  .tracker-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+
+  .tracker-list-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    > span {
+      color: var(--text-secondary);
+    }
+
+    textarea {
+      @include dialog-field;
+      height: 128px;
+      padding: 8px 10px;
+      resize: vertical;
+      font-family: $font-family-mono;
+      font-size: $font-size-sm;
+    }
+  }
+
+  .tracker-list + .tracker-list-edit {
+    margin-top: 16px;
+  }
+
+  // Limits
+  .limit-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    border-bottom: 1px solid var(--border-color);
+
+    > label,
+    > .name {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      align-self: stretch;
+    }
+
+    select,
+    input[type='number'] {
+      @include dialog-field;
+      flex: none;
+    }
+
+    input[type='checkbox'] {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: var(--text-color);
+    }
+
+    select {
+      width: 170px;
+    }
+
+    input[type='number'] {
+      width: 84px;
+      text-align: end;
+    }
+
+    .unit {
+      flex: none;
+      width: 34px;
+      color: var(--text-secondary);
+    }
+  }
+
+  // Peers
   .peer-list-table {
     width: 100%;
     table-layout: fixed;
-    border-collapse: collapse;
-    font-size: $font-size-sm;
+    border-collapse: separate;
+    border-spacing: 0;
 
     th,
     td {
-      padding: 3px 6px;
-      text-align: left;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      @include text-ellipsis;
+      height: 30px;
+      padding: 0 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: start;
+
+      &.numeric {
+        text-align: end;
+      }
     }
 
     th {
       position: sticky;
-      top: 0;
+      // Over the padding of what scrolls
+      top: -14px;
+      border-inline: 0;
       background-color: var(--card-bg);
-      font-weight: 500;
       color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-color);
-    }
+      font-weight: 400;
 
-    td {
-      color: var(--text-color);
-    }
-
-    .peer-flags {
-      font-family: $font-family-mono;
-      font-size: 0.85em;
-      letter-spacing: 1px;
-    }
-  }
-
-  // Resize handles for detail tables
-  .tracker-list-table,
-  .peer-list-table {
-    th {
-      position: relative;
+      > div:first-child {
+        @include text-ellipsis;
+      }
     }
 
     .resize-el {
@@ -664,6 +718,7 @@ div.loading {
   color: var(--error-color);
 
   button {
+    @include dialog-button;
     margin-inline-start: 8px;
   }
 }

@@ -9,6 +9,7 @@ import parseLabels from '../../tools/parseLabels';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
 import type { SendFilesOptions } from '../../types/messages';
+import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
 
 interface Folder {
@@ -101,58 +102,62 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   );
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          <div className="nf-subItem">
-            <label>{getMessage('Paste_a_torrent_URL')}</label>
-            <input type="text" name="url" autoFocus required />
-          </div>
+    <Dialog onClose={handleClose} title={withoutEllipsis(getMessage('MM_FILE_ADD_URL'))}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <label className="dialog-field">
+            <span>{getMessage('torrentAddress')}</span>
+            <input type="text" name="url" required />
+          </label>
           <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
           {/* Folded, so the dialog stays as small as a field and two buttons */}
           <details className="add-options">
             <summary>{getMessage('options')}</summary>
             <div className="add-options-grid">
-              <div className="nf-subItem">
-                <label>{getMessage('addStartMode')}</label>
+              <label className="dialog-field">
+                <span>{getMessage('addStartMode')}</span>
                 <select name="startMode" defaultValue="">
                   <option value="">{getMessage('serverDefault')}</option>
                   <option value="start">{getMessage('startNow')}</option>
                   <option value="paused">{getMessage('OV_FL_PAUSED')}</option>
                 </select>
-              </div>
-              <div className="nf-subItem">
-                <label>{getMessage('FI_COL_PRIO')}</label>
+              </label>
+              <label className="dialog-field">
+                <span>{getMessage('FI_COL_PRIO')}</span>
                 <select name="bandwidthPriority" defaultValue="0">
                   <option value="1">{getMessage('MF_HIGH')}</option>
                   <option value="0">{getMessage('MF_NORMAL')}</option>
                   <option value="-1">{getMessage('MF_LOW')}</option>
                 </select>
-              </div>
+              </label>
               {canDownloadInOrder && (
-                <div className="nf-subItem">
-                  <label>{getMessage('sequentialDownload')}</label>
+                <label className="dialog-field">
+                  <span>{getMessage('sequentialDownload')}</span>
                   <select name="sequentialDownload" defaultValue="">
                     <option value="">{getMessage('serverDefault')}</option>
                     <option value="yes">{getMessage('optionYes')}</option>
                     <option value="no">{getMessage('optionNo')}</option>
                   </select>
-                </div>
+                </label>
               )}
               {canAddLabels && (
-                <div className="nf-subItem">
-                  <label>{getMessage('OV_COL_LABEL')}</label>
+                <label className="dialog-field">
+                  <span>{getMessage('OV_COL_LABEL')}</span>
                   <input type="text" name="labels" />
-                </div>
+                </label>
               )}
             </div>
           </details>
-          <div className="nf-subItem">
-            <input type="submit" value={getMessage('DLG_BTN_OK')} />
-            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
-          </div>
-        </form>
-      </div>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary">
+            {getMessage('add')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

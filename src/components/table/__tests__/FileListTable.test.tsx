@@ -145,3 +145,54 @@ describe('FileListTable — its two buttons', () => {
     expect(rootStore.fileList).toBeUndefined();
   });
 });
+
+describe('FileListTable — acting on what is ticked', () => {
+  const sent = () =>
+    callApi.mock.calls
+      .map(([message]) => message)
+      .filter((m) => /^set(Prio|Wanted)/.test(String(m.action)));
+
+  it('offers nothing until a file is', async () => {
+    await mountWith(3);
+    expect(screen.getByRole('button', { name: 'downloadFile' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'MF_DONT' })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'file-0001.mkv' }));
+    expect(screen.getByRole('button', { name: 'MF_DONT' })).toBeEnabled();
+  });
+
+  it('sends the ticked files only', async () => {
+    await mountWith(3);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'file-0001.mkv' }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'MF_DONT' }));
+    });
+    expect(sent()).toEqual([expect.objectContaining({ fileIdxs: [1], wanted: false })]);
+
+    await act(async () => {
+      fireEvent.change(screen.getByRole('combobox', { name: 'FI_COL_PRIO' }), {
+        target: { value: '3' },
+      });
+    });
+    expect(sent()[1]).toMatchObject({ fileIdxs: [1], level: 3 });
+  });
+
+  it('says so when the search finds nothing', async () => {
+    await mountWith(3);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'nope' } });
+    expect(screen.getByText('noMatchingFiles')).toBeInTheDocument();
+  });
+
+  it('closes a folder from its row', async () => {
+    const rootStore = await mountWith(3);
+    await act(async () => {
+      callApi.mockImplementation(() =>
+        Promise.resolve([...files(2), { ...files(1)[0], name: 'Pack/Subs/a.srt' }])
+      );
+      await rootStore.fileList?.fetchFiles();
+    });
+    expect(renderedRows()).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Subs' }));
+    expect(renderedRows()).toHaveLength(3);
+  });
+});

@@ -11,11 +11,16 @@ const NumberField = ({
   min,
   step,
   onChange,
+  label,
+  disabled,
 }: {
   value: number;
   min: string;
   step: string;
   onChange: (value: number) => void;
+  /** Names the field, when no label is wrapped around it */
+  label?: string;
+  disabled?: boolean;
 }) => {
   const [text, setText] = useState(String(value));
 
@@ -26,6 +31,8 @@ const NumberField = ({
   return (
     <input
       type="number"
+      aria-label={label}
+      disabled={disabled}
       min={min}
       step={step}
       value={text}

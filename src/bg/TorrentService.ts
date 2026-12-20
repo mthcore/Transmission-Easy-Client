@@ -86,6 +86,7 @@ export interface TrackerStat {
   seederCount: number;
   leecherCount: number;
   lastAnnounceResult: string;
+  lastAnnounceSucceeded: boolean;
   isBackup: boolean;
   /** How many peers finished the torrent; -1 when the tracker does not say */
   downloadCount: number;
@@ -919,6 +920,7 @@ class TorrentService {
           seederCount: number;
           leecherCount: number;
           lastAnnounceResult: string;
+          lastAnnounceSucceeded?: boolean;
           isBackup: boolean;
           downloadCount?: number;
           hasAnnounced?: boolean;
@@ -985,6 +987,7 @@ class TorrentService {
             seederCount: ts.seederCount,
             leecherCount: ts.leecherCount,
             lastAnnounceResult: ts.lastAnnounceResult || '',
+            lastAnnounceSucceeded: ts.lastAnnounceSucceeded ?? false,
             isBackup: ts.isBackup,
             downloadCount: ts.downloadCount ?? -1,
             lastAnnounceTime: ts.hasAnnounced ? (ts.lastAnnounceTime ?? 0) : 0,

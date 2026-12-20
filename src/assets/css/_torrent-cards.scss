@@ -156,11 +156,11 @@
     gap: 5px;
 
     &.down::before {
-      @include icon('../img/arrowDown.svg', 12px);
+      @include icon('../img/arrowDown.svg', 13px);
     }
 
     &.up::before {
-      @include icon('../img/arrowUp.svg', 12px);
+      @include icon('../img/arrowUp.svg', 13px);
       background-color: var(--success-color);
     }
   }
@@ -204,11 +204,12 @@
     }
 
     &.start::before {
-      @include icon('../img/play.svg', 12px);
+      @include icon('../img/play.svg', 18px);
+      background-color: var(--success-color);
     }
 
     &.pause::before {
-      @include icon('../img/pause.svg', 12px);
+      @include icon('../img/pause.svg', 18px);
     }
   }
 }

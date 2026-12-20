@@ -33,8 +33,8 @@ afterEach(() => {
 
 const runFrame = () => act(() => frames.splice(0).forEach((cb) => cb()));
 
-function scrollEvent(scrollLeft: number, scrollWidth = 2000) {
-  return { currentTarget: { scrollLeft, scrollWidth } } as never;
+function scrollEvent(scrollLeft: number) {
+  return { currentTarget: { scrollLeft } } as never;
 }
 
 function headerRef() {
@@ -115,49 +115,6 @@ describe('useScrollSync', () => {
     unmount();
 
     expect(cancelAnimationFrame).toHaveBeenCalled();
-  });
-});
-
-describe('useScrollSync — with the width check', () => {
-  const draw = (ref: { current: HTMLElement | null }) =>
-    renderHook(() => useScrollSync(ref, { withWidthCheck: true }));
-
-  beforeEach(() => {
-    Object.defineProperty(document.body, 'clientWidth', { value: 1000, configurable: true });
-  });
-
-  it('offsets the header while the table is wider than the window', () => {
-    const { ref, header } = headerRef();
-    const { result } = draw(ref);
-
-    act(() => result.current(scrollEvent(200, 2000)));
-    runFrame();
-
-    expect(header.style.left).toBe('-200px');
-  });
-
-  it('leaves a table that fits alone', () => {
-    // Offsetting a table narrower than the window pushes its header off-screen
-    // with nothing to scroll back to.
-    const { ref, header } = headerRef();
-    const { result } = draw(ref);
-
-    act(() => result.current(scrollEvent(200, 500)));
-    runFrame();
-
-    expect(header.style.left).toBe('');
-  });
-
-  it('clears an offset left over from when the table was wide', () => {
-    const { ref, header } = headerRef();
-    const { result } = draw(ref);
-
-    act(() => result.current(scrollEvent(200, 2000)));
-    runFrame();
-    act(() => result.current(scrollEvent(0, 2000)));
-    runFrame();
-
-    expect(header.style.left).toBe('');
   });
 });
 

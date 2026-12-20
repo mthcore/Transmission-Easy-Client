@@ -16,6 +16,7 @@ import RenameDialogStore from './RenameDialogStore';
 import CopyMagnetUrlDialogStore from './CopyMagnetUrlDialogStore';
 import MoveDialogStore from './MoveDialogStore';
 import SetLabelsDialogStore from './SetLabelsDialogStore';
+import SpeedLimitDialogStore from './SpeedLimitDialogStore';
 import TorrentDetailsDialogStore from './TorrentDetailsDialogStore';
 import mobxApplyPatchLine from '../tools/mobxApplyPatchLine';
 
@@ -62,6 +63,7 @@ const RootStore = types
         CopyMagnetUrlDialogStore,
         MoveDialogStore,
         SetLabelsDialogStore,
+        SpeedLimitDialogStore,
         TorrentDetailsDialogStore
       )
     ),

@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Donker"
     },
-    "configureClient": {
-        "message": "Transmission configureren"
-    },
-    "configureClientHint": {
-        "message": "Configureer uw Transmission-serververbinding om te beginnen."
-    },
     "openOptions": {
         "message": "Instellingen openen"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Gemengd"
+    },
+    "setupBackupTitle": {
+        "message": "Uw instellingen herstellen?"
+    },
+    "setupBackupHint": {
+        "message": "Uw browser bewaart een online back-up van deze extensie. U kunt verdergaan waar u gebleven was."
+    },
+    "setupBackupServer": {
+        "message": "Uw server, met gebruikersnaam en wachtwoord"
+    },
+    "setupBackupPrefs": {
+        "message": "Uw voorkeuren"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Weergave, meldingen, contextmenu en mappen"
+    },
+    "setupManual": {
+        "message": "Handmatig instellen"
+    },
+    "setupStepBackup": {
+        "message": "Uw back-up"
+    },
+    "setupStepAddress": {
+        "message": "Adres"
+    },
+    "setupStepReady": {
+        "message": "Klaar"
+    },
+    "setupAddressTitle": {
+        "message": "Waar is uw server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission moet actief zijn, met toegang op afstand ingeschakeld."
+    },
+    "setupAddressLabel": {
+        "message": "Adres van Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Plak het adres dat u in uw browser opent om Transmission te zien. De poort en het pad worden vanzelf herkend."
+    },
+    "setupContinue": {
+        "message": "Doorgaan"
+    },
+    "setupBack": {
+        "message": "Terug"
+    },
+    "setupConnecting": {
+        "message": "Verbinden…"
+    },
+    "setupConnect": {
+        "message": "Verbinden"
+    },
+    "setupAccountTitle": {
+        "message": "Uw server is beveiligd"
+    },
+    "setupAccountHint": {
+        "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "U bent verbonden"
+    },
+    "setupReadyHint": {
+        "message": "$server$ antwoordt. Kies hoe uw torrents worden getoond; u kunt dit later wijzigen.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Een online back-up bewaren"
+    },
+    "setupKeepBackupHint": {
+        "message": "Uw instellingen, inclusief wachtwoord, worden in uw browseraccount opgeslagen voor uw andere computers."
+    },
+    "setupOpenList": {
+        "message": "Mijn torrents bekijken"
+    },
+    "setupUnreachable": {
+        "message": "Geen antwoord op dit adres"
+    },
+    "setupUnreachableHint": {
+        "message": "Controleer het adres en de poort, en of Transmission actief is."
+    },
+    "setupCertificateHint": {
+        "message": "Gebruikt uw server een eigen certificaat, open dit adres dan eerst in een tabblad en accepteer het."
+    },
+    "setupDenied": {
+        "message": "De server weigert deze computer"
+    },
+    "setupDeniedHint": {
+        "message": "Voeg in Transmission het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
+    },
+    "setupHostRefused": {
+        "message": "De server weigert deze naam"
+    },
+    "setupHostRefusedHint": {
+        "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Dit is niet Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Er antwoordt iets op dit adres, maar het is niet Transmission. Controleer de poort en het pad."
+    },
+    "setupWrongAccount": {
+        "message": "Onjuiste gebruikersnaam of wachtwoord"
+    },
+    "setupWrongAccountHint": {
+        "message": "Gebruik de gegevens die in Transmission voor toegang op afstand zijn gekozen."
+    },
+    "setupBackupFailed": {
+        "message": "De online back-up kon niet worden opgeslagen. U kunt het opnieuw proberen in de instellingen."
     }
 }

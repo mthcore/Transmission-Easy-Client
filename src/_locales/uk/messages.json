@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Темна"
     },
-    "configureClient": {
-        "message": "Налаштувати Transmission"
-    },
-    "configureClientHint": {
-        "message": "Налаштуйте підключення до сервера Transmission для початку роботи."
-    },
     "openOptions": {
         "message": "Відкрити налаштування"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Різний"
+    },
+    "setupBackupTitle": {
+        "message": "Відновити ваші налаштування?"
+    },
+    "setupBackupHint": {
+        "message": "У браузері є онлайн-копія налаштувань цього розширення. Ви можете продовжити з того ж місця."
+    },
+    "setupBackupServer": {
+        "message": "Ваш сервер з іменем користувача та паролем"
+    },
+    "setupBackupPrefs": {
+        "message": "Ваші вподобання"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Вигляд, сповіщення, контекстне меню та теки"
+    },
+    "setupManual": {
+        "message": "Налаштувати вручну"
+    },
+    "setupStepBackup": {
+        "message": "Ваша копія"
+    },
+    "setupStepAddress": {
+        "message": "Адреса"
+    },
+    "setupStepReady": {
+        "message": "Готово"
+    },
+    "setupAddressTitle": {
+        "message": "Де ваш сервер?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission має бути запущений, а віддалений доступ увімкнений."
+    },
+    "setupAddressLabel": {
+        "message": "Адреса Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Вставте адресу, за якою ви відкриваєте Transmission у браузері. Порт і шлях визначаться самі."
+    },
+    "setupContinue": {
+        "message": "Продовжити"
+    },
+    "setupBack": {
+        "message": "Назад"
+    },
+    "setupConnecting": {
+        "message": "Підключення…"
+    },
+    "setupConnect": {
+        "message": "Підключитися"
+    },
+    "setupAccountTitle": {
+        "message": "Ваш сервер захищений"
+    },
+    "setupAccountHint": {
+        "message": "$server$ запитує ім'я користувача та пароль Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Підключено"
+    },
+    "setupReadyHint": {
+        "message": "$server$ відповідає. Виберіть, як показувати торенти. Це можна змінити пізніше.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Зберігати онлайн-копію"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ваші налаштування разом із паролем збережуться в обліковому записі браузера для інших ваших комп'ютерів."
+    },
+    "setupOpenList": {
+        "message": "Показати мої торенти"
+    },
+    "setupUnreachable": {
+        "message": "Немає відповіді за цією адресою"
+    },
+    "setupUnreachableHint": {
+        "message": "Перевірте адресу та порт, а також чи запущений Transmission."
+    },
+    "setupCertificateHint": {
+        "message": "Якщо сервер має власний сертифікат, спершу відкрийте цю адресу у вкладці та прийміть його."
+    },
+    "setupDenied": {
+        "message": "Сервер відхиляє цей комп'ютер"
+    },
+    "setupDeniedHint": {
+        "message": "У Transmission додайте IP-адресу цього комп'ютера до білого списку віддаленого доступу та спробуйте ще раз."
+    },
+    "setupHostRefused": {
+        "message": "Сервер відхиляє це ім'я"
+    },
+    "setupHostRefusedHint": {
+        "message": "Використайте IP-адресу сервера або додайте ім'я до білого списку хостів Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Це не Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "За цією адресою щось відповідає, але це не Transmission. Перевірте порт і шлях."
+    },
+    "setupWrongAccount": {
+        "message": "Неправильне ім'я користувача або пароль"
+    },
+    "setupWrongAccountHint": {
+        "message": "Використайте дані, задані в Transmission для віддаленого доступу."
+    },
+    "setupBackupFailed": {
+        "message": "Не вдалося зберегти онлайн-копію. Ви можете спробувати ще раз у налаштуваннях."
     }
 }

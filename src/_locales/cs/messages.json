@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Tmavý"
     },
-    "configureClient": {
-        "message": "Nastavit Transmission"
-    },
-    "configureClientHint": {
-        "message": "Nastavte připojení k serveru Transmission pro začátek."
-    },
     "openOptions": {
         "message": "Otevřít nastavení"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Smíšená"
+    },
+    "setupBackupTitle": {
+        "message": "Obnovit vaše nastavení?"
+    },
+    "setupBackupHint": {
+        "message": "Prohlížeč uchovává online zálohu tohoto rozšíření. Můžete pokračovat přesně tam, kde jste skončili."
+    },
+    "setupBackupServer": {
+        "message": "Váš server s uživatelským jménem a heslem"
+    },
+    "setupBackupPrefs": {
+        "message": "Vaše předvolby"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Zobrazení, oznámení, kontextová nabídka a složky"
+    },
+    "setupManual": {
+        "message": "Nastavit ručně"
+    },
+    "setupStepBackup": {
+        "message": "Vaše záloha"
+    },
+    "setupStepAddress": {
+        "message": "Adresa"
+    },
+    "setupStepReady": {
+        "message": "Hotovo"
+    },
+    "setupAddressTitle": {
+        "message": "Kde je váš server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission musí běžet a mít zapnutý vzdálený přístup."
+    },
+    "setupAddressLabel": {
+        "message": "Adresa Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Vložte adresu, na které v prohlížeči otevíráte Transmission. Port a cesta se rozpoznají samy."
+    },
+    "setupContinue": {
+        "message": "Pokračovat"
+    },
+    "setupBack": {
+        "message": "Zpět"
+    },
+    "setupConnecting": {
+        "message": "Připojování…"
+    },
+    "setupConnect": {
+        "message": "Připojit"
+    },
+    "setupAccountTitle": {
+        "message": "Váš server je chráněný"
+    },
+    "setupAccountHint": {
+        "message": "$server$ žádá uživatelské jméno a heslo Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Jste připojeni"
+    },
+    "setupReadyHint": {
+        "message": "$server$ odpovídá. Vyberte, jak zobrazit torrenty. Později to můžete změnit.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Uchovat online zálohu"
+    },
+    "setupKeepBackupHint": {
+        "message": "Vaše nastavení včetně hesla se uloží do účtu prohlížeče pro vaše další počítače."
+    },
+    "setupOpenList": {
+        "message": "Zobrazit moje torrenty"
+    },
+    "setupUnreachable": {
+        "message": "Na této adrese nic neodpovídá"
+    },
+    "setupUnreachableHint": {
+        "message": "Zkontrolujte adresu a port a zda Transmission běží."
+    },
+    "setupCertificateHint": {
+        "message": "Pokud server používá vlastní certifikát, otevřete nejprve tuto adresu na kartě a přijměte ho."
+    },
+    "setupDenied": {
+        "message": "Server odmítá tento počítač"
+    },
+    "setupDeniedHint": {
+        "message": "V Transmission přidejte IP adresu tohoto počítače na seznam povolených pro vzdálený přístup a zkuste to znovu."
+    },
+    "setupHostRefused": {
+        "message": "Server odmítá tento název"
+    },
+    "setupHostRefusedHint": {
+        "message": "Použijte raději jeho IP adresu, nebo název přidejte na seznam povolených hostitelů v Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Toto není Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Na této adrese něco odpovídá, ale není to Transmission. Zkontrolujte port a cestu."
+    },
+    "setupWrongAccount": {
+        "message": "Chybné uživatelské jméno nebo heslo"
+    },
+    "setupWrongAccountHint": {
+        "message": "Použijte ty, které jsou v Transmission zvoleny pro vzdálený přístup."
+    },
+    "setupBackupFailed": {
+        "message": "Online zálohu se nepodařilo uložit. Můžete to zkusit znovu v nastavení."
     }
 }

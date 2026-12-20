@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Mørkt"
     },
-    "configureClient": {
-        "message": "Konfigurer Transmission"
-    },
-    "configureClientHint": {
-        "message": "Konfigurer din Transmission-serverforbindelse for at komme i gang."
-    },
     "openOptions": {
         "message": "Åbn indstillinger"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Blandet"
+    },
+    "setupBackupTitle": {
+        "message": "Gendan dine indstillinger?"
+    },
+    "setupBackupHint": {
+        "message": "Din browser har en online sikkerhedskopi af denne udvidelse. Du kan fortsætte, hvor du slap."
+    },
+    "setupBackupServer": {
+        "message": "Din server med brugernavn og adgangskode"
+    },
+    "setupBackupPrefs": {
+        "message": "Dine præferencer"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Visning, notifikationer, genvejsmenu og mapper"
+    },
+    "setupManual": {
+        "message": "Konfigurer manuelt"
+    },
+    "setupStepBackup": {
+        "message": "Din sikkerhedskopi"
+    },
+    "setupStepAddress": {
+        "message": "Adresse"
+    },
+    "setupStepReady": {
+        "message": "Klar"
+    },
+    "setupAddressTitle": {
+        "message": "Hvor er din server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission skal køre og have fjernadgang slået til."
+    },
+    "setupAddressLabel": {
+        "message": "Transmissions adresse"
+    },
+    "setupAddressHint": {
+        "message": "Indsæt den adresse, du åbner i browseren for at se Transmission. Port og sti findes automatisk."
+    },
+    "setupContinue": {
+        "message": "Fortsæt"
+    },
+    "setupBack": {
+        "message": "Tilbage"
+    },
+    "setupConnecting": {
+        "message": "Opretter forbindelse…"
+    },
+    "setupConnect": {
+        "message": "Opret forbindelse"
+    },
+    "setupAccountTitle": {
+        "message": "Din server er beskyttet"
+    },
+    "setupAccountHint": {
+        "message": "$server$ beder om brugernavn og adgangskode til Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Du er forbundet"
+    },
+    "setupReadyHint": {
+        "message": "$server$ svarer. Vælg, hvordan dine torrents vises. Du kan ændre det senere.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Behold en online sikkerhedskopi"
+    },
+    "setupKeepBackupHint": {
+        "message": "Dine indstillinger, også adgangskoden, gemmes på din browserkonto til dine andre computere."
+    },
+    "setupOpenList": {
+        "message": "Se mine torrents"
+    },
+    "setupUnreachable": {
+        "message": "Intet svar på denne adresse"
+    },
+    "setupUnreachableHint": {
+        "message": "Kontrollér adressen og porten, og at Transmission kører."
+    },
+    "setupCertificateHint": {
+        "message": "Hvis din server bruger sit eget certifikat, skal du først åbne adressen i en fane og acceptere det."
+    },
+    "setupDenied": {
+        "message": "Serveren afviser denne computer"
+    },
+    "setupDeniedHint": {
+        "message": "Føj denne computers IP-adresse til hvidlisten for fjernadgang i Transmission, og prøv igen."
+    },
+    "setupHostRefused": {
+        "message": "Serveren afviser dette navn"
+    },
+    "setupHostRefusedHint": {
+        "message": "Brug i stedet dens IP-adresse, eller føj navnet til Transmissions hvidliste over værter."
+    },
+    "setupNotTransmission": {
+        "message": "Det er ikke Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Noget svarer på denne adresse, men det er ikke Transmission. Kontrollér porten og stien."
+    },
+    "setupWrongAccount": {
+        "message": "Forkert brugernavn eller adgangskode"
+    },
+    "setupWrongAccountHint": {
+        "message": "Brug dem, der er valgt i Transmission til fjernadgang."
+    },
+    "setupBackupFailed": {
+        "message": "Sikkerhedskopien kunne ikke gemmes online. Du kan prøve igen i indstillingerne."
     }
 }

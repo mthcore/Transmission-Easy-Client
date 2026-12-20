@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Mörkt"
     },
-    "configureClient": {
-        "message": "Konfigurera Transmission"
-    },
-    "configureClientHint": {
-        "message": "Konfigurera din Transmission-serveranslutning för att komma igång."
-    },
     "openOptions": {
         "message": "Öppna inställningar"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Blandad"
+    },
+    "setupBackupTitle": {
+        "message": "Återställa dina inställningar?"
+    },
+    "setupBackupHint": {
+        "message": "Din webbläsare har en säkerhetskopia av tillägget online. Du kan fortsätta där du slutade."
+    },
+    "setupBackupServer": {
+        "message": "Din server, med användarnamn och lösenord"
+    },
+    "setupBackupPrefs": {
+        "message": "Dina val"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Visning, aviseringar, snabbmeny och mappar"
+    },
+    "setupManual": {
+        "message": "Ställ in manuellt"
+    },
+    "setupStepBackup": {
+        "message": "Din säkerhetskopia"
+    },
+    "setupStepAddress": {
+        "message": "Adress"
+    },
+    "setupStepReady": {
+        "message": "Klart"
+    },
+    "setupAddressTitle": {
+        "message": "Var finns din server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission måste vara igång, med fjärråtkomst påslagen."
+    },
+    "setupAddressLabel": {
+        "message": "Adress till Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Klistra in adressen du öppnar i webbläsaren för att se Transmission. Port och sökväg hittas automatiskt."
+    },
+    "setupContinue": {
+        "message": "Fortsätt"
+    },
+    "setupBack": {
+        "message": "Tillbaka"
+    },
+    "setupConnecting": {
+        "message": "Ansluter…"
+    },
+    "setupConnect": {
+        "message": "Anslut"
+    },
+    "setupAccountTitle": {
+        "message": "Din server är skyddad"
+    },
+    "setupAccountHint": {
+        "message": "$server$ ber om användarnamnet och lösenordet till Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Du är ansluten"
+    },
+    "setupReadyHint": {
+        "message": "$server$ svarar. Välj hur dina torrenter visas. Du kan ändra det senare.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Behåll en säkerhetskopia online"
+    },
+    "setupKeepBackupHint": {
+        "message": "Dina inställningar, även lösenordet, sparas i ditt webbläsarkonto för dina andra datorer."
+    },
+    "setupOpenList": {
+        "message": "Visa mina torrenter"
+    },
+    "setupUnreachable": {
+        "message": "Inget svar på den här adressen"
+    },
+    "setupUnreachableHint": {
+        "message": "Kontrollera adressen och porten, och att Transmission är igång."
+    },
+    "setupCertificateHint": {
+        "message": "Om servern har ett eget certifikat, öppna först adressen i en flik och godkänn det."
+    },
+    "setupDenied": {
+        "message": "Servern nekar den här datorn"
+    },
+    "setupDeniedHint": {
+        "message": "Lägg till datorns IP-adress i vitlistan för fjärråtkomst i Transmission och försök igen."
+    },
+    "setupHostRefused": {
+        "message": "Servern nekar det här namnet"
+    },
+    "setupHostRefusedHint": {
+        "message": "Använd dess IP-adress i stället, eller lägg till namnet i vitlistan för värdar i Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Det här är inte Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Något svarar på adressen, men det är inte Transmission. Kontrollera porten och sökvägen."
+    },
+    "setupWrongAccount": {
+        "message": "Fel användarnamn eller lösenord"
+    },
+    "setupWrongAccountHint": {
+        "message": "Använd de som valts i Transmission för fjärråtkomst."
+    },
+    "setupBackupFailed": {
+        "message": "Säkerhetskopian kunde inte sparas online. Du kan försöka igen i inställningarna."
     }
 }

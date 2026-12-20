@@ -66,10 +66,12 @@ Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.
 ## Connect to your server
 
 1. In Transmission, turn on remote access.
-2. Open the settings of the extension. The first time, the popup has a button for that.
-3. Under **Connection**, paste the address of your server, for example `http://192.168.1.10:9091`. The port and
-   SSL are filled in from it.
-4. Add the username and the password if the server asks for them, then **Save**. The connection is checked at once.
+2. Open the popup. The first time, it asks for the address of your server: paste the one you open in your browser,
+   for example `http://192.168.1.10:9091`.
+3. Enter the username and the password if the server asks for them.
+
+On a new computer, the popup offers to restore your online backup instead, if you made one. The connection can be
+changed later in the settings, under **Connection**.
 
 If it fails, **Diagnostics** in the settings lists the recent errors, without your address or password, ready to
 paste into a [report](https://github.com/mthcore/Transmission-Easy-Client/issues).

@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Tối"
     },
-    "configureClient": {
-        "message": "Cấu hình Transmission"
-    },
-    "configureClientHint": {
-        "message": "Vui lòng cấu hình kết nối máy chủ Transmission để bắt đầu."
-    },
     "openOptions": {
         "message": "Mở Cài đặt"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Hỗn hợp"
+    },
+    "setupBackupTitle": {
+        "message": "Khôi phục cài đặt của bạn?"
+    },
+    "setupBackupHint": {
+        "message": "Trình duyệt đang giữ một bản sao lưu trực tuyến của tiện ích này. Bạn có thể tiếp tục đúng chỗ đã dừng."
+    },
+    "setupBackupServer": {
+        "message": "Máy chủ của bạn, kèm tên người dùng và mật khẩu"
+    },
+    "setupBackupPrefs": {
+        "message": "Tùy chọn của bạn"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Hiển thị, thông báo, menu ngữ cảnh và thư mục"
+    },
+    "setupManual": {
+        "message": "Thiết lập thủ công"
+    },
+    "setupStepBackup": {
+        "message": "Bản sao lưu của bạn"
+    },
+    "setupStepAddress": {
+        "message": "Địa chỉ"
+    },
+    "setupStepReady": {
+        "message": "Sẵn sàng"
+    },
+    "setupAddressTitle": {
+        "message": "Máy chủ của bạn ở đâu?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission phải đang chạy và bật truy cập từ xa."
+    },
+    "setupAddressLabel": {
+        "message": "Địa chỉ Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Dán địa chỉ bạn mở trong trình duyệt để xem Transmission. Cổng và đường dẫn được tự động nhận ra."
+    },
+    "setupContinue": {
+        "message": "Tiếp tục"
+    },
+    "setupBack": {
+        "message": "Quay lại"
+    },
+    "setupConnecting": {
+        "message": "Đang kết nối…"
+    },
+    "setupConnect": {
+        "message": "Kết nối"
+    },
+    "setupAccountTitle": {
+        "message": "Máy chủ của bạn được bảo vệ"
+    },
+    "setupAccountHint": {
+        "message": "$server$ yêu cầu tên người dùng và mật khẩu của Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Bạn đã kết nối"
+    },
+    "setupReadyHint": {
+        "message": "$server$ có phản hồi. Chọn cách hiển thị torrent; bạn có thể đổi sau.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Giữ một bản sao lưu trực tuyến"
+    },
+    "setupKeepBackupHint": {
+        "message": "Cài đặt của bạn, gồm cả mật khẩu, sẽ được lưu trong tài khoản trình duyệt cho các máy tính khác của bạn."
+    },
+    "setupOpenList": {
+        "message": "Xem torrent của tôi"
+    },
+    "setupUnreachable": {
+        "message": "Không có phản hồi tại địa chỉ này"
+    },
+    "setupUnreachableHint": {
+        "message": "Kiểm tra địa chỉ và cổng, và Transmission có đang chạy không."
+    },
+    "setupCertificateHint": {
+        "message": "Nếu máy chủ dùng chứng chỉ riêng, trước tiên hãy mở địa chỉ này trong một thẻ và chấp nhận chứng chỉ."
+    },
+    "setupDenied": {
+        "message": "Máy chủ từ chối máy tính này"
+    },
+    "setupDeniedHint": {
+        "message": "Trong Transmission, thêm địa chỉ IP của máy tính này vào danh sách cho phép truy cập từ xa, rồi thử lại."
+    },
+    "setupHostRefused": {
+        "message": "Máy chủ từ chối tên này"
+    },
+    "setupHostRefusedHint": {
+        "message": "Hãy dùng địa chỉ IP, hoặc thêm tên này vào danh sách máy chủ được phép của Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Đây không phải là Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Có thứ gì đó phản hồi tại địa chỉ này, nhưng không phải Transmission. Kiểm tra cổng và đường dẫn."
+    },
+    "setupWrongAccount": {
+        "message": "Sai tên người dùng hoặc mật khẩu"
+    },
+    "setupWrongAccountHint": {
+        "message": "Dùng thông tin đã chọn trong Transmission cho truy cập từ xa."
+    },
+    "setupBackupFailed": {
+        "message": "Không thể lưu bản sao lưu trực tuyến. Bạn có thể thử lại trong phần cài đặt."
     }
 }

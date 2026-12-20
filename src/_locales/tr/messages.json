@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Koyu"
     },
-    "configureClient": {
-        "message": "Transmission'ı yapılandır"
-    },
-    "configureClientHint": {
-        "message": "Başlamak için Transmission sunucu bağlantınızı yapılandırın."
-    },
     "openOptions": {
         "message": "Ayarları aç"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Karışık"
+    },
+    "setupBackupTitle": {
+        "message": "Ayarlarınız geri yüklensin mi?"
+    },
+    "setupBackupHint": {
+        "message": "Tarayıcınızda bu uzantının çevrimiçi bir yedeği var. Tam kaldığınız yerden devam edebilirsiniz."
+    },
+    "setupBackupServer": {
+        "message": "Sunucunuz, kullanıcı adı ve parolasıyla"
+    },
+    "setupBackupPrefs": {
+        "message": "Tercihleriniz"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Görünüm, bildirimler, sağ tık menüsü ve klasörler"
+    },
+    "setupManual": {
+        "message": "Elle ayarla"
+    },
+    "setupStepBackup": {
+        "message": "Yedeğiniz"
+    },
+    "setupStepAddress": {
+        "message": "Adres"
+    },
+    "setupStepReady": {
+        "message": "Hazır"
+    },
+    "setupAddressTitle": {
+        "message": "Sunucunuz nerede?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission çalışıyor ve uzaktan erişim açık olmalıdır."
+    },
+    "setupAddressLabel": {
+        "message": "Transmission adresi"
+    },
+    "setupAddressHint": {
+        "message": "Transmission'ı görmek için tarayıcınızda açtığınız adresi yapıştırın. Bağlantı noktası ve yol kendiliğinden bulunur."
+    },
+    "setupContinue": {
+        "message": "Devam"
+    },
+    "setupBack": {
+        "message": "Geri"
+    },
+    "setupConnecting": {
+        "message": "Bağlanıyor…"
+    },
+    "setupConnect": {
+        "message": "Bağlan"
+    },
+    "setupAccountTitle": {
+        "message": "Sunucunuz korumalı"
+    },
+    "setupAccountHint": {
+        "message": "$server$, Transmission kullanıcı adını ve parolasını istiyor.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Bağlandınız"
+    },
+    "setupReadyHint": {
+        "message": "$server$ yanıt veriyor. Torrentlerinizin nasıl gösterileceğini seçin; sonra değiştirebilirsiniz.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Çevrimiçi yedek tut"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ayarlarınız, parola dahil, diğer bilgisayarlarınız için tarayıcı hesabınıza kaydedilir."
+    },
+    "setupOpenList": {
+        "message": "Torrentlerimi göster"
+    },
+    "setupUnreachable": {
+        "message": "Bu adresten yanıt yok"
+    },
+    "setupUnreachableHint": {
+        "message": "Adresi, bağlantı noktasını ve Transmission'ın çalıştığını kontrol edin."
+    },
+    "setupCertificateHint": {
+        "message": "Sunucunuz kendi sertifikasını kullanıyorsa önce bu adresi bir sekmede açıp sertifikayı kabul edin."
+    },
+    "setupDenied": {
+        "message": "Sunucu bu bilgisayarı reddediyor"
+    },
+    "setupDeniedHint": {
+        "message": "Transmission'da bu bilgisayarın IP adresini uzaktan erişim izin listesine ekleyin, sonra yeniden deneyin."
+    },
+    "setupHostRefused": {
+        "message": "Sunucu bu adı reddediyor"
+    },
+    "setupHostRefusedHint": {
+        "message": "Bunun yerine IP adresini kullanın ya da adı Transmission'ın ana bilgisayar izin listesine ekleyin."
+    },
+    "setupNotTransmission": {
+        "message": "Bu, Transmission değil"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Bu adreste bir şey yanıt veriyor ama Transmission değil. Bağlantı noktasını ve yolu kontrol edin."
+    },
+    "setupWrongAccount": {
+        "message": "Kullanıcı adı veya parola yanlış"
+    },
+    "setupWrongAccountHint": {
+        "message": "Transmission'da uzaktan erişim için seçilenleri kullanın."
+    },
+    "setupBackupFailed": {
+        "message": "Çevrimiçi yedek kaydedilemedi. Ayarlardan yeniden deneyebilirsiniz."
     }
 }

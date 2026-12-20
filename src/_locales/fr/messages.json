@@ -446,12 +446,6 @@
     "themeDark": {
         "message": "Sombre"
     },
-    "configureClient": {
-        "message": "Configurer Transmission"
-    },
-    "configureClientHint": {
-        "message": "Veuillez configurer la connexion à votre serveur Transmission pour commencer."
-    },
     "openOptions": {
         "message": "Ouvrir les paramètres"
     },
@@ -1571,5 +1565,123 @@
     },
     "mixedPriority": {
         "message": "Mixte"
+    },
+    "setupBackupTitle": {
+        "message": "Restaurer vos réglages ?"
+    },
+    "setupBackupHint": {
+        "message": "Votre navigateur garde une sauvegarde en ligne de l'extension. Vous pouvez repartir exactement d'où vous étiez."
+    },
+    "setupBackupServer": {
+        "message": "Votre serveur, avec son identifiant et son mot de passe"
+    },
+    "setupBackupPrefs": {
+        "message": "Vos préférences"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Affichage, notifications, menu contextuel et dossiers"
+    },
+    "setupManual": {
+        "message": "Configurer à la main"
+    },
+    "setupStepBackup": {
+        "message": "Votre sauvegarde"
+    },
+    "setupStepAddress": {
+        "message": "Adresse"
+    },
+    "setupStepReady": {
+        "message": "C'est prêt"
+    },
+    "setupAddressTitle": {
+        "message": "Où est votre serveur ?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission doit être allumé, avec son accès à distance activé."
+    },
+    "setupAddressLabel": {
+        "message": "Adresse de Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Collez simplement l'adresse que vous ouvrez dans votre navigateur pour voir Transmission. Le port et le chemin sont reconnus tout seuls."
+    },
+    "setupContinue": {
+        "message": "Continuer"
+    },
+    "setupBack": {
+        "message": "Retour"
+    },
+    "setupConnecting": {
+        "message": "Connexion…"
+    },
+    "setupConnect": {
+        "message": "Se connecter"
+    },
+    "setupAccountTitle": {
+        "message": "Votre serveur est protégé"
+    },
+    "setupAccountHint": {
+        "message": "$server$ demande l'identifiant et le mot de passe de Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Vous êtes connecté"
+    },
+    "setupReadyHint": {
+        "message": "$server$ répond. Choisissez comment afficher vos torrents, vous pourrez changer plus tard.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Garder une sauvegarde en ligne"
+    },
+    "setupKeepBackupHint": {
+        "message": "Vos réglages, mot de passe compris, seront enregistrés dans le compte de votre navigateur pour vos autres ordinateurs."
+    },
+    "setupOpenList": {
+        "message": "Voir mes torrents"
+    },
+    "setupUnreachable": {
+        "message": "Aucune réponse à cette adresse"
+    },
+    "setupUnreachableHint": {
+        "message": "Vérifiez l'adresse et le port, et que Transmission est bien allumé."
+    },
+    "setupCertificateHint": {
+        "message": "Si votre serveur a son propre certificat, ouvrez d'abord cette adresse dans un onglet et acceptez-le."
+    },
+    "setupDenied": {
+        "message": "Le serveur refuse cet ordinateur"
+    },
+    "setupDeniedHint": {
+        "message": "Dans Transmission, ajoutez l'adresse IP de cet ordinateur à la liste blanche de l'accès à distance, puis réessayez."
+    },
+    "setupHostRefused": {
+        "message": "Le serveur refuse ce nom"
+    },
+    "setupHostRefusedHint": {
+        "message": "Utilisez plutôt son adresse IP, ou ajoutez ce nom à la liste blanche des hôtes de Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Ce n'est pas Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Quelque chose répond à cette adresse, mais ce n'est pas Transmission. Vérifiez le port et le chemin."
+    },
+    "setupWrongAccount": {
+        "message": "Identifiant ou mot de passe refusé"
+    },
+    "setupWrongAccountHint": {
+        "message": "Utilisez ceux choisis dans Transmission pour l'accès à distance."
+    },
+    "setupBackupFailed": {
+        "message": "La sauvegarde en ligne n'a pas pu être enregistrée. Vous pourrez réessayer dans les paramètres."
     }
 }

@@ -1,6 +1,6 @@
 import 'rc-select/assets/index.css';
 import '../assets/css/stylesheet.scss';
-import React, { Fragment, useEffect, useCallback, memo, type ReactNode } from 'react';
+import React, { Fragment, useEffect, useCallback, useState, type ReactNode } from 'react';
 import Menu from '../components/menu/Menu';
 import { observer } from 'mobx-react';
 import { autorun, reaction } from 'mobx';
@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client';
 import RootStore from '../stores/RootStore';
 import TorrentListTable from '../components/table/TorrentListTable';
 import TorrentCards from '../components/cards/TorrentCards';
+import FirstRun from './FirstRun/FirstRun';
 import FileListTable from '../components/table/FileListTable';
 import Footer from '../components/Footer';
 import Interval from '../components/Interval';
@@ -35,6 +36,10 @@ const logger = getLogger('Index');
 
 const Index = observer(() => {
   const rootStore = useRootStore();
+  // Until its last screen is left: the server is saved before that
+  const [settingUp, setSettingUp] = useState(false);
+  const unconfigured = rootStore.config?.hostname === '';
+  if (unconfigured && rootStore.isPopup && !settingUp) setSettingUp(true);
 
   useEffect(() => {
     rootStore.init();
@@ -58,8 +63,16 @@ const Index = observer(() => {
     return () => dispose();
   }, [rootStore]);
 
+  // A tab has room for the settings themselves
+  useEffect(() => {
+    if (unconfigured && !rootStore.isPopup) location.href = '/options.html#/#redirect';
+  }, [unconfigured, rootStore]);
+
   // Keyboard shortcuts
   useEffect(() => {
+    // They act on a list that is not drawn yet
+    if (settingUp) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       // Skip while TYPING — but only there. A focused checkbox (clicking a row
       // checkbox leaves focus on it) must not kill the list shortcuts, or the
@@ -217,7 +230,7 @@ const Index = observer(() => {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [rootStore]);
+  }, [rootStore, settingUp]);
 
   // Theme application
   useTheme(rootStore.config);
@@ -282,12 +295,10 @@ const Index = observer(() => {
     fileList = <FileListTable key={rootStore.fileList.id} />;
   }
 
-  const uiUpdateInterval = config.uiUpdateInterval;
+  // Above the key below: a change of language must not lose what was typed
+  if (settingUp) return <FirstRun onDone={() => setSettingUp(false)} />;
 
-  let goInOptions: ReactNode = null;
-  if (config.hostname === '') {
-    goInOptions = <GoInOptions isPopup={rootStore.isPopup} />;
-  }
+  const uiUpdateInterval = config.uiUpdateInterval;
 
   return (
     // Drawn anew in another language: not everything below is an observer
@@ -302,7 +313,6 @@ const Index = observer(() => {
       <Footer />
       {fileList}
       <Dialogs />
-      {goInOptions}
     </Fragment>
   );
 });
@@ -321,38 +331,6 @@ const Dialogs = observer(() => {
       })}
     </>
   );
-});
-
-interface GoInOptionsProps {
-  isPopup: boolean;
-}
-
-const GoInOptions = memo<GoInOptionsProps>(({ isPopup }) => {
-  const handleOpenOptions = useCallback(() => {
-    chrome.runtime.openOptionsPage();
-  }, []);
-
-  useEffect(() => {
-    // Only redirect if not in popup (e.g., opened in a tab)
-    if (!isPopup) {
-      location.href = '/options.html#/#redirect';
-    }
-  }, [isPopup]);
-
-  // In popup mode, show a message instead of redirecting
-  if (isPopup) {
-    return (
-      <div className="go-in-options">
-        <div className="go-in-options-content">
-          <h2>{getMessage('configureClient')}</h2>
-          <p>{getMessage('configureClientHint')}</p>
-          <button onClick={handleOpenOptions}>{getMessage('openOptions')}</button>
-        </div>
-      </div>
-    );
-  }
-
-  return null;
 });
 
 declare global {

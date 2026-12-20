@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Sötét"
     },
-    "configureClient": {
-        "message": "Transmission beállítása"
-    },
-    "configureClientHint": {
-        "message": "Kérjük, állítsd be a Transmission szerver kapcsolatot a kezdéshez."
-    },
     "openOptions": {
         "message": "Beállítások megnyitása"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Vegyes"
+    },
+    "setupBackupTitle": {
+        "message": "Visszaállítod a beállításaidat?"
+    },
+    "setupBackupHint": {
+        "message": "A böngésző online mentést őriz erről a bővítményről. Pontosan onnan folytathatod, ahol abbahagytad."
+    },
+    "setupBackupServer": {
+        "message": "A szervered, felhasználónévvel és jelszóval"
+    },
+    "setupBackupPrefs": {
+        "message": "A beállításaid"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Megjelenítés, értesítések, helyi menü és mappák"
+    },
+    "setupManual": {
+        "message": "Beállítás kézzel"
+    },
+    "setupStepBackup": {
+        "message": "A mentésed"
+    },
+    "setupStepAddress": {
+        "message": "Cím"
+    },
+    "setupStepReady": {
+        "message": "Kész"
+    },
+    "setupAddressTitle": {
+        "message": "Hol van a szervered?"
+    },
+    "setupAddressIntro": {
+        "message": "A Transmissionnek futnia kell, bekapcsolt távoli eléréssel."
+    },
+    "setupAddressLabel": {
+        "message": "A Transmission címe"
+    },
+    "setupAddressHint": {
+        "message": "Illeszd be azt a címet, amelyen a böngészőben megnyitod a Transmissiont. A portot és az útvonalat magától felismeri."
+    },
+    "setupContinue": {
+        "message": "Tovább"
+    },
+    "setupBack": {
+        "message": "Vissza"
+    },
+    "setupConnecting": {
+        "message": "Kapcsolódás…"
+    },
+    "setupConnect": {
+        "message": "Kapcsolódás"
+    },
+    "setupAccountTitle": {
+        "message": "A szervered védett"
+    },
+    "setupAccountHint": {
+        "message": "A(z) $server$ a Transmission felhasználónevét és jelszavát kéri.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Kapcsolódva"
+    },
+    "setupReadyHint": {
+        "message": "A(z) $server$ válaszol. Válaszd ki, hogyan jelenjenek meg a torrentek; később módosíthatod.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Online mentés megőrzése"
+    },
+    "setupKeepBackupHint": {
+        "message": "A beállításaid, a jelszóval együtt, a böngészőfiókodba kerülnek a többi számítógéped számára."
+    },
+    "setupOpenList": {
+        "message": "Torrentjeim megnyitása"
+    },
+    "setupUnreachable": {
+        "message": "Nincs válasz ezen a címen"
+    },
+    "setupUnreachableHint": {
+        "message": "Ellenőrizd a címet és a portot, és hogy fut-e a Transmission."
+    },
+    "setupCertificateHint": {
+        "message": "Ha a szerver saját tanúsítványt használ, előbb nyisd meg ezt a címet egy lapon, és fogadd el."
+    },
+    "setupDenied": {
+        "message": "A szerver elutasítja ezt a számítógépet"
+    },
+    "setupDeniedHint": {
+        "message": "A Transmissionben add hozzá a számítógép IP-címét a távoli elérés engedélyezési listájához, majd próbáld újra."
+    },
+    "setupHostRefused": {
+        "message": "A szerver elutasítja ezt a nevet"
+    },
+    "setupHostRefusedHint": {
+        "message": "Használd inkább az IP-címét, vagy add hozzá a nevet a Transmission engedélyezett gépneveihez."
+    },
+    "setupNotTransmission": {
+        "message": "Ez nem Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Valami válaszol ezen a címen, de nem a Transmission. Ellenőrizd a portot és az útvonalat."
+    },
+    "setupWrongAccount": {
+        "message": "Hibás felhasználónév vagy jelszó"
+    },
+    "setupWrongAccountHint": {
+        "message": "Azokat használd, amelyeket a Transmissionben a távoli eléréshez választottak."
+    },
+    "setupBackupFailed": {
+        "message": "Az online mentés nem sikerült. A beállításokban újra megpróbálhatod."
     }
 }

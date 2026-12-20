@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Întunecată"
     },
-    "configureClient": {
-        "message": "Configurează Transmission"
-    },
-    "configureClientHint": {
-        "message": "Vă rugăm să configurați conexiunea la serverul Transmission pentru a începe."
-    },
     "openOptions": {
         "message": "Deschide setările"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Mixtă"
+    },
+    "setupBackupTitle": {
+        "message": "Restaurați setările?"
+    },
+    "setupBackupHint": {
+        "message": "Browserul păstrează un backup online al acestei extensii. Puteți continua exact de unde ați rămas."
+    },
+    "setupBackupServer": {
+        "message": "Serverul dvs., cu numele de utilizator și parola"
+    },
+    "setupBackupPrefs": {
+        "message": "Preferințele dvs."
+    },
+    "setupBackupPrefsHint": {
+        "message": "Afișare, notificări, meniu contextual și dosare"
+    },
+    "setupManual": {
+        "message": "Configurare manuală"
+    },
+    "setupStepBackup": {
+        "message": "Backupul dvs."
+    },
+    "setupStepAddress": {
+        "message": "Adresă"
+    },
+    "setupStepReady": {
+        "message": "Gata"
+    },
+    "setupAddressTitle": {
+        "message": "Unde este serverul dvs.?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission trebuie să ruleze, cu accesul la distanță activat."
+    },
+    "setupAddressLabel": {
+        "message": "Adresa Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Lipiți adresa pe care o deschideți în browser pentru a vedea Transmission. Portul și calea sunt recunoscute automat."
+    },
+    "setupContinue": {
+        "message": "Continuă"
+    },
+    "setupBack": {
+        "message": "Înapoi"
+    },
+    "setupConnecting": {
+        "message": "Se conectează…"
+    },
+    "setupConnect": {
+        "message": "Conectare"
+    },
+    "setupAccountTitle": {
+        "message": "Serverul dvs. este protejat"
+    },
+    "setupAccountHint": {
+        "message": "$server$ cere numele de utilizator și parola pentru Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Sunteți conectat"
+    },
+    "setupReadyHint": {
+        "message": "$server$ răspunde. Alegeți cum se afișează torrentele; puteți schimba mai târziu.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Păstrează un backup online"
+    },
+    "setupKeepBackupHint": {
+        "message": "Setările, inclusiv parola, vor fi salvate în contul browserului pentru celelalte computere ale dvs."
+    },
+    "setupOpenList": {
+        "message": "Vezi torrentele mele"
+    },
+    "setupUnreachable": {
+        "message": "Niciun răspuns la această adresă"
+    },
+    "setupUnreachableHint": {
+        "message": "Verificați adresa și portul, și că Transmission rulează."
+    },
+    "setupCertificateHint": {
+        "message": "Dacă serverul folosește un certificat propriu, deschideți mai întâi această adresă într-o filă și acceptați-l."
+    },
+    "setupDenied": {
+        "message": "Serverul refuză acest computer"
+    },
+    "setupDeniedHint": {
+        "message": "În Transmission, adăugați adresa IP a acestui computer la lista albă a accesului la distanță, apoi încercați din nou."
+    },
+    "setupHostRefused": {
+        "message": "Serverul refuză acest nume"
+    },
+    "setupHostRefusedHint": {
+        "message": "Folosiți adresa lui IP sau adăugați numele la lista albă de gazde din Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Acesta nu este Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Ceva răspunde la această adresă, dar nu este Transmission. Verificați portul și calea."
+    },
+    "setupWrongAccount": {
+        "message": "Nume de utilizator sau parolă greșite"
+    },
+    "setupWrongAccountHint": {
+        "message": "Folosiți-le pe cele alese în Transmission pentru accesul la distanță."
+    },
+    "setupBackupFailed": {
+        "message": "Backupul online nu a putut fi salvat. Puteți încerca din nou în setări."
     }
 }

@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "כהה"
     },
-    "configureClient": {
-        "message": "הגדר Transmission"
-    },
-    "configureClientHint": {
-        "message": "אנא הגדר את חיבור שרת ה-Transmission כדי להתחיל."
-    },
     "openOptions": {
         "message": "פתח הגדרות"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "מעורב"
+    },
+    "setupBackupTitle": {
+        "message": "לשחזר את ההגדרות שלך?"
+    },
+    "setupBackupHint": {
+        "message": "הדפדפן שומר גיבוי מקוון של התוסף. אפשר להמשיך בדיוק מהמקום שבו הפסקת."
+    },
+    "setupBackupServer": {
+        "message": "השרת שלך, עם שם המשתמש והסיסמה"
+    },
+    "setupBackupPrefs": {
+        "message": "ההעדפות שלך"
+    },
+    "setupBackupPrefsHint": {
+        "message": "תצוגה, התראות, תפריט הקשר ותיקיות"
+    },
+    "setupManual": {
+        "message": "הגדרה ידנית"
+    },
+    "setupStepBackup": {
+        "message": "הגיבוי שלך"
+    },
+    "setupStepAddress": {
+        "message": "כתובת"
+    },
+    "setupStepReady": {
+        "message": "הכול מוכן"
+    },
+    "setupAddressTitle": {
+        "message": "איפה השרת שלך?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission צריך לפעול, עם גישה מרחוק מופעלת."
+    },
+    "setupAddressLabel": {
+        "message": "הכתובת של Transmission"
+    },
+    "setupAddressHint": {
+        "message": "יש להדביק את הכתובת שבה נפתח Transmission בדפדפן. הפורט והנתיב מזוהים לבד."
+    },
+    "setupContinue": {
+        "message": "המשך"
+    },
+    "setupBack": {
+        "message": "חזרה"
+    },
+    "setupConnecting": {
+        "message": "מתחבר…"
+    },
+    "setupConnect": {
+        "message": "התחברות"
+    },
+    "setupAccountTitle": {
+        "message": "השרת שלך מוגן"
+    },
+    "setupAccountHint": {
+        "message": "$server$ מבקש את שם המשתמש והסיסמה של Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "החיבור הצליח"
+    },
+    "setupReadyHint": {
+        "message": "$server$ עונה. יש לבחור איך להציג את הטורנטים; אפשר לשנות אחר כך.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "שמירת גיבוי מקוון"
+    },
+    "setupKeepBackupHint": {
+        "message": "ההגדרות, כולל הסיסמה, יישמרו בחשבון הדפדפן עבור המחשבים האחרים שלך."
+    },
+    "setupOpenList": {
+        "message": "הצגת הטורנטים שלי"
+    },
+    "setupUnreachable": {
+        "message": "אין תשובה בכתובת הזו"
+    },
+    "setupUnreachableHint": {
+        "message": "יש לבדוק את הכתובת ואת הפורט, ואם Transmission פועל."
+    },
+    "setupCertificateHint": {
+        "message": "אם לשרת יש אישור אבטחה משלו, יש לפתוח קודם את הכתובת בלשונית ולאשר אותו."
+    },
+    "setupDenied": {
+        "message": "השרת מסרב למחשב הזה"
+    },
+    "setupDeniedHint": {
+        "message": "ב-Transmission, יש להוסיף את כתובת ה-IP של המחשב לרשימה הלבנה של הגישה מרחוק ולנסות שוב."
+    },
+    "setupHostRefused": {
+        "message": "השרת מסרב לשם הזה"
+    },
+    "setupHostRefusedHint": {
+        "message": "יש להשתמש בכתובת ה-IP שלו, או להוסיף את השם לרשימת המארחים המותרים של Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "זה לא Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "משהו עונה בכתובת הזו, אבל זה לא Transmission. יש לבדוק את הפורט ואת הנתיב."
+    },
+    "setupWrongAccount": {
+        "message": "שם המשתמש או הסיסמה שגויים"
+    },
+    "setupWrongAccountHint": {
+        "message": "יש להשתמש באלה שנבחרו ב-Transmission עבור הגישה מרחוק."
+    },
+    "setupBackupFailed": {
+        "message": "לא ניתן היה לשמור את הגיבוי המקוון. אפשר לנסות שוב בהגדרות."
     }
 }

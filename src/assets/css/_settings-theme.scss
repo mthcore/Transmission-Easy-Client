@@ -1,0 +1,58 @@
+// Warm greys around the red of the icon, for the settings and the first
+// connection. Kept apart from the variables of the torrent list: the two are
+// styled separately.
+@mixin light {
+  --bg: #f4f4f2;
+  --card: #fff;
+  --line: #e0e0dc;
+  --text: #262625;
+  --text-soft: #62625e;
+  --edge: #8c8c87;
+  --field: #f6f6f4;
+  --field-hover: #efefec;
+  --hover: #ecece9;
+  --halo: rgba(217, 30, 53, 0.22);
+  --menu: #262625;
+  --menu-hover: #3a3a38;
+  --disc: #262625;
+  --red-text: #d91e35;
+  --picked: #3c3c3a;
+  --on-picked: #fff;
+  --on: #15803d;
+  --warning-bg: #fdf0d5;
+  --warning: #6b4a00;
+  --bad: #b3261e;
+  --bad-bg: #fbe9e7;
+  --good: #15703a;
+}
+
+@mixin dark {
+  color-scheme: dark;
+
+  --bg: #232322;
+  --card: #2e2e2c;
+  --line: #41413e;
+  --text: #f2f2f0;
+  --text-soft: #b8b8b3;
+  --edge: #8c8c87;
+  --field: #232322;
+  --field-hover: #292927;
+  --hover: #41413e;
+  --halo: rgba(255, 107, 122, 0.3);
+  --menu: #151514;
+  --menu-hover: #2a2a28;
+  --disc: #41413e;
+  --red-text: #ff6b7a;
+  --picked: #e6e6e3;
+  --on-picked: #232322;
+  --on: #2f9e57;
+  --warning-bg: #46371a;
+  --warning: #ffe3a8;
+  --bad: #ff9a94;
+  --bad-bg: #4a2522;
+  --good: #6fcf8d;
+}
+
+$red: #d91e35;
+$menu-text: #e6e6e3;
+$menu-text-soft: #adada8;

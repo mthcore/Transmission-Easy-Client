@@ -1,12 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import getLogger from '../../../tools/getLogger';
 import { storageGet, storageSet } from '../../../tools/chromeStorage';
-import { migrateConfig } from '../../../tools/loadConfig';
-import {
-  BACKUP_EXCLUDE_KEYS,
-  getConnectionChanges,
-  sanitizeRestoreConfig,
-} from '../../../stores/backupSanitize';
+import { parseBackup, readBackup } from '../../../stores/backupText';
+import { getConnectionChanges } from '../../../stores/backupSanitize';
 import {
   saveCloudBackup,
   loadCloudBackup,
@@ -66,35 +62,6 @@ const ReportLine = ({ report }: { report: Report | null }) => (
   </span>
 );
 
-interface StorageData {
-  configVersion?: number;
-  [key: string]: unknown;
-}
-
-/** What is in storage, without the local-only keys a backup must not carry */
-async function readConfig(): Promise<string> {
-  const raw: StorageData = await storageGet(null);
-  for (const key of Object.keys(raw)) {
-    // Background bookkeeping is '_'-prefixed and can be large: the
-    // completion-notify record holds every torrent hash on the server
-    if (BACKUP_EXCLUDE_KEYS.includes(key) || key.startsWith('_')) delete raw[key];
-  }
-  return JSON.stringify(raw, null, 2);
-}
-
-/** A backup as typed or pasted, down to the keys that may enter storage */
-function parseBackup(text: string) {
-  const parsed = JSON.parse(text);
-  // Older backups may still hold the local-only keys
-  for (const key of BACKUP_EXCLUDE_KEYS) delete parsed[key];
-  const config: StorageData = { configVersion: 1, ...parsed };
-  if (config.configVersion !== 2) {
-    config.configVersion = 2;
-    migrateConfig(config as Record<string, unknown>, config as Record<string, unknown>);
-  }
-  return sanitizeRestoreConfig(config as Record<string, unknown>);
-}
-
 const BackupPanels = () => {
   const [config, setConfig] = useState('');
   const [backup, setBackup] = useState('');
@@ -106,7 +73,7 @@ const BackupPanels = () => {
 
   const loadConfig = useCallback(async () => {
     try {
-      setConfig(await readConfig());
+      setConfig(await readBackup());
     } catch (err) {
       failSave(err);
     }

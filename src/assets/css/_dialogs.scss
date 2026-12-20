@@ -155,6 +155,17 @@ $z-dialog: 2000;
   }
 }
 
+// A number and its unit
+.dialog-field.speed-limit {
+  flex-direction: row;
+  gap: 8px;
+
+  select {
+    flex: none;
+    width: 92px;
+  }
+}
+
 .dialog-foot {
   flex: none;
   display: flex;

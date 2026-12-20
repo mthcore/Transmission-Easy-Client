@@ -4,15 +4,14 @@ import * as ContextMenu from '@radix-ui/react-context-menu';
 import { observer } from 'mobx-react';
 import { speedToStr } from '../../tools/format';
 import useRootStore from '../../hooks/useRootStore';
-import { SPEED_ARRAY_COUNT, DEFAULT_SPEED_LIMIT } from '../../constants';
 import { SPEED_LIMIT_UNIT } from '../../stores/ClientStore';
+import { getSpeedChoices, getSpeedLimit, setSpeedLimit } from '../../tools/speedLimits';
+import type { SpeedType } from '../../tools/speedLimits';
 import report from '../../tools/reportAction';
 import { getMessage } from '../../tools/i18n';
 
 // Keeps the menu off the bar it is opened from
 const ABOVE_FOOTER = { bottom: 36 };
-
-type SpeedType = 'download' | 'upload';
 
 interface SpeedContextMenuProps {
   children: ReactNode;
@@ -39,24 +38,7 @@ const SpeedMenuContent = observer(({ type }: SpeedMenuContentProps) => {
   const client = rootStore?.client;
   const settings = client?.settings;
 
-  const isAltSpeed = settings?.altSpeedEnabled;
-
-  const getSpeedLimit = (): number => {
-    if (type === 'download') {
-      if (isAltSpeed) {
-        return settings?.altDownloadSpeedLimit || 0;
-      } else {
-        return settings?.downloadSpeedLimit || 0;
-      }
-    } else if (type === 'upload') {
-      if (isAltSpeed) {
-        return settings?.altUploadSpeedLimit || 0;
-      } else {
-        return settings?.uploadSpeedLimit || 0;
-      }
-    }
-    return 0;
-  };
+  const isAltSpeed = !!settings?.altSpeedEnabled;
 
   const getSpeedLimitEnabled = (): boolean => {
     if (isAltSpeed) {
@@ -86,23 +68,11 @@ const SpeedMenuContent = observer(({ type }: SpeedMenuContentProps) => {
     }
   };
 
-  const handleSetSpeedLimit = (speed: number) => {
-    if (type === 'download') {
-      if (isAltSpeed) {
-        report(client?.setAltDownloadSpeedLimit(speed));
-      } else {
-        report(client?.setDownloadSpeedLimit(speed));
-      }
-    } else if (type === 'upload') {
-      if (isAltSpeed) {
-        report(client?.setAltUploadSpeedLimit(speed));
-      } else {
-        report(client?.setUploadSpeedLimit(speed));
-      }
-    }
+  const handleCustom = () => {
+    rootStore?.createDialog({ type: 'speedLimit', direction: type, isAlt: isAltSpeed });
   };
 
-  const speedLimit = getSpeedLimit();
+  const speedLimit = settings ? getSpeedLimit(settings, type, isAltSpeed) : 0;
   const speedLimitEnabled = getSpeedLimitEnabled();
 
   return (
@@ -115,14 +85,14 @@ const SpeedMenuContent = observer(({ type }: SpeedMenuContentProps) => {
       {settings && (
         <>
           <ContextMenu.Separator className="context-menu-separator" />
-          {getSpeedArray(speedLimit, SPEED_ARRAY_COUNT).map((speed) => {
+          {getSpeedChoices(speedLimit).map((speed) => {
             const selected = speedLimitEnabled && speed === speedLimit;
             const isDefault = speed === speedLimit;
             return (
               <ContextMenu.Item
                 key={`speed-${speed}`}
                 className="context-menu-item"
-                onSelect={() => handleSetSpeedLimit(speed)}
+                onSelect={() => client && report(setSpeedLimit(client, type, isAltSpeed, speed))}
               >
                 {selected && <span className="context-menu-check">●</span>}
                 {isDefault ? (
@@ -133,33 +103,14 @@ const SpeedMenuContent = observer(({ type }: SpeedMenuContentProps) => {
               </ContextMenu.Item>
             );
           })}
+          <ContextMenu.Separator className="context-menu-separator" />
+          <ContextMenu.Item className="context-menu-item" onSelect={handleCustom}>
+            {`${getMessage('DT_CUSTOM')}…`}
+          </ContextMenu.Item>
         </>
       )}
     </ContextMenu.Content>
   );
 });
-
-function getSpeedArray(currentLimit: number, count: number): number[] {
-  // A configured limit of 0 can no longer seed the ladder — the filter below
-  // would drop every entry it produced — so it always falls back
-  const limit = currentLimit || DEFAULT_SPEED_LIMIT;
-  const middle = Math.round(count / 2);
-  let middleSpeed = limit;
-  if (middleSpeed < middle) {
-    middleSpeed = middle;
-  }
-  const arr: number[] = new Array(count);
-  for (let i = 0; i < count; i++) {
-    arr[i] = Math.round(((i + 1) / middle) * middleSpeed);
-  }
-  // Never offer 0: picking it would ENABLE a zero-byte limit and stall every
-  // transfer. "Unlimited" is the menu's first entry for turning limits off.
-  //
-  // Belt and braces rather than a live guard: the seed is at least `middle`, so
-  // the first entry is already >= 1 at SPEED_ARRAY_COUNT = 10 and this filter
-  // removes nothing today. It stays because it is the formula, not the filter,
-  // that would have to change for a 0 to appear.
-  return arr.filter((speed) => speed > 0);
-}
 
 export default SpeedContextMenu;

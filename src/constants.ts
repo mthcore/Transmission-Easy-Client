@@ -2,10 +2,6 @@
  * Application constants
  */
 
-// Speed menu
-export const SPEED_ARRAY_COUNT = 10;
-export const DEFAULT_SPEED_LIMIT = 512;
-
 // Animation
 export const ANIMATION_TIME_MULTIPLIER = 3.5;
 

@@ -5,6 +5,7 @@ import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 const showError = vi.hoisted(() => vi.fn());
 vi.mock('../../../tools/showError', () => ({ default: showError }));
 
+const createDialog = vi.hoisted(() => vi.fn());
 const client = vi.hoisted(() => ({
   settings: undefined as unknown,
   setAltSpeedEnabled: vi.fn().mockResolvedValue(undefined),
@@ -15,7 +16,7 @@ const client = vi.hoisted(() => ({
   setAltDownloadSpeedLimit: vi.fn().mockResolvedValue(undefined),
   setAltUploadSpeedLimit: vi.fn().mockResolvedValue(undefined),
 }));
-vi.mock('../../../hooks/useRootStore', () => ({ default: () => ({ client }) }));
+vi.mock('../../../hooks/useRootStore', () => ({ default: () => ({ client, createDialog }) }));
 
 import SpeedContextMenu from '../SpeedMenu';
 
@@ -25,10 +26,8 @@ import SpeedContextMenu from '../SpeedMenu';
  * wrong is invisible — the menu still closes, nothing reports an error, and the
  * limit the user meant to change is simply somewhere else.
  *
- * The ladder is seeded from the configured limit, and a limit of 0 has to fall
- * back to a default: seeded from 0 it still produces ten entries, but a useless
- * 1..10 kB/s ladder rather than a usable one. That is why the cases below
- * assert the VALUES, not the count — the count is identical either way.
+ * The speeds offered do not depend on the limit in force, which only joins them
+ * when it is another one: built around it, they never went past twice a low limit.
  */
 
 afterEach(cleanup);
@@ -52,6 +51,7 @@ const setters = () =>
 beforeEach(() => {
   setters().forEach(([, fn]) => fn.mockClear());
   showError.mockClear();
+  createDialog.mockClear();
   client.settings = { ...SETTINGS };
 });
 
@@ -64,12 +64,12 @@ function open(type: 'download' | 'upload') {
   fireEvent.contextMenu(screen.getByTestId('trigger'));
 }
 
-/** Menu entries other than "Unlimited" — i.e. the speed ladder. */
+/** The speeds alone, without "Unlimited" and "Custom". */
 const ladder = () =>
   screen
     .getAllByRole('menuitem')
     .map((item) => item.textContent ?? '')
-    .filter((text) => text !== 'MENU_UNLIMITED');
+    .filter((text) => text !== 'MENU_UNLIMITED' && text !== 'DT_CUSTOM…');
 
 /** Which setter ran, so a mis-routed click names itself in the failure. */
 const called = () =>
@@ -120,44 +120,43 @@ describe('SpeedMenu — which setter a click reaches', () => {
   });
 });
 
-describe('SpeedMenu — the speed ladder', () => {
+describe('SpeedMenu — the speeds offered', () => {
   it('never offers a limit of zero, whatever the configured limit', () => {
-    // 0 is not "unlimited" to the daemon: it is a zero-byte limit that stalls
-    // every transfer.
-    //
-    // Note what this does NOT prove. The filter in the source cannot currently
-    // fire: the ladder is seeded with max(limit, count/2), so its first entry
-    // is round(seed / (count/2)) >= 1 for every limit. Checked over 0..5000,
-    // no zero is producible at SPEED_ARRAY_COUNT = 10. So this pins the
-    // invariant — every offered speed is a real speed — rather than the guard,
-    // and it is the formula changing that would make it fail.
-    for (const downloadSpeedLimit of [0, 1, 2, 9, 100, 5000]) {
+    // 0 is not "unlimited" to the daemon: it stalls every transfer
+    for (const downloadSpeedLimit of [0, 1, 100, 5000]) {
       cleanup();
       client.settings = { ...SETTINGS, downloadSpeedLimit };
       open('download');
-      const speeds = ladder();
-      expect(speeds.length, `limit ${downloadSpeedLimit}`).toBe(10);
-      expect(speeds.some((text) => /(^|\s)0(\s|$)/.test(text))).toBe(false);
+      expect(ladder().some((text) => /(^|\s)0(\s|$)/.test(text))).toBe(false);
     }
   });
 
-  it('builds the ladder from the default when no limit is configured', () => {
-    // Asserting the COUNT here proves nothing: seeded from 0 the ladder is
-    // still ten entries, just a useless 1..10 kB/s one. The values are what
-    // says the default was applied.
-    client.settings = { ...SETTINGS, downloadSpeedLimit: 0 };
+  it('goes up to megabytes even from a low limit', () => {
     open('download');
-
-    const speeds = ladder().join(' ');
-    expect(speeds).toContain('512');
-    expect(speeds).toContain('1');
-    expect(ladder()[0]).not.toMatch(/(^|\s)1(\s|$)/);
+    expect(ladder()).toHaveLength(10);
+    expect(ladder()[9]).toMatch(/^50 MB/);
   });
 
-  it('offers the configured limit itself, so the current value stays reachable', () => {
+  it('puts a limit that is not one of them in its place', () => {
+    client.settings = { ...SETTINGS, downloadSpeedLimit: 300 };
     open('download');
+    expect(
+      ladder()
+        .map((text) => text.replace('●', '').split(' ')[0])
+        .slice(2, 5)
+    ).toEqual(['250', '300', '500']);
+  });
 
-    expect(ladder().join(' ')).toContain('100');
+  it('opens the window for any other speed, for the limit being shown', () => {
+    client.settings = { ...SETTINGS, altSpeedEnabled: true };
+    open('upload');
+    fireEvent.click(screen.getByText('DT_CUSTOM…'));
+    expect(createDialog).toHaveBeenCalledWith({
+      type: 'speedLimit',
+      direction: 'upload',
+      isAlt: true,
+    });
+    expect(called()).toEqual([]);
   });
 
   it('marks the limit in force, and marks exactly one entry', () => {

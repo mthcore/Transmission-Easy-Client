@@ -54,7 +54,7 @@
 | Browser | How |
 | --- | --- |
 | Chrome 111 or later | [Chrome Web Store](https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf) |
-| Firefox 140 or later, Firefox for Android 142 or later | [Build it from source](#build-from-source) |
+| Firefox 140 or later | [Build it from source](#build-from-source) |
 | Opera | [Build it from source](#build-from-source) |
 
 It works with Transmission 2.x, 3.x and 4.x. What needs a recent server is only shown when yours supports it.

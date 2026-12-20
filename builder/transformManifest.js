@@ -38,11 +38,11 @@ function transformManifest(manifest, browser, env = process.env) {
   };
 
   // addons-linter makes a missing id a hard ERROR on MV3 (ADDON_ID_REQUIRED),
-  // so AMO rejects the upload at validation. It MUST equal the GUID of the
-  // existing AMO listing, which the release workflow also passes as
-  // FIREFOX_ADDON_GUID — set that same value in FIREFOX_ADDON_ID for release
-  // builds; the default below only keeps local builds lintable.
-  const addonId = env.FIREFOX_ADDON_ID || 'transmission-easy-client@mthcore';
+  // so AMO rejects the upload at validation. It is the GUID of the AMO listing,
+  // which the release workflow uploads to: the two must stay equal.
+  // There is no gecko_android: that would offer the add-on on Firefox for
+  // Android, where it has never been tried.
+  const addonId = env.FIREFOX_ADDON_ID || 'transmission-easy-client@mthcore.github.io';
   result.browser_specific_settings = {
     gecko: {
       id: addonId,
@@ -55,10 +55,6 @@ function transformManifest(manifest, browser, env = process.env) {
       data_collection_permissions: {
         required: ['none'],
       },
-    },
-    // Android got data_collection_permissions two releases later
-    gecko_android: {
-      strict_min_version: '142.0',
     },
   };
 

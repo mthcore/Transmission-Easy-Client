@@ -1,301 +1,247 @@
-# Release Notes - Transmission Easy Client
+# Release notes
 
-## Version 4.0.0 (December 2026)
+The newest version comes first. A feature that needs a recent server says so in brackets.
 
-**A modern layout, next to the classic one.** The popup has a second look, with
-two lines per torrent. The classic one stays the default, at its former size, and
-the choice is in the settings, under Display.
+| Version | Date |
+| --- | --- |
+| [4.0.0](#400) | December 2026 |
+| [3.5.0](#350) | Not released on its own, included in 4.0.0 |
+| [3.4.0](#340) | August 22, 2026 |
+| [3.3.1](#331) | August 21, 2026 |
+| [3.3.0](#330) | August 15, 2026 |
+| [3.2.1](#321) | February 19, 2026 |
+| [3.2.0](#320) | February 14, 2026 |
+| [3.1.1](#311) | February 3, 2026 |
+| [3.1.0](#310) | January 2026 |
+| [3.0.0](#300) | January 2026 |
+| [2.2.2](#222) | April 2021 |
 
-**A new settings page.** Every setting is still there, sorted by what it is for
-rather than by where it is stored, with a line under each one saying what it
-does.
+## 4.0.0
 
-- **One save for every page** - changes wait in a bar at the bottom that counts
-  them, and Save sends them together. Server settings used to be sent as you
-  touched them, while the connection had a button of its own. Cancel puts
-  everything back, and closing the tab on unsaved changes asks first
-- **Search** - finds a setting on any page and lets you change it right there.
-  It ignores accents
-- **Wrong values are explained next to the field** - with the range it accepts,
-  and they cannot be saved
-- **A setting the server refuses stays on screen** - with the reason, while the
-  others are saved
-- **A connection that fails is kept** - so the address or password can be
-  corrected instead of typed again
-- **Language** - choose it in the menu of the settings instead of following the
-  browser. It applies at once, everywhere: list, notifications and right-click
-  menu
-- **Clearer tools** - the port test and the blocklist update sit beside the
-  setting they are about, bandwidth groups are edited in place, and the backup
-  to restore has a field of its own instead of replacing the current one
-- **The port is tested over IPv4 and IPv6** - with a result for each
-  (Transmission 4.1+)
-- **uTP first, TCP first, or only one of them** - in place of the uTP switch,
-  which Transmission 4.1 deprecated
-- **Random port at startup** - the server picks a new listening port each time
-- **Light, dark and phone-width layouts**, with the font shipped in the
-  extension: nothing is loaded from the Internet
+_December 2026_
+
+A modern layout, a new settings page, and every window redone. If you come from 3.4.0, you also get all of
+[3.5.0](#350).
+
+### Good to know when you update
+
+- The classic layout stays the default. The modern one is in the settings, under **Display**.
+- In the list of files, Shift + click adds to the selection instead of replacing it.
+- The columns of that list have a new default order. If you had arranged yours, they stay as they are.
+
+### New
+
+**Layouts and icons**
+
+- A modern layout, with two lines per torrent, next to the classic one.
+- Icons redrawn as one set. The magnet now looks like one, and is red; start is green.
+
+**Settings**
+
+- Settings are sorted by what they are for, each with a line that explains it.
+- A search finds a setting on any page and lets you change it on the spot.
+- One **Save** for every page. Cancel puts everything back, and closing the tab with unsaved changes asks first.
+- A wrong value is explained next to its field. A setting that the server refuses stays on screen with the reason.
+- The language can be chosen in the menu, and applies at once everywhere.
+- The port is tested over IPv4 and IPv6 (Transmission 4.1+).
+- uTP first, TCP first, or only one of them (Transmission 4.1+).
+- The server can pick a new port each time it starts.
 
 **Adding from a web page**
 
-- **Links that do not end in .torrent** - "Add to Transmission" judges the file,
-  not the address. It follows redirects, "your download will start" pages, and
-  the page of a torrent down to its file or magnet
-- **Your session on the site is used** - the request carries the cookies and the
-  page it comes from, also when the files are on another address. In a private
-  window, the cookies of your normal windows are never sent
-- **More buttons work** - forms, new windows, hidden frames, web components and
-  "copy the magnet" buttons, without leaving the page or saving a file
-- **Selected text** - a magnet, a link or a hash
-- **Clearer refusals** - sign in first, several torrents on the page, or refused
-  by the site
-- Adding by URL in the popup follows links the same way, and accepts a hash
+- **Add in Transmission** clicks the download button for you and takes the torrent or the magnet that comes out,
+  before the browser saves it. On a title, it finds the download button of that row.
+- It follows redirects, waiting pages and the page of a torrent, down to the file or the magnet.
+- It uses your session on the site. In a private window, the cookies of your normal windows are never sent.
+- It accepts selected text: a magnet, a link or a hash.
+- When it cannot add a torrent, it says why: sign in first, several torrents on the page, refused by the site.
 
 **Torrents**
 
-- **Stop after a seeding time, by tracker** - under Seeding. Adding a rule says
-  how many torrents it would stop before it does
-- **Options when adding by URL** - start paused, priority and labels
-- **Sequential download for new torrents** - as a server setting, and as a choice
-  when adding by URL, so a video can be played before it is complete
-  (Transmission 4.1+)
-- **Known destinations** - the folder menu also offers the ones your torrents
-  already use
-- **Trackers** - the details of a torrent say when each one was last contacted,
-  when it will be next, and how many peers finished the download
-- **Paused filter** in the torrent list
-- **Waiting to verify and waiting to download** are now told apart
+- Files are listed in their folders, which fold and show the size and the progress of what they hold. A folder can
+  be ticked, given a priority or renamed as a whole.
+- Properties has four tabs: Info, Peers, Trackers and Limits. Trackers say when they were last contacted, when they
+  will be next, and how many peers finished the download.
+- Stop seeding after a given time, by tracker.
+- When adding by URL: start paused, priority, labels, and sequential download (Transmission 4.1+).
+- The folder menu also offers the folders that your torrents already use.
+- A sort button in the toolbar, and a filter for paused torrents.
+- Waiting to be checked and waiting to download are now told apart.
 
-**Status bar**
+**Speeds and disk space**
 
-- **Click a speed to limit it** - the menu only opened with a right-click
-- **Limits show how to lift them** - with a cross, and an icon of their own for
-  the temporary ones
-- **Low disk space stands out** - orange under 5% of the disk, red under 1%.
-  Both limits can be changed in the settings, and a notification can be turned
-  on for them (Transmission 4.0+)
-- Speeds are greyed out while nothing moves
-- In the modern layout, they come first and the session totals are named
+- Click a speed to limit it, from 50 kB/s to 50 MB/s, or **Custom** for any other value.
+- A cross lifts the limit, and the temporary limits have their own icon.
+- Low disk space turns orange, then red. You choose both levels, and can ask for a notification
+  (Transmission 4.0+).
 
-**Fixes**
+### Changed
 
-- On Firefox, a server reached over `http://` did not answer unless it was on
-  the same computer: the browser turned the address into `https://`
-- The right-click entry works in tabs that were open before the extension was
-  installed or updated
-- A torrent the server refused to add was reported as added
-- The server's error messages are shown in the language of the interface
-- The server version is read again when it restarts, so features follow an
-  upgrade without reloading the extension
+- Every window has a title, a close button and one main button, which is red when it deletes.
+- Giving a folder a priority on its row also resumes the files in it that were marked "Don't download".
 
-## Version 3.5.0 (September 2026)
+### Fixed
 
-**Features the daemon already spoke, and a suite that can see them.** Several
-parts of the Transmission protocol were fully implemented in the background and
-reachable from no page at all — they now have interfaces. The test suite went
-from 490 to 1812, which is what made the rest of this list safe to change.
+- On Firefox, a server reached over `http://` did not answer unless it was on the same computer.
+- **Add in Transmission** did not work in tabs opened before the extension was installed or updated.
+- A torrent that the server refused was reported as added.
+- The server's error messages are shown in the language of the interface.
+- After a server upgrade, the new features appear without reloading the extension.
 
-- **Bandwidth groups** - assign a torrent to a group from its context menu, and
-  create or edit groups from a new manager on the Server tab. The extension
-  already spoke this part of the protocol; nothing could reach it
-  (Transmission 4.0+)
-- **Per-torrent speed and peer limits** - a Bandwidth tab in the torrent details
-  dialog. The values were shown read-only before and can now be changed. A
-  limit's number and whether it applies are separate controls, as the daemon
-  stores them, so switching a limit off and back on restores what you chose
-  rather than zero
-- **Default tracker list** - the list every newly added torrent inherits can be
-  edited from Server settings (Transmission 4.0+)
-- **File list: search, and large torrents** - the file list now draws only the
-  rows on screen, so a season pack or a distro set opens at once instead of
-  building thousands of rows, and a name filter finds files without scrolling.
-  It ignores accents, so "reglement" finds "règlement"
-- **File actions on a whole folder** - "All shown files" applies download,
-  skip and priority to everything the current folder and search leave visible.
-  Acting on a folder meant selecting every row in it by hand, which on a season
-  pack is thousands of clicks
-- **Excluding a file no longer discards its priority** - the two were collapsed
-  into a single scale where 0 meant "do not download", so a HIGH file that was
-  briefly deselected came back as NORMAL with nothing to show it had changed.
-  They are now independent, which is how the daemon has always stored them.
-  This is a deliberate change in behaviour; nothing saved needs migrating
-- **"Add to Transmission" on modern trackers** - sites whose download button
-  runs JavaScript instead of linking to a .torrent file offered no menu entry
-  at all, and right-clicking the torrent's title instead posted the HTML page
-  to the daemon, which answered "invalid or corrupt torrent file". The entry
-  now also appears on the page itself and captures the torrent the button
-  produces
-- **Diagnostics tab** - warnings and errors were compiled out of every released
-  build, so a failure was observable by nobody: you see an action quietly not
-  happen, and by the time a report is written the console that held the message
-  is long gone. Recent ones are now kept and shown under Options → Diagnostics,
-  ready to copy into a bug report along with the extension, browser and daemon
-  versions. The server address and credentials are stripped out, and the report
-  is shown in full before anything is copied
-- **Keyboard shortcuts stopped working after clicking a row checkbox** - a
-  focused checkbox counts as a text field, so the list shortcuts were disabled
-  for the rest of the session, taking select-then-Delete with them
-- **Actions that silently did nothing now say so** - context menu items,
-  keyboard shortcuts, the speed menus, the toolbar and the status bar all sent
-  requests nobody waited on, so a daemon failure produced no message and the
-  action simply did not happen
-- **Label filter** - selecting a label that no longer exists filtered the list
-  down to nothing while the dropdown itself rendered blank, leaving no way to
-  see what was filtering or how to stop it
-- **Column resizing** - dragging a column edge also started a column reorder;
-  releasing the button outside the window left the column following the pointer
-  with nothing held down; and in a right-to-left layout, pulling the handle
-  outward made the column shrink
-- **Theme and text direction** - the options page showed the wrong theme for a
-  moment when your choice differs from your system setting, and never set the
-  text direction, so Hebrew was laid out left-to-right
-- **A broken connection can be repaired again** - the options page used to
-  dead-end on "Loading: error" with nothing to press, on the very page you
-  would open to fix it. The connection form also accepted pasted values that
-  could never connect, and saved them as a hostname
-- **Free space and torrent details** no longer end on a raw error string when
-  the background is still starting up
-- **Security** - a redirect could walk a background request onto loopback or
-  your LAN through IPv4-mapped IPv6 addresses; the background now requires a
-  sender URL before answering, closing a path that could read the daemon
-  password; Web UI credentials now work when the GUI sits at the site root; and
-  a cloud backup that hit the storage quota no longer leaves its index pointing
-  at data it already deleted
-- **All 24 languages complete again** - four strings existed only in English and
-  French. A missing string renders as empty rather than falling back to
-  English, so those users saw notifications with no text at all
-- **Under the hood** - the 44 server settings are now described in one table
-  instead of being spelled out in five files, so adding one costs a line rather
-  than five chances to disagree; the background's start-up wiring is checked by
-  the compiler instead of being cast past it, which surfaced five claims about
-  the code that had quietly stopped being true; the labelled switch used across
-  the options panes is stated once instead of thirty-three times; the layering
-  rules and the Firefox API rule are enforced by the linter rather than by
-  memory; and the state libraries moved to their current majors
-- **Build and release** - every check now runs before anything reaches the
-  stores, and each of the three published bundles is loaded and smoke-tested
-  after it is built, so a package that cannot start cannot be published
-- **1812 tests** (up from 490)
+## 3.5.0
 
-## Version 3.4.0 (August 2026)
+_Prepared in September 2026 and never released on its own. It is part of 4.0.0._
 
-**Deep audit: three review passes, ~150 verified bug fixes.** Every finding was
-traced end to end before being fixed, and covered by a test that fails without
-the fix.
+### New
 
-- **Firefox works again** - the Firefox build declared a background type Firefox
-  has never supported, so the add-on could not even be installed; several
-  internal calls also used a browser API form that Firefox does not provide,
-  which left the extension inert. The published packages were malformed on all
-  three stores as well
-- **Add-torrent fix** - the folder selected in the add-by-URL and drop-files
-  dialogs was silently ignored; torrents landed in the daemon's default
-  directory. The chosen folder is now honored on every add path
-- **Deleting a torrent is safe** - the confirmation dialog put keyboard focus on
-  "Yes" instead of "No", so a reflex Enter could delete a torrent and its data
-- **Security** - the Basic-auth header could be injected into every request on
-  the server's origin (leaking Transmission credentials to other applications
-  behind the same reverse proxy); rules are now scoped to the Transmission
-  paths only. Requests are no longer followed onto private/local addresses via
-  redirects, downloads are size-limited while they stream, and the background
-  only answers this extension's own pages
-- **Correct torrent after a daemon restart** - Transmission reuses torrent ids
-  between sessions; the selection and open dialogs could end up pointing at a
-  different torrent than the one displayed
-- **Notifications** - completion notices are no longer missed for torrents that
-  finish between two checks, no burst of bogus notices after switching servers
-  or restarting the daemon, no repeat after a data verification, and clicking a
-  notification opens the extension
-- **Speed limits** - the speed menu no longer offers a "0" entry that froze all
-  transfers, and every limit is displayed with Transmission's own unit (a
-  512 KB/s limit showed as 524.29 kB/s)
-- **Values shown correctly** - remaining bytes, infinite share ratio, seeds and
-  peers (they were multiplied by the number of trackers), per-file progress,
-  session totals, and the active/paused counts
-- **Tables** - the file-list folder navigation works again, six columns can be
-  resized, the seeds/peers column actually sorts, names sort case-insensitively
-  and missing values always sort last
-- **Cloud backup** - saves no longer destroy the existing copy, two machines
-  syncing at once can't mix their backups, and failures are shown instead of
-  passing silently
-- **Options** - a seed ratio of 0 can be saved, alt-speed days no longer
-  un-check each other, the Server tab refreshes instead of showing stale values,
-  failed changes are reported, typing an interval no longer hammers the daemon,
-  and opening the badge colour picker no longer changes the badge
-- **Network reliability** - timeouts now cover the whole response, operations
-  that could be applied twice are never retried, slow .torrent downloads are no
-  longer cut off, and the interface no longer reports failure for operations
-  that actually succeed
-- **Recovery** - a failed startup offers a retry instead of a blank screen, and
-  the free-space indicator no longer sticks on "Loading…"
-- **Appearance and accessibility** - keyboard focus is visible everywhere,
-  dialogs stay above menus, dark mode is readable (no more white flash on
-  refresh, unreadable folder chips or progress labels), Hebrew is laid out
-  right-to-left, and the "reduce motion" system setting is respected
-- **Upgrades from very old versions** restore two settings that were silently
-  dropped ("notify on completion" and "hide finished")
-- **490 tests** (up from 418)
+- Bandwidth groups: create them in the settings, and assign a torrent from its menu (Transmission 4.0+).
+- Speed and peer limits for each torrent.
+- The list of trackers that every new torrent receives can be edited (Transmission 4.0+).
+- The list of files opens at once, even with thousands of them, and can be searched.
+- **Add in Transmission** works with download buttons that run JavaScript.
+- A Diagnostics page lists the recent warnings and errors, without your address or password, ready to paste into a
+  report.
 
-## Version 3.3.1 (August 2026)
+### Changed
 
-- Fix backup on Cloud.
+- Excluding a file from the download no longer resets its priority.
 
-## Version 3.3.0 (August 2026)
+### Fixed
 
-**Transmission 4.x support & security hardening.** A full audit pass covering
-protocol compatibility, credential handling, and dozens of latent bugs.
+- Keyboard shortcuts stopped working after a click on the checkbox of a row.
+- Actions refused by the server did nothing, without a word. They now show an error.
+- A filter on a deleted label left the list empty, with nothing to show why.
+- Resizing a column could also move it.
+- The settings page stayed stuck on an error when the connection was broken.
+- The settings page showed the wrong theme for a moment, and Hebrew from left to right.
+- Four messages were missing in every language but English and French.
 
-- **Transmission 4.0-4.2 support, with 2.x/3.x compatibility kept** - the
-  client now reports the daemon's RPC version and gates every 4.x-only
-  feature on it instead of guessing; older daemons keep working exactly as
-  before
-- **Sequential download** - new toggle in the torrent context menu (Transmission 4.1+)
-- **Daemon version** shown in Server settings; file count and content type shown in torrent details (Transmission 4.0+)
-- **Web UI login fixed** - opening the Web UI tab from the popup no longer shows an empty torrent list on first load; credentials are now injected as a request header instead of being embedded in the URL (which also stopped leaking the password into the browser's address bar and history)
-- **Backup/restore hardened** - restoring a backup validates its content and warns before it silently repoints the extension at a different server
-- **All 24 languages fully translated** - every locale was previously missing 35-40% of its strings and falling back to English; all locales now match, letter for letter
-- **Crash fix** - Server settings could crash on load ("Rendered fewer hooks than expected") right after opening a fresh profile; fixed and covered by a regression test
-- **Correctness fixes**: port test for IPv6, ETA display for stalled/unknown torrents, upload ratio rounding, several background actions that could hang instead of reporting an error after a browser restart
-- **Security**: safer parsing of daemon responses, tightened Web UI authentication scope, pinned release-pipeline dependencies
-- **351 tests** (up from 157), covering the sync protocol between the extension's background and UI, the message dispatcher, folder-tree building, and the first React component tests
+### Security
 
-## Version 3.2.0 (February 2026)
+- A redirect can no longer lead the extension to an address of your local network.
+- The background only answers the pages of the extension.
+- A cloud backup that runs out of space no longer damages the previous one.
 
-- **Torrent Details dialog** - New tabbed interface (Info, Trackers, Seed Limits) with detailed torrent info: creator, creation date, pieces, time seeding/downloading, webseeds, and more
-- **Tracker management** - View tracker stats (seeds, peers, status per tracker) and edit the tracker list directly from the dialog
-- **Per-torrent seed limits** - Set custom ratio and idle limits per torrent (Global / Custom / Unlimited)
-- **Label filtering** - Filter torrents by label in the category selector, including a "No Label" option
-- **Server settings** - 17 new Transmission settings: queue limits, incomplete directory, alt-speed schedule, post-download script, and more
-- **Resizable columns** - Peer and tracker table columns can be resized by dragging, with persistent widths
-- **Selectable text** - Torrent details (hash, path, etc.) can now be selected and copied
-- **Network resilience** - Automatic retry with exponential backoff on network errors
-- **98 tests** - Expanded test suite covering TorrentStore and TorrentListStore
+## 3.4.0
 
-## Version 3.1.1 (February 2026)
+_August 22, 2026_
 
-- **Fixed "Rename" context menu** - Dialog now opens correctly
+A full review of the extension, with about 150 bugs fixed.
 
-## Version 3.1.0 (January 2026)
+### Fixed
 
-- **Full TypeScript migration** - 97 files converted from JavaScript/JSX to TypeScript/TSX
-- **Constants extraction** - Hardcoded values moved to `src/constants.ts`
-- **Dark mode** with system preference detection
-- **Search bar** to filter torrents by name
-- **Keyboard shortcuts** for power users
-- Progress bar with dynamic text color
-- Bug fixes
+- **Firefox:** the extension could not be installed.
+- **Adding:** the chosen folder was ignored, and torrents went to the default one.
+- **Removing:** the focus was on "Yes", so pressing Enter by reflex could delete a torrent and its files.
+- **Wrong torrent:** after a server restart, a selection or an open window could point to another torrent.
+- **Notifications:** some completed downloads were missed, and others were announced twice.
+- **Speed limits:** the menu offered 0, which froze every transfer.
+- **Figures:** remaining size, ratio, seeds and peers, file progress and session totals.
+- **Tables:** sorting by seeds and peers, resizing of six columns, folders in the list of files.
+- **Cloud backup:** saving could destroy the existing copy, and failures were silent.
+- **Settings:** a seed ratio of 0 could not be saved, and the days of the schedule unticked each other.
+- **Network:** slow downloads of `.torrent` files were cut off, and some successful actions were reported as failed.
+- **Start-up:** a failure left a blank screen. It now offers to try again.
+- **Display:** dark theme, keyboard focus, right-to-left for Hebrew, and the "reduce motion" setting of the system.
 
-## Version 3.0.0
+### Security
 
-Major modernization since fork:
+- Your login is only sent to Transmission, and no longer to other applications on the same address.
+- Redirects to private addresses are refused, and the size of downloads is limited.
 
-- Manifest V3 migration
-- React 19, MobX 6, Webpack 5
-- Radix UI context menus
-- SCSS architecture (replaced LESS)
-- SVG icons (replaced PNG)
-- GitHub Actions CI/CD
+## 3.3.1
 
-## Version 2.2.2 (Original)
+_August 21, 2026_
 
-Last version from [Feverqwe/Transmission](https://github.com/Feverqwe/Transmission).
+### Fixed
+
+- Cloud backup.
+
+## 3.3.0
+
+_August 15, 2026_
+
+### New
+
+- Support for Transmission 4.0 to 4.2. Versions 2.x and 3.x work as before.
+- Sequential download, from the menu of a torrent (Transmission 4.1+).
+- Version of the server in the settings, number and type of files in the properties (Transmission 4.0+).
+- The 24 languages are fully translated. More than a third of the texts used to appear in English.
+
+### Fixed
+
+- The web interface opened from the popup showed an empty list the first time.
+- The server settings could crash on a new installation.
+- Restoring a backup checks its content, and warns before it changes the server.
+- Port test over IPv6, remaining time of stalled torrents, rounding of the ratio.
+- Some actions waited forever after a browser restart.
+
+### Security
+
+- The password no longer appears in the address bar or in the history.
+
+## 3.2.1
+
+_February 19, 2026_
+
+### Fixed
+
+- Removing a torrent with its files, with Transmission 4.1 and later.
+
+## 3.2.0
+
+_February 14, 2026_
+
+### New
+
+- A properties window for each torrent: information, trackers and seeding limits.
+- State of each tracker, and editing of their list.
+- Ratio and idle limits for each torrent.
+- Filter by label.
+- 17 more server settings, among them the queue, the incomplete folder, the schedule and the script run after a
+  download.
+- The tables of peers and trackers can be resized, and the details can be copied.
+
+### Changed
+
+- A request that fails because of the network is tried again.
+
+## 3.1.1
+
+_February 3, 2026_
+
+### Fixed
+
+- **Rename**, in the menu of a torrent, did not open its window.
+
+## 3.1.0
+
+_January 2026_
+
+### New
+
+- Dark theme, following the system or not.
+- Search by name.
+- Keyboard shortcuts.
+
+### Changed
+
+- The code moved to TypeScript.
+
+## 3.0.0
+
+_January 2026_
+
+First version of this project, based on the original one.
+
+### Changed
+
+- Manifest V3, which browsers now require.
+- New context menus and sharper icons.
+- React 19, MobX 6 and Webpack 5.
+
+## 2.2.2
+
+_April 2021_
+
+Last version of the [original project](https://github.com/Feverqwe/Transmission) by Feverqwe.

@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Bezárás"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott torrentet?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott %d torrentet?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott torrentet ÉS törölni az összes letöltött adatot?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott %d torrentet ÉS törölni az összes letöltött adatot?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Igen"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nem"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Mégse"
     },
     "DLG_BTN_APPLY": {
         "message": "Alkalmaz"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Illessz be egy torrent URL-t"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Felhasználónév"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Add meg az új címkét a kiválasztott torrenthez"
     },
     "defaultPath": {
         "message": "Alapértelmezett mappa"
@@ -429,7 +402,7 @@
         "message": "Ikon jelvény színe"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet link"
     },
     "copy": {
         "message": "Másolás"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Határértékenként egyszer"
+    },
+    "torrentAddress": {
+        "message": "A torrentfájl címe vagy magnet link"
+    },
+    "labelsHint": {
+        "message": "Vesszővel elválasztva"
+    },
+    "removeOne": {
+        "message": "Eltávolítod a torrentet?"
+    },
+    "removeMany": {
+        "message": "Eltávolítod a torrenteket?"
+    },
+    "removeDataOne": {
+        "message": "Eltávolítod a torrentet és a fájljait?"
+    },
+    "removeDataMany": {
+        "message": "Eltávolítod a torrenteket és a fájljaikat?"
+    },
+    "removeKeepsData": {
+        "message": "A letöltött fájlok a szerveren maradnak."
+    },
+    "removeErasesData": {
+        "message": "Az összes letöltött adat törlődik a szerverről."
+    },
+    "folder": {
+        "message": "Mappa"
     }
 }

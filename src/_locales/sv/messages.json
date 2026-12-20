@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Stäng"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Är du säker på att du vill ta bort den valda torrenten?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Är du säker på att du vill ta bort de %d valda torrenterna?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Är du säker på att du vill ta bort den valda torrenten OCH radera all nedladdad data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Är du säker på att du vill ta bort de %d valda torrenterna OCH radera all nedladdad data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nej"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Avbryt"
     },
     "DLG_BTN_APPLY": {
         "message": "Verkställ"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Klistra in en torrent-URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Användarnamn"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Ange den nya etiketten för den valda torrenten"
     },
     "defaultPath": {
         "message": "Standardmapp"
@@ -429,7 +402,7 @@
         "message": "Ikonetikett-färg"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlänk"
     },
     "copy": {
         "message": "Kopiera"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "En gång för varje gräns"
+    },
+    "torrentAddress": {
+        "message": "Adress till torrentfilen eller magnetlänk"
+    },
+    "labelsHint": {
+        "message": "Åtskilda med kommatecken"
+    },
+    "removeOne": {
+        "message": "Ta bort torrenten?"
+    },
+    "removeMany": {
+        "message": "Ta bort torrenterna?"
+    },
+    "removeDataOne": {
+        "message": "Ta bort torrenten och dess filer?"
+    },
+    "removeDataMany": {
+        "message": "Ta bort torrenterna och deras filer?"
+    },
+    "removeKeepsData": {
+        "message": "De nedladdade filerna finns kvar på servern."
+    },
+    "removeErasesData": {
+        "message": "All nedladdad data raderas från servern."
+    },
+    "folder": {
+        "message": "Mapp"
     }
 }

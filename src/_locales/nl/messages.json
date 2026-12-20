@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Sluiten"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Weet u zeker dat u de geselecteerde torrent wilt verwijderen?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Weet u zeker dat u de %d geselecteerde torrents wilt verwijderen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Weet u zeker dat u de geselecteerde torrent EN alle gedownloade data wilt verwijderen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Weet u zeker dat u de %d geselecteerde torrents EN alle gedownloade data wilt verwijderen?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nee"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Annuleren"
     },
     "DLG_BTN_APPLY": {
         "message": "Toepassen"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Plak een torrent URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Gebruikersnaam"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Poort"
-    },
-    "enterNewLabel": {
-        "message": "Voer het nieuwe label in voor de geselecteerde torrent"
     },
     "defaultPath": {
         "message": "Standaardmap"
@@ -429,7 +402,7 @@
         "message": "Badge-kleur icoon"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlink"
     },
     "copy": {
         "message": "Kopiëren"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Eén keer per grens"
+    },
+    "torrentAddress": {
+        "message": "Adres van het torrentbestand of magnetlink"
+    },
+    "labelsHint": {
+        "message": "Gescheiden door komma's"
+    },
+    "removeOne": {
+        "message": "Torrent verwijderen?"
+    },
+    "removeMany": {
+        "message": "Torrents verwijderen?"
+    },
+    "removeDataOne": {
+        "message": "Torrent en bestanden verwijderen?"
+    },
+    "removeDataMany": {
+        "message": "Torrents en hun bestanden verwijderen?"
+    },
+    "removeKeepsData": {
+        "message": "De gedownloade bestanden blijven op de server."
+    },
+    "removeErasesData": {
+        "message": "Alle gedownloade gegevens worden van de server gewist."
+    },
+    "folder": {
+        "message": "Map"
     }
 }

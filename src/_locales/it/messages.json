@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Chiudi"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Vuoi davvero rimuovere il torrent selezionato?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Vuoi davvero rimuovere i %d torrent selezionati?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Vuoi davvero rimuovere il torrent selezionato E eliminare tutti i dati scaricati?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Vuoi davvero rimuovere i %d torrent selezionati E eliminare tutti i dati scaricati?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Sì"
-    },
-    "DLG_BTN_NO": {
-        "message": "No"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Annulla"
     },
     "DLG_BTN_APPLY": {
         "message": "Applica"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Incolla URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Nome utente"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Porta"
-    },
-    "enterNewLabel": {
-        "message": "Inserisci la nuova etichetta per il torrent selezionato"
     },
     "defaultPath": {
         "message": "Cartella predefinita"
@@ -429,7 +402,7 @@
         "message": "Colore badge icona"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Link magnet"
     },
     "copy": {
         "message": "Copia"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Una volta per ogni soglia"
+    },
+    "torrentAddress": {
+        "message": "Indirizzo del file torrent o link magnet"
+    },
+    "labelsHint": {
+        "message": "Separate da virgole"
+    },
+    "removeOne": {
+        "message": "Rimuovere il torrent?"
+    },
+    "removeMany": {
+        "message": "Rimuovere i torrent?"
+    },
+    "removeDataOne": {
+        "message": "Rimuovere il torrent e i suoi file?"
+    },
+    "removeDataMany": {
+        "message": "Rimuovere i torrent e i loro file?"
+    },
+    "removeKeepsData": {
+        "message": "I file scaricati restano sul server."
+    },
+    "removeErasesData": {
+        "message": "Tutti i dati scaricati verranno cancellati dal server."
+    },
+    "folder": {
+        "message": "Cartella"
     }
 }

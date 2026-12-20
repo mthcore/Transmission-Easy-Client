@@ -211,37 +211,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Fermer"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Souhaitez-vous vraiment supprimer le torrent sélectionné ?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Souhaitez-vous vraiment supprimer les %d torrents sélectionnés ?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Souhaitez-vous vraiment supprimer le torrent sélectionné ET effacer toutes les données téléchargées ?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Souhaitez-vous vraiment supprimer les %d torrents sélectionnés ET effacer toutes les données téléchargées ?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Oui"
-    },
-    "DLG_BTN_NO": {
-        "message": "Non"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Annuler"
     },
     "DLG_BTN_APPLY": {
         "message": "Appliquer"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Collez un torrent URL",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Identifiant"
@@ -254,11 +228,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Entrer le nom de l'étiquette",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "Dossier par défaut",
@@ -454,7 +423,7 @@
         "message": "Couleur de la pastille"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Lien magnet"
     },
     "copy": {
         "message": "Copier"
@@ -1585,5 +1554,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Une notification pour chaque seuil"
+    },
+    "torrentAddress": {
+        "message": "Adresse du fichier torrent ou lien magnet"
+    },
+    "labelsHint": {
+        "message": "Séparées par des virgules"
+    },
+    "removeOne": {
+        "message": "Supprimer le torrent ?"
+    },
+    "removeMany": {
+        "message": "Supprimer les torrents ?"
+    },
+    "removeDataOne": {
+        "message": "Supprimer le torrent et ses fichiers ?"
+    },
+    "removeDataMany": {
+        "message": "Supprimer les torrents et leurs fichiers ?"
+    },
+    "removeKeepsData": {
+        "message": "Les fichiers téléchargés restent sur le serveur."
+    },
+    "removeErasesData": {
+        "message": "Toutes les données téléchargées seront effacées du serveur."
+    },
+    "folder": {
+        "message": "Dossier"
     }
 }

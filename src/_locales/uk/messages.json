@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Закрити"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент І всі завантажені дані?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів І всі завантажені дані?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Так"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ні"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Скасувати"
     },
     "DLG_BTN_APPLY": {
         "message": "Застосувати"
-    },
-    "DLG_BTN_OK": {
-        "message": "ОК"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Вставте URL торента"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Ім'я користувача"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Порт"
-    },
-    "enterNewLabel": {
-        "message": "Введіть нову мітку для вибраного торента"
     },
     "defaultPath": {
         "message": "Типова тека"
@@ -429,7 +402,7 @@
         "message": "Колір значка іконки"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-посилання"
     },
     "copy": {
         "message": "Копіювати"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Один раз для кожного порога"
+    },
+    "torrentAddress": {
+        "message": "Адреса торент-файлу або magnet-посилання"
+    },
+    "labelsHint": {
+        "message": "Через кому"
+    },
+    "removeOne": {
+        "message": "Видалити торент?"
+    },
+    "removeMany": {
+        "message": "Видалити торенти?"
+    },
+    "removeDataOne": {
+        "message": "Видалити торент і його файли?"
+    },
+    "removeDataMany": {
+        "message": "Видалити торенти та їхні файли?"
+    },
+    "removeKeepsData": {
+        "message": "Завантажені файли залишаться на сервері."
+    },
+    "removeErasesData": {
+        "message": "Усі завантажені дані буде видалено із сервера."
+    },
+    "folder": {
+        "message": "Папка"
     }
 }

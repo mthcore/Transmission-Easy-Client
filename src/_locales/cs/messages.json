@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Zavřít"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Opravdu chcete odebrat vybraný torrent?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Opravdu chcete odebrat %d vybraných torrentů?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Opravdu chcete odebrat vybraný torrent A smazat všechna stažená data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Opravdu chcete odebrat %d vybraných torrentů A smazat všechna stažená data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ano"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ne"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Zrušit"
     },
     "DLG_BTN_APPLY": {
         "message": "Použít"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Vložte URL torrentu"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Uživatelské jméno"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Zadejte nový štítek pro vybraný torrent"
     },
     "defaultPath": {
         "message": "Výchozí složka"
@@ -429,7 +402,7 @@
         "message": "Barva odznaku ikony"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet odkaz"
     },
     "copy": {
         "message": "Kopírovat"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Jednou pro každou hranici"
+    },
+    "torrentAddress": {
+        "message": "Adresa torrent souboru nebo magnet odkaz"
+    },
+    "labelsHint": {
+        "message": "Oddělené čárkami"
+    },
+    "removeOne": {
+        "message": "Odebrat torrent?"
+    },
+    "removeMany": {
+        "message": "Odebrat torrenty?"
+    },
+    "removeDataOne": {
+        "message": "Odebrat torrent i jeho soubory?"
+    },
+    "removeDataMany": {
+        "message": "Odebrat torrenty i jejich soubory?"
+    },
+    "removeKeepsData": {
+        "message": "Stažené soubory zůstanou na serveru."
+    },
+    "removeErasesData": {
+        "message": "Všechna stažená data budou ze serveru smazána."
+    },
+    "folder": {
+        "message": "Složka"
     }
 }

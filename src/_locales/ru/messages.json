@@ -212,37 +212,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Закрыть"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Вы действительно хотите удалить выбранный торрент?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Вы действительно хотите удалить %d выбранных торрента(ов)?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Вы действительно хотите удалить выбранный торрент И удалить все загруженные данные?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Вы действительно хотите удалить %d выбранных торрента(ов) И удалить все загруженные данные?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Да"
-    },
-    "DLG_BTN_NO": {
-        "message": "Нет"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Отмена"
     },
     "DLG_BTN_APPLY": {
         "message": "Применить"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Вставьте URL торрента",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Логин"
@@ -255,11 +229,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Порт"
-    },
-    "enterNewLabel": {
-        "message": "Введите название метки",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "Путь по умолчанию",
@@ -455,7 +424,7 @@
         "message": "Цвет значка"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-ссылка"
     },
     "copy": {
         "message": "Копировать"
@@ -1598,5 +1567,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Один раз для каждого порога"
+    },
+    "torrentAddress": {
+        "message": "Адрес торрент-файла или magnet-ссылка"
+    },
+    "labelsHint": {
+        "message": "Через запятую"
+    },
+    "removeOne": {
+        "message": "Удалить торрент?"
+    },
+    "removeMany": {
+        "message": "Удалить торренты?"
+    },
+    "removeDataOne": {
+        "message": "Удалить торрент и его файлы?"
+    },
+    "removeDataMany": {
+        "message": "Удалить торренты и их файлы?"
+    },
+    "removeKeepsData": {
+        "message": "Загруженные файлы останутся на сервере."
+    },
+    "removeErasesData": {
+        "message": "Все загруженные данные будут удалены с сервера."
+    },
+    "folder": {
+        "message": "Папка"
     }
 }

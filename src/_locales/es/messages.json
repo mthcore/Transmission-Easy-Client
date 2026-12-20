@@ -211,37 +211,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Cerrar"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Está seguro de querer borrar el torrent seleccionado?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Está seguro de querer borrar los %d torrents seleccionados?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "¿Está seguro de querer eliminar el torrent seleccionado Y borrar todos los datos descargados?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "¿Está seguro de querer eliminar los %d torrents seleccionados Y borrar todos los datos descargados?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Si"
-    },
-    "DLG_BTN_NO": {
-        "message": "No"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Cancelar"
     },
     "DLG_BTN_APPLY": {
         "message": "Aplicar"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Pegar una URL de torrent",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Usuario"
@@ -255,18 +229,13 @@
     "PRS_COL_PORT": {
         "message": "Puerto"
     },
-    "enterNewLabel": {
-        "message": "Ingrese nueva etiqueta para los Torrent seleccionados",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
-    },
     "defaultPath": {
         "message": "La carpeta de descarga por defecto",
         "originalKey": "DLG_SETTINGS_3_PATHS_10",
         "modifed": 1
     },
     "add": {
-        "message": "agregar"
+        "message": "Agregar"
     },
     "available": {
         "message": "Accesible",
@@ -421,7 +390,7 @@
         "message": "Introduzca el nombre del archivo"
     },
     "move": {
-        "message": "Movimiento"
+        "message": "Mover"
     },
     "moveNewPath": {
         "message": "Introduzca nuevo camino"
@@ -454,7 +423,7 @@
         "message": "Color de la insignia"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Enlace magnet"
     },
     "copy": {
         "message": "Copiar"
@@ -1585,5 +1554,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Una vez por cada límite"
+    },
+    "torrentAddress": {
+        "message": "Dirección del archivo torrent o enlace magnet"
+    },
+    "labelsHint": {
+        "message": "Separadas por comas"
+    },
+    "removeOne": {
+        "message": "¿Eliminar el torrent?"
+    },
+    "removeMany": {
+        "message": "¿Eliminar los torrents?"
+    },
+    "removeDataOne": {
+        "message": "¿Eliminar el torrent y sus archivos?"
+    },
+    "removeDataMany": {
+        "message": "¿Eliminar los torrents y sus archivos?"
+    },
+    "removeKeepsData": {
+        "message": "Los archivos descargados se quedan en el servidor."
+    },
+    "removeErasesData": {
+        "message": "Todos los datos descargados se borrarán del servidor."
+    },
+    "folder": {
+        "message": "Carpeta"
     }
 }

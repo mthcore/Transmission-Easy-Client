@@ -292,108 +292,98 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
   }
 
   return (
-    <Dialog onClose={handleClose} className="torrent-details-dialog">
-      <div className="nf-notifi">
-        <div className="nf-subItem torrent-details-header">
-          <strong>{torrent.name}</strong>
-        </div>
+    <Dialog onClose={handleClose} title={torrent.name} className="torrent-details-dialog">
+      <div className="torrent-details-tabs">
+        <button
+          className={activeTab === 'info' ? 'active' : ''}
+          onClick={() => setActiveTab('info')}
+        >
+          {getMessage('DT_TAB_INFO')}
+        </button>
+        <button
+          className={activeTab === 'trackers' ? 'active' : ''}
+          onClick={() => setActiveTab('trackers')}
+        >
+          {getMessage('DT_TAB_TRACKERS')}
+        </button>
+        <button
+          className={activeTab === 'seedLimits' ? 'active' : ''}
+          onClick={() => setActiveTab('seedLimits')}
+        >
+          {getMessage('DT_TAB_SEED_LIMITS')}
+        </button>
+        <button
+          className={activeTab === 'bandwidth' ? 'active' : ''}
+          onClick={() => setActiveTab('bandwidth')}
+        >
+          {getMessage('DT_TAB_BANDWIDTH')}
+        </button>
+      </div>
 
-        <div className="torrent-details-tabs">
-          <button
-            className={activeTab === 'info' ? 'active' : ''}
-            onClick={() => setActiveTab('info')}
-          >
-            {getMessage('DT_TAB_INFO')}
-          </button>
-          <button
-            className={activeTab === 'trackers' ? 'active' : ''}
-            onClick={() => setActiveTab('trackers')}
-          >
-            {getMessage('DT_TAB_TRACKERS')}
-          </button>
-          <button
-            className={activeTab === 'seedLimits' ? 'active' : ''}
-            onClick={() => setActiveTab('seedLimits')}
-          >
-            {getMessage('DT_TAB_SEED_LIMITS')}
-          </button>
-          <button
-            className={activeTab === 'bandwidth' ? 'active' : ''}
-            onClick={() => setActiveTab('bandwidth')}
-          >
-            {getMessage('DT_TAB_BANDWIDTH')}
-          </button>
-        </div>
-
-        <div className="torrent-details-content">
-          {/* A failed details fetch used to leave the Trackers and Seed-limit
+      <div className="torrent-details-content">
+        {/* A failed details fetch used to leave the Trackers and Seed-limit
               tabs permanently blank with no explanation */}
-          {detailsError && !detailsLoading && (
-            <div className="dialog-error-inline" role="alert">
-              <span>{getMessage('OV_FL_ERROR')}</span>{' '}
-              <button type="button" onClick={() => fetchDetails(true)}>
-                {getMessage('errorRetry')}
-              </button>
-            </div>
-          )}
-          {activeTab === 'info' && (
-            <TorrentDetailsInfoTab
-              torrent={torrent}
-              details={details}
-              detailsLoading={detailsLoading}
-              peers={peers}
-              peersLoading={peersLoading}
-              peerWidths={peerResize.widths}
-              getPeerResizeProps={peerResize.getResizeProps}
-            />
-          )}
+        {detailsError && !detailsLoading && (
+          <div className="dialog-error-inline" role="alert">
+            <span>{getMessage('OV_FL_ERROR')}</span>{' '}
+            <button type="button" onClick={() => fetchDetails(true)}>
+              {getMessage('errorRetry')}
+            </button>
+          </div>
+        )}
+        {activeTab === 'info' && (
+          <TorrentDetailsInfoTab
+            torrent={torrent}
+            details={details}
+            detailsLoading={detailsLoading}
+            peers={peers}
+            peersLoading={peersLoading}
+            peerWidths={peerResize.widths}
+            getPeerResizeProps={peerResize.getResizeProps}
+          />
+        )}
 
-          {activeTab === 'trackers' && (
-            <TorrentDetailsTrackersTab
-              details={details}
-              detailsLoading={detailsLoading}
-              trackerListText={trackerListText}
-              onTrackerListChange={setTrackerListText}
-              onApplyTrackers={handleApplyTrackers}
-              trackerSaving={trackerSaving}
-              trackerWidths={trackerResize.widths}
-              getTrackerResizeProps={trackerResize.getResizeProps}
-              canEditTrackers={rootStore.client?.settings?.features.trackerList ?? false}
-            />
-          )}
+        {activeTab === 'trackers' && (
+          <TorrentDetailsTrackersTab
+            details={details}
+            detailsLoading={detailsLoading}
+            trackerListText={trackerListText}
+            onTrackerListChange={setTrackerListText}
+            onApplyTrackers={handleApplyTrackers}
+            trackerSaving={trackerSaving}
+            trackerWidths={trackerResize.widths}
+            getTrackerResizeProps={trackerResize.getResizeProps}
+            canEditTrackers={rootStore.client?.settings?.features.trackerList ?? false}
+          />
+        )}
 
-          {activeTab === 'seedLimits' && (
-            <TorrentDetailsSeedLimitsTab
-              detailsLoading={detailsLoading}
-              hasDetails={details !== null}
-              seedRatioMode={seedRatioMode}
-              onSeedRatioModeChange={setSeedRatioMode}
-              seedRatioLimit={seedRatioLimit}
-              onSeedRatioLimitChange={setSeedRatioLimit}
-              seedIdleMode={seedIdleMode}
-              onSeedIdleModeChange={setSeedIdleMode}
-              seedIdleLimit={seedIdleLimit}
-              onSeedIdleLimitChange={setSeedIdleLimit}
-              onApplySeedLimits={handleApplySeedLimits}
-              seedSaving={seedSaving}
-            />
-          )}
+        {activeTab === 'seedLimits' && (
+          <TorrentDetailsSeedLimitsTab
+            detailsLoading={detailsLoading}
+            hasDetails={details !== null}
+            seedRatioMode={seedRatioMode}
+            onSeedRatioModeChange={setSeedRatioMode}
+            seedRatioLimit={seedRatioLimit}
+            onSeedRatioLimitChange={setSeedRatioLimit}
+            seedIdleMode={seedIdleMode}
+            onSeedIdleModeChange={setSeedIdleMode}
+            seedIdleLimit={seedIdleLimit}
+            onSeedIdleLimitChange={setSeedIdleLimit}
+            onApplySeedLimits={handleApplySeedLimits}
+            seedSaving={seedSaving}
+          />
+        )}
 
-          {activeTab === 'bandwidth' && (
-            <TorrentDetailsBandwidthTab
-              detailsLoading={detailsLoading}
-              hasDetails={details !== null}
-              values={bandwidth}
-              onChange={handleBandwidthChange}
-              onApply={handleApplyBandwidth}
-              saving={bandwidthSaving}
-            />
-          )}
-        </div>
-
-        <div className="nf-subItem">
-          <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CLOSE')} />
-        </div>
+        {activeTab === 'bandwidth' && (
+          <TorrentDetailsBandwidthTab
+            detailsLoading={detailsLoading}
+            hasDetails={details !== null}
+            values={bandwidth}
+            onChange={handleBandwidthChange}
+            onApply={handleApplyBandwidth}
+            saving={bandwidthSaving}
+          />
+        )}
       </div>
     </Dialog>
   );

@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "סגור"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "האם אתה בטוח שברצונך להסיר את הטורנט הנבחר?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "האם אתה בטוח שברצונך להסיר את %d הטורנטים הנבחרים?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "האם אתה בטוח שברצונך להסיר את הטורנט הנבחר ולמחוק את כל הנתונים שהורדו?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "האם אתה בטוח שברצונך להסיר את %d הטורנטים הנבחרים ולמחוק את כל הנתונים שהורדו?"
-    },
-    "DLG_BTN_YES": {
-        "message": "כן"
-    },
-    "DLG_BTN_NO": {
-        "message": "לא"
-    },
     "DLG_BTN_CANCEL": {
         "message": "ביטול"
     },
     "DLG_BTN_APPLY": {
         "message": "החל"
-    },
-    "DLG_BTN_OK": {
-        "message": "אישור"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "הדבק כתובת URL של טורנט"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "שם משתמש"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "פורט"
-    },
-    "enterNewLabel": {
-        "message": "הזן את התווית החדשה לטורנט הנבחר"
     },
     "defaultPath": {
         "message": "תיקייה ברירת מחדל"
@@ -429,7 +402,7 @@
         "message": "צבע תג הסמל"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "קישור מגנט"
     },
     "copy": {
         "message": "העתק"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "פעם אחת לכל סף"
+    },
+    "torrentAddress": {
+        "message": "כתובת קובץ הטורנט או קישור מגנט"
+    },
+    "labelsHint": {
+        "message": "מופרדות בפסיקים"
+    },
+    "removeOne": {
+        "message": "להסיר את הטורנט?"
+    },
+    "removeMany": {
+        "message": "להסיר את הטורנטים?"
+    },
+    "removeDataOne": {
+        "message": "להסיר את הטורנט ואת הקבצים שלו?"
+    },
+    "removeDataMany": {
+        "message": "להסיר את הטורנטים ואת הקבצים שלהם?"
+    },
+    "removeKeepsData": {
+        "message": "הקבצים שהורדו יישארו בשרת."
+    },
+    "removeErasesData": {
+        "message": "כל הנתונים שהורדו יימחקו מהשרת."
+    },
+    "folder": {
+        "message": "תיקייה"
     }
 }

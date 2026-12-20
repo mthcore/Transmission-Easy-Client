@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Tutup"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Apakah Anda yakin ingin menghapus torrent yang dipilih?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Apakah Anda yakin ingin menghapus %d torrent yang dipilih?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Apakah Anda yakin ingin menghapus torrent yang dipilih DAN menghapus semua data yang diunduh?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Apakah Anda yakin ingin menghapus %d torrent yang dipilih DAN menghapus semua data yang diunduh?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ya"
-    },
-    "DLG_BTN_NO": {
-        "message": "Tidak"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Batal"
     },
     "DLG_BTN_APPLY": {
         "message": "Terapkan"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Tempel URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Nama Pengguna"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Masukkan label baru untuk torrent yang dipilih"
     },
     "defaultPath": {
         "message": "Direktori default"
@@ -429,7 +402,7 @@
         "message": "Warna lencana ikon"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Tautan magnet"
     },
     "copy": {
         "message": "Salin"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Sekali untuk setiap batas"
+    },
+    "torrentAddress": {
+        "message": "Alamat file torrent atau tautan magnet"
+    },
+    "labelsHint": {
+        "message": "Dipisahkan dengan koma"
+    },
+    "removeOne": {
+        "message": "Hapus torrent?"
+    },
+    "removeMany": {
+        "message": "Hapus semua torrent ini?"
+    },
+    "removeDataOne": {
+        "message": "Hapus torrent beserta filenya?"
+    },
+    "removeDataMany": {
+        "message": "Hapus semua torrent ini beserta filenya?"
+    },
+    "removeKeepsData": {
+        "message": "File yang sudah diunduh tetap ada di server."
+    },
+    "removeErasesData": {
+        "message": "Semua data yang sudah diunduh akan dihapus dari server."
+    },
+    "folder": {
+        "message": "Folder"
     }
 }

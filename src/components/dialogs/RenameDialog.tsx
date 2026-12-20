@@ -69,19 +69,23 @@ const RenameDialog = observer(({ dialogStore }: RenameDialogProps) => {
   );
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          <div className="nf-subItem">
-            <label>{getMessage('renameText')}</label>
-            <input type="text" name="name" defaultValue={dialogStore.name} autoFocus />
-          </div>
-          <div className="nf-subItem">
-            <input type="submit" value={getMessage('DLG_BTN_APPLY')} />
-            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
-          </div>
-        </form>
-      </div>
+    <Dialog onClose={handleClose} title={getMessage('rename')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <label className="dialog-field">
+            <span>{getMessage('renameText')}</span>
+            <input type="text" name="name" defaultValue={dialogStore.name} />
+          </label>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary">
+            {getMessage('rename')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

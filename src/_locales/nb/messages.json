@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Lukk"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten OG slette alle nedlastede data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene OG slette alle nedlastede data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nei"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Avbryt"
     },
     "DLG_BTN_APPLY": {
         "message": "Bruk"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Lim inn en torrent-URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Brukernavn"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Skriv inn den nye etiketten for den valgte torrenten"
     },
     "defaultPath": {
         "message": "Standardmappe"
@@ -429,7 +402,7 @@
         "message": "Ikonmerke-farge"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlenke"
     },
     "copy": {
         "message": "Kopier"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Én gang for hver grense"
+    },
+    "torrentAddress": {
+        "message": "Adressen til torrentfilen eller magnetlenke"
+    },
+    "labelsHint": {
+        "message": "Atskilt med komma"
+    },
+    "removeOne": {
+        "message": "Fjerne torrenten?"
+    },
+    "removeMany": {
+        "message": "Fjerne torrentene?"
+    },
+    "removeDataOne": {
+        "message": "Fjerne torrenten og filene?"
+    },
+    "removeDataMany": {
+        "message": "Fjerne torrentene og filene?"
+    },
+    "removeKeepsData": {
+        "message": "De nedlastede filene blir på serveren."
+    },
+    "removeErasesData": {
+        "message": "Alle nedlastede data slettes fra serveren."
+    },
+    "folder": {
+        "message": "Mappe"
     }
 }

@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "ปิด"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "คุณแน่ใจหรือไม่ว่าต้องการลบทอร์เรนต์ที่เลือก?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "คุณแน่ใจหรือไม่ว่าต้องการลบทอร์เรนต์ที่เลือก %d รายการ?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "คุณแน่ใจหรือไม่ว่าต้องการลบทอร์เรนต์ที่เลือกและลบข้อมูลที่ดาวน์โหลดทั้งหมด?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "คุณแน่ใจหรือไม่ว่าต้องการลบทอร์เรนต์ที่เลือก %d รายการและลบข้อมูลที่ดาวน์โหลดทั้งหมด?"
-    },
-    "DLG_BTN_YES": {
-        "message": "ใช่"
-    },
-    "DLG_BTN_NO": {
-        "message": "ไม่"
-    },
     "DLG_BTN_CANCEL": {
         "message": "ยกเลิก"
     },
     "DLG_BTN_APPLY": {
         "message": "ใช้งาน"
-    },
-    "DLG_BTN_OK": {
-        "message": "ตกลง"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "วาง URL ทอร์เรนต์"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "ชื่อผู้ใช้"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "พอร์ต"
-    },
-    "enterNewLabel": {
-        "message": "ป้อนป้ายกำกับใหม่สำหรับทอร์เรนต์ที่เลือก"
     },
     "defaultPath": {
         "message": "ไดเรกทอรีเริ่มต้น"
@@ -429,7 +402,7 @@
         "message": "สีป้ายไอคอน"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "ลิงก์แม็กเน็ต"
     },
     "copy": {
         "message": "คัดลอก"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "หนึ่งครั้งต่อแต่ละเกณฑ์"
+    },
+    "torrentAddress": {
+        "message": "ที่อยู่ไฟล์ทอร์เรนต์หรือลิงก์แม็กเน็ต"
+    },
+    "labelsHint": {
+        "message": "คั่นด้วยเครื่องหมายจุลภาค"
+    },
+    "removeOne": {
+        "message": "ลบทอร์เรนต์หรือไม่?"
+    },
+    "removeMany": {
+        "message": "ลบทอร์เรนต์เหล่านี้หรือไม่?"
+    },
+    "removeDataOne": {
+        "message": "ลบทอร์เรนต์และไฟล์ของมันหรือไม่?"
+    },
+    "removeDataMany": {
+        "message": "ลบทอร์เรนต์เหล่านี้และไฟล์ทั้งหมดหรือไม่?"
+    },
+    "removeKeepsData": {
+        "message": "ไฟล์ที่ดาวน์โหลดแล้วจะยังอยู่บนเซิร์ฟเวอร์"
+    },
+    "removeErasesData": {
+        "message": "ข้อมูลที่ดาวน์โหลดทั้งหมดจะถูกลบออกจากเซิร์ฟเวอร์"
+    },
+    "folder": {
+        "message": "โฟลเดอร์"
     }
 }

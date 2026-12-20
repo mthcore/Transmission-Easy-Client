@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Κλείσιμο"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε το επιλεγμένο torrent;"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε τα %d επιλεγμένα torrents;"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε το επιλεγμένο torrent ΚΑΙ να διαγράψετε όλα τα ληφθέντα δεδομένα;"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε τα %d επιλεγμένα torrents ΚΑΙ να διαγράψετε όλα τα ληφθέντα δεδομένα;"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ναι"
-    },
-    "DLG_BTN_NO": {
-        "message": "Όχι"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Ακύρωση"
     },
     "DLG_BTN_APPLY": {
         "message": "Εφαρμογή"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Επικολλήστε URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Όνομα χρήστη"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Θύρα"
-    },
-    "enterNewLabel": {
-        "message": "Εισάγετε τη νέα ετικέτα για το επιλεγμένο torrent"
     },
     "defaultPath": {
         "message": "Προεπιλεγμένος φάκελος"
@@ -429,7 +402,7 @@
         "message": "Χρώμα σήματος εικονιδίου"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Σύνδεσμος magnet"
     },
     "copy": {
         "message": "Αντιγραφή"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Μία φορά για κάθε όριο"
+    },
+    "torrentAddress": {
+        "message": "Διεύθυνση αρχείου torrent ή σύνδεσμος magnet"
+    },
+    "labelsHint": {
+        "message": "Χωρισμένες με κόμματα"
+    },
+    "removeOne": {
+        "message": "Αφαίρεση του torrent;"
+    },
+    "removeMany": {
+        "message": "Αφαίρεση των torrents;"
+    },
+    "removeDataOne": {
+        "message": "Αφαίρεση του torrent και των αρχείων του;"
+    },
+    "removeDataMany": {
+        "message": "Αφαίρεση των torrents και των αρχείων τους;"
+    },
+    "removeKeepsData": {
+        "message": "Τα ληφθέντα αρχεία παραμένουν στον διακομιστή."
+    },
+    "removeErasesData": {
+        "message": "Όλα τα ληφθέντα δεδομένα θα διαγραφούν από τον διακομιστή."
+    },
+    "folder": {
+        "message": "Φάκελος"
     }
 }

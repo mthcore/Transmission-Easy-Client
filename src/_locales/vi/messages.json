@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Đóng"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Bạn có chắc chắn muốn xóa torrent đã chọn?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Bạn có chắc chắn muốn xóa %d torrent đã chọn?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Bạn có chắc chắn muốn xóa torrent đã chọn VÀ xóa tất cả dữ liệu đã tải?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Bạn có chắc chắn muốn xóa %d torrent đã chọn VÀ xóa tất cả dữ liệu đã tải?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Có"
-    },
-    "DLG_BTN_NO": {
-        "message": "Không"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Hủy"
     },
     "DLG_BTN_APPLY": {
         "message": "Áp dụng"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Dán URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Tên đăng nhập"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Cổng"
-    },
-    "enterNewLabel": {
-        "message": "Nhập nhãn mới cho torrent đã chọn"
     },
     "defaultPath": {
         "message": "Thư mục mặc định"
@@ -429,7 +402,7 @@
         "message": "Màu huy hiệu biểu tượng"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Liên kết magnet"
     },
     "copy": {
         "message": "Sao chép"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Một lần cho mỗi ngưỡng"
+    },
+    "torrentAddress": {
+        "message": "Địa chỉ tệp torrent hoặc liên kết magnet"
+    },
+    "labelsHint": {
+        "message": "Phân tách bằng dấu phẩy"
+    },
+    "removeOne": {
+        "message": "Xóa torrent?"
+    },
+    "removeMany": {
+        "message": "Xóa các torrent này?"
+    },
+    "removeDataOne": {
+        "message": "Xóa torrent cùng các tệp của nó?"
+    },
+    "removeDataMany": {
+        "message": "Xóa các torrent này cùng tệp của chúng?"
+    },
+    "removeKeepsData": {
+        "message": "Các tệp đã tải vẫn được giữ trên máy chủ."
+    },
+    "removeErasesData": {
+        "message": "Tất cả dữ liệu đã tải sẽ bị xóa khỏi máy chủ."
+    },
+    "folder": {
+        "message": "Thư mục"
     }
 }

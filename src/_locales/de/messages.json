@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Schließen"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Möchten Sie den ausgewählten Torrent wirklich entfernen?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Möchten Sie die %d ausgewählten Torrents wirklich entfernen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Möchten Sie den ausgewählten Torrent wirklich entfernen UND alle heruntergeladenen Daten löschen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Möchten Sie die %d ausgewählten Torrents wirklich entfernen UND alle heruntergeladenen Daten löschen?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nein"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Abbrechen"
     },
     "DLG_BTN_APPLY": {
         "message": "Anwenden"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Torrent-URL einfügen"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Benutzername"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Neues Label für den ausgewählten Torrent eingeben"
     },
     "defaultPath": {
         "message": "Standardverzeichnis"
@@ -429,7 +402,7 @@
         "message": "Symbol-Badge-Farbe"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-Link"
     },
     "copy": {
         "message": "Kopieren"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Einmal pro Grenze"
+    },
+    "torrentAddress": {
+        "message": "Adresse der Torrent-Datei oder Magnet-Link"
+    },
+    "labelsHint": {
+        "message": "Durch Kommas getrennt"
+    },
+    "removeOne": {
+        "message": "Torrent entfernen?"
+    },
+    "removeMany": {
+        "message": "Torrents entfernen?"
+    },
+    "removeDataOne": {
+        "message": "Torrent und seine Dateien entfernen?"
+    },
+    "removeDataMany": {
+        "message": "Torrents und ihre Dateien entfernen?"
+    },
+    "removeKeepsData": {
+        "message": "Die heruntergeladenen Dateien bleiben auf dem Server."
+    },
+    "removeErasesData": {
+        "message": "Alle heruntergeladenen Daten werden vom Server gelöscht."
+    },
+    "folder": {
+        "message": "Ordner"
     }
 }

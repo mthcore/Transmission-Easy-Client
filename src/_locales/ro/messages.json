@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Închide"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Sigur doriți să eliminați torrentul selectat?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Sigur doriți să eliminați cele %d torrente selectate?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Sigur doriți să eliminați torrentul selectat ȘI să ștergeți toate datele descărcate?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Sigur doriți să eliminați cele %d torrente selectate ȘI să ștergeți toate datele descărcate?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Da"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nu"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Anulează"
     },
     "DLG_BTN_APPLY": {
         "message": "Aplică"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Lipiți un URL de torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Nume utilizator"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Introduceți noua etichetă pentru torrentul selectat"
     },
     "defaultPath": {
         "message": "Director implicit"
@@ -429,7 +402,7 @@
         "message": "Culoarea insignei pictogramei"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Link magnet"
     },
     "copy": {
         "message": "Copiază"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "O dată pentru fiecare limită"
+    },
+    "torrentAddress": {
+        "message": "Adresa fișierului torrent sau link magnet"
+    },
+    "labelsHint": {
+        "message": "Separate prin virgule"
+    },
+    "removeOne": {
+        "message": "Elimini torrentul?"
+    },
+    "removeMany": {
+        "message": "Elimini torrentele?"
+    },
+    "removeDataOne": {
+        "message": "Elimini torrentul și fișierele lui?"
+    },
+    "removeDataMany": {
+        "message": "Elimini torrentele și fișierele lor?"
+    },
+    "removeKeepsData": {
+        "message": "Fișierele descărcate rămân pe server."
+    },
+    "removeErasesData": {
+        "message": "Toate datele descărcate vor fi șterse de pe server."
+    },
+    "folder": {
+        "message": "Dosar"
     }
 }

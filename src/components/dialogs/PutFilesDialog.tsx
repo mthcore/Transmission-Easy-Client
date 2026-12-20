@@ -5,6 +5,7 @@ import Dialog from './Dialog';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
+import stripBidiControls from '../../tools/stripBidiControls';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
@@ -121,31 +122,34 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const { files } = dialogStore;
+  const subject =
+    files.length === 1
+      ? stripBidiControls(files[0].name)
+      : getMessage('selectedCount', [String(files.length)]);
+
   const directorySelect = hasDirectorySelect ? (
     <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
   ) : null;
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
+    <Dialog onClose={handleClose} title={getMessage('Open_file').replace(/\s*(\.{3}|…)$/, '')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <p className="dialog-subject" title={subject}>
+            {subject}
+          </p>
           {directorySelect}
-          <div className="nf-subItem">
-            <input
-              type="submit"
-              value={sending ? '...' : getMessage('DLG_BTN_OK')}
-              disabled={sending}
-              autoFocus
-            />
-            {/* Cancel stays enabled during send: disabling every control
-                dropped focus to <body> (the Tab trap then walked the page
-                behind the modal) and Escape closed the dialog anyway — the
-                transfer itself completes either way, the blobs belong to the
-                document, not the dialog */}
-            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
-          </div>
-        </form>
-      </div>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary" disabled={sending} data-autofocus>
+            {sending ? '...' : getMessage('add')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

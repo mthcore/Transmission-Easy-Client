@@ -151,43 +151,43 @@
         "message": "已停滞"
     },
     "MF_DONT": {
-        "message": "取消下载(D)"
+        "message": "取消下载"
     },
     "MF_HIGH": {
-        "message": "较高优先级(H)",
+        "message": "较高优先级",
         "modifed": 1
     },
     "MF_LOW": {
-        "message": "较低优先级(L)",
+        "message": "较低优先级",
         "modifed": 1
     },
     "MF_NORMAL": {
-        "message": "正常优先级(N)",
+        "message": "正常优先级",
         "modifed": 1
     },
     "ML_START": {
-        "message": "开始(S)"
+        "message": "开始"
     },
     "ML_STOP": {
-        "message": "停止(S)"
+        "message": "停止"
     },
     "ML_FORCE_RECHECK": {
-        "message": "强制校验(H)"
+        "message": "强制校验"
     },
     "ML_REMOVE": {
-        "message": "移除(R)"
+        "message": "移除"
     },
     "ML_REMOVE_AND": {
-        "message": "移除并(N)"
+        "message": "移除并"
     },
     "ML_DELETE_TORRENT": {
-        "message": "删除 Torrent(D)"
+        "message": "删除 Torrent"
     },
     "ML_DELETE_DATA": {
-        "message": "删除数据(L)"
+        "message": "删除数据"
     },
     "ML_DELETE_DATATORRENT": {
-        "message": "删除 Torrent 和数据(E)"
+        "message": "删除 Torrent 和数据"
     },
     "MENU_UNLIMITED": {
         "message": "无限制"
@@ -200,48 +200,22 @@
         "message": "远程"
     },
     "MM_FILE_ADD_URL": {
-        "message": "从链接添加 Torrent(U)..."
+        "message": "从链接添加 Torrent..."
     },
     "STM_TORRENTS_RESUMEALL": {
-        "message": "续传所有的 Torrent(R)"
+        "message": "续传所有的 Torrent"
     },
     "STM_TORRENTS_PAUSEALL": {
-        "message": "暂停所有的 Torrent(P)"
+        "message": "暂停所有的 Torrent"
     },
     "DLG_BTN_CLOSE": {
-        "message": "关闭(C)"
-    },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "您确定要移除选定的 Torrent 吗？"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "您确定要移除选定的 %d 个 Torrent 吗？"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "您确定要移除选定的 Torrent 并删除所有已下载的数据吗？"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "您确定要移除选定的 %d 个 Torrent 并删除所有已下载的数据吗？"
-    },
-    "DLG_BTN_YES": {
-        "message": "是"
-    },
-    "DLG_BTN_NO": {
-        "message": "否"
+        "message": "关闭"
     },
     "DLG_BTN_CANCEL": {
         "message": "取消"
     },
     "DLG_BTN_APPLY": {
-        "message": "应用(A)"
-    },
-    "DLG_BTN_OK": {
-        "message": "确定"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "粘贴 Torrent URL",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
+        "message": "应用"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "用户"
@@ -254,11 +228,6 @@
     },
     "PRS_COL_PORT": {
         "message": "端口"
-    },
-    "enterNewLabel": {
-        "message": "为选定的 Torrent 输入新的标签",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "默认目录",
@@ -273,12 +242,12 @@
         "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
-        "message": "上移(U)",
+        "message": "上移",
         "originalKey": "ML_QUEUEUP",
         "modifed": 1
     },
     "down": {
-        "message": "下移(D)",
+        "message": "下移",
         "originalKey": "ML_QUEUEDOWN",
         "modifed": 1
     },
@@ -454,10 +423,10 @@
         "message": "图标徽章颜色"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "磁力链接"
     },
     "copy": {
-        "message": "复制(C)"
+        "message": "复制"
     },
     "shortName": {
         "message": "简称"
@@ -1585,5 +1554,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "每个阈值通知一次"
+    },
+    "torrentAddress": {
+        "message": "种子文件地址或磁力链接"
+    },
+    "labelsHint": {
+        "message": "用逗号分隔"
+    },
+    "removeOne": {
+        "message": "移除此种子？"
+    },
+    "removeMany": {
+        "message": "移除这些种子？"
+    },
+    "removeDataOne": {
+        "message": "移除此种子及其文件？"
+    },
+    "removeDataMany": {
+        "message": "移除这些种子及其文件？"
+    },
+    "removeKeepsData": {
+        "message": "已下载的文件会保留在服务器上。"
+    },
+    "removeErasesData": {
+        "message": "所有已下载的数据都会从服务器上删除。"
+    },
+    "folder": {
+        "message": "文件夹"
     }
 }

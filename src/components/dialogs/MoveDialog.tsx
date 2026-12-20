@@ -2,6 +2,7 @@ import type { FormEvent, ChangeEvent } from 'react';
 import React, { useCallback, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
+import DialogSubject from './DialogSubject';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
@@ -80,18 +81,18 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
   let customLocation: React.ReactNode = null;
   if (showCustomLocation) {
     customLocation = (
-      <div className="nf-subItem">
-        <label>{getMessage('moveNewPath')}</label>
-        <input type="text" name="location" defaultValue={dialogStore.directory} autoFocus />
-      </div>
+      <label className="dialog-field">
+        <span>{getMessage('moveNewPath')}</span>
+        <input type="text" name="location" defaultValue={dialogStore.directory} data-autofocus />
+      </label>
     );
   }
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          {customLocation}
+    <Dialog onClose={handleClose} title={getMessage('move')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <DialogSubject torrentIds={dialogStore.torrentIds} />
           <DirectorySelect
             folders={folders}
             knownDirectories={client?.knownDirectories}
@@ -99,12 +100,17 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
             defaultValue={-2}
             onChange={handleChange}
           />
-          <div className="nf-subItem">
-            <input type="submit" value={getMessage('DLG_BTN_APPLY')} />
-            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CANCEL')} />
-          </div>
-        </form>
-      </div>
+          {customLocation}
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary">
+            {getMessage('move')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

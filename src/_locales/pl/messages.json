@@ -200,35 +200,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Zamknij"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Czy na pewno chcesz usunąć wybrany torrent?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Czy na pewno chcesz usunąć %d wybranych torrentów?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Czy na pewno chcesz usunąć wybrany torrent I usunąć wszystkie pobrane dane?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Czy na pewno chcesz usunąć %d wybranych torrentów I usunąć wszystkie pobrane dane?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Tak"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nie"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Anuluj"
     },
     "DLG_BTN_APPLY": {
         "message": "Zastosuj"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Wklej URL torrenta"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Nazwa użytkownika"
@@ -241,9 +217,6 @@
     },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Wprowadź nową etykietę dla wybranego torrenta"
     },
     "defaultPath": {
         "message": "Domyślny katalog"
@@ -429,7 +402,7 @@
         "message": "Kolor znacznika ikony"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Link magnet"
     },
     "copy": {
         "message": "Kopiuj"
@@ -1560,5 +1533,32 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Raz dla każdego progu"
+    },
+    "torrentAddress": {
+        "message": "Adres pliku torrent lub link magnet"
+    },
+    "labelsHint": {
+        "message": "Oddzielone przecinkami"
+    },
+    "removeOne": {
+        "message": "Usunąć torrent?"
+    },
+    "removeMany": {
+        "message": "Usunąć torrenty?"
+    },
+    "removeDataOne": {
+        "message": "Usunąć torrent i jego pliki?"
+    },
+    "removeDataMany": {
+        "message": "Usunąć torrenty i ich pliki?"
+    },
+    "removeKeepsData": {
+        "message": "Pobrane pliki pozostaną na serwerze."
+    },
+    "removeErasesData": {
+        "message": "Wszystkie pobrane dane zostaną usunięte z serwera."
+    },
+    "folder": {
+        "message": "Folder"
     }
 }

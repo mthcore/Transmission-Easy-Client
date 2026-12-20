@@ -1620,5 +1620,13 @@
     "toDownload": {
         "message": "To download",
         "description": "Size of the files that are wanted"
+    },
+    "noMatchingFiles": {
+        "message": "No file matches",
+        "description": "Shown in the file list when the search finds nothing"
+    },
+    "mixedPriority": {
+        "message": "Mixed",
+        "description": "Priority of a folder whose files do not all have the same one"
     }
 }

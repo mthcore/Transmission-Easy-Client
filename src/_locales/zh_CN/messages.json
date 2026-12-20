@@ -1565,5 +1565,11 @@
     },
     "toDownload": {
         "message": "待下载"
+    },
+    "noMatchingFiles": {
+        "message": "没有匹配的文件"
+    },
+    "mixedPriority": {
+        "message": "混合"
     }
 }

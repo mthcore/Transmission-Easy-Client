@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Te downloaden"
+    },
+    "noMatchingFiles": {
+        "message": "Geen bestand gevonden"
+    },
+    "mixedPriority": {
+        "message": "Gemengd"
     }
 }

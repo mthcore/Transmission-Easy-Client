@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Προς λήψη"
+    },
+    "noMatchingFiles": {
+        "message": "Κανένα αρχείο δεν ταιριάζει"
+    },
+    "mixedPriority": {
+        "message": "Μικτή"
     }
 }

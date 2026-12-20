@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Herunterzuladen"
+    },
+    "noMatchingFiles": {
+        "message": "Keine passende Datei"
+    },
+    "mixedPriority": {
+        "message": "Gemischt"
     }
 }

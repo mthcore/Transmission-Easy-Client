@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Ke stažení"
+    },
+    "noMatchingFiles": {
+        "message": "Žádný soubor neodpovídá"
+    },
+    "mixedPriority": {
+        "message": "Smíšená"
     }
 }

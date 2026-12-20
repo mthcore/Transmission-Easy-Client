@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useRef, useEffect, useCallback, useId } from 'react';
 import { observer } from 'mobx-react';
 import type { Column } from './TableHeadColumn';
 import FileListTableItem from './FileListTableItem';
@@ -8,9 +8,10 @@ import Interval from '../Interval';
 import VisiblePage from '../VisiblePage';
 import getLogger from '../../tools/getLogger';
 import useRootStore from '../../hooks/useRootStore';
-import { useScrollSync } from '../../hooks/useScrollSync';
+import { useFileActions } from '../../hooks/useFileActions';
 import { useVirtualRows, type VirtualRows } from '../../hooks/useVirtualRows';
-import type { FileEntry } from '../../types/stores';
+import stripBidiControls from '../../tools/stripBidiControls';
+import { FILE_PRIORITIES } from '../../tools/filePriorities';
 import { getMessage } from '../../tools/i18n';
 
 const logger = getLogger('FileListTable');
@@ -25,28 +26,14 @@ const FileListTable = observer(() => {
   const rootStore = useRootStore();
   const config = rootStore.config;
   const fileListStore = rootStore.fileList;
-  const refFixedHead = useRef<HTMLTableElement>(null);
   const refLayer = useRef<HTMLDivElement>(null);
-  const scrollSyncOptions = useMemo(() => ({ withWidthCheck: true }), []);
-  const handleScrollSync = useScrollSync(
-    refFixedHead as React.RefObject<HTMLElement>,
-    scrollSyncOptions
-  );
+  const titleId = useId();
 
   // Windowing, as the torrent list already does: a season pack or a distro set
   // runs to thousands of files, and rendering them all made every sort and
   // select-all walk the whole list.
-  const rowCount = fileListStore?.sortedFiles.length ?? 0;
+  const rowCount = fileListStore?.rows.length ?? 0;
   const virtual = useVirtualRows(refLayer, rowCount);
-
-  const { onScroll: onVirtualScroll } = virtual;
-  const handleScroll = useCallback(
-    (e: React.UIEvent<HTMLDivElement>) => {
-      handleScrollSync(e);
-      onVirtualScroll();
-    },
-    [handleScrollSync, onVirtualScroll]
-  );
 
   useEffect(() => {
     if (!fileListStore) return;
@@ -95,80 +82,74 @@ const FileListTable = observer(() => {
     return <DoCloseFileList onClose={handleClose} />;
   }
 
-  let spinner: React.ReactNode = null;
-  if (fileListStore.isLoading) {
-    spinner = <div className="loading" />;
-  }
-
-  let directory: React.ReactNode = null;
-  if (fileListStore.joinedDirectory) {
-    directory = <input type="text" value={fileListStore.joinedDirectory} readOnly />;
-  }
-
-  const uiUpdateInterval = config.uiUpdateInterval;
-
   const columnVars: Record<string, string> = {};
-  asColumns(config.visibleFileColumns)
-    .filter((col) => col.display)
-    .forEach((col) => {
-      columnVars[`--col-${col.column}-w`] = `${col.width}px`;
-    });
+  let tableWidth = 0;
+  for (const { column, width } of config.visibleFileColumns) {
+    columnVars[`--col-${column}-w`] = `${width}px`;
+    tableWidth += width;
+  }
+
+  const name = stripBidiControls(torrent.name);
 
   return (
     <>
       <div className="file-list-warpper">
-        <div className="file-list">
+        <div className="file-list" role="dialog" aria-labelledby={titleId}>
           {/* Gated on visibility: a hidden tab kept refetching every file path
               once a second for as long as the tab existed */}
           <VisiblePage>
-            <Interval interval={uiUpdateInterval} onFire={onIntervalFire} />
+            <Interval interval={config.uiUpdateInterval} onFire={onIntervalFire} />
           </VisiblePage>
-          <div ref={refLayer} onScroll={handleScroll} className="fl-layer" style={columnVars}>
-            {spinner}
-            <ColumnContextMenu
-              columns={asColumns(config.filesColumns)}
-              onSave={() => config.saveFilesColumns()}
-            >
-              <table
-                ref={refFixedHead}
-                className="fl-table-head"
-                border={0}
-                cellSpacing={0}
-                cellPadding={0}
-              >
-                <FileListTableHead />
-              </table>
-            </ColumnContextMenu>
-            <table className="fl-table-body" border={0} cellSpacing={0} cellPadding={0}>
-              <FileListTableHead />
-              <FileListTableFiles virtual={virtual} />
-            </table>
-          </div>
-          <div className="bottom-menu">
-            <input
-              type="search"
-              className="fl-search"
-              value={fileListStore.nameQuery}
-              onChange={(e) => fileListStore.setNameQuery(e.target.value)}
-              placeholder={getMessage('search')}
-              aria-label={getMessage('search')}
-            />
-            {directory}
-            <div className="space" />
+          <div className="dialog-head">
+            <h2 id={titleId} title={name}>
+              {name}
+            </h2>
             <button
               type="button"
               onClick={handleUpdate}
-              className="update"
+              className="dialog-close update"
               title={getMessage('refresh')}
               aria-label={getMessage('refresh')}
             />
             <button
               type="button"
               onClick={handleClose}
-              className="close"
+              className="dialog-close"
               title={getMessage('DLG_BTN_CLOSE')}
               aria-label={getMessage('DLG_BTN_CLOSE')}
             />
+          </div>
+          <FileListBar />
+          <div ref={refLayer} onScroll={virtual.onScroll} className="fl-layer" style={columnVars}>
+            {fileListStore.isLoading && <div className="loading" />}
+            <table style={{ minWidth: tableWidth }}>
+              <ColumnContextMenu
+                columns={asColumns(config.filesColumns)}
+                onSave={() => config.saveFilesColumns()}
+              >
+                <FileListTableHead />
+              </ColumnContextMenu>
+              <FileListTableFiles virtual={virtual} />
+            </table>
+            {fileListStore.nameQuery !== '' && rowCount === 0 && (
+              <p className="fl-empty" role="status">
+                {getMessage('noMatchingFiles')}
+              </p>
+            )}
+          </div>
+          <div className="fl-foot">
+            <span className="path" title={fileListStore.joinedDirectory}>
+              <bdi>{fileListStore.joinedDirectory}</bdi>
+            </span>
+            {!fileListStore.isLoading && (
+              <>
+                <span>{`${getMessage('fileCount')}: ${fileListStore.files.length}`}</span>
+                <span>
+                  {`${getMessage('toDownload')}: `}
+                  <bdi dir="ltr">{fileListStore.wantedSizeStr}</bdi>
+                </span>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -177,6 +158,68 @@ const FileListTable = observer(() => {
     </>
   );
 });
+
+/** The search, and what can be done to the files that are ticked */
+const FileListBar = observer(() => {
+  const { fileList } = useRootStore();
+  const { setPriority, setWanted } = useFileActions();
+
+  if (!fileList) return null;
+
+  const selection = fileList.selectedIndexes;
+  const isIdle = selection.length === 0;
+
+  return (
+    <div className="fl-bar">
+      <label className="fl-search">
+        <input
+          type="search"
+          value={fileList.nameQuery}
+          onChange={(e) => fileList.setNameQuery(e.target.value)}
+          placeholder={getMessage('search')}
+          aria-label={getMessage('search')}
+        />
+      </label>
+      <span className="fl-count" role="status">
+        {!isIdle && getMessage('selectedCount', [String(selection.length)])}
+      </span>
+      <button type="button" disabled={isIdle} onClick={() => setWanted(selection, true)}>
+        {getMessage('downloadFile')}
+      </button>
+      <button type="button" disabled={isIdle} onClick={() => setWanted(selection, false)}>
+        {getMessage('MF_DONT')}
+      </button>
+      <select
+        // Offers something to do rather than showing a value, so it goes back
+        // to its title once that is done
+        value=""
+        disabled={isIdle}
+        aria-label={getMessage('FI_COL_PRIO')}
+        onChange={(e) => setPriority(selection, Number(e.target.value))}
+        onKeyDown={openOnArrow}
+      >
+        <option value="" disabled hidden>
+          {getMessage('FI_COL_PRIO')}
+        </option>
+        {FILE_PRIORITIES.map(({ level, lang }) => (
+          <option key={level} value={level}>
+            {getMessage(lang)}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+});
+
+/**
+ * On a closed list an arrow picks the next entry at once, which here would
+ * apply the first priority and make the others out of reach of the keyboard
+ */
+function openOnArrow(e: React.KeyboardEvent<HTMLSelectElement>) {
+  if (e.altKey || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+  e.preventDefault();
+  e.currentTarget.showPicker?.();
+}
 
 interface DoCloseFileListProps {
   onClose: () => void;
@@ -191,7 +234,8 @@ const DoCloseFileList = React.memo<DoCloseFileListProps>(({ onClose }) => {
 
 const FILE_FIXED_COLUMNS = ['checkbox'];
 
-const FileListTableHead = observer(() => {
+// What the menu of the columns gives its trigger has to reach the element
+const FileListTableHead = observer((props: React.ComponentProps<'thead'>) => {
   const rootStore = useRootStore();
   const config = rootStore.config;
   const fileListStore = rootStore.fileList;
@@ -224,7 +268,7 @@ const FileListTableHead = observer(() => {
   const fileColumns = asColumns(config.visibleFileColumns);
 
   return (
-    <thead>
+    <thead {...props}>
       <tr>
         {fileColumns
           .filter((column) => column.display)
@@ -257,7 +301,7 @@ const FileListTableFiles = observer(({ virtual }: { virtual: VirtualRows }) => {
 
   if (!fileListStore) return null;
 
-  const slice = fileListStore.sortedFiles.slice(start, end);
+  const slice = fileListStore.rows.slice(start, end);
 
   return (
     <tbody ref={bodyRef}>
@@ -266,8 +310,11 @@ const FileListTableFiles = observer(({ virtual }: { virtual: VirtualRows }) => {
           <td colSpan={columnCount} style={{ padding: 0, border: 0 }} />
         </tr>
       )}
-      {slice.map((file) => (
-        <FileListTableItem key={file.name} file={file as unknown as FileEntry} />
+      {slice.map((row) => (
+        <FileListTableItem
+          key={row.folder ? `folder:${row.folder.path}` : `file:${row.file.name}`}
+          row={row}
+        />
       ))}
       {padBottom > 0 && (
         <tr data-virtual-spacer aria-hidden="true" style={{ height: padBottom }}>

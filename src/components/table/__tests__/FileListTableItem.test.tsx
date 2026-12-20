@@ -1,21 +1,18 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, fireEvent, renderHook, act } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { FileRow } from '../../../tools/fileTree';
 
 vi.mock('../../menu/FileContextMenu', () => ({
-  default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  default: ({ children, path }: { children: React.ReactNode; path: string }) => (
+    <tbody data-testid="menu" data-path={path}>
+      {children}
+    </tbody>
+  ),
 }));
 
-vi.mock('../fileColumns', () => ({
-  default: {
-    select: (ctx: { handleSelect: (e: unknown) => void }) => (
-      <td key="select">
-        <input type="checkbox" onChange={ctx.handleSelect} />
-      </td>
-    ),
-    name: () => <td key="name">name</td>,
-  },
-}));
+const setLevel = vi.hoisted(() => vi.fn());
+vi.mock('../../../hooks/useFileActions', () => ({ useFileActions: () => ({ setLevel }) }));
 
 const store = vi.hoisted(() => ({
   config: undefined as unknown,
@@ -24,166 +21,177 @@ const store = vi.hoisted(() => ({
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
 
 import FileListTableItem from '../FileListTableItem';
-import { useLoading } from '../../../hooks/useLoading';
 
 /**
- * A file row selects by NAME rather than by index. Names are what the daemon
- * addresses in a rename, and what the folder filter matches on, so the
- * selection has to survive a list that reorders or is filtered down — an index
- * would point at a different file the moment either happened.
+ * A row acts by NAME rather than by position, so that a list that reorders or
+ * is filtered meanwhile cannot make it reach another file. The row of a folder
+ * stands for everything the folder holds.
  */
 
 afterEach(cleanup);
 
-function file(overrides: Record<string, unknown> = {}) {
-  return { name: 'pack/ep01.mkv', selected: false, ...overrides };
-}
+let picked: string[];
+const list = () => store.fileList as Record<string, ReturnType<typeof vi.fn>>;
+
+const figures = { sizeStr: '10 B', downloadedStr: '5 B', progress: 50, progressStr: '50.0%' };
+const file = (name: string, extra = {}) => ({
+  name,
+  nameParts: name.split('/'),
+  level: 2,
+  ...figures,
+  ...extra,
+});
+const fileRow = (name = 'Pack/ep01.mkv', extra = {}) =>
+  ({ file: file(name, extra), depth: 1 }) as unknown as FileRow;
+const folderRow = (extra = {}) =>
+  ({
+    folder: {
+      path: 'Pack',
+      name: 'Pack',
+      files: [file('Pack/ep01.mkv'), file('Pack/ep02.mkv')],
+      level: 2,
+      ...figures,
+      ...extra,
+    },
+    depth: 0,
+    isOpen: true,
+  }) as unknown as FileRow;
 
 beforeEach(() => {
-  store.config = { visibleFileColumns: [{ column: 'select' }, { column: 'name' }] };
+  setLevel.mockClear();
+  picked = [];
+  store.config = {
+    visibleFileColumns: ['checkbox', 'name', 'size', 'downloaded', 'done', 'prio'].map(
+      (column) => ({ column })
+    ),
+  };
   store.fileList = {
-    addMultipleSelectedId: vi.fn(),
-    addSelectedId: vi.fn(),
-    removeSelectedId: vi.fn(),
-    filterLevel: 0,
-    setFilter: vi.fn(),
+    isSelectedFile: (name: string) => picked.includes(name),
+    selectFiles: vi.fn(),
+    deselectFiles: vi.fn(),
+    toggleFolder: vi.fn(),
+    getIndexes: (names: string[]) => names.map((name) => Number(name.slice(-5, -4))),
+    getFolderPath: () => 'Torrent/Pack',
   };
 });
 
-const draw = (props: Record<string, unknown> = {}) =>
-  render(<FileListTableItem file={file() as never} {...props} />);
-
-const checkbox = () => document.querySelector('input[type="checkbox"]') as HTMLInputElement;
-const list = () => store.fileList as Record<string, ReturnType<typeof vi.fn>>;
+const draw = (row: FileRow) =>
+  render(
+    <table>
+      <FileListTableItem row={row} />
+    </table>
+  );
+const checkbox = () => screen.getByRole<HTMLInputElement>('checkbox');
 
 describe('FileListTableItem — selecting', () => {
-  it('selects by name, not by position', () => {
-    draw();
+  it('takes the file by its name', () => {
+    draw(fileRow());
     fireEvent.click(checkbox());
-
-    expect(list().addSelectedId).toHaveBeenCalledWith('pack/ep01.mkv');
+    expect(list().selectFiles).toHaveBeenCalledWith(['Pack/ep01.mkv'], false);
   });
 
   it('extends the selection when shift is held', () => {
-    draw();
+    draw(fileRow());
     fireEvent.click(checkbox(), { shiftKey: true });
-
-    expect(list().addMultipleSelectedId).toHaveBeenCalledWith('pack/ep01.mkv');
-    expect(list().addSelectedId).not.toHaveBeenCalled();
+    expect(list().selectFiles).toHaveBeenCalledWith(['Pack/ep01.mkv'], true);
   });
 
-  it('removes a file that was already selected', () => {
-    draw({ file: file({ selected: true }) as never });
+  it('takes away a file that was selected, shift or not', () => {
+    picked = ['Pack/ep01.mkv'];
+    draw(fileRow());
+    expect(screen.getByRole('row')).toHaveClass('selected');
+    fireEvent.click(checkbox(), { shiftKey: true });
+    expect(list().deselectFiles).toHaveBeenCalledWith(['Pack/ep01.mkv']);
+    expect(list().selectFiles).not.toHaveBeenCalled();
+  });
+
+  it('takes everything a folder holds', () => {
+    draw(folderRow());
     fireEvent.click(checkbox());
-
-    expect(list().removeSelectedId).toHaveBeenCalledWith('pack/ep01.mkv');
+    expect(list().selectFiles).toHaveBeenCalledWith(['Pack/ep01.mkv', 'Pack/ep02.mkv'], false);
   });
 
-  it('ignores shift when deselecting, which is not a range', () => {
-    draw({ file: file({ selected: true }) as never });
-    fireEvent.click(checkbox(), { shiftKey: true });
+  it('shows a folder as half selected, and completes it', () => {
+    picked = ['Pack/ep02.mkv'];
+    draw(folderRow());
+    expect(checkbox().indeterminate).toBe(true);
+    expect(screen.getByRole('row')).not.toHaveClass('selected');
+    fireEvent.click(checkbox());
+    expect(list().selectFiles).toHaveBeenCalled();
+  });
+});
 
-    expect(list().removeSelectedId).toHaveBeenCalled();
-    expect(list().addMultipleSelectedId).not.toHaveBeenCalled();
+describe('FileListTableItem — the name', () => {
+  it('is that of the file alone: its folders have their own rows', () => {
+    draw(fileRow());
+    expect(screen.getByText('ep01.mkv')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
-  it('marks a selected row so the styling can follow', () => {
-    draw({ file: file({ selected: true }) as never });
+  it('opens and closes a folder, and says which', () => {
+    draw(folderRow());
+    const button = screen.getByRole('button', { name: 'Pack' });
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(button);
+    expect(list().toggleFolder).toHaveBeenCalledWith('Pack');
+  });
 
-    expect(document.querySelector('tr')?.className).toContain('selected');
+  it('cannot hide its extension behind a right-to-left override', () => {
+    // Left in, the extension the user reads is not the extension they get
+    draw(fileRow('photo\u202egnp.exe'));
+    expect(screen.getByRole('row').outerHTML).not.toContain('\u202e');
+    cleanup();
+    draw(folderRow({ name: 'Season\u202e1' }));
+    expect(screen.getByRole('row').outerHTML).not.toContain('\u202e');
+  });
+
+  it('gives the menu the full path, that of the folder for a folder', () => {
+    draw(folderRow());
+    expect(screen.getByTestId('menu').dataset.path).toBe('Torrent/Pack');
+    cleanup();
+    draw(fileRow());
+    expect(screen.getByTestId('menu').dataset.path).toBe('Pack/ep01.mkv');
+  });
+});
+
+describe('FileListTableItem — the priority', () => {
+  const select = () => screen.getByRole<HTMLSelectElement>('combobox');
+
+  it('shows the one of the file and changes it', () => {
+    draw(fileRow());
+    expect(select().value).toBe('2');
+    fireEvent.change(select(), { target: { value: '3' } });
+    expect(setLevel).toHaveBeenCalledWith([1], 3);
+  });
+
+  it('changes a whole folder at once', () => {
+    draw(folderRow());
+    fireEvent.change(select(), { target: { value: '0' } });
+    expect(setLevel).toHaveBeenCalledWith([1, 2], 0);
+  });
+
+  it('says so when the files of a folder do not agree', () => {
+    draw(folderRow({ level: null }));
+    expect(select().selectedOptions[0]).toHaveTextContent('mixedPriority');
+  });
+
+  it('does not show as complete, nor as plainly, what is not downloaded', () => {
+    draw(fileRow(undefined, { level: 0, progress: 100, progressStr: '100%' }));
+    expect(screen.getByRole('row')).toHaveClass('excluded');
+    expect(document.querySelector('.complete')).toBeNull();
   });
 });
 
 describe('FileListTableItem — the columns', () => {
-  it('renders one cell per visible column', () => {
-    draw();
-
-    expect(document.querySelectorAll('td')).toHaveLength(2);
-  });
-
   it('skips a column with no renderer rather than failing the row', () => {
-    store.config = {
-      visibleFileColumns: [{ column: 'select' }, { column: 'somethingRemoved' }],
-    };
-
-    expect(draw).not.toThrow();
-    expect(document.querySelectorAll('td')).toHaveLength(1);
+    store.config = { visibleFileColumns: [{ column: 'name' }, { column: 'somethingRemoved' }] };
+    draw(fileRow());
+    expect(screen.getAllByRole('cell')).toHaveLength(1);
   });
 
-  it('renders nothing before the config is loaded', () => {
-    store.config = undefined;
-    const { container } = draw();
-
-    expect(container.firstChild).toBeNull();
-  });
-
-  it('renders nothing before the file list exists', () => {
-    store.fileList = undefined;
-    const { container } = draw();
-
-    expect(container.firstChild).toBeNull();
-  });
-});
-
-/**
- * The per-row start/stop buttons disable themselves while their request is in
- * flight, which is the only thing stopping a double click from sending the same
- * action twice.
- */
-describe('useLoading', () => {
-  it('is not loading before anything has been asked for', () => {
-    const { result } = renderHook(() => useLoading());
-
-    expect(result.current.isLoading).toBe(false);
-  });
-
-  it('reports loading while the action is in flight', async () => {
-    const { result } = renderHook(() => useLoading());
-    let settle!: () => void;
-
-    await act(async () => {
-      result.current.withLoading(() => new Promise<void>((resolve) => (settle = resolve)));
-    });
-    expect(result.current.isLoading).toBe(true);
-
-    await act(async () => settle());
-    expect(result.current.isLoading).toBe(false);
-  });
-
-  it('clears the flag when the action fails', async () => {
-    // Left set, the button stays disabled for the rest of the session and the
-    // row can never be started again.
-    const { result } = renderHook(() => useLoading());
-
-    await act(async () => {
-      await result.current
-        .withLoading(() => Promise.reject(new Error('daemon said 500')))
-        .catch(() => undefined);
-    });
-
-    expect(result.current.isLoading).toBe(false);
-  });
-
-  it('passes the action’s result back to the caller', async () => {
-    const { result } = renderHook(() => useLoading());
-    let value: unknown;
-
-    await act(async () => {
-      value = await result.current.withLoading(() => Promise.resolve('done'));
-    });
-
-    expect(value).toBe('done');
-  });
-
-  it('rethrows rather than swallowing the failure', async () => {
-    // The caller decides whether a failure is worth reporting; hiding it here
-    // would make every failed start look like a successful one.
-    const { result } = renderHook(() => useLoading());
-
-    await expect(
-      act(async () => {
-        await result.current.withLoading(() => Promise.reject(new Error('nope')));
-      })
-    ).rejects.toThrow('nope');
+  it.each(['config', 'fileList'] as const)('renders nothing before the %s is there', (key) => {
+    store[key] = undefined;
+    draw(fileRow());
+    expect(screen.queryByRole('row')).toBeNull();
   });
 });

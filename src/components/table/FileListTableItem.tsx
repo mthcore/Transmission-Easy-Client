@@ -1,67 +1,61 @@
 import { observer } from 'mobx-react';
-import type { ChangeEvent } from 'react';
-import React, { useCallback } from 'react';
+import type { MouseEvent } from 'react';
+import React from 'react';
 import useRootStore from '../../hooks/useRootStore';
+import { useFileActions } from '../../hooks/useFileActions';
 import FileContextMenu from '../menu/FileContextMenu';
-import type { FileColumnCtx } from './fileColumns';
+import stripBidiControls from '../../tools/stripBidiControls';
+import type { FileRow } from '../../tools/fileTree';
 import fileColumnRenderers from './fileColumns';
-import type { FileEntry } from '../../types/stores';
-
-interface FileListStore {
-  addMultipleSelectedId: (id: string) => void;
-  addSelectedId: (id: string) => void;
-  removeSelectedId: (id: string) => void;
-  filterLevel: number;
-  setFilter: (filter: string) => void;
-}
 
 interface FileListTableItemProps {
-  file: FileEntry;
+  row: FileRow;
 }
 
-const FileListTableItem = observer(({ file }: FileListTableItemProps) => {
-  const rootStore = useRootStore();
-  const fileListStore = rootStore?.fileList as FileListStore | undefined;
-  const config = rootStore?.config;
+/** One file, or a folder: ticking that one or giving it a priority is for all it holds */
+const FileListTableItem = observer(({ row }: FileListTableItemProps) => {
+  const { config, fileList } = useRootStore();
+  const { setLevel } = useFileActions();
 
-  const handleSelect = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      if (!file.selected) {
-        if (e.nativeEvent instanceof MouseEvent && (e.nativeEvent as MouseEvent).shiftKey) {
-          fileListStore?.addMultipleSelectedId(file.name);
-        } else {
-          fileListStore?.addSelectedId(file.name);
-        }
-      } else {
-        fileListStore?.removeSelectedId(file.name);
-      }
-    },
-    [file, fileListStore]
-  );
+  if (!config || !fileList) return null;
 
-  if (!config || !fileListStore) return null;
+  const { folder, file } = row;
+  const ids = folder ? folder.files.map(({ name }) => name) : [file.name];
+  const selectedCount = ids.filter((id) => fileList.isSelectedFile(id)).length;
+  const selected = selectedCount === ids.length || (selectedCount > 0 ? null : false);
 
-  const visibleFileColumns = config.visibleFileColumns as unknown as Array<{ column: string }>;
+  // Names are attacker-controlled: without this a U+202E can spoof the
+  // extension that is read
+  const name = stripBidiControls(folder ? folder.name : file.nameParts[file.nameParts.length - 1]);
 
-  const ctx: FileColumnCtx = {
-    file,
-    handleSelect,
-    fileListStore,
+  const handleSelect = (e: MouseEvent<HTMLInputElement>) => {
+    if (selected) {
+      fileList.deselectFiles(ids);
+    } else {
+      fileList.selectFiles(ids, e.shiftKey);
+    }
   };
 
-  const columns = visibleFileColumns.map(({ column: name }) => {
-    const renderer = fileColumnRenderers[name];
-    return renderer ? renderer(ctx) : null;
-  });
+  const ctx = {
+    row,
+    name,
+    selected,
+    onSelect: handleSelect,
+    onToggle: () => {
+      if (folder) fileList.toggleFolder(folder.path);
+    },
+    onSetLevel: (level: number) => setLevel(fileList.getIndexes(ids), level),
+  };
 
-  const classList: string[] = [];
-  if (file.selected) {
-    classList.push('selected');
-  }
+  const classList = [folder ? 'folder-row' : 'file-row'];
+  if (selected) classList.push('selected');
+  if ((folder ?? file).level === 0) classList.push('excluded');
 
   return (
-    <FileContextMenu fileId={file.name}>
-      <tr className={classList.join(' ')}>{columns}</tr>
+    <FileContextMenu ids={ids} path={folder ? fileList.getFolderPath(folder) : file.name}>
+      <tr className={classList.join(' ')}>
+        {config.visibleFileColumns.map(({ column }) => fileColumnRenderers[column]?.(ctx))}
+      </tr>
     </FileContextMenu>
   );
 });

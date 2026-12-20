@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Att ladda ner"
+    },
+    "noMatchingFiles": {
+        "message": "Ingen fil matchar"
+    },
+    "mixedPriority": {
+        "message": "Blandad"
     }
 }

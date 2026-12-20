@@ -6,8 +6,11 @@ import type { IFileStore } from './FileStore';
 import FileStore from './FileStore';
 import type { ITorrentStore } from './TorrentStore';
 import TorrentStore from './TorrentStore';
+import { formatBytes } from '../tools/format';
 import { createColumnSorter, fileColumnMap } from '../tools/sortByColumn';
 import searchNormalize from '../tools/searchNormalize';
+import type { FileFolder, FileRow } from '../tools/fileTree';
+import { buildFileTree, fileTreeRows } from '../tools/fileTree';
 
 const logger = getLogger('FileListStore');
 
@@ -34,9 +37,14 @@ const FileListStore = types
       files: types.array(FileStore),
       directory: types.optional(types.string, ''),
       isLoading: types.optional(types.boolean, true),
-      filter: types.optional(types.string, ''),
-      /** Free-text filter on the file name, independent of the folder filter */
+      /** Free-text filter on the path of the files */
       nameQuery: types.optional(types.string, ''),
+      closedFolders: types.array(types.string),
+      /**
+       * The same during a search, which starts with everything open: a folder
+       * closed earlier would hide what was just found in it
+       */
+      closedInSearch: types.array(types.string),
       selectedIds: types.array(types.string),
     })
   )
@@ -66,11 +74,13 @@ const FileListStore = types
           }
         }
       }),
-      setFilter(value: string) {
-        self.filter = value;
-      },
       setNameQuery(value: string) {
         self.nameQuery = value;
+        self.closedInSearch = cast([]);
+      },
+      toggleFolder(path: string) {
+        const closed = self.nameQuery ? self.closedInSearch : self.closedFolders;
+        if (!closed.remove(path)) closed.push(path);
       },
       setRemoveSelectOnHide(value: boolean) {
         self.removeSelectOnHide = value;
@@ -81,13 +91,6 @@ const FileListStore = types
     return {
       getFileById(name: string): IFileStore | undefined {
         return resolveIdentifier(FileStore, self, name);
-      },
-      getFileIndexById(name: string): number | null {
-        const file = this.getFileById(name);
-        if (file) {
-          return self.files.indexOf(file);
-        }
-        return null;
       },
       get torrent(): ITorrentStore | undefined {
         const torrent = resolveIdentifier(TorrentStore, self, self.id);
@@ -101,64 +104,73 @@ const FileListStore = types
         return torrent;
       },
       get filteredFiles(): IFileStore[] {
-        let files: IFileStore[];
-        if (self.filter) {
-          const filter = self.filter + '/';
-          const filterLen = filter.length;
-          files = self.files.filter((file) => {
-            return file.normalizedName.substring(0, filterLen) === filter;
-          });
-        } else {
-          files = self.files.slice();
-        }
-
-        // Composed with the folder filter rather than replacing it: searching
-        // inside the folder you are looking at is the useful behaviour.
+        if (!self.nameQuery) return self.files.slice();
         // Diacritic-insensitive like the torrent search, so 'reglement' finds
-        // 'règlement'.
-        if (self.nameQuery) {
-          const query = searchNormalize(self.nameQuery);
-          files = files.filter((file) => searchNormalize(file.name).includes(query));
-        }
-
-        return files;
+        // 'règlement'. The folder that holds everything is not searched: it is
+        // not listed, and its name would match every file at once.
+        const query = searchNormalize(self.nameQuery);
+        return self.files.filter((file) => searchNormalize(file.shortName).includes(query));
       },
-      get sortedFiles(): IFileStore[] {
+      get tree(): FileFolder {
         const rootStore = getRoot<{
           config: {
             filesSort: { by: string; direction: 1 | -1 };
           };
         }>(self);
         const { by, direction } = rootStore.config.filesSort;
-        return sortFiles(
-          this.filteredFiles as unknown as { [key: string]: unknown }[],
-          by,
-          direction
-        ) as unknown as IFileStore[];
+        return buildFileTree(
+          this.filteredFiles,
+          <T>(items: T[]) =>
+            sortFiles(items as { [key: string]: unknown }[], by, direction) as unknown as T[]
+        );
+      },
+      get rows(): FileRow[] {
+        const closed = new Set<string>(self.nameQuery ? self.closedInSearch : self.closedFolders);
+        return fileTreeRows(this.tree, (path) => closed.has(path));
+      },
+      /** In the order they are listed, those of closed folders included */
+      get sortedFiles(): IFileStore[] {
+        return this.tree.files;
       },
       get _sortedIds(): string[] {
         return this.sortedFiles.map((file) => file.name);
       },
-      /**
-       * Indexes of every file the current folder + search filter leaves
-       * visible, for actions that apply to the whole folder rather than to the
-       * selection. Indexes are positions in `files`, which is what torrent-set
-       * addresses.
-       */
-      get visibleIndexes(): number[] {
+      /** Positions in `files`, which is what torrent-set addresses */
+      get _fileIndexes(): Map<string, number> {
+        return new Map(self.files.map((file, index) => [file.name, index]));
+      },
+      getIndexes(names: readonly string[]): number[] {
         const indexes: number[] = [];
-        for (const file of this.sortedFiles) {
-          const index = self.files.indexOf(file);
-          if (index !== -1) indexes.push(index);
+        for (const name of names) {
+          const index = this._fileIndexes.get(name);
+          if (index !== undefined) indexes.push(index);
         }
         return indexes;
       },
-      get selectedIndexes(): (number | null)[] {
-        return (self.selectedIds as unknown as string[]).map((name) => this.getFileIndexById(name));
+      /**
+       * Every file the search leaves in the list, for actions that apply to all
+       * of them rather than to the selection.
+       */
+      get visibleIndexes(): number[] {
+        return this.getIndexes(this._sortedIds);
       },
-      get filterLevel(): number {
-        const filter = self.filter;
-        return !filter ? 0 : filter.split(/[\\/]/).length;
+      isSelectedFile(name: string): boolean {
+        return (self._selectedIdsSet as unknown as Set<string>).has(name);
+      },
+      get selectedFiles(): IFileStore[] {
+        return this.sortedFiles.filter((file) => this.isSelectedFile(file.name));
+      },
+      get selectedIndexes(): number[] {
+        return this.getIndexes(self.selectedIds);
+      },
+      get wantedSizeStr(): string {
+        return formatBytes(
+          self.files.reduce((sum, file) => (file.wanted ? sum + file.size : sum), 0)
+        );
+      },
+      /** Full path of a listed folder, as the daemon names it */
+      getFolderPath(folder: FileFolder): string {
+        return self.directory ? `${self.directory}/${folder.path}` : folder.path;
       },
       get joinedDirectory(): string {
         const directory = this.torrent?.directory;
@@ -176,6 +188,27 @@ const FileListStore = types
   })
   .actions((self) => {
     return {
+      /**
+       * Selects what a row stands for, one file or all those of a folder.
+       * Extending goes from the last file selected to the far end of the row, and
+       * adds to the rest: what is ticked stays ticked.
+       */
+      selectFiles(names: string[], extend = false) {
+        const current = self.selectedIds.slice() as unknown as string[];
+        let added = names;
+        if (extend && current.length) {
+          const ids = self._sortedIds as unknown as string[];
+          const from = ids.indexOf(current[current.length - 1]);
+          const first = ids.indexOf(names[0]);
+          const last = ids.indexOf(names[names.length - 1]);
+          added = ids.slice(Math.min(from, first), Math.max(from, last) + 1);
+        }
+        self.selectedIds = cast(Array.from(new Set([...current, ...added])) as never);
+      },
+      deselectFiles(names: string[]) {
+        const gone = new Set<unknown>(names);
+        self.selectedIds = cast(self.selectedIds.filter((id) => !gone.has(id)) as never);
+      },
       afterCreate() {
         self.startSortedIdsWatcher();
       },

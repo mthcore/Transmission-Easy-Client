@@ -106,5 +106,5 @@ export const torrentSpecialHandlers: SpecialHandlers = {
 // Pre-configured sorter for files
 export const fileColumnMap: ColumnMap = {
   done: 'progress',
-  prio: 'priority',
+  prio: 'level',
 };

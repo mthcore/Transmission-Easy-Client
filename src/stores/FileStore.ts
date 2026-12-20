@@ -1,10 +1,7 @@
 import type { Instance } from 'mobx-state-tree';
 import { getRoot, types } from 'mobx-state-tree';
 import { formatBytes } from '../tools/format';
-import { getMessage } from '../tools/i18n';
-
-// Index 0 is unused: priority no longer doubles as 'not wanted'.
-const priorityLocaleMap = ['', 'MF_LOW', 'MF_NORMAL', 'MF_HIGH'];
+import { fileProgress, fileProgressStr } from '../tools/fileProgress';
 
 const FileStore = types
   .model('FileStore', {
@@ -22,19 +19,10 @@ const FileStore = types
 
     return {
       get progress(): number {
-        if (self.size === 0) return 100;
-        // Truncate like the torrent-list progress: rounding made 99.96% render
-        // as a finished '100%' while bytes were still missing
-        const percent = (self.downloaded * 100) / self.size;
-        return percent >= 100 ? 100 : Math.trunc(percent * 10) / 10;
+        return fileProgress(self.downloaded, self.size);
       },
       get progressStr(): string {
-        const progress = this.progress;
-        if (progress < 100) {
-          return progress.toFixed(1) + '%';
-        } else {
-          return Math.round(progress) + '%';
-        }
+        return fileProgressStr(this.progress);
       },
       get sizeStr(): string {
         return formatBytes(self.size);
@@ -42,10 +30,9 @@ const FileStore = types
       get downloadedStr(): string {
         return formatBytes(self.downloaded);
       },
-      get priorityStr(): string {
-        // An excluded file has no meaningful priority to show
-        if (!self.wanted) return getMessage('MF_DONT');
-        return getMessage(priorityLocaleMap[self.priority] ?? 'MF_NORMAL');
+      /** What the priority column shows: 0 for a file that is not downloaded */
+      get level(): number {
+        return self.wanted ? self.priority : 0;
       },
       get selected(): boolean {
         const rootStore = getRoot<{
@@ -59,9 +46,6 @@ const FileStore = types
           cachedNameParts = cachedNamePartsName.split(/[\\/]/);
         }
         return cachedNameParts;
-      },
-      get normalizedName(): string {
-        return this.nameParts.join('/');
       },
     };
   });

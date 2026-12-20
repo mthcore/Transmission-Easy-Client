@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "İndirilecek"
+    },
+    "noMatchingFiles": {
+        "message": "Eşleşen dosya yok"
+    },
+    "mixedPriority": {
+        "message": "Karışık"
     }
 }

@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "להורדה"
+    },
+    "noMatchingFiles": {
+        "message": "אין קובץ מתאים"
+    },
+    "mixedPriority": {
+        "message": "מעורב"
     }
 }

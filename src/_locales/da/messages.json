@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Skal hentes"
+    },
+    "noMatchingFiles": {
+        "message": "Ingen fil matcher"
+    },
+    "mixedPriority": {
+        "message": "Blandet"
     }
 }

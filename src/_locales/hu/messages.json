@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Letöltendő"
+    },
+    "noMatchingFiles": {
+        "message": "Nincs megfelelő fájl"
+    },
+    "mixedPriority": {
+        "message": "Vegyes"
     }
 }

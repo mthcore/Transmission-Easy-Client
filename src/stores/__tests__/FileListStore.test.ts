@@ -5,12 +5,9 @@ import FileListStore from '../FileListStore';
 import TorrentStore from '../TorrentStore';
 
 /**
- * Filtering and sorting of the file list.
- *
- * The folder filter and the name search compose rather than replace each other:
- * searching inside the folder you are already looking at is the useful
- * behaviour, and the alternative — search resetting the folder — loses the
- * user's place on a torrent with thousands of files.
+ * The daemon gives a flat list of paths; the folders are made from them, and
+ * neither closing one nor searching may change which files an action reaches
+ * without it being visible.
  */
 
 const Root = types.model('R', {
@@ -61,40 +58,88 @@ const FILES = [
 const names = (list: { sortedFiles: { name: string }[] }) =>
   list.sortedFiles.map((file) => file.name);
 
-describe('FileListStore — folder filter', () => {
-  it('shows everything when no folder is selected', () => {
-    const list = makeList(FILES);
-    expect(names(list)).toHaveLength(5);
+/** The rows as they are read: 'Season 1/' for a folder, indented by depth */
+const drawn = (list: Instance<typeof FileListStore>) =>
+  list.rows.map((row) => {
+    const label = row.folder ? `${row.folder.name}/` : row.file.nameParts.slice(-1)[0];
+    return '  '.repeat(row.depth) + label;
   });
 
-  it('restricts to the selected folder, including nested files', () => {
-    const list = makeList(FILES);
-    list.setFilter('Season 1');
-    // Case-insensitive alphabetical: the collator uses sensitivity 'base', so
-    // 'ep01.mkv' sorts before 'Subs/' rather than after it
-    expect(names(list)).toEqual([
-      'Season 1/ep01.mkv',
-      'Season 1/ep02.mkv',
-      'Season 1/Subs/ep01.srt',
+describe('FileListStore — folders', () => {
+  it('lists the folders first, each followed by what it holds', () => {
+    expect(drawn(makeList(FILES))).toEqual([
+      'Season 1/',
+      '  Subs/',
+      '    ep01.srt',
+      '  ep01.mkv',
+      '  ep02.mkv',
+      'Season 2/',
+      '  ep01.mkv',
+      'règlement.pdf',
     ]);
   });
 
-  it('matches on a path boundary, so "Season 1" does not catch "Season 10"', () => {
-    const list = makeList(['Season 1/a.mkv', 'Season 10/b.mkv']);
-    list.setFilter('Season 1');
-    expect(names(list)).toEqual(['Season 1/a.mkv']);
+  it('hides what a closed folder holds, and shows it again', () => {
+    const list = makeList(FILES);
+    list.toggleFolder('Season 1');
+    expect(drawn(list)).toEqual(['Season 1/', 'Season 2/', '  ep01.mkv', 'règlement.pdf']);
+
+    list.toggleFolder('Season 1');
+    expect(drawn(list)).toHaveLength(8);
+  });
+
+  it('tells apart two folders of the same name', () => {
+    const list = makeList(['A/Extras/1.mkv', 'B/Extras/2.mkv']);
+    list.toggleFolder('A/Extras');
+    expect(drawn(list)).toEqual(['A/', '  Extras/', 'B/', '  Extras/', '    2.mkv']);
+  });
+
+  it('adds up what a folder holds, however deep', () => {
+    const list = makeList(FILES);
+    const { folder } = list.rows[0];
+    expect(folder).toMatchObject({ size: 300, downloaded: 0, progress: 0, level: 2 });
+  });
+
+  it('gives a folder no priority of its own when its files disagree', () => {
+    root = Root.create({
+      fileList: {
+        id: 1,
+        files: [
+          { name: 'A/1', shortName: 'A/1', size: 1, downloaded: 1, priority: 2 },
+          { name: 'A/2', shortName: 'A/2', size: 1, downloaded: 0, priority: 2, wanted: false },
+        ],
+      },
+    });
+    expect(root.fileList.rows[0].folder).toMatchObject({ level: null, progress: 50 });
+    // The one that is not downloaded does not count
+    expect(root.fileList.wantedSizeStr).toMatch(/^1\D/);
+  });
+
+  it('names a folder in full for the daemon', () => {
+    const list = makeList(FILES);
+    expect(list.getFolderPath(list.rows[1].folder!)).toBe('Season 1/Subs');
+  });
+
+  it('has no row at all for an empty list', () => {
+    expect(makeList([]).rows).toEqual([]);
   });
 });
 
 describe('FileListStore — name search', () => {
-  it('filters on any part of the name', () => {
+  it('filters on any part of the path', () => {
     const list = makeList(FILES);
     list.setNameQuery('ep01');
-    expect(names(list)).toEqual([
-      'Season 1/ep01.mkv',
-      'Season 1/Subs/ep01.srt',
-      'Season 2/ep01.mkv',
+    expect(drawn(list)).toEqual([
+      'Season 1/',
+      '  Subs/',
+      '    ep01.srt',
+      '  ep01.mkv',
+      'Season 2/',
+      '  ep01.mkv',
     ]);
+
+    list.setNameQuery('season 2');
+    expect(names(list)).toEqual(['Season 2/ep01.mkv']);
   });
 
   it('ignores case and diacritics, like the torrent search', () => {
@@ -103,67 +148,89 @@ describe('FileListStore — name search', () => {
     expect(names(list)).toEqual(['règlement.pdf']);
   });
 
-  it('composes with the folder filter instead of replacing it', () => {
-    const list = makeList(FILES);
-    list.setFilter('Season 1');
-    list.setNameQuery('ep01');
-    // Season 2's ep01 is excluded by the folder, Subs/ep01.srt survives both
-    expect(names(list)).toEqual(['Season 1/ep01.mkv', 'Season 1/Subs/ep01.srt']);
-  });
-
-  it('an empty query filters nothing', () => {
-    const list = makeList(FILES);
-    list.setNameQuery('');
-    expect(names(list)).toHaveLength(5);
-  });
-
   it('a query matching nothing yields an empty list rather than everything', () => {
     const list = makeList(FILES);
     list.setNameQuery('nothing-matches-this');
     expect(names(list)).toEqual([]);
+    expect(list.visibleIndexes).toEqual([]);
+  });
+
+  it('shows what it finds in a folder that was closed, then closes it again', () => {
+    const list = makeList(FILES);
+    list.toggleFolder('Season 2');
+    list.setNameQuery('season 2');
+    expect(drawn(list)).toEqual(['Season 2/', '  ep01.mkv']);
+
+    // It can still be closed there, for the time of that search
+    list.toggleFolder('Season 2');
+    expect(drawn(list)).toEqual(['Season 2/']);
+
+    list.setNameQuery('');
+    expect(drawn(list)).toContain('Season 2/');
+    expect(drawn(list)).toHaveLength(7);
   });
 });
 
-describe('FileListStore — selection follows the visible rows', () => {
-  it('drops a selected file once a filter hides it', () => {
+describe('FileListStore — selection', () => {
+  it('drops a selected file once the search hides it', () => {
+    // So that a hidden file cannot be acted on by a later bulk action
     const list = makeList(FILES);
-    list.addSelectedId('Season 2/ep01.mkv' as never);
-    expect(list.selectedIds).toContain('Season 2/ep01.mkv');
-
-    // The sorted-ids watcher prunes selections that left the visible set, so a
-    // hidden file cannot be acted on by a later bulk action.
-    list.setFilter('Season 1');
+    list.selectFiles(['Season 2/ep01.mkv']);
+    list.setNameQuery('season 1');
     list.syncSelectedIds();
+    expect(list.selectedIds).toHaveLength(0);
+  });
 
-    expect(list.selectedIds).not.toContain('Season 2/ep01.mkv');
+  it('keeps the files of a folder that is closed', () => {
+    const list = makeList(FILES);
+    list.selectFiles(['Season 2/ep01.mkv']);
+    list.toggleFolder('Season 2');
+    list.syncSelectedIds();
+    expect(list.selectedIndexes).toEqual([3]);
+  });
+
+  it('adds to what is selected, once each, and takes away', () => {
+    const list = makeList(FILES);
+    list.selectFiles(['Season 1/ep01.mkv']);
+    list.selectFiles(['Season 1/ep01.mkv', 'Season 1/ep02.mkv']);
+    expect(list.selectedIndexes).toEqual([0, 1]);
+
+    list.deselectFiles(['Season 1/ep01.mkv']);
+    expect(list.selectedIndexes).toEqual([1]);
+  });
+
+  it('extends to the far end of a folder, whichever side it is on', () => {
+    const list = makeList(FILES);
+    const season1 = ['Season 1/Subs/ep01.srt', 'Season 1/ep01.mkv', 'Season 1/ep02.mkv'];
+    list.selectFiles(['règlement.pdf']);
+    list.selectFiles(season1, true);
+    expect(list.isSelectedAll).toBe(true);
+
+    list.resetSelectedIds();
+    list.selectFiles(['Season 1/Subs/ep01.srt']);
+    list.selectFiles(['Season 2/ep01.mkv'], true);
+    expect(list.selectedIds).toEqual([...season1, 'Season 2/ep01.mkv']);
+  });
+
+  it('keeps the whole of a folder ticked when extending from it', () => {
+    const list = makeList(FILES);
+    list.selectFiles(['Season 1/Subs/ep01.srt', 'Season 1/ep01.mkv', 'Season 1/ep02.mkv']);
+    list.selectFiles(['Season 2/ep01.mkv'], true);
+    expect(list.selectedIds).toHaveLength(4);
   });
 });
 
-describe('FileListStore — folder-wide targets', () => {
-  it('visibleIndexes covers the whole folder, not just the selection', () => {
+describe('FileListStore — positions sent to the daemon', () => {
+  it('are those of the torrent, not those of the list', () => {
     const list = makeList(FILES);
-    list.setFilter('Season 1');
-    // Positions in `files`, which is what torrent-set addresses — not
-    // positions in the filtered view
-    expect(list.visibleIndexes.slice().sort((a, b) => a - b)).toEqual([0, 1, 2]);
-  });
+    expect(list.visibleIndexes).toEqual([2, 0, 1, 3, 4]);
 
-  it('narrows with the search, so an action cannot reach a hidden file', () => {
-    const list = makeList(FILES);
-    list.setFilter('Season 1');
     list.setNameQuery('ep02');
     expect(list.visibleIndexes).toEqual([1]);
   });
 
-  it('is empty when nothing matches, so a folder action sends nothing', () => {
-    const list = makeList(FILES);
-    list.setNameQuery('no-such-file');
-    expect(list.visibleIndexes).toEqual([]);
-  });
-
-  it('covers every file when no filter is set', () => {
-    const list = makeList(FILES);
-    expect(list.visibleIndexes).toHaveLength(FILES.length);
+  it('leave out a file that is gone', () => {
+    expect(makeList(FILES).getIndexes(['gone', 'règlement.pdf'])).toEqual([4]);
   });
 });
 

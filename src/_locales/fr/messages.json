@@ -1565,5 +1565,11 @@
     },
     "toDownload": {
         "message": "À télécharger"
+    },
+    "noMatchingFiles": {
+        "message": "Aucun fichier ne correspond"
+    },
+    "mixedPriority": {
+        "message": "Mixte"
     }
 }

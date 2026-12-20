@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "ที่จะดาวน์โหลด"
+    },
+    "noMatchingFiles": {
+        "message": "ไม่มีไฟล์ที่ตรงกัน"
+    },
+    "mixedPriority": {
+        "message": "ผสม"
     }
 }

@@ -1578,5 +1578,11 @@
     },
     "toDownload": {
         "message": "К загрузке"
+    },
+    "noMatchingFiles": {
+        "message": "Нет подходящих файлов"
+    },
+    "mixedPriority": {
+        "message": "Разный"
     }
 }

@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "До завантаження"
+    },
+    "noMatchingFiles": {
+        "message": "Немає відповідних файлів"
+    },
+    "mixedPriority": {
+        "message": "Різний"
     }
 }

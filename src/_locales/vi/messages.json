@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "Cần tải"
+    },
+    "noMatchingFiles": {
+        "message": "Không có tệp nào phù hợp"
+    },
+    "mixedPriority": {
+        "message": "Hỗn hợp"
     }
 }

@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "De descărcat"
+    },
+    "noMatchingFiles": {
+        "message": "Niciun fișier nu corespunde"
+    },
+    "mixedPriority": {
+        "message": "Mixtă"
     }
 }

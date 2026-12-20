@@ -1544,5 +1544,11 @@
     },
     "toDownload": {
         "message": "待下載"
+    },
+    "noMatchingFiles": {
+        "message": "沒有符合的檔案"
+    },
+    "mixedPriority": {
+        "message": "混合"
     }
 }

@@ -244,7 +244,10 @@ $file-columns: checkbox, size, downloaded, done, prio;
 
   .file-row .name > div::before {
     @include icon('../img/file.svg', 15px);
-    // Under the icon of the folders, past their arrow
+  }
+
+  // Under the icon of its folder, past the arrow: there is none above the others
+  .in-folder .name > div::before {
     margin-inline-start: 18px;
   }
 

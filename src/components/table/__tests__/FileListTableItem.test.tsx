@@ -122,6 +122,14 @@ describe('FileListTableItem — selecting', () => {
 });
 
 describe('FileListTableItem — the name', () => {
+  it('is only set back for a file that is in a folder', () => {
+    draw(fileRow());
+    expect(screen.getByRole('row')).toHaveClass('in-folder');
+    cleanup();
+    draw({ ...fileRow('film.mkv'), depth: 0 } as FileRow);
+    expect(screen.getByRole('row')).not.toHaveClass('in-folder');
+  });
+
   it('is that of the file alone: its folders have their own rows', () => {
     draw(fileRow());
     expect(screen.getByText('ep01.mkv')).toBeInTheDocument();

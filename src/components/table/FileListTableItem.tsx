@@ -48,6 +48,7 @@ const FileListTableItem = observer(({ row }: FileListTableItemProps) => {
   };
 
   const classList = [folder ? 'folder-row' : 'file-row'];
+  if (file && row.depth > 0) classList.push('in-folder');
   if (selected) classList.push('selected');
   if ((folder ?? file).level === 0) classList.push('excluded');
 

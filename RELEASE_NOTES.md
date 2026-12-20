@@ -83,6 +83,7 @@ A modern layout, a new settings page, and every window redone. If you come from 
 ### Fixed
 
 - On Firefox, a server reached over `http://` did not answer unless it was on the same computer.
+- On Firefox, the window opened from the toolbar did not use its full height, so a long list did not scroll well.
 - **Add in Transmission** did not work in tabs opened before the extension was installed or updated.
 - A torrent that the server refused was reported as added.
 - The server's error messages are shown in the language of the interface.

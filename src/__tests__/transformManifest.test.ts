@@ -31,7 +31,7 @@ type Gecko = {
     strict_min_version: string;
     data_collection_permissions: { required: string[] };
   };
-  gecko_android: { strict_min_version: string };
+  gecko_android?: unknown;
 };
 
 describe('transformManifest — Chrome and Opera', () => {
@@ -75,12 +75,11 @@ describe('transformManifest — Firefox', () => {
 
   it('sets a gecko id — a missing one is a hard ADDON_ID_REQUIRED error on AMO', () => {
     const bss = firefox().browser_specific_settings as Gecko;
-    expect(bss.gecko.id).toBe('transmission-easy-client@mthcore');
+    expect(bss.gecko.id).toBe('transmission-easy-client@mthcore.github.io');
   });
 
   it('takes the id from FIREFOX_ADDON_ID, which must equal the AMO listing GUID', () => {
-    // The release workflow passes the same secret as FIREFOX_ADDON_GUID to the
-    // upload step; a mismatch fails validation after the tag already exists.
+    // The release workflow gives the same value to the upload step; a mismatch fails validation after the tag already exists.
     const out = transformManifest(SOURCE, 'firefox', { FIREFOX_ADDON_ID: 'real@guid' });
     expect((out.browser_specific_settings as Gecko).gecko.id).toBe('real@guid');
   });
@@ -90,8 +89,10 @@ describe('transformManifest — Firefox', () => {
     // 140 is the first release where BOTH work: host permissions granted at
     // install (127+) and data_collection_permissions (140+).
     expect(bss.gecko.strict_min_version).toBe('140.0');
-    // Android got data_collection_permissions two releases later
-    expect(bss.gecko_android.strict_min_version).toBe('142.0');
+  });
+
+  it('is not offered on Firefox for Android, where it has never been tried', () => {
+    expect((firefox().browser_specific_settings as Gecko).gecko_android).toBeUndefined();
   });
 
   it('declares that nothing is collected — required by AMO since 2025-11', () => {
@@ -134,7 +135,7 @@ describe('transformManifest — purity', () => {
     try {
       const out = transformManifest(SOURCE, 'firefox', {});
       expect((out.browser_specific_settings as Gecko).gecko.id).toBe(
-        'transmission-easy-client@mthcore'
+        'transmission-easy-client@mthcore.github.io'
       );
     } finally {
       if (previous === undefined) delete process.env.FIREFOX_ADDON_ID;

@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # The GUID of the AMO listing. Public, and the same in every package.
+  FIREFOX_ADDON_ID: transmission-easy-client@mthcore.github.io
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -69,10 +73,6 @@ jobs:
         run: npm run smoke -- --browser chrome
 
       - name: Build Firefox
-        # The manifest id must equal the GUID of the AMO listing, or the upload
-        # fails validation with ADDON_ID_REQUIRED
-        env:
-          FIREFOX_ADDON_ID: ${{ secrets.FIREFOX_ADDON_GUID }}
         run: npm run build:firefox
 
       - name: Smoke test the Firefox build
@@ -192,7 +192,7 @@ jobs:
       - name: Upload to Firefox Add-ons
         uses: wdzeng/firefox-addon@3184ee491b500e080885e046051366a4228c6e5d # v1
         with:
-          addon-guid: ${{ secrets.FIREFOX_ADDON_GUID }}
+          addon-guid: ${{ env.FIREFOX_ADDON_ID }}
           xpi-path: transmission-firefox-${{ github.ref_name }}.zip
           # AMO requires the sources for a bundled/minified add-on: the archive
           # was being built and uploaded as a CI artifact but never submitted,

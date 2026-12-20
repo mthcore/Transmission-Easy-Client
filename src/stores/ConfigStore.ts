@@ -95,7 +95,7 @@ const defaultFileListColumnList: ColumnDef[] = [
   // The least it is given: it takes all the room the others leave
   { column: 'name', display: 1, order: 1, width: 260, lang: 'FI_COL_NAME' },
   { column: 'size', display: 1, order: 1, width: 82, lang: 'FI_COL_SIZE' },
-  { column: 'downloaded', display: 1, order: 1, width: 82, lang: 'OV_COL_DOWNLOADED' },
+  { column: 'downloaded', display: 1, order: 1, width: 98, lang: 'OV_COL_DOWNLOADED' },
   { column: 'done', display: 1, order: 1, width: 98, lang: 'OV_COL_DONE' },
   { column: 'prio', display: 1, order: 1, width: 156, lang: 'FI_COL_PRIO' },
 ];

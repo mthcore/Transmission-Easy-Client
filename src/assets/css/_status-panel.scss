@@ -30,7 +30,7 @@
     white-space: nowrap;
 
     &.disk::before {
-      @include icon('../img/free_space.svg', 14px);
+      @include icon('../img/free_space.svg', 15px);
     }
 
     &.low {
@@ -64,12 +64,12 @@
 
   .total-dl::before,
   .download .speed-value::before {
-    @include icon('../img/arrowDown.svg', 12px);
+    @include icon('../img/arrowDown.svg', 13px);
   }
 
   .total-up::before,
   .upload .speed-value::before {
-    @include icon('../img/arrowUp.svg', 12px);
+    @include icon('../img/arrowUp.svg', 13px);
     background-color: var(--success-color);
   }
 
@@ -176,7 +176,7 @@
   background-color: var(--primary-color);
 
   &.alt::before {
-    @include icon('../img/alt_speed.svg', 12px);
+    @include icon('../img/alt_speed.svg', 13px);
   }
 
   &::after {

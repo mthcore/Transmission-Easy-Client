@@ -356,14 +356,14 @@ div.loading {
       white-space: nowrap;
 
       &.down::before {
-        @include icon('../img/arrowDown.svg', 12px);
+        @include icon('../img/arrowDown.svg', 13px);
       }
 
       &.up {
         color: var(--success-color);
 
         &::before {
-          @include icon('../img/arrowUp.svg', 12px);
+          @include icon('../img/arrowUp.svg', 13px);
         }
       }
     }

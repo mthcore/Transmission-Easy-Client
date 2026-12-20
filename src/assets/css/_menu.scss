@@ -77,8 +77,8 @@
   $icons: (
     'refresh': 'refresh',
     'wui': 'wui',
-    'start_all': 'play_all',
-    'pause_all': 'pause_all',
+    'start_all': 'play',
+    'pause_all': 'pause',
     'add_file': 'add',
     'add_magnet': 'magnet',
     'alt_speed': 'alt_speed',
@@ -89,6 +89,15 @@
     .btn.#{$button}::before {
       @include icon('../img/#{$file}.svg', 20px);
     }
+  }
+
+  .btn.start_all::before {
+    background-color: var(--success-color);
+  }
+
+  // Its poles are the top third of the drawing
+  .btn.add_magnet::before {
+    background-image: linear-gradient(currentcolor 33%, var(--magnet-color) 33%);
   }
 
   li.search {
@@ -124,7 +133,7 @@
     }
 
     .search-icon::before {
-      @include icon('../img/search.svg', 18px);
+      @include icon('../img/search.svg', 20px);
     }
 
     .clear-icon {
@@ -174,6 +183,8 @@
   --input-bg: #3a3a38;
   --input-focus-bg: #3a3a38;
   --focus-ring: #fff;
+  --success-color: #6fcf8d;
+  --magnet-color: #f0625d;
   --icon-filter: brightness(0) invert(0.9);
 
   height: 52px;

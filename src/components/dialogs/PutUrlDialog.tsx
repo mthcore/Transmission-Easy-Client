@@ -9,6 +9,7 @@ import parseLabels from '../../tools/parseLabels';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
 import type { SendFilesOptions } from '../../types/messages';
+import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
 
 interface Folder {
@@ -101,10 +102,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   );
 
   return (
-    <Dialog
-      onClose={handleClose}
-      title={getMessage('MM_FILE_ADD_URL').replace(/\s*(\.{3}|…)$/, '')}
-    >
+    <Dialog onClose={handleClose} title={withoutEllipsis(getMessage('MM_FILE_ADD_URL'))}>
       <form onSubmit={handleSubmit}>
         <div className="dialog-main">
           <label className="dialog-field">

@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed-Limits"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webseeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Ebene"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker-Liste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Eine URL pro Zeile, Leerzeile zwischen Ebenen"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed-Verhältnis-Modus"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed-Verhältnis-Limit"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Inaktivitäts-Seeding-Modus"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Inaktivitätslimit (Min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Globale Einstellungen verwenden"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Unbegrenzt"
-    },
-    "DT_APPLY": {
-        "message": "Übernehmen"
     },
     "OV_COL_ACTIVITY": {
         "message": "Zuletzt aktiv"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Upload-Limit"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Beachtet Sitzungslimits"
-    },
-    "DT_ENABLED": {
-        "message": "Aktiviert"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktiviert"
     },
     "DT_ETA_IDLE": {
         "message": "Inaktivitäts-Timeout"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standard-Tracker"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandbreite"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximale Anzahl Peers"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Ordner"
+    },
+    "groupTransfer": {
+        "message": "Übertragung"
+    },
+    "groupDates": {
+        "message": "Zeitangaben"
+    },
+    "groupContent": {
+        "message": "Inhalt"
+    },
+    "groupSpeed": {
+        "message": "Geschwindigkeit und Verbindungen"
+    },
+    "partOf": {
+        "message": "$part$ von $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Herunterzuladen"
     }
 }

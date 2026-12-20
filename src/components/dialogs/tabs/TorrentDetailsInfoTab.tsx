@@ -1,54 +1,17 @@
-import React from 'react';
-import { speedToStr, formatBytes } from '../../../tools/format';
-import { SPEED_LIMIT_UNIT } from '../../../stores/ClientStore';
-import type { PeerData, TorrentDetailData } from '../../../bg/TorrentService';
-import type { MouseEvent } from 'react';
+import React, { useState } from 'react';
+import { observer } from 'mobx-react';
+import { formatBytes } from '../../../tools/format';
+import type { TorrentDetailData } from '../../../bg/TorrentService';
 import { timeUnits } from '../../../tools/getEta';
+import progressClass from '../../../tools/progressClass';
+import showError from '../../../tools/showError';
+import withoutEllipsis from '../../../tools/withoutEllipsis';
 import { getLocale, getMessage } from '../../../tools/i18n';
-
-interface ResizeHandleProps {
-  onMouseDown: (e: MouseEvent<HTMLDivElement>) => void;
-  onClick: (e: MouseEvent<HTMLDivElement>) => void;
-}
-
-interface Torrent {
-  sizeStr: string;
-  sizeWhenDoneStr: string;
-  progressStr: string;
-  downloadedStr: string;
-  uploadedStr: string;
-  downloaded: number;
-  uploaded: number;
-  activeSeeds: number;
-  seeds: number;
-  activePeers: number;
-  peers: number;
-  downloadSpeedStr: string;
-  uploadSpeedStr: string;
-  etaStr: string;
-  etaIdleStr: string;
-  stateText: string;
-  addedTimeStr: string;
-  completedTimeStr: string;
-  activityDateStr: string;
-  startDateStr: string;
-  directory?: string;
-  errorMessage?: string;
-  hash?: string | null;
-  peersConnected?: number;
-  isPrivate?: boolean;
-  size: number;
-  sizeWhenDone?: number;
-}
+import type { Torrent } from '../../../types/stores';
 
 interface TorrentDetailsInfoTabProps {
   torrent: Torrent;
   details: TorrentDetailData | null;
-  detailsLoading: boolean;
-  peers: PeerData[];
-  peersLoading: boolean;
-  peerWidths: Record<string, number>;
-  getPeerResizeProps: (key: string) => ResizeHandleProps;
 }
 
 function formatDuration(seconds: number): string {
@@ -70,15 +33,50 @@ function formatDate(timestamp: number): string {
   return new Date(timestamp * 1000).toLocaleDateString(getLocale());
 }
 
-const TorrentDetailsInfoTab = ({
-  torrent,
-  details,
-  detailsLoading,
-  peers,
-  peersLoading,
-  peerWidths,
-  getPeerResizeProps,
-}: TorrentDetailsInfoTabProps) => {
+const partOf = (part: string | number, whole: string | number): string =>
+  getMessage('partOf', [String(part), String(whole)]);
+
+/** A label and its value; nothing at all when there is no value to show */
+const Row = ({
+  label,
+  value,
+  wide,
+  children,
+}: {
+  label: string;
+  value?: string | number | null;
+  wide?: boolean;
+  children?: React.ReactNode;
+}) =>
+  value ? (
+    <div className={wide ? 'wide' : undefined}>
+      <dt>{label}</dt>
+      <dd>
+        {/* bdi: in a right-to-left page, "1 MB / 2 MB" would come out shuffled */}
+        <bdi>{value}</bdi>
+        {children}
+      </dd>
+    </div>
+  ) : null;
+
+const CopyHashButton = ({ hash }: { hash: string }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = () => {
+    const failed = (err: Error) => showError(getMessage('OV_FL_ERROR') || 'Copy failed', err);
+    if (!navigator.clipboard) {
+      failed(new Error('Clipboard unavailable'));
+      return;
+    }
+    navigator.clipboard.writeText(hash).then(() => setCopied(true), failed);
+  };
+  return (
+    <button type="button" onClick={handleClick}>
+      {getMessage(copied ? 'diagnosticCopied' : 'copyHash')}
+    </button>
+  );
+};
+
+const TorrentDetailsInfoTab = observer(({ torrent, details }: TorrentDetailsInfoTabProps) => {
   const ratio =
     torrent.downloaded > 0
       ? (torrent.uploaded / torrent.downloaded).toFixed(3)
@@ -101,342 +99,130 @@ const TorrentDetailsInfoTab = ({
       )
     : { seeds: torrent.seeds, peers: torrent.peers };
 
-  const showEffectiveSize =
-    torrent.sizeWhenDone != null &&
-    torrent.sizeWhenDone > 0 &&
-    torrent.sizeWhenDone !== torrent.size;
+  const isPartial = !!torrent.sizeWhenDone && torrent.sizeWhenDone !== torrent.size;
+  const size = torrent.isCompleted
+    ? torrent.sizeWhenDoneStr
+    : partOf(torrent.haveStr, torrent.sizeWhenDoneStr);
 
   return (
     <>
-      <div className="torrent-details-grid">
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_SIZE')}</label>
-          <span>
-            {torrent.sizeStr}
-            {showEffectiveSize && (
-              <span className="detail-secondary">
-                {' '}
-                ({getMessage('OV_COL_SIZE_WHEN_DONE')}: {torrent.sizeWhenDoneStr})
-              </span>
+      {torrent.errorMessage && <p className="props-error">{torrent.errorMessage}</p>}
+
+      <div className={`props-summary ${progressClass(torrent)}`}>
+        <div className="line">
+          <strong>{torrent.stateText}</strong>
+          <span className="figures">
+            <bdi>{size}</bdi>
+            {torrent.eta >= 0 && (
+              <bdi>
+                {getMessage('OV_COL_ETA')}: {torrent.etaStr}
+              </bdi>
             )}
-          </span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_DONE')}</label>
-          <span>{torrent.progressStr}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_DOWNLOADED')}</label>
-          <span>{torrent.downloadedStr}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_UPPED')}</label>
-          <span>{torrent.uploadedStr}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_SHARED')}</label>
-          <span>{ratio}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_SEEDS')}</label>
-          <span>
-            {torrent.activeSeeds} / {swarm.seeds}
-          </span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_PEERS')}</label>
-          <span>
-            {torrent.activePeers} / {swarm.peers}
-            {torrent.peersConnected != null && ` (${torrent.peersConnected})`}
-          </span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_DOWNSPD')}</label>
-          <span>{torrent.downloadSpeedStr || '-'}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_UPSPD')}</label>
-          <span>{torrent.uploadSpeedStr || '-'}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_ETA')}</label>
-          <span>
-            {torrent.etaStr}
             {torrent.etaIdleStr && (
-              <span className="detail-secondary">
-                {' '}
-                ({getMessage('DT_ETA_IDLE')}: {torrent.etaIdleStr})
-              </span>
+              <bdi>
+                {getMessage('DT_ETA_IDLE')}: {torrent.etaIdleStr}
+              </bdi>
             )}
           </span>
+          {torrent.downloadSpeedStr && (
+            <span className="rate down" title={getMessage('OV_COL_DOWNSPD')}>
+              <bdi>{torrent.downloadSpeedStr}</bdi>
+            </span>
+          )}
+          {torrent.uploadSpeedStr && (
+            <span className="rate up" title={getMessage('OV_COL_UPSPD')}>
+              <bdi>{torrent.uploadSpeedStr}</bdi>
+            </span>
+          )}
+          <strong>{torrent.progressStr}</strong>
         </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_STATUS')}</label>
-          <span>
-            {torrent.stateText}
-            {torrent.isPrivate && (
-              <span className="torrent-badge private" title={getMessage('DT_PRIVATE')}>
-                {getMessage('DT_PRIVATE')}
-              </span>
-            )}
-          </span>
+        <div className="bar">
+          <div style={{ width: torrent.progressStr }} />
         </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_DATE_ADDED')}</label>
-          <span>{torrent.addedTimeStr}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_DATE_COMPLETED')}</label>
-          <span>{torrent.completedTimeStr}</span>
-        </div>
-
-        <div className="nf-subItem">
-          <label>{getMessage('OV_COL_ACTIVITY')}</label>
-          <span>{torrent.activityDateStr}</span>
-        </div>
-
-        {torrent.startDateStr !== '-' && (
-          <div className="nf-subItem">
-            <label>{getMessage('OV_COL_STARTED')}</label>
-            <span>{torrent.startDateStr}</span>
-          </div>
-        )}
-
-        {details && (
-          <>
-            {details.creator && (
-              <div className="nf-subItem">
-                <label>{getMessage('DT_CREATOR')}</label>
-                <span>{details.creator}</span>
-              </div>
-            )}
-
-            {details.dateCreated > 0 && (
-              <div className="nf-subItem">
-                <label>{getMessage('DT_DATE_CREATED')}</label>
-                <span>{formatDate(details.dateCreated)}</span>
-              </div>
-            )}
-
-            {details.pieceCount > 0 && (
-              <div className="nf-subItem">
-                <label>{getMessage('DT_PIECES')}</label>
-                <span>
-                  {details.pieceCount} × {formatBytes(details.pieceSize)}
-                </span>
-              </div>
-            )}
-
-            {details.fileCount !== undefined && details.fileCount > 0 && (
-              <div className="nf-subItem">
-                <label>{getMessage('fileCount')}</label>
-                <span>{details.fileCount}</span>
-              </div>
-            )}
-
-            {details.primaryMimeType && (
-              <div className="nf-subItem">
-                <label>{getMessage('primaryMimeType')}</label>
-                <span>{details.primaryMimeType}</span>
-              </div>
-            )}
-
-            {details.corruptEver > 0 && (
-              <div className="nf-subItem">
-                <label>{getMessage('DT_CORRUPT')}</label>
-                <span>{formatBytes(details.corruptEver)}</span>
-              </div>
-            )}
-
-            {details.secondsDownloading > 0 && (
-              <div className="nf-subItem">
-                <label>{getMessage('DT_TIME_DOWNLOADING')}</label>
-                <span>{formatDuration(details.secondsDownloading)}</span>
-              </div>
-            )}
-
-            {details.secondsSeeding > 0 && (
-              <div className="nf-subItem">
-                <label>{getMessage('DT_TIME_SEEDING')}</label>
-                <span>{formatDuration(details.secondsSeeding)}</span>
-              </div>
-            )}
-
-            {(details.downloadLimited || details.uploadLimited) && (
-              <div className="nf-subItem torrent-details-full-width">
-                <label>{getMessage('DT_DOWNLOAD_LIMIT')}</label>
-                <span>
-                  {details.downloadLimited
-                    ? `${speedToStr(details.downloadLimit * SPEED_LIMIT_UNIT)}`
-                    : getMessage('DT_DISABLED')}
-                  {' / '}
-                  {getMessage('DT_UPLOAD_LIMIT')}:{' '}
-                  {details.uploadLimited
-                    ? `${speedToStr(details.uploadLimit * SPEED_LIMIT_UNIT)}`
-                    : getMessage('DT_DISABLED')}
-                  {' — '}
-                  {getMessage('DT_HONORS_SESSION_LIMITS')}:{' '}
-                  {details.honorsSessionLimits
-                    ? getMessage('DT_ENABLED')
-                    : getMessage('DT_DISABLED')}
-                </span>
-              </div>
-            )}
-
-            {details.peersFrom &&
-              (() => {
-                const pf = details.peersFrom;
-                const sources: string[] = [];
-                if (pf.fromTracker > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_TRACKER')}: ${pf.fromTracker}`);
-                if (pf.fromDht > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_DHT')}: ${pf.fromDht}`);
-                if (pf.fromPex > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_PEX')}: ${pf.fromPex}`);
-                if (pf.fromLpd > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_LPD')}: ${pf.fromLpd}`);
-                if (pf.fromLtep > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_LTEP')}: ${pf.fromLtep}`);
-                if (pf.fromIncoming > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_INCOMING')}: ${pf.fromIncoming}`);
-                if (pf.fromCache > 0)
-                  sources.push(`${getMessage('DT_PEERS_FROM_CACHE')}: ${pf.fromCache}`);
-                if (sources.length === 0) return null;
-                return (
-                  <div className="nf-subItem torrent-details-full-width">
-                    <label>{getMessage('DT_PEERS_FROM')}</label>
-                    <span>{sources.join(' \u2022 ')}</span>
-                  </div>
-                );
-              })()}
-
-            {details.comment && (
-              <div className="nf-subItem torrent-details-full-width">
-                <label>{getMessage('DT_COMMENT')}</label>
-                <span>{details.comment}</span>
-              </div>
-            )}
-
-            {details.webseeds.length > 0 && (
-              <div className="nf-subItem torrent-details-full-width">
-                <label>{getMessage('DT_WEBSEEDS')}</label>
-                <span>{details.webseeds.join(', ')}</span>
-              </div>
-            )}
-          </>
-        )}
-
-        {torrent.hash && (
-          <div className="nf-subItem torrent-details-full-width">
-            <label>{getMessage('copyHash')}</label>
-            <span className="torrent-details-path">{torrent.hash}</span>
-          </div>
-        )}
-
-        {torrent.directory && (
-          <div className="nf-subItem torrent-details-full-width">
-            <label>{getMessage('path')}</label>
-            <span className="torrent-details-path">{torrent.directory}</span>
-          </div>
-        )}
-
-        {torrent.errorMessage && (
-          <div className="nf-subItem torrent-details-full-width torrent-details-error">
-            <label>{getMessage('OV_FL_ERROR')}</label>
-            <span>{torrent.errorMessage}</span>
-          </div>
-        )}
       </div>
 
-      {peers.length > 0 && (
-        <div className="torrent-details-peers">
-          <div className="torrent-details-peers-header">
-            {getMessage('OV_COL_PEERS')} ({peers.length})
-          </div>
-          <div className="peer-list-scroll">
-            <table className="peer-list-table">
-              <colgroup>
-                <col style={{ width: peerWidths.ip }} />
-                <col style={{ width: peerWidths.client }} />
-                <col style={{ width: peerWidths.pct }} />
-                <col style={{ width: peerWidths.dl }} />
-                <col style={{ width: peerWidths.ul }} />
-                <col style={{ width: peerWidths.flags }} />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>
-                    <div>{getMessage('PRS_COL_IP')}</div>
-                    <div className="resize-el" {...getPeerResizeProps('ip')} />
-                  </th>
-                  <th>
-                    <div>Client</div>
-                    <div className="resize-el" {...getPeerResizeProps('client')} />
-                  </th>
-                  <th>
-                    <div>%</div>
-                    <div className="resize-el" {...getPeerResizeProps('pct')} />
-                  </th>
-                  <th>
-                    <div>{getMessage('OV_COL_DOWNSPD')}</div>
-                    <div className="resize-el" {...getPeerResizeProps('dl')} />
-                  </th>
-                  <th>
-                    <div>{getMessage('OV_COL_UPSPD')}</div>
-                    <div className="resize-el" {...getPeerResizeProps('ul')} />
-                  </th>
-                  <th>
-                    <div>{getMessage('peerFlags')}</div>
-                    <div className="resize-el" {...getPeerResizeProps('flags')} />
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {/* address alone collides for two peers behind one NAT (the
-                    RPC's address field is the bare IP), mixing their rows up */}
-                {peers.map((peer, index) => (
-                  <tr key={`${peer.address}-${index}`}>
-                    <td title={peer.address}>{peer.address}</td>
-                    <td title={peer.client}>{peer.client}</td>
-                    <td>{(peer.progress * 100).toFixed(0)}%</td>
-                    <td>{peer.downloadSpeed ? speedToStr(peer.downloadSpeed) : '-'}</td>
-                    <td>{peer.uploadSpeed ? speedToStr(peer.uploadSpeed) : '-'}</td>
-                    <td className="peer-flags" title={peer.flags}>
-                      {peer.flags}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      <div className="props-groups">
+        <section>
+          <h3>{getMessage('groupTransfer')}</h3>
+          <dl>
+            <Row label={getMessage('OV_COL_DOWNLOADED')} value={torrent.downloadedStr} />
+            <Row label={getMessage('OV_COL_UPPED')} value={torrent.uploadedStr} />
+            <Row label={getMessage('OV_COL_SHARED')} value={ratio} />
+            <Row
+              label={getMessage('OV_COL_SEEDS')}
+              value={partOf(torrent.activeSeeds, swarm.seeds)}
+            />
+            <Row
+              label={getMessage('OV_COL_PEERS')}
+              value={
+                partOf(torrent.activePeers, swarm.peers) +
+                (torrent.peersConnected != null ? ` (${torrent.peersConnected})` : '')
+              }
+            />
+            {details && details.corruptEver > 0 && (
+              <Row label={getMessage('DT_CORRUPT')} value={formatBytes(details.corruptEver)} />
+            )}
+            {details && details.secondsDownloading > 0 && (
+              <Row
+                label={getMessage('DT_TIME_DOWNLOADING')}
+                value={formatDuration(details.secondsDownloading)}
+              />
+            )}
+            {details && details.secondsSeeding > 0 && (
+              <Row
+                label={getMessage('DT_TIME_SEEDING')}
+                value={formatDuration(details.secondsSeeding)}
+              />
+            )}
+          </dl>
+        </section>
+        <section>
+          <h3>{getMessage('groupDates')}</h3>
+          <dl>
+            <Row label={getMessage('OV_COL_DATE_ADDED')} value={torrent.addedTimeStr} />
+            {torrent.startDateStr !== '-' && (
+              <Row label={getMessage('OV_COL_STARTED')} value={torrent.startDateStr} />
+            )}
+            <Row label={getMessage('OV_COL_ACTIVITY')} value={torrent.activityDateStr} />
+            <Row
+              label={withoutEllipsis(getMessage('OV_COL_DATE_COMPLETED'))}
+              value={torrent.completedTimeStr}
+            />
+            {details && details.dateCreated > 0 && (
+              <Row label={getMessage('DT_DATE_CREATED')} value={formatDate(details.dateCreated)} />
+            )}
+          </dl>
+        </section>
+      </div>
 
-      {peersLoading && peers.length === 0 && (
-        <div className="torrent-details-peers">
-          <div className="torrent-details-peers-header">{getMessage('OV_COL_PEERS')}...</div>
-        </div>
-      )}
-
-      {detailsLoading && !details && (
-        <div className="torrent-details-peers">
-          <div className="torrent-details-peers-header">Loading...</div>
-        </div>
-      )}
+      <section>
+        <h3>{getMessage('groupContent')}</h3>
+        <dl className="props-content">
+          <Row label={getMessage('OV_COL_SIZE')} value={torrent.sizeStr} />
+          {isPartial && <Row label={getMessage('toDownload')} value={torrent.sizeWhenDoneStr} />}
+          <Row label={getMessage('fileCount')} value={details?.fileCount} />
+          {details && details.pieceCount > 0 && (
+            <Row
+              label={getMessage('DT_PIECES')}
+              value={`${details.pieceCount} × ${formatBytes(details.pieceSize)}`}
+            />
+          )}
+          <Row label={getMessage('primaryMimeType')} value={details?.primaryMimeType} />
+          <Row label={getMessage('DT_CREATOR')} value={details?.creator} />
+          <Row label={getMessage('OV_COL_LABEL')} value={torrent.labelsStr} />
+          {torrent.isPrivate && (
+            <Row label={getMessage('DT_PRIVATE')} value={getMessage('optionYes')} />
+          )}
+          <Row label={getMessage('DT_COMMENT')} value={details?.comment} wide />
+          <Row label={getMessage('DT_WEBSEEDS')} value={details?.webseeds.join(', ')} wide />
+          <Row label={getMessage('path')} value={torrent.directory} wide />
+          <Row label="Hash" value={torrent.hash} wide>
+            {torrent.hash && <CopyHashButton hash={torrent.hash} />}
+          </Row>
+        </dl>
+      </section>
     </>
   );
-};
+});
 
 export default TorrentDetailsInfoTab;

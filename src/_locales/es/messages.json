@@ -662,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Límites de compartición"
-    },
     "DT_COMMENT": {
         "message": "Comentario"
     },
@@ -689,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Semillas web"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivel"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Semillas"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Pares"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Estado"
     },
     "DT_TRACKER_LIST": {
         "message": "Lista de trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Una URL por línea, línea en blanco entre niveles"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modo de ratio de compartición"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Límite de ratio de compartición"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modo de inactividad de compartición"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Límite de inactividad (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Usar configuración global"
@@ -730,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Sin límite"
-    },
-    "DT_APPLY": {
-        "message": "Aplicar"
     },
     "OV_COL_ACTIVITY": {
         "message": "Última actividad"
@@ -781,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Límite de subida"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respeta los límites de sesión"
-    },
-    "DT_ENABLED": {
-        "message": "Activado"
-    },
-    "DT_DISABLED": {
-        "message": "Desactivado"
     },
     "DT_ETA_IDLE": {
         "message": "Tiempo máximo de inactividad"
@@ -878,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "Rastreadores predeterminados"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Ancho de banda"
     },
     "DT_PEER_LIMIT": {
         "message": "Máximo de pares"
@@ -1581,5 +1539,31 @@
     },
     "folder": {
         "message": "Carpeta"
+    },
+    "groupTransfer": {
+        "message": "Transferencia"
+    },
+    "groupDates": {
+        "message": "Fechas"
+    },
+    "groupContent": {
+        "message": "Contenido"
+    },
+    "groupSpeed": {
+        "message": "Velocidad y conexiones"
+    },
+    "partOf": {
+        "message": "$part$ de $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Por descargar"
     }
 }

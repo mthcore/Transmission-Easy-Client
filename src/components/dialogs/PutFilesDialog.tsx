@@ -9,6 +9,7 @@ import stripBidiControls from '../../tools/stripBidiControls';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
+import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
 
 interface PutFilesDialogStore {
@@ -133,7 +134,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   ) : null;
 
   return (
-    <Dialog onClose={handleClose} title={getMessage('Open_file').replace(/\s*(\.{3}|…)$/, '')}>
+    <Dialog onClose={handleClose} title={withoutEllipsis(getMessage('Open_file'))}>
       <form onSubmit={handleSubmit}>
         <div className="dialog-main">
           <p className="dialog-subject" title={subject}>

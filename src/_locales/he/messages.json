@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "טראקרים"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "מגבלות זריעה"
-    },
     "DT_COMMENT": {
         "message": "הערה"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "זורעי אינטרנט"
     },
-    "DT_TRACKER_URL": {
-        "message": "כתובת"
-    },
     "DT_TRACKER_TIER": {
         "message": "דרג"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "זורעים"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "עמיתים"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "מצב"
     },
     "DT_TRACKER_LIST": {
         "message": "רשימת טראקרים"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "כתובת אחת בכל שורה, שורה ריקה בין דרגים"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "מצב יחס שיתוף"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "מגבלת יחס שיתוף"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "מצב זריעה בחוסר פעילות"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "מגבלת חוסר פעילות (דק׳)"
     },
     "DT_USE_GLOBAL": {
         "message": "השתמש בהגדרות הגלובליות"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "ללא הגבלה"
-    },
-    "DT_APPLY": {
-        "message": "החל"
     },
     "OV_COL_ACTIVITY": {
         "message": "פעילות אחרונה"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "מגבלת העלאה"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "מציית למגבלות הסשן"
-    },
-    "DT_ENABLED": {
-        "message": "מופעל"
-    },
-    "DT_DISABLED": {
-        "message": "מושבת"
     },
     "DT_ETA_IDLE": {
         "message": "פסק זמן בחוסר פעילות"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "טראקרים כברירת מחדל"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "רוחב פס"
     },
     "DT_PEER_LIMIT": {
         "message": "מספר עמיתים מרבי"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "תיקייה"
+    },
+    "groupTransfer": {
+        "message": "העברה"
+    },
+    "groupDates": {
+        "message": "תאריכים"
+    },
+    "groupContent": {
+        "message": "תוכן"
+    },
+    "groupSpeed": {
+        "message": "מהירות וחיבורים"
+    },
+    "partOf": {
+        "message": "$part$ מתוך $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "להורדה"
     }
 }

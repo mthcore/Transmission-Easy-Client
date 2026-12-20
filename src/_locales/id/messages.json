@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Batas Semai"
-    },
     "DT_COMMENT": {
         "message": "Komentar"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Seed Web"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tingkat"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Daftar Tracker"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Satu URL per baris, baris kosong di antara tingkat"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Mode Rasio Seed"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Batas Rasio Seed"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Mode Semai Diam"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Batas Semai Diam (mnt)"
     },
     "DT_USE_GLOBAL": {
         "message": "Gunakan Pengaturan Global"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Tak terbatas"
-    },
-    "DT_APPLY": {
-        "message": "Terapkan"
     },
     "OV_COL_ACTIVITY": {
         "message": "Aktif Terakhir"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Batas Unggah"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Ikuti Batas Sesi"
-    },
-    "DT_ENABLED": {
-        "message": "Diaktifkan"
-    },
-    "DT_DISABLED": {
-        "message": "Dinonaktifkan"
     },
     "DT_ETA_IDLE": {
         "message": "Batas Waktu Diam"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Pelacak bawaan"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Lebar pita"
     },
     "DT_PEER_LIMIT": {
         "message": "Peer maksimum"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Folder"
+    },
+    "groupTransfer": {
+        "message": "Transfer"
+    },
+    "groupDates": {
+        "message": "Tanggal"
+    },
+    "groupContent": {
+        "message": "Isi"
+    },
+    "groupSpeed": {
+        "message": "Kecepatan dan koneksi"
+    },
+    "partOf": {
+        "message": "$part$ dari $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Akan diunduh"
     }
 }

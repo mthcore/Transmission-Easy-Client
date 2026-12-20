@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedgränser"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webbseeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivå"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerlista"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "En URL per rad, tom rad mellan nivåer"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Ratioläge"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Ratiogräns"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Inaktivitetsläge för seedning"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Inaktivitetsgräns för seedning (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Använd globala inställningar"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Obegränsad"
-    },
-    "DT_APPLY": {
-        "message": "Verkställ"
     },
     "OV_COL_ACTIVITY": {
         "message": "Senast aktiv"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Uppladdningsgräns"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Följer sessionsgränser"
-    },
-    "DT_ENABLED": {
-        "message": "Aktiverad"
-    },
-    "DT_DISABLED": {
-        "message": "Inaktiverad"
     },
     "DT_ETA_IDLE": {
         "message": "Tidsgräns för inaktivitet"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standardspårare"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandbredd"
     },
     "DT_PEER_LIMIT": {
         "message": "Högsta antal peers"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Mapp"
+    },
+    "groupTransfer": {
+        "message": "Överföring"
+    },
+    "groupDates": {
+        "message": "Datum"
+    },
+    "groupContent": {
+        "message": "Innehåll"
+    },
+    "groupSpeed": {
+        "message": "Hastighet och anslutningar"
+    },
+    "partOf": {
+        "message": "$part$ av $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Att ladda ner"
     }
 }

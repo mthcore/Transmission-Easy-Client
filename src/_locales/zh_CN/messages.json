@@ -662,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "做种限制"
-    },
     "DT_COMMENT": {
         "message": "备注"
     },
@@ -689,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Web 种子"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "层级"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "种子"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "用户"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "状态"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker 列表"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "每行一个 URL，层级之间以空行分隔"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "分享率模式"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "分享率限制"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "空闲做种模式"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "空闲做种限制（分钟）"
     },
     "DT_USE_GLOBAL": {
         "message": "使用全局设置"
@@ -730,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "无限制"
-    },
-    "DT_APPLY": {
-        "message": "应用"
     },
     "OV_COL_ACTIVITY": {
         "message": "最后活动"
@@ -781,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "上传限制"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "遵循全局限制"
-    },
-    "DT_ENABLED": {
-        "message": "已启用"
-    },
-    "DT_DISABLED": {
-        "message": "已禁用"
     },
     "DT_ETA_IDLE": {
         "message": "空闲超时"
@@ -878,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "默认 Tracker"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "带宽"
     },
     "DT_PEER_LIMIT": {
         "message": "最大连接数"
@@ -1581,5 +1539,31 @@
     },
     "folder": {
         "message": "文件夹"
+    },
+    "groupTransfer": {
+        "message": "传输"
+    },
+    "groupDates": {
+        "message": "日期"
+    },
+    "groupContent": {
+        "message": "内容"
+    },
+    "groupSpeed": {
+        "message": "速度与连接"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "待下载"
     }
 }

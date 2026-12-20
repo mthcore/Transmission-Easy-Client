@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackere"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedgrænser"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webseeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Niveau"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedere"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerliste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Én URL pr. linje, tom linje mellem niveauer"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Tilstand for seedforhold"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Grænse for seedforhold"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Tilstand for inaktiv seedning"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Grænse for inaktiv seedning (min.)"
     },
     "DT_USE_GLOBAL": {
         "message": "Brug globale indstillinger"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ubegrænset"
-    },
-    "DT_APPLY": {
-        "message": "Anvend"
     },
     "OV_COL_ACTIVITY": {
         "message": "Senest aktiv"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Uploadgrænse"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respekterer sessionsgrænser"
-    },
-    "DT_ENABLED": {
-        "message": "Aktiveret"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktiveret"
     },
     "DT_ETA_IDLE": {
         "message": "Tidsgrænse for inaktivitet"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standardtrackere"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Båndbredde"
     },
     "DT_PEER_LIMIT": {
         "message": "Maksimalt antal peers"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Mappe"
+    },
+    "groupTransfer": {
+        "message": "Overførsel"
+    },
+    "groupDates": {
+        "message": "Datoer"
+    },
+    "groupContent": {
+        "message": "Indhold"
+    },
+    "groupSpeed": {
+        "message": "Hastighed og forbindelser"
+    },
+    "partOf": {
+        "message": "$part$ af $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Skal hentes"
     }
 }

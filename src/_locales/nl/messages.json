@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedlimieten"
-    },
     "DT_COMMENT": {
         "message": "Opmerking"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webseeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tier"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerlijst"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Eén URL per regel, lege regel tussen tiers"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seedratiomodus"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seedratiolimiet"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modus inactief seeden"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Inactiviteitslimiet seeden (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Algemene instellingen gebruiken"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Onbeperkt"
-    },
-    "DT_APPLY": {
-        "message": "Toepassen"
     },
     "OV_COL_ACTIVITY": {
         "message": "Laatst actief"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Uploadlimiet"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Volgt sessielimieten"
-    },
-    "DT_ENABLED": {
-        "message": "Ingeschakeld"
-    },
-    "DT_DISABLED": {
-        "message": "Uitgeschakeld"
     },
     "DT_ETA_IDLE": {
         "message": "Inactiviteits-time-out"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standaardtrackers"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandbreedte"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximum aantal peers"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Map"
+    },
+    "groupTransfer": {
+        "message": "Overdracht"
+    },
+    "groupDates": {
+        "message": "Datums"
+    },
+    "groupContent": {
+        "message": "Inhoud"
+    },
+    "groupSpeed": {
+        "message": "Snelheid en verbindingen"
+    },
+    "partOf": {
+        "message": "$part$ van $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Te downloaden"
     }
 }

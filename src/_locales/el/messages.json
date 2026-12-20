@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Όρια διαμοιρασμού"
-    },
     "DT_COMMENT": {
         "message": "Σχόλιο"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Επίπεδο"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Κατάσταση"
     },
     "DT_TRACKER_LIST": {
         "message": "Λίστα trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Ένα URL ανά γραμμή, κενή γραμμή μεταξύ επιπέδων"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Λειτουργία αναλογίας διαμοιρασμού"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Όριο αναλογίας διαμοιρασμού"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Λειτουργία αδράνειας διαμοιρασμού"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Όριο αδράνειας διαμοιρασμού (λεπ)"
     },
     "DT_USE_GLOBAL": {
         "message": "Χρήση καθολικών ρυθμίσεων"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Απεριόριστο"
-    },
-    "DT_APPLY": {
-        "message": "Εφαρμογή"
     },
     "OV_COL_ACTIVITY": {
         "message": "Τελευταία δραστηριότητα"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Όριο αποστολής"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Τήρηση ορίων συνεδρίας"
-    },
-    "DT_ENABLED": {
-        "message": "Ενεργοποιημένο"
-    },
-    "DT_DISABLED": {
-        "message": "Απενεργοποιημένο"
     },
     "DT_ETA_IDLE": {
         "message": "Όριο αδράνειας"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Προεπιλεγμένοι ιχνηλάτες"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Εύρος ζώνης"
     },
     "DT_PEER_LIMIT": {
         "message": "Μέγιστος αριθμός ομότιμων"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Φάκελος"
+    },
+    "groupTransfer": {
+        "message": "Μεταφορά"
+    },
+    "groupDates": {
+        "message": "Ημερομηνίες"
+    },
+    "groupContent": {
+        "message": "Περιεχόμενο"
+    },
+    "groupSpeed": {
+        "message": "Ταχύτητα και συνδέσεις"
+    },
+    "partOf": {
+        "message": "$part$ από $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Προς λήψη"
     }
 }

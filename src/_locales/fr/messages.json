@@ -662,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limites de seed"
-    },
     "DT_COMMENT": {
         "message": "Commentaire"
     },
@@ -689,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Seeds web"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tier"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Statut"
     },
     "DT_TRACKER_LIST": {
         "message": "Liste des trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Une URL par ligne, ligne vide entre les tiers"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Mode de ratio de seed"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limite de ratio de seed"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Mode de seed inactif"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limite de seed inactif (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Paramètres globaux"
@@ -730,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Illimité"
-    },
-    "DT_APPLY": {
-        "message": "Appliquer"
     },
     "OV_COL_ACTIVITY": {
         "message": "Dernière activité"
@@ -781,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limite d'émission"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respecte les limites de session"
-    },
-    "DT_ENABLED": {
-        "message": "Activé"
-    },
-    "DT_DISABLED": {
-        "message": "Désactivé"
     },
     "DT_ETA_IDLE": {
         "message": "Délai d'inactivité"
@@ -878,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "Trackers par défaut"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bande passante"
     },
     "DT_PEER_LIMIT": {
         "message": "Nombre maximal de pairs"
@@ -1581,5 +1539,31 @@
     },
     "folder": {
         "message": "Dossier"
+    },
+    "groupTransfer": {
+        "message": "Échanges"
+    },
+    "groupDates": {
+        "message": "Dates"
+    },
+    "groupContent": {
+        "message": "Contenu"
+    },
+    "groupSpeed": {
+        "message": "Vitesse et connexions"
+    },
+    "partOf": {
+        "message": "$part$ sur $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "À télécharger"
     }
 }

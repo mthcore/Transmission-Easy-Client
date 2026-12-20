@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker'lar"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Paylaşım Sınırları"
-    },
     "DT_COMMENT": {
         "message": "Yorum"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seed'ler"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Katman"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Durum"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker Listesi"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Her satıra bir URL, katmanlar arasına boş satır"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Paylaşım Oranı Modu"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Paylaşım Oranı Sınırı"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Boşta Paylaşım Modu"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Boşta Paylaşım Sınırı (dk)"
     },
     "DT_USE_GLOBAL": {
         "message": "Genel Ayarları Kullan"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Sınırsız"
-    },
-    "DT_APPLY": {
-        "message": "Uygula"
     },
     "OV_COL_ACTIVITY": {
         "message": "Son Etkinlik"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Yükleme Sınırı"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Oturum Sınırlarına Uyar"
-    },
-    "DT_ENABLED": {
-        "message": "Etkin"
-    },
-    "DT_DISABLED": {
-        "message": "Devre dışı"
     },
     "DT_ETA_IDLE": {
         "message": "Boşta Kalma Süresi"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Varsayılan izleyiciler"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bant genişliği"
     },
     "DT_PEER_LIMIT": {
         "message": "En fazla eş sayısı"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Klasör"
+    },
+    "groupTransfer": {
+        "message": "Aktarım"
+    },
+    "groupDates": {
+        "message": "Tarihler"
+    },
+    "groupContent": {
+        "message": "İçerik"
+    },
+    "groupSpeed": {
+        "message": "Hız ve bağlantılar"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "İndirilecek"
     }
 }

@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackery"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limity sdílení"
-    },
     "DT_COMMENT": {
         "message": "Komentář"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Webové seedy"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Úroveň"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedy"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Stav"
     },
     "DT_TRACKER_LIST": {
         "message": "Seznam trackerů"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Jedna URL na řádek, prázdný řádek mezi úrovněmi"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Režim poměru sdílení"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limit poměru sdílení"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Režim sdílení při nečinnosti"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limit nečinnosti sdílení (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Použít globální nastavení"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Bez omezení"
-    },
-    "DT_APPLY": {
-        "message": "Použít"
     },
     "OV_COL_ACTIVITY": {
         "message": "Naposledy aktivní"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limit odesílání"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respektuje limity relace"
-    },
-    "DT_ENABLED": {
-        "message": "Povoleno"
-    },
-    "DT_DISABLED": {
-        "message": "Zakázáno"
     },
     "DT_ETA_IDLE": {
         "message": "Časový limit nečinnosti"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Výchozí trackery"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Šířka pásma"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximální počet protějšků"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Složka"
+    },
+    "groupTransfer": {
+        "message": "Přenos"
+    },
+    "groupDates": {
+        "message": "Data a časy"
+    },
+    "groupContent": {
+        "message": "Obsah"
+    },
+    "groupSpeed": {
+        "message": "Rychlost a připojení"
+    },
+    "partOf": {
+        "message": "$part$ z $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Ke stažení"
     }
 }

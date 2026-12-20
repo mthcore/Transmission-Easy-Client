@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limiti di seed"
-    },
     "DT_COMMENT": {
         "message": "Commento"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seed"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Livello"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Stato"
     },
     "DT_TRACKER_LIST": {
         "message": "Elenco tracker"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Un URL per riga, riga vuota tra i livelli"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modalità rapporto di seed"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limite rapporto di seed"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modalità seed inattivo"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limite di inattività del seed (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Usa impostazioni globali"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Illimitato"
-    },
-    "DT_APPLY": {
-        "message": "Applica"
     },
     "OV_COL_ACTIVITY": {
         "message": "Ultima attività"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limite di upload"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Rispetta i limiti di sessione"
-    },
-    "DT_ENABLED": {
-        "message": "Abilitato"
-    },
-    "DT_DISABLED": {
-        "message": "Disabilitato"
     },
     "DT_ETA_IDLE": {
         "message": "Timeout di inattività"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Tracker predefiniti"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Banda"
     },
     "DT_PEER_LIMIT": {
         "message": "Numero massimo di peer"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Cartella"
+    },
+    "groupTransfer": {
+        "message": "Trasferimento"
+    },
+    "groupDates": {
+        "message": "Date"
+    },
+    "groupContent": {
+        "message": "Contenuto"
+    },
+    "groupSpeed": {
+        "message": "Velocità e connessioni"
+    },
+    "partOf": {
+        "message": "$part$ di $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Da scaricare"
     }
 }

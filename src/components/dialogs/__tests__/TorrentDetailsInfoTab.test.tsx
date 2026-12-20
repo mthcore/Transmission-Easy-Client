@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import TorrentDetailsInfoTab from '../tabs/TorrentDetailsInfoTab';
 
 /**
@@ -24,10 +24,16 @@ import TorrentDetailsInfoTab from '../tabs/TorrentDetailsInfoTab';
  * it.
  */
 
+vi.mock('../../../tools/i18n', async (original) => ({
+  ...(await original<typeof import('../../../tools/i18n')>()),
+  getMessage: (key: string, values?: string[]) => [key, ...(values ?? [])].join(' '),
+}));
+
 afterEach(cleanup);
 
 function torrent(overrides: Record<string, unknown> = {}) {
   return {
+    haveStr: '500 MB',
     sizeStr: '1 GB',
     sizeWhenDoneStr: '900 MB',
     progressStr: '50%',
@@ -41,6 +47,7 @@ function torrent(overrides: Record<string, unknown> = {}) {
     peers: 8,
     downloadSpeedStr: '1 MB/s',
     uploadSpeedStr: '0 B/s',
+    eta: 600,
     etaStr: '10m',
     etaIdleStr: '',
     stateText: 'Downloading',
@@ -59,24 +66,12 @@ function torrent(overrides: Record<string, unknown> = {}) {
 }
 
 function draw(props: Record<string, unknown> = {}) {
-  return render(
-    <TorrentDetailsInfoTab
-      torrent={torrent() as never}
-      details={null}
-      detailsLoading={false}
-      peers={[]}
-      peersLoading={false}
-      peerWidths={{ ip: 100, client: 90, pct: 38, dl: 70, ul: 70, flags: 55 }}
-      getPeerResizeProps={() => ({ onMouseDown: vi.fn(), onClick: vi.fn() })}
-      {...props}
-    />
-  );
+  return render(<TorrentDetailsInfoTab torrent={torrent() as never} details={null} {...props} />);
 }
 
 /** The value rendered beside a given label. */
 function valueFor(label: string): string {
-  const row = screen.getAllByText(label)[0].closest('.nf-subItem');
-  return row?.querySelector('span')?.textContent ?? '';
+  return screen.getByText(label).nextElementSibling?.textContent ?? '';
 }
 
 function tracker(seederCount: number, leecherCount: number, id = 1) {
@@ -168,23 +163,23 @@ describe('TorrentDetailsInfoTab — the swarm', () => {
 });
 
 describe('TorrentDetailsInfoTab — the size', () => {
-  it('mentions the effective size only when it differs', () => {
+  it('says how much is wanted only when it is not everything', () => {
     // Deselecting files makes the two differ; showing both otherwise is noise.
     draw({ torrent: torrent({ size: 1000, sizeWhenDone: 900 }) as never });
 
-    expect(valueFor('OV_COL_SIZE')).toContain('900 MB');
+    expect(valueFor('toDownload')).toBe('900 MB');
   });
 
   it('says nothing extra when the whole torrent is wanted', () => {
     draw({ torrent: torrent({ size: 1000, sizeWhenDone: 1000 }) as never });
 
-    expect(valueFor('OV_COL_SIZE')).not.toContain('900 MB');
+    expect(screen.queryByText('toDownload')).not.toBeInTheDocument();
   });
 
   it('says nothing extra when the daemon reported no effective size', () => {
     draw({ torrent: torrent({ size: 1000, sizeWhenDone: 0 }) as never });
 
-    expect(valueFor('OV_COL_SIZE')).not.toContain('900 MB');
+    expect(screen.queryByText('toDownload')).not.toBeInTheDocument();
   });
 });
 
@@ -231,5 +226,49 @@ describe('TorrentDetailsInfoTab — durations and dates', () => {
     expect(document.body.textContent).toContain(
       new Date(1_700_000_000 * 1000).toLocaleDateString()
     );
+  });
+});
+
+describe('TorrentDetailsInfoTab — at the top', () => {
+  it('says where the torrent stands', () => {
+    draw();
+
+    const summary = document.querySelector('.props-summary')?.textContent;
+    expect(summary).toContain('Downloading');
+    expect(summary).toContain('partOf 500 MB 900 MB');
+    expect(summary).toContain('OV_COL_ETA: 10m');
+    expect(summary).toContain('1 MB/s');
+    expect(summary).toContain('50%');
+  });
+
+  it('estimates nothing when there is nothing to estimate', () => {
+    draw({ torrent: torrent({ eta: -1, etaStr: '∞' }) as never });
+
+    expect(screen.queryByText(/OV_COL_ETA/)).not.toBeInTheDocument();
+  });
+
+  it('shows the size alone once there is nothing left', () => {
+    draw({ torrent: torrent({ isCompleted: true, eta: -1 }) as never });
+
+    expect(document.querySelector('.figures')?.textContent).toBe('900 MB');
+  });
+
+  it('starts with the error, when there is one', () => {
+    draw({ torrent: torrent({ errorMessage: 'No data found' }) as never });
+
+    expect(document.querySelector('p')?.textContent).toBe('No data found');
+  });
+});
+
+describe('TorrentDetailsInfoTab — the hash', () => {
+  it('copies it, and says so', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    draw();
+    fireEvent.click(screen.getByText('copyHash'));
+
+    expect(writeText).toHaveBeenCalledWith('abc');
+    await waitFor(() => expect(screen.getByText('diagnosticCopied')).toBeInTheDocument());
+    vi.unstubAllGlobals();
   });
 });

@@ -176,7 +176,13 @@ describe('TorrentService rpc-version compat', () => {
           {
             id: 1,
             trackerStats: [
-              { ...tracker, hasAnnounced: true, announceState: 1, downloadCount: 7 },
+              {
+                ...tracker,
+                hasAnnounced: true,
+                announceState: 1,
+                downloadCount: 7,
+                lastAnnounceSucceeded: true,
+              },
               // Stopped: the daemon leaves the old dates behind
               { ...tracker, hasAnnounced: false, announceState: 0 },
             ],
@@ -188,11 +194,13 @@ describe('TorrentService rpc-version compat', () => {
 
     expect(trackerStats[0]).toMatchObject({
       downloadCount: 7,
+      lastAnnounceSucceeded: true,
       lastAnnounceTime: 100,
       nextAnnounceTime: 200,
     });
     expect(trackerStats[1]).toMatchObject({
       downloadCount: -1,
+      lastAnnounceSucceeded: false,
       lastAnnounceTime: 0,
       nextAnnounceTime: 0,
     });

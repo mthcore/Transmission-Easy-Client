@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackery"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limity udostępniania"
-    },
     "DT_COMMENT": {
         "message": "Komentarz"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seedy"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Poziom"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedy"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peery"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Lista trackerów"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Jeden URL na wiersz, pusty wiersz między poziomami"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Tryb współczynnika udostępniania"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limit współczynnika udostępniania"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Tryb bezczynności udostępniania"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limit bezczynności udostępniania (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Użyj ustawień globalnych"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Bez limitu"
-    },
-    "DT_APPLY": {
-        "message": "Zastosuj"
     },
     "OV_COL_ACTIVITY": {
         "message": "Ostatnia aktywność"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limit wysyłania"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Przestrzega limitów sesji"
-    },
-    "DT_ENABLED": {
-        "message": "Włączone"
-    },
-    "DT_DISABLED": {
-        "message": "Wyłączone"
     },
     "DT_ETA_IDLE": {
         "message": "Limit czasu bezczynności"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Domyślne trackery"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Przepustowość"
     },
     "DT_PEER_LIMIT": {
         "message": "Maksymalna liczba peerów"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Folder"
+    },
+    "groupTransfer": {
+        "message": "Transfer"
+    },
+    "groupDates": {
+        "message": "Daty"
+    },
+    "groupContent": {
+        "message": "Zawartość"
+    },
+    "groupSpeed": {
+        "message": "Prędkość i połączenia"
+    },
+    "partOf": {
+        "message": "$part$ z $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Do pobrania"
     }
 }

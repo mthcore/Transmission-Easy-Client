@@ -662,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed Limits"
-    },
     "DT_COMMENT": {
         "message": "Comment"
     },
@@ -689,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tier"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker List"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "One URL per line, blank line between tiers"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed Ratio Mode"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed Ratio Limit"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Idle Seeding Mode"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Idle Seeding Limit (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Use Global Settings"
@@ -730,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Unlimited"
-    },
-    "DT_APPLY": {
-        "message": "Apply"
     },
     "OV_COL_ACTIVITY": {
         "message": "Last Active"
@@ -781,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Upload Limit"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Honors Session Limits"
-    },
-    "DT_ENABLED": {
-        "message": "Enabled"
-    },
-    "DT_DISABLED": {
-        "message": "Disabled"
     },
     "DT_ETA_IDLE": {
         "message": "Idle Timeout"
@@ -878,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "Default trackers"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandwidth"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximum peers"
@@ -1630,5 +1588,37 @@
     "folder": {
         "message": "Folder",
         "description": "Label of the list where the destination folder is chosen"
+    },
+    "groupTransfer": {
+        "message": "Transfer",
+        "description": "Heading in the properties: what was exchanged with peers"
+    },
+    "groupDates": {
+        "message": "Dates",
+        "description": "Heading in the properties"
+    },
+    "groupContent": {
+        "message": "Content",
+        "description": "Heading in the properties: what the torrent is made of"
+    },
+    "groupSpeed": {
+        "message": "Speed and connections",
+        "description": "Heading in the properties: speed limits and number of peers"
+    },
+    "partOf": {
+        "message": "$part$ of $whole$",
+        "description": "Such as: 1.2 GB of 4 GB, or 3 of 128",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "To download",
+        "description": "Size of the files that are wanted"
     }
 }

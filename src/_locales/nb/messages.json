@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackere"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedegrenser"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web-seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivå"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedere"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerliste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Én URL per linje, tom linje mellom nivåer"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modus for delingsforhold"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Grense for delingsforhold"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modus for inaktiv seeding"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Grense for inaktiv seeding (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Bruk globale innstillinger"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ubegrenset"
-    },
-    "DT_APPLY": {
-        "message": "Bruk"
     },
     "OV_COL_ACTIVITY": {
         "message": "Sist aktiv"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Opplastingsgrense"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Følger øktgrensene"
-    },
-    "DT_ENABLED": {
-        "message": "Aktivert"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktivert"
     },
     "DT_ETA_IDLE": {
         "message": "Tidsgrense for inaktivitet"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Standardsporere"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Båndbredde"
     },
     "DT_PEER_LIMIT": {
         "message": "Maksimalt antall peers"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Mappe"
+    },
+    "groupTransfer": {
+        "message": "Overføring"
+    },
+    "groupDates": {
+        "message": "Datoer"
+    },
+    "groupContent": {
+        "message": "Innhold"
+    },
+    "groupSpeed": {
+        "message": "Hastighet og tilkoblinger"
+    },
+    "partOf": {
+        "message": "$part$ av $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Skal lastes ned"
     }
 }

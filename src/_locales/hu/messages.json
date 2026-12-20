@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackerek"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed korlátok"
-    },
     "DT_COMMENT": {
         "message": "Megjegyzés"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seedek"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Szint"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedek"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peerek"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Állapot"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker lista"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Soronként egy URL, a szinteket üres sor választja el"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed arány mód"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed arány korlát"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Tétlen seedelés mód"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Tétlen seedelés korlátja (perc)"
     },
     "DT_USE_GLOBAL": {
         "message": "Globális beállítások használata"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Korlátlan"
-    },
-    "DT_APPLY": {
-        "message": "Alkalmaz"
     },
     "OV_COL_ACTIVITY": {
         "message": "Utolsó aktivitás"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Feltöltési korlát"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Globális korlátok betartása"
-    },
-    "DT_ENABLED": {
-        "message": "Engedélyezve"
-    },
-    "DT_DISABLED": {
-        "message": "Letiltva"
     },
     "DT_ETA_IDLE": {
         "message": "Tétlenségi időkorlát"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Alapértelmezett követők"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Sávszélesség"
     },
     "DT_PEER_LIMIT": {
         "message": "Partnerek maximális száma"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Mappa"
+    },
+    "groupTransfer": {
+        "message": "Adatforgalom"
+    },
+    "groupDates": {
+        "message": "Dátumok"
+    },
+    "groupContent": {
+        "message": "Tartalom"
+    },
+    "groupSpeed": {
+        "message": "Sebesség és kapcsolatok"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Letöltendő"
     }
 }

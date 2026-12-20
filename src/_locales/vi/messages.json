@@ -641,9 +641,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Giới hạn chia sẻ"
-    },
     "DT_COMMENT": {
         "message": "Bình luận"
     },
@@ -668,38 +665,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seed"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Bậc"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Trạng thái"
     },
     "DT_TRACKER_LIST": {
         "message": "Danh sách tracker"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Mỗi dòng một URL, dòng trống ngăn cách các bậc"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Chế độ tỷ lệ chia sẻ"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Giới hạn tỷ lệ chia sẻ"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Chế độ chia sẻ khi không hoạt động"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Giới hạn không hoạt động (phút)"
     },
     "DT_USE_GLOBAL": {
         "message": "Dùng cài đặt chung"
@@ -709,9 +682,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Không giới hạn"
-    },
-    "DT_APPLY": {
-        "message": "Áp dụng"
     },
     "OV_COL_ACTIVITY": {
         "message": "Hoạt động gần nhất"
@@ -760,15 +730,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Giới hạn tải lên"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Tuân theo giới hạn phiên"
-    },
-    "DT_ENABLED": {
-        "message": "Đã bật"
-    },
-    "DT_DISABLED": {
-        "message": "Đã tắt"
     },
     "DT_ETA_IDLE": {
         "message": "Thời gian chờ không hoạt động"
@@ -857,9 +818,6 @@
     },
     "defaultTrackers": {
         "message": "Tracker mặc định"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Băng thông"
     },
     "DT_PEER_LIMIT": {
         "message": "Số peer tối đa"
@@ -1560,5 +1518,31 @@
     },
     "folder": {
         "message": "Thư mục"
+    },
+    "groupTransfer": {
+        "message": "Truyền tải"
+    },
+    "groupDates": {
+        "message": "Ngày tháng"
+    },
+    "groupContent": {
+        "message": "Nội dung"
+    },
+    "groupSpeed": {
+        "message": "Tốc độ và kết nối"
+    },
+    "partOf": {
+        "message": "$part$ trên $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Cần tải"
     }
 }

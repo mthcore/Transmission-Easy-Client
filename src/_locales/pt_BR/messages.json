@@ -662,9 +662,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limites de envio"
-    },
     "DT_COMMENT": {
         "message": "Comentário"
     },
@@ -689,38 +686,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Camada"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Lista de trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Uma URL por linha, linha em branco entre camadas"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modo de ratio de envio"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limite de ratio de envio"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modo de envio inativo"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limite de inatividade de envio (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Usar configurações globais"
@@ -730,9 +703,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ilimitado"
-    },
-    "DT_APPLY": {
-        "message": "Aplicar"
     },
     "OV_COL_ACTIVITY": {
         "message": "Última atividade"
@@ -781,15 +751,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limite de upload"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respeita os limites da sessão"
-    },
-    "DT_ENABLED": {
-        "message": "Ativado"
-    },
-    "DT_DISABLED": {
-        "message": "Desativado"
     },
     "DT_ETA_IDLE": {
         "message": "Tempo limite de inatividade"
@@ -878,9 +839,6 @@
     },
     "defaultTrackers": {
         "message": "Rastreadores padrão"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Largura de banda"
     },
     "DT_PEER_LIMIT": {
         "message": "Máximo de pares"
@@ -1581,5 +1539,31 @@
     },
     "folder": {
         "message": "Pasta"
+    },
+    "groupTransfer": {
+        "message": "Transferência"
+    },
+    "groupDates": {
+        "message": "Datas"
+    },
+    "groupContent": {
+        "message": "Conteúdo"
+    },
+    "groupSpeed": {
+        "message": "Velocidade e conexões"
+    },
+    "partOf": {
+        "message": "$part$ de $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "A baixar"
     }
 }

@@ -376,7 +376,7 @@ export class Torrent {
   get hash(): string | null {
     if (this.hashString) return this.hashString.toUpperCase();
     if (!this.magnetLink) return null;
-    const match = this.magnetLink.match(/urn:btih:([a-fA-F0-9]{40}|[a-zA-Z2-7]{32})/i);
+    const match = /urn:btih:([a-f0-9]{40}|[a-z2-7]{32})/i.exec(this.magnetLink);
     return match ? match[1].toUpperCase() : null;
   }
 }

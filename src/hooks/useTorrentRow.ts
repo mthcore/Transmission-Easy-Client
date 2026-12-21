@@ -35,11 +35,11 @@ export function useTorrentRow({ id }: Torrent, selected: boolean) {
   );
 
   const handleStart = useCallback(() => {
-    report(withStartLoading(async () => rootStore.client?.torrentsStart([id])));
+    report(withStartLoading(() => Promise.resolve(rootStore.client?.torrentsStart([id]))));
   }, [rootStore, id, withStartLoading]);
 
   const handleStop = useCallback(() => {
-    report(withStopLoading(async () => rootStore.client?.torrentsStop([id])));
+    report(withStopLoading(() => Promise.resolve(rootStore.client?.torrentsStop([id]))));
   }, [rootStore, id, withStopLoading]);
 
   // Double-clicks bubbling from interactive cells must not open the file

@@ -12,7 +12,7 @@ describe('searchNormalize', () => {
   });
 
   it('handles a mixed set of accented letters', () => {
-    expect(searchNormalize('Œ é à ü ñ Č ø')).toBe('œ e a u n c ø');
+    expect(searchNormalize('Œ é à ü ñ Č ø')).toBe('oe e a u n c o');
   });
 
   it('leaves plain ASCII and numbers alone', () => {

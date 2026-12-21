@@ -42,6 +42,15 @@ export default function parseServerAddress(input: string): ServerAddress {
     }
   }
 
+  // What the address bar shows without its scheme: 'nas:9091/transmission/web/'.
+  // The path goes first, as the candidates take it; no scheme, no SSL said
+  const [, host, path] = /^([^/?#]*)(.*)$/.exec(text) ?? ['', text, ''];
+  const address = hostAndPort(host);
+  if (path && path !== '/') address.pathname = rpcPaths(path)[0];
+  return address;
+}
+
+function hostAndPort(text: string): ServerAddress {
   // '[::1]:9091', then 'nas.local:9091'. An unbracketed IPv6 literal has
   // several colons, so it is neither.
   const pair = text.match(/^\[(.+)\]:(\d{1,5})$/) ?? text.match(/^([^:]+):(\d{1,5})$/);

@@ -258,7 +258,9 @@ const Index = observer(() => {
           logger.error('onIntervalFire updateSettings error', err);
         });
       }
-      rootStore.client.updateTorrentList(isInit).catch((err) => {
+      // Not a forced refresh when the page opens: the background asks for the
+      // whole list by itself unless the one it holds is under a minute old
+      rootStore.client.updateTorrentList().catch((err) => {
         logger.error('onIntervalFire updateTorrentList error', err);
       });
     },

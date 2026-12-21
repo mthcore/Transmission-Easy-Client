@@ -62,9 +62,15 @@ class SeedTimeLimitService {
     }
     this.lastCheck = Date.now();
     this.lastRules = signature;
-    this.running = this.enforce(rules).finally(() => {
-      this.running = null;
-    });
+    this.running = this.enforce(rules)
+      .catch((err: unknown) => {
+        // Tried again at the next poll, not one interval later
+        this.lastCheck = 0;
+        throw err;
+      })
+      .finally(() => {
+        this.running = null;
+      });
     return this.running;
   }
 

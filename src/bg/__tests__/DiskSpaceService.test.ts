@@ -133,6 +133,15 @@ describe('DiskSpaceService', () => {
     expect(getFreeSpace).toHaveBeenCalledTimes(3);
   });
 
+  it('tries again at the next poll after a check that failed', async () => {
+    const service = build();
+    getFreeSpace.mockRejectedValueOnce(new Error('down'));
+    await expect(service.check()).rejects.toThrow('down');
+    space = { sizeBytes: 40, totalSize: 1000 };
+    await service.check();
+    expect(levels()).toEqual(['low']);
+  });
+
   it('keeps quiet when the size of the disk or the folder is not known', async () => {
     space = { sizeBytes: 0 };
     await build().check();

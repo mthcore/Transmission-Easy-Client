@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import DialogSubject from './DialogSubject';
@@ -19,6 +19,9 @@ interface CopyMagnetUrlDialogProps {
 
 const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps) => {
   const handleClose = useDialogClose(dialogStore);
+  // A second Enter or click while the first copy lands would close a window
+  // already gone
+  const copying = useRef(false);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -39,9 +42,12 @@ const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps)
         showError(getMessage('OV_FL_ERROR') || 'Copy failed', new Error('Clipboard unavailable'));
         return;
       }
+      if (copying.current) return;
+      copying.current = true;
       navigator.clipboard.writeText(magnetLink).then(
         () => dialogStore.close(),
         (err) => {
+          copying.current = false;
           showError(getMessage('OV_FL_ERROR') || 'Copy failed', err as Error);
           magnetLinkInput.select();
         }

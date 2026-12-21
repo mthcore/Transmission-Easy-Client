@@ -37,7 +37,7 @@ const TorrentDetailsPeersTab = ({
 }: TorrentDetailsPeersTabProps) => {
   const columns: { key: string; label: string; numeric?: boolean }[] = [
     { key: 'ip', label: getMessage('PRS_COL_IP') },
-    { key: 'client', label: 'Client' },
+    { key: 'client', label: getMessage('PRS_COL_CLIENT') },
     { key: 'pct', label: '%', numeric: true },
     { key: 'dl', label: getMessage('OV_COL_DOWNSPD'), numeric: true },
     { key: 'ul', label: getMessage('OV_COL_UPSPD'), numeric: true },

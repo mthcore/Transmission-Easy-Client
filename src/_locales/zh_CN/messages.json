@@ -213,6 +213,9 @@
     "PRS_COL_IP": {
         "message": "IP/主机"
     },
+    "PRS_COL_CLIENT": {
+        "message": "客户端"
+    },
     "PRS_COL_PORT": {
         "message": "端口"
     },

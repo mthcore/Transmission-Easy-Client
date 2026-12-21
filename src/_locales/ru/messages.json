@@ -214,6 +214,9 @@
     "PRS_COL_IP": {
         "message": "IP/Хост"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Клиент"
+    },
     "PRS_COL_PORT": {
         "message": "Порт"
     },

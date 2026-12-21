@@ -14,7 +14,7 @@ import { useVirtualRows, type VirtualRows } from '../useVirtualRows';
  */
 const ROW_HEIGHT = 27;
 const VIEW_HEIGHT = 600;
-const OVERSCAN = 15;
+const OVERSCAN = 10;
 
 let captured: VirtualRows;
 let container: HTMLDivElement | null = null;
@@ -103,12 +103,12 @@ describe('useVirtualRows', () => {
     expect(dom.querySelectorAll('tr[data-index]')).toHaveLength(5);
   });
 
-  it('covers the viewport plus a full overscan band at each edge', () => {
+  it('draws one band below the viewport at the top of the list, and no more', () => {
     render(<Host rowCount={2000} />);
 
-    // Both bands, not one: fast scrolling must never expose a blank strip
+    // There is nothing above to prepare for, and each hidden row costs time
     const visibleRows = Math.ceil(VIEW_HEIGHT / ROW_HEIGHT);
-    expect(captured.end - captured.start).toBeGreaterThanOrEqual(visibleRows + OVERSCAN * 2);
+    expect(captured.end - captured.start).toBe(visibleRows + OVERSCAN);
   });
 
   it('keeps an overscan band above the viewport once scrolled into the list', async () => {
@@ -117,7 +117,8 @@ describe('useVirtualRows', () => {
     await scrollTo(500 * ROW_HEIGHT);
 
     expect(500 - captured.start).toBeGreaterThanOrEqual(OVERSCAN);
-    expect(captured.end - 500).toBeGreaterThanOrEqual(OVERSCAN);
+    const visibleRows = Math.ceil(VIEW_HEIGHT / ROW_HEIGHT);
+    expect(captured.end - 500).toBeGreaterThanOrEqual(visibleRows + OVERSCAN);
   });
 
   it('moves the window when the container is scrolled', async () => {

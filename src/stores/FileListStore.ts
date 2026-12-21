@@ -4,6 +4,7 @@ import getLogger from '../tools/getLogger';
 import ListSelectStore from './ListSelectStore';
 import type { FileData, IFileStore } from './FileStore';
 import FileStore from './FileStore';
+import type { FileStates } from '../bg/FileService';
 import hasSameValues from '../tools/hasSameValues';
 import type { ITorrentStore } from './TorrentStore';
 import { formatBytes } from '../tools/format';
@@ -13,6 +14,9 @@ import type { FileFolder, FileRow } from '../tools/fileTree';
 import { buildFileTree, fileTreeRows } from '../tools/fileTree';
 
 const logger = getLogger('FileListStore');
+
+/** How long the names are kept: another program may rename a file meanwhile */
+const NAMES_MAX_AGE = 60_000;
 
 const sortFiles = createColumnSorter(fileColumnMap);
 
@@ -40,11 +44,20 @@ const FileListStore = types
       selectedIds: types.array(types.string),
     })
   )
+  .volatile(() => ({
+    /** When the whole list was last received; 0 asks for it again */
+    namesAt: 0,
+  }))
   .actions((self) => {
     return {
       fetchFiles: flow(function* () {
-        if (self.state === 'pending') return;
+        if (self.state === 'pending') {
+          // What is on its way may be older than what one wants to see
+          self.namesAt = 0;
+          return;
+        }
         self.state = 'pending';
+        self.namesAt = Date.now();
         try {
           const rootStore = getRoot<{
             client: {
@@ -65,6 +78,52 @@ const FileListStore = types
           }
         } catch (err) {
           logger.error('fetchFiles error', err);
+          if (isAlive(self)) {
+            self.state = 'error';
+            self.namesAt = 0;
+          }
+        }
+      }),
+    };
+  })
+  .actions((self) => {
+    return {
+      /** The refresh of every second: what moved, without the names */
+      refreshFiles: flow(function* () {
+        if (self.state === 'pending') return;
+        if (Date.now() - self.namesAt >= NAMES_MAX_AGE) {
+          yield self.fetchFiles();
+          return;
+        }
+        self.state = 'pending';
+        try {
+          const rootStore = getRoot<{
+            client: { getTorrentFileStates: (id: number) => Promise<FileStates> };
+          }>(self);
+          const states: FileStates = yield rootStore.client.getTorrentFileStates(self.id);
+          if (!isAlive(self)) return;
+          self.state = 'done';
+          // Not the files that are listed: a magnet has just received its own
+          if (states.downloaded.length !== self.files.length) {
+            yield self.fetchFiles();
+            return;
+          }
+          self.files.slice().forEach((file, i) => {
+            const downloaded = states.downloaded[i];
+            const priority = states.priority[i];
+            const wanted = states.wanted[i];
+            if (
+              file.downloaded === downloaded &&
+              file.priority === priority &&
+              file.wanted === wanted
+            ) {
+              return;
+            }
+            const { name, shortName, size } = file;
+            self.files[i] = cast({ name, shortName, size, downloaded, priority, wanted });
+          });
+        } catch (err) {
+          logger.error('refreshFiles error', err);
           if (isAlive(self)) {
             self.state = 'error';
           }

@@ -365,3 +365,44 @@ describe('FileService.setPriority', () => {
     expect(resolved).toBe(3);
   });
 });
+
+describe('FileService.getFileStates', () => {
+  it('asks for what moves only, never for the names', async () => {
+    const transport = createTransport({
+      result: 'success',
+      arguments: {
+        torrents: [
+          {
+            id: 3,
+            hashString: 'abc',
+            fileStats: [
+              { bytesCompleted: 5, wanted: true, priority: 0 },
+              { bytesCompleted: 0, wanted: false, priority: -1 },
+            ],
+          },
+        ],
+      },
+    });
+
+    // On the scale of getFileList
+    await expect(new FileService(transport as never).getFileStates('abc')).resolves.toEqual({
+      downloaded: [5, 0],
+      priority: [2, 1],
+      wanted: [true, false],
+    });
+    expect(transport.sendAction.mock.calls[0][0]).toEqual({
+      method: 'torrent-get',
+      arguments: { fields: ['id', 'hashString', 'fileStats'], ids: ['abc'] },
+    });
+  });
+
+  it('refuses the answer about another torrent', async () => {
+    const transport = createTransport({
+      result: 'success',
+      arguments: { torrents: [{ id: 99, fileStats: [] }] },
+    });
+    await expect(new FileService(transport as never).getFileStates(1)).rejects.toThrow(
+      "Files don't received"
+    );
+  });
+});

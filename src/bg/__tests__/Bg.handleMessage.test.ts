@@ -48,6 +48,7 @@ const CLIENT_METHODS = [
   'sendFiles',
   'getFreeSpace',
   'getFileList',
+  'getFileStates',
   'getPeers',
   'setPriority',
   'rename',

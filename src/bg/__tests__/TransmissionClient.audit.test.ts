@@ -208,6 +208,7 @@ describe('TransmissionClient — forwarding to the torrent service', () => {
 describe('TransmissionClient — forwarding to the file and settings services', () => {
   const CASES: Array<[keyof TransmissionClient, 'file' | 'settings', string, unknown[]]> = [
     ['getFileList', 'file', 'getFileList', [3]],
+    ['getFileStates', 'file', 'getFileStates', [3]],
     ['setPriority', 'file', 'setPriority', [3, 1, [0, 2]]],
     ['setWanted', 'file', 'setWanted', [3, false, [1]]],
     ['getFreeSpace', 'settings', 'getFreeSpace', ['/data']],

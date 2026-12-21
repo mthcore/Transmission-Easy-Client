@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
 /** Rows rendered beyond each edge of the viewport, so fast scrolling and
  * keyboard navigation never hit a blank strip */
-const OVERSCAN = 15;
+const OVERSCAN = 10;
 
 /** Until the first real row is measured */
 const DEFAULT_ROW_HEIGHT = 27;
@@ -56,8 +56,7 @@ export function useVirtualRows<T extends HTMLElement = HTMLTableSectionElement>(
     const viewTop = Math.max(0, container.scrollTop - headerOffsetRef.current);
     const viewHeight = container.clientHeight || 600;
     const start = Math.max(0, Math.floor(viewTop / rowHeight) - OVERSCAN);
-    const visible = Math.ceil(viewHeight / rowHeight) + OVERSCAN * 2;
-    const end = Math.min(rowCount, start + visible);
+    const end = Math.min(rowCount, Math.ceil((viewTop + viewHeight) / rowHeight) + OVERSCAN);
     // Functional update: scroll events outnumber actual range changes, and a
     // same-value set skips the re-render entirely
     setRange((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));

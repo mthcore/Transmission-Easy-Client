@@ -174,7 +174,14 @@
     sure?: boolean;
   }
 
-  const site = (host: string) => host.split('.').slice(-2).join('.');
+  // Two labels make a site, or three under a country's own second level:
+  // ads.co.uk is no part of tracker.co.uk
+  const site = (host: string) => {
+    const labels = host.split('.');
+    const country = labels[labels.length - 1]?.length === 2;
+    const shared = /^(ac|co|com|edu|go|gov|ne|net|or|org)$/.test(labels[labels.length - 2] ?? '');
+    return labels.slice(labels.length > 2 && country && shared ? -3 : -2).join('.');
+  };
 
   /**
    * Hands an address to the extension instead of letting the page open it.

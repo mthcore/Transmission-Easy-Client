@@ -98,6 +98,9 @@ class SettingsService {
   private applySettings: (settings: NormalizedSettings) => void;
   private _lastSessionStats: { sessionDownloaded?: number; sessionUploaded?: number } = {};
 
+  private readsStarted = 0;
+  private readApplied = 0;
+
   constructor(
     transport: TransmissionTransport,
     applySettings: (settings: NormalizedSettings) => void
@@ -112,12 +115,19 @@ class SettingsService {
    * those counters, and paying two RPCs per options toggle is pure waste.
    */
   updateSettings(withStats = true): Promise<void> {
+    const read = ++this.readsStarted;
+    // A read that waited on the counters must not undo a later one
+    const apply = (settings: NormalizedSettings) => {
+      if (read < this.readApplied) return;
+      this.readApplied = read;
+      this.applySettings(settings);
+    };
     return this.transport.sendAction({ method: 'session-get' }).then((response) => {
       const settings = response.arguments as Record<string, unknown>;
       this.transport.rpcVersion = readKey<number>(settings, 'rpc-version', 0);
       const normalized = this.normalizeSettings(settings);
       if (!withStats) {
-        this.applySettings({ ...normalized, ...this._lastSessionStats });
+        apply({ ...normalized, ...this._lastSessionStats });
         return;
       }
       // The daemon owns the session counters; summing per-torrent lifetime
@@ -129,13 +139,13 @@ class SettingsService {
             sessionDownloaded: stats.currentStats.downloadedBytes,
             sessionUploaded: stats.currentStats.uploadedBytes,
           };
-          this.applySettings({ ...normalized, ...this._lastSessionStats });
+          apply({ ...normalized, ...this._lastSessionStats });
         },
         () => {
           // Reuse the last known counters: dropping them would flip the footer
           // back to the per-torrent lifetime sum, so the displayed totals would
           // jump between two completely different quantities
-          this.applySettings({ ...normalized, ...this._lastSessionStats });
+          apply({ ...normalized, ...this._lastSessionStats });
         }
       );
     });

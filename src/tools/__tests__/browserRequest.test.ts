@@ -50,6 +50,38 @@ describe('withReferer', () => {
     await withReferer('https://cdn.example/dl', undefined, async () => 1);
     expect(updates).toEqual([]);
   });
+
+  it('takes back an id a worker stopped mid-request left behind', async () => {
+    // Session rules outlive the worker, its counter does not
+    const live = new Map<number, string | undefined>();
+    Object.assign(chrome.declarativeNetRequest, {
+      updateSessionRules: vi.fn((options: Options, done: () => void) => {
+        options.removeRuleIds?.forEach((id) => live.delete(id));
+        if (options.addRules?.some(({ id }) => live.has(id))) {
+          Object.assign(chrome.runtime, {
+            lastError: { message: 'Rule does not have a unique ID' },
+          });
+        } else {
+          options.addRules?.forEach(({ id, action }) =>
+            live.set(id, action.requestHeaders?.[0].value)
+          );
+        }
+        done();
+        Reflect.deleteProperty(chrome.runtime, 'lastError');
+      }),
+    });
+    let next = 0;
+    await withReferer('https://cdn.example/dl', 'https://a.example/t', async () => {
+      next = [...live.keys()][0] + 1;
+    });
+    live.set(next, 'https://old.example/');
+
+    let sent: (string | undefined)[] = [];
+    await withReferer('https://cdn.example/dl', 'https://a.example/t', async () => {
+      sent = [...live.values()];
+    });
+    expect(sent).toEqual(['https://a.example/']);
+  });
 });
 
 describe('watchMagnetRedirect', () => {

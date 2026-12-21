@@ -435,14 +435,17 @@ function transformFoldersToTree(folders: Folder[]): MenuItem[] {
 
   // Maps a full path prefix to the display segment used for its menu node
   const lowKeyMap: Record<string, string> = {};
-  const tree: Record<string, unknown> = {};
+  // Maps, not objects: an object lists keys such as '2024' first, whatever
+  // the order of the folders
+  type Node = Map<string, Node | string>;
+  const tree: Node = new Map();
   places.forEach((place) => {
     const parts = place.split('/');
     if (parts[0] === '') {
       parts.unshift(parts.splice(0, 2).join(sep ?? '/'));
     }
 
-    let parentThree: Record<string, unknown> = tree;
+    let parentThree: Node = tree;
     parts.forEach((part, index) => {
       // Case-SENSITIVE key: Transmission daemons are overwhelmingly POSIX, so
       // '/data/Movies' and '/data/movies' are two different directories.
@@ -453,57 +456,48 @@ function transformFoldersToTree(folders: Folder[]): MenuItem[] {
       if (!caseKey) {
         caseKey = lowKeyMap[pathKey] = part;
       }
-      let subTree = parentThree[caseKey] as Record<string, unknown> | undefined;
-      if (!subTree) {
-        subTree = parentThree[caseKey] = {};
+      let subTree = parentThree.get(caseKey);
+      if (!(subTree instanceof Map)) {
+        subTree = new Map();
+        parentThree.set(caseKey, subTree);
       }
       if (index === parts.length - 1) {
-        subTree['./'] = place;
+        subTree.set('./', place);
       }
       parentThree = subTree;
     });
   });
 
-  const joinSingleParts = (tree: Record<string, unknown>, part: string) => {
-    const subTree = tree[part];
-    if (typeof subTree !== 'object' || subTree === null) return;
-
-    const subParts = Object.keys(subTree as Record<string, unknown>);
-    if (subParts.length === 1) {
-      const subPart = subParts[0];
-      if (subPart === './') {
-        tree[part] = (subTree as Record<string, unknown>)[subPart];
-      } else {
-        const joinedPart = part + sep + subPart;
-        delete tree[part];
-        tree[joinedPart] = (subTree as Record<string, unknown>)[subPart];
-        joinSingleParts(tree, joinedPart);
+  // A folder with a single entry joins it: '/data' + 'movies' -> '/data/movies',
+  // in the place the folder had
+  const joinSingleParts = (node: Node): Node => {
+    const joined: Node = new Map();
+    node.forEach((child, part) => {
+      let name = part;
+      let item = child;
+      while (item instanceof Map && item.size === 1) {
+        const [[subPart, only]] = item;
+        if (subPart !== './') name = name + sep + subPart;
+        item = only;
       }
-    } else {
-      subParts.forEach((subPart) => {
-        joinSingleParts(subTree as Record<string, unknown>, subPart);
-      });
-    }
+      joined.set(name, item instanceof Map ? joinSingleParts(item) : item);
+    });
+    return joined;
   };
-  Object.keys(tree).forEach((part) => {
-    joinSingleParts(tree, part);
-  });
 
   const menus: MenuItem[] = [];
-  const makeMenuItems = (tree: Record<string, unknown>, parentId?: string) => {
-    Object.entries(tree).forEach(([name, item]) => {
-      if (typeof item === 'object' && item !== null) {
-        const branch = item as Record<string, unknown>;
+  const makeMenuItems = (node: Node, parentId?: string) => {
+    node.forEach((item, name) => {
+      if (item instanceof Map) {
         const id = JSON.stringify({ type: 'branch', index: menus.length });
         menus.push({
           name: name,
           id,
           parentId,
         });
-        makeMenuItems(branch, id);
+        makeMenuItems(item, id);
       } else {
-        const place = item as string;
-        const folder = placeFolderMap[place];
+        const folder = placeFolderMap[item];
         const id = JSON.stringify({ type: 'folder', index: folders.indexOf(folder) });
         menus.push({
           name,
@@ -513,7 +507,7 @@ function transformFoldersToTree(folders: Folder[]): MenuItem[] {
       }
     });
   };
-  makeMenuItems(tree);
+  makeMenuItems(joinSingleParts(tree));
 
   return menus;
 }

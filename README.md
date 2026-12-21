@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf"><b>Install for Chrome</b></a>
+  &nbsp;|&nbsp; <a href="https://addons.mozilla.org/firefox/addon/transmission-easy-client-app/"><b>Install for Firefox</b></a>
   &nbsp;|&nbsp; <a href="RELEASE_NOTES.md">Release notes</a>
   &nbsp;|&nbsp; <a href="https://github.com/mthcore/Transmission-Easy-Client/issues">Report a problem</a>
 </p>
@@ -107,7 +108,7 @@
 | Browser | How |
 | --- | --- |
 | Chrome 111 or later | [Chrome Web Store](https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf) |
-| Firefox 140 or later | [Build it from source](#build-from-source) |
+| Firefox 140 or later | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/transmission-easy-client-app/). Mozilla is still reviewing it: until the page opens, [try the package of the release](https://github.com/mthcore/Transmission-Easy-Client/releases/latest) |
 | Opera | [Build it from source](#build-from-source) |
 
 It works with Transmission 2.x, 3.x and 4.x. What needs a recent server is only shown when yours supports it.

@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Estensione che aggiunge l'interfaccia web di Transmission al browser"
+        "message": "Controlla il tuo server Transmission: aggiungi torrent e magnet con il tasto destro, segui i download, scegli file e limiti."
     },
     "lang": {
         "message": "it"

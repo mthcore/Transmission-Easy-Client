@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "ส่วนขยายเพิ่มเว็บอินเทอร์เฟซ Transmission ในเบราว์เซอร์ของคุณ"
+        "message": "ควบคุมเซิร์ฟเวอร์ Transmission: เพิ่มทอร์เรนต์และแมกเน็ตด้วยการคลิกขวา ติดตามการดาวน์โหลด เลือกไฟล์และจำกัดความเร็ว"
     },
     "lang": {
         "message": "th"

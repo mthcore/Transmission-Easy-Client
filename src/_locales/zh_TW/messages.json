@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "擴充功能將 Transmission 網頁介面加入您的瀏覽器"
+        "message": "遠端管理您的 Transmission 伺服器：按右鍵新增種子和磁力連結，查看下載進度，選擇檔案，設定限速。"
     },
     "lang": {
         "message": "zh_TW"

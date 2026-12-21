@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Rozšíření přidává webové rozhraní Transmission do vašeho prohlížeče"
+        "message": "Ovládejte svůj server Transmission: přidávejte torrenty a magnety pravým tlačítkem, sledujte stahování, volte soubory a limity."
     },
     "lang": {
         "message": "cs"

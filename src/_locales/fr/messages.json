@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Cette extension vous permet d'utiliser Transmission directement dans votre navigateur"
+        "message": "Pilotez votre serveur Transmission : ajoutez torrents et magnets d'un clic droit, suivez-les, choisissez fichiers et limites."
     },
     "lang": {
         "message": "fr"

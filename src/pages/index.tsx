@@ -79,13 +79,15 @@ const Index = observer(() => {
       // most natural flow of all, select-then-Delete, goes dead.
       const target = e.target as HTMLElement;
       if (isTextEntry(target)) return;
-      // Enter on a focused button/link activates that control; firing the
+      // A menu, list or dialog that took the key for itself has used it up
+      if (e.defaultPrevented) return;
+      // Enter on a focused button, link or menu item activates that control; firing the
       // start/stop shortcut at the same time acted on the whole selection
       // behind the user's back. (A focused checkbox is fine: Enter is inert
       // on checkboxes, so the shortcut may run.)
       if (
         e.key === 'Enter' &&
-        (target.closest('button, a, [role="button"]') !== null ||
+        (target.closest('button, a, [role="button"], [role^="menuitem"]') !== null ||
           (target.tagName === 'INPUT' &&
             ['button', 'submit'].includes((target as HTMLInputElement).type)))
       ) {

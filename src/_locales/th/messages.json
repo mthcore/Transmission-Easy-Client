@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "มืด"
     },
-    "configureClient": {
-        "message": "กำหนดค่า Transmission"
-    },
-    "configureClientHint": {
-        "message": "กรุณากำหนดค่าการเชื่อมต่อเซิร์ฟเวอร์ Transmission เพื่อเริ่มต้นใช้งาน"
-    },
     "openOptions": {
         "message": "เปิดการตั้งค่า"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "ผสม"
+    },
+    "setupBackupTitle": {
+        "message": "กู้คืนการตั้งค่าของคุณหรือไม่"
+    },
+    "setupBackupHint": {
+        "message": "เบราว์เซอร์เก็บข้อมูลสำรองออนไลน์ของส่วนขยายนี้ไว้ คุณใช้งานต่อจากเดิมได้ทันที"
+    },
+    "setupBackupServer": {
+        "message": "เซิร์ฟเวอร์ของคุณ พร้อมชื่อผู้ใช้และรหัสผ่าน"
+    },
+    "setupBackupPrefs": {
+        "message": "ค่ากำหนดของคุณ"
+    },
+    "setupBackupPrefsHint": {
+        "message": "การแสดงผล การแจ้งเตือน เมนูบริบท และโฟลเดอร์"
+    },
+    "setupManual": {
+        "message": "ตั้งค่าด้วยตนเอง"
+    },
+    "setupStepBackup": {
+        "message": "ข้อมูลสำรองของคุณ"
+    },
+    "setupStepAddress": {
+        "message": "ที่อยู่"
+    },
+    "setupStepReady": {
+        "message": "พร้อมแล้ว"
+    },
+    "setupAddressTitle": {
+        "message": "เซิร์ฟเวอร์ของคุณอยู่ที่ไหน"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission ต้องทำงานอยู่ และเปิดการเข้าถึงระยะไกลไว้"
+    },
+    "setupAddressLabel": {
+        "message": "ที่อยู่ของ Transmission"
+    },
+    "setupAddressHint": {
+        "message": "วางที่อยู่ที่คุณเปิดในเบราว์เซอร์เพื่อดู Transmission ระบบจะหาพอร์ตและเส้นทางให้เอง"
+    },
+    "setupContinue": {
+        "message": "ดำเนินการต่อ"
+    },
+    "setupBack": {
+        "message": "ย้อนกลับ"
+    },
+    "setupConnecting": {
+        "message": "กำลังเชื่อมต่อ…"
+    },
+    "setupConnect": {
+        "message": "เชื่อมต่อ"
+    },
+    "setupAccountTitle": {
+        "message": "เซิร์ฟเวอร์ของคุณมีการป้องกัน"
+    },
+    "setupAccountHint": {
+        "message": "$server$ ขอชื่อผู้ใช้และรหัสผ่านของ Transmission",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "เชื่อมต่อแล้ว"
+    },
+    "setupReadyHint": {
+        "message": "$server$ ตอบกลับแล้ว เลือกวิธีแสดงทอร์เรนต์ของคุณ คุณเปลี่ยนภายหลังได้",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "เก็บข้อมูลสำรองออนไลน์"
+    },
+    "setupKeepBackupHint": {
+        "message": "การตั้งค่าของคุณ รวมถึงรหัสผ่าน จะถูกบันทึกในบัญชีเบราว์เซอร์สำหรับคอมพิวเตอร์เครื่องอื่นของคุณ"
+    },
+    "setupOpenList": {
+        "message": "ดูทอร์เรนต์ของฉัน"
+    },
+    "setupUnreachable": {
+        "message": "ไม่มีการตอบกลับจากที่อยู่นี้"
+    },
+    "setupUnreachableHint": {
+        "message": "ตรวจสอบที่อยู่และพอร์ต และตรวจสอบว่า Transmission ทำงานอยู่"
+    },
+    "setupCertificateHint": {
+        "message": "หากเซิร์ฟเวอร์ใช้ใบรับรองของตัวเอง ให้เปิดที่อยู่นี้ในแท็บและยอมรับใบรับรองก่อน"
+    },
+    "setupDenied": {
+        "message": "เซิร์ฟเวอร์ปฏิเสธคอมพิวเตอร์เครื่องนี้"
+    },
+    "setupDeniedHint": {
+        "message": "ใน Transmission ให้เพิ่มที่อยู่ IP ของคอมพิวเตอร์นี้ในรายการที่อนุญาตสำหรับการเข้าถึงระยะไกล แล้วลองอีกครั้ง"
+    },
+    "setupHostRefused": {
+        "message": "เซิร์ฟเวอร์ปฏิเสธชื่อนี้"
+    },
+    "setupHostRefusedHint": {
+        "message": "ใช้ที่อยู่ IP แทน หรือเพิ่มชื่อนี้ในรายการโฮสต์ที่อนุญาตของ Transmission"
+    },
+    "setupNotTransmission": {
+        "message": "นี่ไม่ใช่ Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "มีบางอย่างตอบกลับจากที่อยู่นี้ แต่ไม่ใช่ Transmission ตรวจสอบพอร์ตและเส้นทาง"
+    },
+    "setupWrongAccount": {
+        "message": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+    },
+    "setupWrongAccountHint": {
+        "message": "ใช้ชื่อผู้ใช้และรหัสผ่านที่กำหนดใน Transmission สำหรับการเข้าถึงระยะไกล"
+    },
+    "setupBackupFailed": {
+        "message": "บันทึกข้อมูลสำรองออนไลน์ไม่ได้ คุณลองอีกครั้งได้ในการตั้งค่า"
     }
 }

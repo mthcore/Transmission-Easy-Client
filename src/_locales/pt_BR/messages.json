@@ -446,12 +446,6 @@
     "themeDark": {
         "message": "Escuro"
     },
-    "configureClient": {
-        "message": "Configurar Transmission"
-    },
-    "configureClientHint": {
-        "message": "Por favor, configure a conexão com seu servidor Transmission para começar."
-    },
     "openOptions": {
         "message": "Abrir configurações"
     },
@@ -1571,5 +1565,123 @@
     },
     "mixedPriority": {
         "message": "Mista"
+    },
+    "setupBackupTitle": {
+        "message": "Restaurar suas configurações?"
+    },
+    "setupBackupHint": {
+        "message": "Seu navegador guarda um backup on-line desta extensão. Você pode continuar exatamente de onde parou."
+    },
+    "setupBackupServer": {
+        "message": "Seu servidor, com usuário e senha"
+    },
+    "setupBackupPrefs": {
+        "message": "Suas preferências"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Exibição, notificações, menu de contexto e pastas"
+    },
+    "setupManual": {
+        "message": "Configurar manualmente"
+    },
+    "setupStepBackup": {
+        "message": "Seu backup"
+    },
+    "setupStepAddress": {
+        "message": "Endereço"
+    },
+    "setupStepReady": {
+        "message": "Tudo pronto"
+    },
+    "setupAddressTitle": {
+        "message": "Onde está seu servidor?"
+    },
+    "setupAddressIntro": {
+        "message": "O Transmission precisa estar em execução, com o acesso remoto ativado."
+    },
+    "setupAddressLabel": {
+        "message": "Endereço do Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Cole o endereço que você abre no navegador para ver o Transmission. A porta e o caminho são reconhecidos automaticamente."
+    },
+    "setupContinue": {
+        "message": "Continuar"
+    },
+    "setupBack": {
+        "message": "Voltar"
+    },
+    "setupConnecting": {
+        "message": "Conectando…"
+    },
+    "setupConnect": {
+        "message": "Conectar"
+    },
+    "setupAccountTitle": {
+        "message": "Seu servidor está protegido"
+    },
+    "setupAccountHint": {
+        "message": "$server$ pede o usuário e a senha do Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Você está conectado"
+    },
+    "setupReadyHint": {
+        "message": "$server$ responde. Escolha como exibir seus torrents; você pode mudar depois.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Manter um backup on-line"
+    },
+    "setupKeepBackupHint": {
+        "message": "Suas configurações, incluindo a senha, serão salvas na conta do navegador para seus outros computadores."
+    },
+    "setupOpenList": {
+        "message": "Ver meus torrents"
+    },
+    "setupUnreachable": {
+        "message": "Nenhuma resposta neste endereço"
+    },
+    "setupUnreachableHint": {
+        "message": "Verifique o endereço e a porta, e se o Transmission está em execução."
+    },
+    "setupCertificateHint": {
+        "message": "Se o servidor usa um certificado próprio, abra antes este endereço em uma aba e aceite-o."
+    },
+    "setupDenied": {
+        "message": "O servidor recusa este computador"
+    },
+    "setupDeniedHint": {
+        "message": "No Transmission, adicione o endereço IP deste computador à lista de permissões do acesso remoto e tente de novo."
+    },
+    "setupHostRefused": {
+        "message": "O servidor recusa este nome"
+    },
+    "setupHostRefusedHint": {
+        "message": "Use o endereço IP dele ou adicione o nome à lista de hosts permitidos do Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Isto não é o Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Algo responde neste endereço, mas não é o Transmission. Verifique a porta e o caminho."
+    },
+    "setupWrongAccount": {
+        "message": "Usuário ou senha incorretos"
+    },
+    "setupWrongAccountHint": {
+        "message": "Use os definidos no Transmission para o acesso remoto."
+    },
+    "setupBackupFailed": {
+        "message": "Não foi possível salvar o backup on-line. Você pode tentar de novo nas configurações."
     }
 }

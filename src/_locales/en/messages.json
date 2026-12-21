@@ -446,12 +446,6 @@
     "themeDark": {
         "message": "Dark"
     },
-    "configureClient": {
-        "message": "Configure Transmission"
-    },
-    "configureClientHint": {
-        "message": "Please configure your Transmission server connection to get started."
-    },
     "openOptions": {
         "message": "Open Settings"
     },
@@ -1628,5 +1622,123 @@
     "mixedPriority": {
         "message": "Mixed",
         "description": "Priority of a folder whose files do not all have the same one"
+    },
+    "setupBackupTitle": {
+        "message": "Restore your settings?"
+    },
+    "setupBackupHint": {
+        "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+    },
+    "setupBackupServer": {
+        "message": "Your server, with its username and password"
+    },
+    "setupBackupPrefs": {
+        "message": "Your preferences"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Display, notifications, context menu and folders"
+    },
+    "setupManual": {
+        "message": "Set up by hand"
+    },
+    "setupStepBackup": {
+        "message": "Your backup"
+    },
+    "setupStepAddress": {
+        "message": "Address"
+    },
+    "setupStepReady": {
+        "message": "All set"
+    },
+    "setupAddressTitle": {
+        "message": "Where is your server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission must be running, with remote access turned on."
+    },
+    "setupAddressLabel": {
+        "message": "Transmission address"
+    },
+    "setupAddressHint": {
+        "message": "Paste the address you open in your browser to see Transmission. The port and the path are worked out for you."
+    },
+    "setupContinue": {
+        "message": "Continue"
+    },
+    "setupBack": {
+        "message": "Back"
+    },
+    "setupConnecting": {
+        "message": "Connecting…"
+    },
+    "setupConnect": {
+        "message": "Connect"
+    },
+    "setupAccountTitle": {
+        "message": "Your server is protected"
+    },
+    "setupAccountHint": {
+        "message": "$server$ asks for the username and password of Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "You are connected"
+    },
+    "setupReadyHint": {
+        "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Keep an online backup"
+    },
+    "setupKeepBackupHint": {
+        "message": "Your settings, password included, will be stored in your browser account for your other computers."
+    },
+    "setupOpenList": {
+        "message": "See my torrents"
+    },
+    "setupUnreachable": {
+        "message": "No answer at this address"
+    },
+    "setupUnreachableHint": {
+        "message": "Check the address and the port, and that Transmission is running."
+    },
+    "setupCertificateHint": {
+        "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+    },
+    "setupDenied": {
+        "message": "The server refuses this computer"
+    },
+    "setupDeniedHint": {
+        "message": "In Transmission, add the IP address of this computer to the whitelist of the remote access, then try again."
+    },
+    "setupHostRefused": {
+        "message": "The server refuses this name"
+    },
+    "setupHostRefusedHint": {
+        "message": "Use its IP address instead, or add the name to the host whitelist of Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "This is not Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Something answers at this address, but it is not Transmission. Check the port and the path."
+    },
+    "setupWrongAccount": {
+        "message": "Wrong username or password"
+    },
+    "setupWrongAccountHint": {
+        "message": "Use the ones chosen in Transmission for the remote access."
+    },
+    "setupBackupFailed": {
+        "message": "The online backup could not be saved. You can try again in the settings."
     }
 }

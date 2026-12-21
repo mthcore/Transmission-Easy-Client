@@ -142,7 +142,7 @@ const config = {
         ]
       },
       {
-        test: /\.(gif|png|svg)$/,
+        test: /\.(gif|png|svg|webp)$/,
         type: 'asset',
         parser: {
           dataUrlCondition: {

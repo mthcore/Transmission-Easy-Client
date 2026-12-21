@@ -447,12 +447,6 @@
     "themeDark": {
         "message": "Тёмная"
     },
-    "configureClient": {
-        "message": "Настроить Transmission"
-    },
-    "configureClientHint": {
-        "message": "Пожалуйста, настройте подключение к серверу Transmission для начала работы."
-    },
     "openOptions": {
         "message": "Открыть настройки"
     },
@@ -1584,5 +1578,123 @@
     },
     "mixedPriority": {
         "message": "Разный"
+    },
+    "setupBackupTitle": {
+        "message": "Восстановить ваши настройки?"
+    },
+    "setupBackupHint": {
+        "message": "В браузере есть онлайн-копия настроек этого расширения. Вы можете продолжить с того же места."
+    },
+    "setupBackupServer": {
+        "message": "Ваш сервер с именем пользователя и паролем"
+    },
+    "setupBackupPrefs": {
+        "message": "Ваши предпочтения"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Вид, уведомления, контекстное меню и папки"
+    },
+    "setupManual": {
+        "message": "Настроить вручную"
+    },
+    "setupStepBackup": {
+        "message": "Ваша копия"
+    },
+    "setupStepAddress": {
+        "message": "Адрес"
+    },
+    "setupStepReady": {
+        "message": "Готово"
+    },
+    "setupAddressTitle": {
+        "message": "Где находится ваш сервер?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission должен быть запущен, а удалённый доступ включён."
+    },
+    "setupAddressLabel": {
+        "message": "Адрес Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Вставьте адрес, по которому вы открываете Transmission в браузере. Порт и путь определятся сами."
+    },
+    "setupContinue": {
+        "message": "Продолжить"
+    },
+    "setupBack": {
+        "message": "Назад"
+    },
+    "setupConnecting": {
+        "message": "Подключение…"
+    },
+    "setupConnect": {
+        "message": "Подключиться"
+    },
+    "setupAccountTitle": {
+        "message": "Ваш сервер защищён"
+    },
+    "setupAccountHint": {
+        "message": "$server$ запрашивает имя пользователя и пароль Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Подключено"
+    },
+    "setupReadyHint": {
+        "message": "$server$ отвечает. Выберите, как показывать торренты. Это можно изменить позже.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Хранить онлайн-копию"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ваши настройки, включая пароль, сохранятся в учётной записи браузера для других ваших компьютеров."
+    },
+    "setupOpenList": {
+        "message": "Показать мои торренты"
+    },
+    "setupUnreachable": {
+        "message": "Нет ответа по этому адресу"
+    },
+    "setupUnreachableHint": {
+        "message": "Проверьте адрес и порт, а также что Transmission запущен."
+    },
+    "setupCertificateHint": {
+        "message": "Если у сервера собственный сертификат, сначала откройте этот адрес во вкладке и примите его."
+    },
+    "setupDenied": {
+        "message": "Сервер отклоняет этот компьютер"
+    },
+    "setupDeniedHint": {
+        "message": "В Transmission добавьте IP-адрес этого компьютера в белый список удалённого доступа и повторите попытку."
+    },
+    "setupHostRefused": {
+        "message": "Сервер отклоняет это имя"
+    },
+    "setupHostRefusedHint": {
+        "message": "Используйте IP-адрес сервера или добавьте имя в белый список хостов Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Это не Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "По этому адресу что-то отвечает, но это не Transmission. Проверьте порт и путь."
+    },
+    "setupWrongAccount": {
+        "message": "Неверное имя пользователя или пароль"
+    },
+    "setupWrongAccountHint": {
+        "message": "Используйте данные, заданные в Transmission для удалённого доступа."
+    },
+    "setupBackupFailed": {
+        "message": "Не удалось сохранить онлайн-копию. Вы можете повторить попытку в настройках."
     }
 }

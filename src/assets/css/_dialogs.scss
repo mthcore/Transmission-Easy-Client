@@ -617,51 +617,6 @@ div.loading {
   }
 }
 
-// Go to options overlay (shown when not configured)
-.go-in-options {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background-color: var(--bg-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  .go-in-options-content {
-    text-align: center;
-    padding: 32px;
-    max-width: 400px;
-
-    h2 {
-      margin: 0 0 16px 0;
-      font-size: 1.25rem;
-      color: var(--text-color);
-    }
-
-    p {
-      margin: 0 0 24px 0;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    button {
-      padding: 12px 24px;
-      background-color: var(--primary-color);
-      color: #fff;
-      border: none;
-      border-radius: $radius;
-      font-size: $font-size-base;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color $transition-base;
-
-      &:hover {
-        background-color: var(--primary-hover);
-      }
-    }
-  }
-}
-
 // Error boundary
 .error-boundary {
   padding: 24px;

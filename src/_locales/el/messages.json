@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Σκοτεινό"
     },
-    "configureClient": {
-        "message": "Διαμόρφωση Transmission"
-    },
-    "configureClientHint": {
-        "message": "Παρακαλώ διαμορφώστε τη σύνδεση διακομιστή Transmission για να ξεκινήσετε."
-    },
     "openOptions": {
         "message": "Άνοιγμα Ρυθμίσεων"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Μικτή"
+    },
+    "setupBackupTitle": {
+        "message": "Επαναφορά των ρυθμίσεών σας;"
+    },
+    "setupBackupHint": {
+        "message": "Το πρόγραμμα περιήγησης κρατά ένα διαδικτυακό αντίγραφο αυτής της επέκτασης. Μπορείτε να συνεχίσετε από εκεί που μείνατε."
+    },
+    "setupBackupServer": {
+        "message": "Ο διακομιστής σας, με όνομα χρήστη και κωδικό"
+    },
+    "setupBackupPrefs": {
+        "message": "Οι προτιμήσεις σας"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Εμφάνιση, ειδοποιήσεις, μενού περιβάλλοντος και φάκελοι"
+    },
+    "setupManual": {
+        "message": "Ρύθμιση με το χέρι"
+    },
+    "setupStepBackup": {
+        "message": "Το αντίγραφό σας"
+    },
+    "setupStepAddress": {
+        "message": "Διεύθυνση"
+    },
+    "setupStepReady": {
+        "message": "Έτοιμο"
+    },
+    "setupAddressTitle": {
+        "message": "Πού είναι ο διακομιστής σας;"
+    },
+    "setupAddressIntro": {
+        "message": "Το Transmission πρέπει να εκτελείται, με ενεργή την απομακρυσμένη πρόσβαση."
+    },
+    "setupAddressLabel": {
+        "message": "Διεύθυνση του Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Επικολλήστε τη διεύθυνση που ανοίγετε για να δείτε το Transmission. Η θύρα και η διαδρομή αναγνωρίζονται αυτόματα."
+    },
+    "setupContinue": {
+        "message": "Συνέχεια"
+    },
+    "setupBack": {
+        "message": "Πίσω"
+    },
+    "setupConnecting": {
+        "message": "Σύνδεση…"
+    },
+    "setupConnect": {
+        "message": "Σύνδεση"
+    },
+    "setupAccountTitle": {
+        "message": "Ο διακομιστής σας προστατεύεται"
+    },
+    "setupAccountHint": {
+        "message": "Το $server$ ζητά το όνομα χρήστη και τον κωδικό του Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Συνδεθήκατε"
+    },
+    "setupReadyHint": {
+        "message": "Το $server$ απαντά. Επιλέξτε πώς θα εμφανίζονται τα torrent. Μπορείτε να το αλλάξετε αργότερα.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Διατήρηση διαδικτυακού αντιγράφου"
+    },
+    "setupKeepBackupHint": {
+        "message": "Οι ρυθμίσεις σας, μαζί με τον κωδικό, θα αποθηκευτούν στον λογαριασμό του προγράμματος περιήγησης για τους άλλους υπολογιστές σας."
+    },
+    "setupOpenList": {
+        "message": "Προβολή των torrent μου"
+    },
+    "setupUnreachable": {
+        "message": "Καμία απάντηση σε αυτή τη διεύθυνση"
+    },
+    "setupUnreachableHint": {
+        "message": "Ελέγξτε τη διεύθυνση και τη θύρα, και ότι το Transmission εκτελείται."
+    },
+    "setupCertificateHint": {
+        "message": "Αν ο διακομιστής έχει δικό του πιστοποιητικό, ανοίξτε πρώτα τη διεύθυνση σε μια καρτέλα και αποδεχτείτε το."
+    },
+    "setupDenied": {
+        "message": "Ο διακομιστής απορρίπτει αυτόν τον υπολογιστή"
+    },
+    "setupDeniedHint": {
+        "message": "Στο Transmission, προσθέστε τη διεύθυνση IP αυτού του υπολογιστή στη λίστα επιτρεπόμενων της απομακρυσμένης πρόσβασης και δοκιμάστε ξανά."
+    },
+    "setupHostRefused": {
+        "message": "Ο διακομιστής απορρίπτει αυτό το όνομα"
+    },
+    "setupHostRefusedHint": {
+        "message": "Χρησιμοποιήστε τη διεύθυνση IP του ή προσθέστε το όνομα στη λίστα επιτρεπόμενων κεντρικών υπολογιστών του Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Αυτό δεν είναι το Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Κάτι απαντά σε αυτή τη διεύθυνση, αλλά δεν είναι το Transmission. Ελέγξτε τη θύρα και τη διαδρομή."
+    },
+    "setupWrongAccount": {
+        "message": "Λάθος όνομα χρήστη ή κωδικός"
+    },
+    "setupWrongAccountHint": {
+        "message": "Χρησιμοποιήστε αυτά που ορίστηκαν στο Transmission για την απομακρυσμένη πρόσβαση."
+    },
+    "setupBackupFailed": {
+        "message": "Δεν ήταν δυνατή η αποθήκευση του διαδικτυακού αντιγράφου. Μπορείτε να δοκιμάσετε ξανά στις ρυθμίσεις."
     }
 }

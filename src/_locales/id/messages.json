@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Gelap"
     },
-    "configureClient": {
-        "message": "Konfigurasi Transmission"
-    },
-    "configureClientHint": {
-        "message": "Silakan konfigurasi koneksi server Transmission Anda untuk memulai."
-    },
     "openOptions": {
         "message": "Buka Pengaturan"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Campuran"
+    },
+    "setupBackupTitle": {
+        "message": "Pulihkan pengaturan Anda?"
+    },
+    "setupBackupHint": {
+        "message": "Browser Anda menyimpan cadangan online ekstensi ini. Anda dapat melanjutkan dari tempat terakhir."
+    },
+    "setupBackupServer": {
+        "message": "Server Anda, dengan nama pengguna dan kata sandinya"
+    },
+    "setupBackupPrefs": {
+        "message": "Preferensi Anda"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Tampilan, notifikasi, menu konteks, dan folder"
+    },
+    "setupManual": {
+        "message": "Atur secara manual"
+    },
+    "setupStepBackup": {
+        "message": "Cadangan Anda"
+    },
+    "setupStepAddress": {
+        "message": "Alamat"
+    },
+    "setupStepReady": {
+        "message": "Siap"
+    },
+    "setupAddressTitle": {
+        "message": "Di mana server Anda?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission harus berjalan dengan akses jarak jauh aktif."
+    },
+    "setupAddressLabel": {
+        "message": "Alamat Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Tempel alamat yang Anda buka di browser untuk melihat Transmission. Port dan jalurnya dikenali secara otomatis."
+    },
+    "setupContinue": {
+        "message": "Lanjutkan"
+    },
+    "setupBack": {
+        "message": "Kembali"
+    },
+    "setupConnecting": {
+        "message": "Menghubungkan…"
+    },
+    "setupConnect": {
+        "message": "Hubungkan"
+    },
+    "setupAccountTitle": {
+        "message": "Server Anda dilindungi"
+    },
+    "setupAccountHint": {
+        "message": "$server$ meminta nama pengguna dan kata sandi Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Anda terhubung"
+    },
+    "setupReadyHint": {
+        "message": "$server$ merespons. Pilih cara menampilkan torrent Anda; Anda dapat mengubahnya nanti.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Simpan cadangan online"
+    },
+    "setupKeepBackupHint": {
+        "message": "Pengaturan Anda, termasuk kata sandi, akan disimpan di akun browser untuk komputer Anda yang lain."
+    },
+    "setupOpenList": {
+        "message": "Lihat torrent saya"
+    },
+    "setupUnreachable": {
+        "message": "Tidak ada respons di alamat ini"
+    },
+    "setupUnreachableHint": {
+        "message": "Periksa alamat dan port, dan pastikan Transmission berjalan."
+    },
+    "setupCertificateHint": {
+        "message": "Jika server memakai sertifikatnya sendiri, buka dulu alamat ini di tab dan terima sertifikatnya."
+    },
+    "setupDenied": {
+        "message": "Server menolak komputer ini"
+    },
+    "setupDeniedHint": {
+        "message": "Di Transmission, tambahkan alamat IP komputer ini ke daftar putih akses jarak jauh, lalu coba lagi."
+    },
+    "setupHostRefused": {
+        "message": "Server menolak nama ini"
+    },
+    "setupHostRefusedHint": {
+        "message": "Gunakan alamat IP-nya, atau tambahkan nama ini ke daftar putih host Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Ini bukan Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Ada yang merespons di alamat ini, tetapi bukan Transmission. Periksa port dan jalurnya."
+    },
+    "setupWrongAccount": {
+        "message": "Nama pengguna atau kata sandi salah"
+    },
+    "setupWrongAccountHint": {
+        "message": "Gunakan yang dipilih di Transmission untuk akses jarak jauh."
+    },
+    "setupBackupFailed": {
+        "message": "Cadangan online tidak dapat disimpan. Anda dapat mencoba lagi di pengaturan."
     }
 }

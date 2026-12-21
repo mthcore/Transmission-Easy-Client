@@ -28,6 +28,7 @@ vi.mock('../../stores/RootStore', () => ({
 vi.mock('../../components/menu/Menu', () => ({ default: () => <div /> }));
 vi.mock('../../components/table/TorrentListTable', () => ({ default: () => <div /> }));
 vi.mock('../../components/table/FileListTable', () => ({ default: () => <div /> }));
+vi.mock('../FirstRun/FirstRun', () => ({ default: () => <div>first run</div> }));
 vi.mock('../../components/Footer', () => ({ default: () => <div /> }));
 vi.mock('../../components/Interval', () => ({ default: () => <div /> }));
 vi.mock('../../components/VisiblePage', () => ({ default: () => <div /> }));
@@ -115,6 +116,18 @@ beforeEach(() => {
 });
 
 describe('shortcuts — when they stand down', () => {
+  it('stays quiet during the first connection, which has no list yet', async () => {
+    await draw({
+      isPopup: true,
+      config: { setPopupMode: vi.fn(), theme: 'system', hostname: '' },
+    });
+    expect(document.body.textContent).toContain('first run');
+    await press('u', { ctrlKey: true });
+    await press('r');
+    expect(root.createDialog).not.toHaveBeenCalled();
+    expect(root.setRefreshing).not.toHaveBeenCalled();
+  });
+
   it('stays quiet while the user is typing', async () => {
     await draw({ torrentList: { selectedIds: [1], toggleSelectAll: vi.fn() } });
     const field = document.createElement('input');

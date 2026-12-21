@@ -8,6 +8,7 @@
 import type { TorrentId } from './index';
 import type { TorrentAddOptions } from '../bg/TorrentService';
 import type { SeedTimeRule } from './seedTimeLimit';
+import type { ServerConnection } from '../tools/serverUrl';
 
 // Discriminated union of all message types
 export type BgMessage =
@@ -31,6 +32,7 @@ export type BgMessage =
   | BlocklistUpdateMessage
   // Session operations
   | UpdateSettingsMessage
+  | ProbeServerMessage
   | SendFilesMessage
   | GetFreeSpaceMessage
   // Torrent modifications
@@ -196,6 +198,13 @@ export interface EncryptionMessage {
 // Session operations
 export interface UpdateSettingsMessage {
   action: 'updateSettings';
+}
+
+/** Looks for a Transmission among these, without saving anything */
+export interface ProbeServerMessage {
+  action: 'probeServer';
+  servers: ServerConnection[];
+  account?: { login: string; password: string };
 }
 
 export interface SendFilesMessage {

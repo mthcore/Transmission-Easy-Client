@@ -5,6 +5,7 @@ import type { IBgStore } from '../stores/BgStore';
 import BgStore from '../stores/BgStore';
 import { autorun } from 'mobx';
 import TransmissionClient from './TransmissionClient';
+import probeServer from './probeServer';
 import updateWebUiAuthRule from './webUiAuthRule';
 import MobxPatchLine from '../tools/MobxPatchLine';
 import { serializeError } from 'serialize-error';
@@ -342,6 +343,11 @@ class Bg {
         promise = this.whenReady()
           .then(() => this.bgStore.fetchConfig())
           .then(() => this.requireClient().updateSettings());
+        break;
+      }
+      case 'probeServer': {
+        // Not the client: it belongs to the saved settings, and there are none yet
+        promise = probeServer(message.servers ?? [], message.account);
         break;
       }
       case 'sendFiles': {

@@ -31,6 +31,15 @@ A modern layout, a new settings page, and every window redone. If you come from 
 
 ### New in 4.0.0
 
+**First connection**
+
+- A new installation is set up in the popup, in two or three steps. Paste the address of your server as your browser
+  shows it: the port, the path and the encryption are worked out. The username and the password are only asked for
+  when the server wants them.
+- If you made an online backup, it is offered first, and gives everything back in one click.
+- When the connection fails, the popup says why: no answer, refused by the server, not a Transmission, or a wrong
+  password.
+
 **Layouts and icons**
 
 - A modern layout, with two lines per torrent, next to the classic one.

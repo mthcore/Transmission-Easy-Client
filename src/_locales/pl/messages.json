@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Ciemny"
     },
-    "configureClient": {
-        "message": "Skonfiguruj Transmission"
-    },
-    "configureClientHint": {
-        "message": "Skonfiguruj połączenie z serwerem Transmission aby rozpocząć."
-    },
     "openOptions": {
         "message": "Otwórz Ustawienia"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Mieszany"
+    },
+    "setupBackupTitle": {
+        "message": "Przywrócić ustawienia?"
+    },
+    "setupBackupHint": {
+        "message": "Przeglądarka przechowuje kopię zapasową tego rozszerzenia online. Możesz wrócić dokładnie do miejsca, w którym skończyłeś."
+    },
+    "setupBackupServer": {
+        "message": "Twój serwer wraz z nazwą użytkownika i hasłem"
+    },
+    "setupBackupPrefs": {
+        "message": "Twoje preferencje"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Wygląd, powiadomienia, menu kontekstowe i foldery"
+    },
+    "setupManual": {
+        "message": "Skonfiguruj ręcznie"
+    },
+    "setupStepBackup": {
+        "message": "Twoja kopia"
+    },
+    "setupStepAddress": {
+        "message": "Adres"
+    },
+    "setupStepReady": {
+        "message": "Gotowe"
+    },
+    "setupAddressTitle": {
+        "message": "Gdzie jest Twój serwer?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission musi działać i mieć włączony dostęp zdalny."
+    },
+    "setupAddressLabel": {
+        "message": "Adres Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Wklej adres, pod którym otwierasz Transmission w przeglądarce. Port i ścieżka zostaną rozpoznane same."
+    },
+    "setupContinue": {
+        "message": "Dalej"
+    },
+    "setupBack": {
+        "message": "Wstecz"
+    },
+    "setupConnecting": {
+        "message": "Łączenie…"
+    },
+    "setupConnect": {
+        "message": "Połącz"
+    },
+    "setupAccountTitle": {
+        "message": "Twój serwer jest chroniony"
+    },
+    "setupAccountHint": {
+        "message": "$server$ wymaga nazwy użytkownika i hasła Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Połączono"
+    },
+    "setupReadyHint": {
+        "message": "$server$ odpowiada. Wybierz sposób wyświetlania torrentów; możesz go później zmienić.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Zachowaj kopię zapasową online"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ustawienia, łącznie z hasłem, zostaną zapisane na koncie przeglądarki dla Twoich innych komputerów."
+    },
+    "setupOpenList": {
+        "message": "Pokaż moje torrenty"
+    },
+    "setupUnreachable": {
+        "message": "Brak odpowiedzi pod tym adresem"
+    },
+    "setupUnreachableHint": {
+        "message": "Sprawdź adres i port oraz czy Transmission działa."
+    },
+    "setupCertificateHint": {
+        "message": "Jeśli serwer używa własnego certyfikatu, najpierw otwórz ten adres w karcie i go zaakceptuj."
+    },
+    "setupDenied": {
+        "message": "Serwer odrzuca ten komputer"
+    },
+    "setupDeniedHint": {
+        "message": "W Transmission dodaj adres IP tego komputera do białej listy dostępu zdalnego, a potem spróbuj ponownie."
+    },
+    "setupHostRefused": {
+        "message": "Serwer odrzuca tę nazwę"
+    },
+    "setupHostRefusedHint": {
+        "message": "Użyj adresu IP serwera albo dodaj nazwę do białej listy hostów Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "To nie jest Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Coś odpowiada pod tym adresem, ale nie jest to Transmission. Sprawdź port i ścieżkę."
+    },
+    "setupWrongAccount": {
+        "message": "Błędna nazwa użytkownika lub hasło"
+    },
+    "setupWrongAccountHint": {
+        "message": "Użyj tych, które wybrano w Transmission dla dostępu zdalnego."
+    },
+    "setupBackupFailed": {
+        "message": "Nie udało się zapisać kopii zapasowej online. Możesz spróbować ponownie w ustawieniach."
     }
 }

@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "深色"
     },
-    "configureClient": {
-        "message": "設定 Transmission"
-    },
-    "configureClientHint": {
-        "message": "請設定您的 Transmission 伺服器連線以開始使用。"
-    },
     "openOptions": {
         "message": "開啟設定"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "混合"
+    },
+    "setupBackupTitle": {
+        "message": "要還原您的設定嗎？"
+    },
+    "setupBackupHint": {
+        "message": "瀏覽器中保存著此擴充功能的線上備份。您可以從上次的狀態繼續使用。"
+    },
+    "setupBackupServer": {
+        "message": "您的伺服器，包括使用者名稱和密碼"
+    },
+    "setupBackupPrefs": {
+        "message": "您的偏好"
+    },
+    "setupBackupPrefsHint": {
+        "message": "顯示、通知、右鍵選單和資料夾"
+    },
+    "setupManual": {
+        "message": "手動設定"
+    },
+    "setupStepBackup": {
+        "message": "您的備份"
+    },
+    "setupStepAddress": {
+        "message": "位址"
+    },
+    "setupStepReady": {
+        "message": "完成"
+    },
+    "setupAddressTitle": {
+        "message": "您的伺服器在哪裡？"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission 必須正在執行，並已開啟遠端存取。"
+    },
+    "setupAddressLabel": {
+        "message": "Transmission 位址"
+    },
+    "setupAddressHint": {
+        "message": "貼上您在瀏覽器中開啟 Transmission 時使用的位址。連接埠和路徑會自動辨識。"
+    },
+    "setupContinue": {
+        "message": "繼續"
+    },
+    "setupBack": {
+        "message": "返回"
+    },
+    "setupConnecting": {
+        "message": "正在連線…"
+    },
+    "setupConnect": {
+        "message": "連線"
+    },
+    "setupAccountTitle": {
+        "message": "您的伺服器受到保護"
+    },
+    "setupAccountHint": {
+        "message": "$server$ 需要 Transmission 的使用者名稱和密碼。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "已連線"
+    },
+    "setupReadyHint": {
+        "message": "$server$ 有回應。請選擇種子的顯示方式，之後可以變更。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "保留線上備份"
+    },
+    "setupKeepBackupHint": {
+        "message": "您的設定（包括密碼）將儲存在瀏覽器帳戶中，供您的其他電腦使用。"
+    },
+    "setupOpenList": {
+        "message": "檢視我的種子"
+    },
+    "setupUnreachable": {
+        "message": "此位址沒有回應"
+    },
+    "setupUnreachableHint": {
+        "message": "請檢查位址和連接埠，並確認 Transmission 正在執行。"
+    },
+    "setupCertificateHint": {
+        "message": "如果伺服器使用自己的憑證，請先在分頁中開啟此位址並接受憑證。"
+    },
+    "setupDenied": {
+        "message": "伺服器拒絕了這部電腦"
+    },
+    "setupDeniedHint": {
+        "message": "請在 Transmission 中將這部電腦的 IP 位址加入遠端存取白名單，然後重試。"
+    },
+    "setupHostRefused": {
+        "message": "伺服器拒絕了此名稱"
+    },
+    "setupHostRefusedHint": {
+        "message": "請改用它的 IP 位址，或將此名稱加入 Transmission 的主機白名單。"
+    },
+    "setupNotTransmission": {
+        "message": "這不是 Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "此位址有回應，但不是 Transmission。請檢查連接埠和路徑。"
+    },
+    "setupWrongAccount": {
+        "message": "使用者名稱或密碼錯誤"
+    },
+    "setupWrongAccountHint": {
+        "message": "請使用在 Transmission 中為遠端存取設定的使用者名稱和密碼。"
+    },
+    "setupBackupFailed": {
+        "message": "無法儲存線上備份。您可以在設定中重試。"
     }
 }

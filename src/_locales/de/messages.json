@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Dunkel"
     },
-    "configureClient": {
-        "message": "Transmission konfigurieren"
-    },
-    "configureClientHint": {
-        "message": "Bitte konfigurieren Sie Ihre Transmission-Serververbindung um zu beginnen."
-    },
     "openOptions": {
         "message": "Einstellungen öffnen"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Gemischt"
+    },
+    "setupBackupTitle": {
+        "message": "Einstellungen wiederherstellen?"
+    },
+    "setupBackupHint": {
+        "message": "Ihr Browser enthält eine Online-Sicherung dieser Erweiterung. Sie können genau dort weitermachen, wo Sie aufgehört haben."
+    },
+    "setupBackupServer": {
+        "message": "Ihr Server mit Benutzername und Passwort"
+    },
+    "setupBackupPrefs": {
+        "message": "Ihre Vorlieben"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Anzeige, Benachrichtigungen, Kontextmenü und Ordner"
+    },
+    "setupManual": {
+        "message": "Manuell einrichten"
+    },
+    "setupStepBackup": {
+        "message": "Ihre Sicherung"
+    },
+    "setupStepAddress": {
+        "message": "Adresse"
+    },
+    "setupStepReady": {
+        "message": "Fertig"
+    },
+    "setupAddressTitle": {
+        "message": "Wo ist Ihr Server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission muss laufen und der Fernzugriff aktiviert sein."
+    },
+    "setupAddressLabel": {
+        "message": "Adresse von Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Fügen Sie die Adresse ein, unter der Sie Transmission im Browser öffnen. Port und Pfad werden automatisch erkannt."
+    },
+    "setupContinue": {
+        "message": "Weiter"
+    },
+    "setupBack": {
+        "message": "Zurück"
+    },
+    "setupConnecting": {
+        "message": "Verbinden…"
+    },
+    "setupConnect": {
+        "message": "Verbinden"
+    },
+    "setupAccountTitle": {
+        "message": "Ihr Server ist geschützt"
+    },
+    "setupAccountHint": {
+        "message": "$server$ verlangt den Benutzernamen und das Passwort von Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Sie sind verbunden"
+    },
+    "setupReadyHint": {
+        "message": "$server$ antwortet. Wählen Sie, wie Ihre Torrents angezeigt werden. Das lässt sich später ändern.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Online-Sicherung behalten"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ihre Einstellungen samt Passwort werden für Ihre anderen Computer in Ihrem Browser-Konto gespeichert."
+    },
+    "setupOpenList": {
+        "message": "Meine Torrents anzeigen"
+    },
+    "setupUnreachable": {
+        "message": "Keine Antwort unter dieser Adresse"
+    },
+    "setupUnreachableHint": {
+        "message": "Prüfen Sie Adresse und Port und ob Transmission läuft."
+    },
+    "setupCertificateHint": {
+        "message": "Falls Ihr Server ein eigenes Zertifikat hat, öffnen Sie diese Adresse zuerst in einem Tab und akzeptieren Sie es."
+    },
+    "setupDenied": {
+        "message": "Der Server lehnt diesen Computer ab"
+    },
+    "setupDeniedHint": {
+        "message": "Fügen Sie in Transmission die IP-Adresse dieses Computers zur Whitelist des Fernzugriffs hinzu und versuchen Sie es erneut."
+    },
+    "setupHostRefused": {
+        "message": "Der Server lehnt diesen Namen ab"
+    },
+    "setupHostRefusedHint": {
+        "message": "Verwenden Sie stattdessen seine IP-Adresse oder fügen Sie den Namen zur Host-Whitelist von Transmission hinzu."
+    },
+    "setupNotTransmission": {
+        "message": "Das ist nicht Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Unter dieser Adresse antwortet etwas, aber nicht Transmission. Prüfen Sie Port und Pfad."
+    },
+    "setupWrongAccount": {
+        "message": "Benutzername oder Passwort falsch"
+    },
+    "setupWrongAccountHint": {
+        "message": "Verwenden Sie die in Transmission für den Fernzugriff gewählten Daten."
+    },
+    "setupBackupFailed": {
+        "message": "Die Online-Sicherung konnte nicht gespeichert werden. Sie können es in den Einstellungen erneut versuchen."
     }
 }

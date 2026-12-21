@@ -425,12 +425,6 @@
     "themeDark": {
         "message": "Mørkt"
     },
-    "configureClient": {
-        "message": "Konfigurer Transmission"
-    },
-    "configureClientHint": {
-        "message": "Konfigurer Transmission-servertilkoblingen for å komme i gang."
-    },
     "openOptions": {
         "message": "Åpne innstillinger"
     },
@@ -1550,5 +1544,123 @@
     },
     "mixedPriority": {
         "message": "Blandet"
+    },
+    "setupBackupTitle": {
+        "message": "Gjenopprette innstillingene dine?"
+    },
+    "setupBackupHint": {
+        "message": "Nettleseren har en sikkerhetskopi av denne utvidelsen på nett. Du kan fortsette der du slapp."
+    },
+    "setupBackupServer": {
+        "message": "Serveren din, med brukernavn og passord"
+    },
+    "setupBackupPrefs": {
+        "message": "Dine preferanser"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Visning, varsler, hurtigmeny og mapper"
+    },
+    "setupManual": {
+        "message": "Sett opp manuelt"
+    },
+    "setupStepBackup": {
+        "message": "Din sikkerhetskopi"
+    },
+    "setupStepAddress": {
+        "message": "Adresse"
+    },
+    "setupStepReady": {
+        "message": "Klart"
+    },
+    "setupAddressTitle": {
+        "message": "Hvor er serveren din?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission må kjøre, med fjerntilgang slått på."
+    },
+    "setupAddressLabel": {
+        "message": "Adressen til Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Lim inn adressen du åpner i nettleseren for å se Transmission. Port og sti blir funnet automatisk."
+    },
+    "setupContinue": {
+        "message": "Fortsett"
+    },
+    "setupBack": {
+        "message": "Tilbake"
+    },
+    "setupConnecting": {
+        "message": "Kobler til…"
+    },
+    "setupConnect": {
+        "message": "Koble til"
+    },
+    "setupAccountTitle": {
+        "message": "Serveren din er beskyttet"
+    },
+    "setupAccountHint": {
+        "message": "$server$ ber om brukernavnet og passordet til Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Du er tilkoblet"
+    },
+    "setupReadyHint": {
+        "message": "$server$ svarer. Velg hvordan torrentene vises. Du kan endre det senere.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Behold en sikkerhetskopi på nett"
+    },
+    "setupKeepBackupHint": {
+        "message": "Innstillingene dine, også passordet, lagres i nettleserkontoen din for de andre datamaskinene dine."
+    },
+    "setupOpenList": {
+        "message": "Se torrentene mine"
+    },
+    "setupUnreachable": {
+        "message": "Ingen svar på denne adressen"
+    },
+    "setupUnreachableHint": {
+        "message": "Sjekk adressen og porten, og at Transmission kjører."
+    },
+    "setupCertificateHint": {
+        "message": "Hvis serveren bruker sitt eget sertifikat, må du først åpne adressen i en fane og godta det."
+    },
+    "setupDenied": {
+        "message": "Serveren avviser denne datamaskinen"
+    },
+    "setupDeniedHint": {
+        "message": "Legg til IP-adressen til denne datamaskinen i hvitelisten for fjerntilgang i Transmission, og prøv igjen."
+    },
+    "setupHostRefused": {
+        "message": "Serveren avviser dette navnet"
+    },
+    "setupHostRefusedHint": {
+        "message": "Bruk IP-adressen i stedet, eller legg navnet til i hvitelisten for verter i Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Dette er ikke Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Noe svarer på denne adressen, men det er ikke Transmission. Sjekk porten og stien."
+    },
+    "setupWrongAccount": {
+        "message": "Feil brukernavn eller passord"
+    },
+    "setupWrongAccountHint": {
+        "message": "Bruk dem som er valgt i Transmission for fjerntilgang."
+    },
+    "setupBackupFailed": {
+        "message": "Sikkerhetskopien kunne ikke lagres på nett. Du kan prøve igjen i innstillingene."
     }
 }

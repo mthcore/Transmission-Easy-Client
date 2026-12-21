@@ -446,12 +446,6 @@
     "themeDark": {
         "message": "深色"
     },
-    "configureClient": {
-        "message": "配置 Transmission"
-    },
-    "configureClientHint": {
-        "message": "请配置您的 Transmission 服务器连接以开始使用。"
-    },
     "openOptions": {
         "message": "打开设置"
     },
@@ -1571,5 +1565,123 @@
     },
     "mixedPriority": {
         "message": "混合"
+    },
+    "setupBackupTitle": {
+        "message": "要恢复您的设置吗？"
+    },
+    "setupBackupHint": {
+        "message": "浏览器中保存着此扩展的在线备份。您可以从上次的状态继续使用。"
+    },
+    "setupBackupServer": {
+        "message": "您的服务器，包括用户名和密码"
+    },
+    "setupBackupPrefs": {
+        "message": "您的偏好"
+    },
+    "setupBackupPrefsHint": {
+        "message": "显示、通知、右键菜单和文件夹"
+    },
+    "setupManual": {
+        "message": "手动设置"
+    },
+    "setupStepBackup": {
+        "message": "您的备份"
+    },
+    "setupStepAddress": {
+        "message": "地址"
+    },
+    "setupStepReady": {
+        "message": "完成"
+    },
+    "setupAddressTitle": {
+        "message": "您的服务器在哪里？"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission 必须正在运行，并已开启远程访问。"
+    },
+    "setupAddressLabel": {
+        "message": "Transmission 地址"
+    },
+    "setupAddressHint": {
+        "message": "粘贴您在浏览器中打开 Transmission 时使用的地址。端口和路径会自动识别。"
+    },
+    "setupContinue": {
+        "message": "继续"
+    },
+    "setupBack": {
+        "message": "返回"
+    },
+    "setupConnecting": {
+        "message": "正在连接…"
+    },
+    "setupConnect": {
+        "message": "连接"
+    },
+    "setupAccountTitle": {
+        "message": "您的服务器受保护"
+    },
+    "setupAccountHint": {
+        "message": "$server$ 需要 Transmission 的用户名和密码。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "已连接"
+    },
+    "setupReadyHint": {
+        "message": "$server$ 有响应。请选择种子的显示方式，之后可以更改。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "保留在线备份"
+    },
+    "setupKeepBackupHint": {
+        "message": "您的设置（包括密码）将保存在浏览器帐户中，供您的其他电脑使用。"
+    },
+    "setupOpenList": {
+        "message": "查看我的种子"
+    },
+    "setupUnreachable": {
+        "message": "此地址没有响应"
+    },
+    "setupUnreachableHint": {
+        "message": "请检查地址和端口，并确认 Transmission 正在运行。"
+    },
+    "setupCertificateHint": {
+        "message": "如果服务器使用自己的证书，请先在标签页中打开此地址并接受证书。"
+    },
+    "setupDenied": {
+        "message": "服务器拒绝了这台电脑"
+    },
+    "setupDeniedHint": {
+        "message": "请在 Transmission 中将这台电脑的 IP 地址加入远程访问白名单，然后重试。"
+    },
+    "setupHostRefused": {
+        "message": "服务器拒绝了此名称"
+    },
+    "setupHostRefusedHint": {
+        "message": "请改用它的 IP 地址，或将此名称加入 Transmission 的主机白名单。"
+    },
+    "setupNotTransmission": {
+        "message": "这不是 Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "此地址有响应，但不是 Transmission。请检查端口和路径。"
+    },
+    "setupWrongAccount": {
+        "message": "用户名或密码错误"
+    },
+    "setupWrongAccountHint": {
+        "message": "请使用在 Transmission 中为远程访问设置的用户名和密码。"
+    },
+    "setupBackupFailed": {
+        "message": "无法保存在线备份。您可以在设置中重试。"
     }
 }

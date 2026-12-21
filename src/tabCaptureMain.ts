@@ -139,8 +139,29 @@
     }
   };
 
+  /**
+   * Sends a file that is no torrent where the page meant it to go. Under a new
+   * address: the page has usually revoked its own by now, and none of the hooks
+   * stop one they did not see made, so it is not caught a second time.
+   */
+  const release = (blob: Blob, go: (url: string) => void) => {
+    const url = origCreateObjectURL(blob);
+    go(url);
+    setTimeout(() => origRevokeObjectURL(url), 60_000);
+  };
+
+  /** A link of our own for the file: like the page's when there is one, else a download */
+  const save = (url: string, from?: HTMLAnchorElement) => {
+    const link = document.createElement('a');
+    link.href = url;
+    const name = from ? from.getAttribute('download') : '';
+    if (name !== null) link.download = name;
+    if (from?.target) link.target = from.target;
+    origAnchorClick.call(link);
+  };
+
   const captureAnchor = (a: HTMLAnchorElement, blob: Blob) =>
-    capture(blob, a.getAttribute('download') || '', () => origAnchorClick.call(a));
+    capture(blob, a.getAttribute('download') || '', () => release(blob, (url) => save(url, a)));
 
   interface Announced {
     fields?: [string, string][];
@@ -175,12 +196,20 @@
     return true;
   };
 
-  /** True when the address was taken over, so the page must not open it */
-  const takeOver = (address: string | URL, sure?: boolean): boolean => {
+  /**
+   * True when the address was taken over, so the page must not open it. A file
+   * the page made up that turns out to be no torrent is opened the way the page
+   * meant to, through `open`; saving it is the fallback.
+   */
+  const takeOver = (
+    address: string | URL,
+    sure?: boolean,
+    open: (url: string) => void = (url) => save(url)
+  ): boolean => {
     if (!armedNonce) return false;
     const file = fileAt(String(address));
     if (!file) return announce(address, { sure });
-    void capture(file, '', () => {});
+    void capture(file, '', () => release(file, open));
     return true;
   };
 
@@ -200,7 +229,12 @@
 
   const origOpen = window.open;
   const hookedOpen = function (this: Window, ...args: Parameters<typeof window.open>) {
-    if (args[0] && takeOver(args[0])) return null;
+    const [, target, features] = args;
+    if (
+      args[0] &&
+      takeOver(args[0], undefined, (url) => origOpen.call(window, url, target, features))
+    )
+      return null;
     return origOpen.apply(window, args);
   } as typeof window.open;
 
@@ -235,7 +269,8 @@
       } catch {
         // Not an address: the browser decides
       }
-      if (!(own && takeOver(value))) frameSrc.set?.call(this, value);
+      const load = (url: string) => frameSrc.set?.call(this, url);
+      if (!(own && takeOver(value, undefined, load))) load(value);
     },
   };
 
@@ -306,7 +341,9 @@
   const onNavigate = (event: Event) => {
     const { hashChange, navigationType, destination } = event as NavigateEvent;
     if (hashChange || destination.sameDocument || /traverse|reload/.test(navigationType)) return;
-    if (event.cancelable && takeOver(destination.url)) event.preventDefault();
+    if (event.cancelable && takeOver(destination.url, undefined, (url) => location.assign(url))) {
+      event.preventDefault();
+    }
   };
 
   const installHooks = () => {

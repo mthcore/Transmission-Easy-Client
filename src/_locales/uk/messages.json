@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Розширення додає веб-інтерфейс Transmission до вашого браузера"
+        "message": "Керуйте сервером Transmission: додавайте торенти та magnet-посилання правим кліком, стежте за завантаженням, обирайте файли."
     },
     "lang": {
         "message": "uk"
@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Рейтинг"
     },
-    "OV_COL_AVAIL": {
-        "message": "Доступність"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Дост."
-    },
     "OV_COL_LABEL": {
         "message": "Мітка"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Неактивні"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Без мітки"
     },
     "OV_FL_CHECKED": {
         "message": "Перевірено"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Видалити .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Видалити дані"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Видалити .torrent + дані"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Закрити"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент І всі завантажені дані?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів І всі завантажені дані?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Так"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ні"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Скасувати"
     },
     "DLG_BTN_APPLY": {
         "message": "Застосувати"
-    },
-    "DLG_BTN_OK": {
-        "message": "ОК"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Вставте URL торента"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Ім'я користувача"
@@ -239,23 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Клієнт"
+    },
     "PRS_COL_PORT": {
         "message": "Порт"
-    },
-    "ST_CAPT_ADVANCED": {
-        "message": "Додатково"
-    },
-    "enterNewLabel": {
-        "message": "Введіть нову мітку для вибраного торента"
     },
     "defaultPath": {
         "message": "Типова тека"
     },
     "add": {
         "message": "Додати"
-    },
-    "available": {
-        "message": "Доступний"
     },
     "up": {
         "message": "Вгору"
@@ -266,9 +224,6 @@
     "update": {
         "message": "Оновити"
     },
-    "deleteSelected": {
-        "message": "Видалити вибрані"
-    },
     "torrentAdded": {
         "message": "Торент додано!"
     },
@@ -278,26 +233,20 @@
     "fileSizeError": {
         "message": "Файл занадто великий"
     },
+    "privateRedirect": {
+        "message": "Посилання веде на адресу в приватній мережі, тому його не відкрито."
+    },
+    "backupTooBig": {
+        "message": "Ця резервна копія завелика для онлайн-сховища браузера. Попередню копію збережено."
+    },
     "addInTorrentClient": {
         "message": "Додати в Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Торент-файл ймовірно вже існує!"
     },
     "currentDirectory": {
         "message": "Поточна тека"
     },
     "openInTab": {
         "message": "Відкрити у вкладці"
-    },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Основні"
-    },
-    "optNotify": {
-        "message": "Сповіщення"
     },
     "optCtx": {
         "message": "Контекстне меню"
@@ -307,12 +256,6 @@
     },
     "restore": {
         "message": "Відновити"
-    },
-    "backupRestore": {
-        "message": "Резервне копіювання"
-    },
-    "backupHint": {
-        "message": "Експортуйте налаштування для збереження або синхронізації з хмарою"
     },
     "restoreHint": {
         "message": "Імпортуйте налаштування з попередньої копії або з хмари"
@@ -340,9 +283,6 @@
     },
     "showSpeedGraph": {
         "message": "Показувати графік швидкості"
-    },
-    "ms": {
-        "message": "мс"
     },
     "popupUpdateInterval": {
         "message": "Інтервал оновлення списку торентів"
@@ -373,9 +313,6 @@
     },
     "options": {
         "message": "Налаштування"
-    },
-    "subPath": {
-        "message": "Підтека"
     },
     "optSaveInCloud": {
         "message": "Зберегти в хмарі"
@@ -456,16 +393,13 @@
         "message": "Колір значка іконки"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-посилання"
     },
     "copy": {
         "message": "Копіювати"
     },
     "shortName": {
         "message": "Коротка назва"
-    },
-    "portIncorrect": {
-        "message": "Порт некоректний"
     },
     "search": {
         "message": "Пошук"
@@ -481,12 +415,6 @@
     },
     "themeDark": {
         "message": "Темна"
-    },
-    "configureClient": {
-        "message": "Налаштувати Transmission"
-    },
-    "configureClientHint": {
-        "message": "Налаштуйте підключення до сервера Transmission для початку роботи."
     },
     "openOptions": {
         "message": "Відкрити налаштування"
@@ -533,9 +461,6 @@
     "blocklistRules": {
         "message": "Правила"
     },
-    "blocklistUpdateNow": {
-        "message": "Оновити список блокування зараз"
-    },
     "peerFlags": {
         "message": "Прапорці"
     },
@@ -547,9 +472,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Макс. пірів на торент"
-    },
-    "seedingSettings": {
-        "message": "Роздача"
     },
     "seedRatioLimited": {
         "message": "Припиняти роздачу при рейтингу"
@@ -601,9 +523,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Без мітки"
-    },
-    "generalSettings": {
-        "message": "Загальні"
     },
     "startAddedTorrents": {
         "message": "Запускати додані торенти"
@@ -707,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Трекери"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Ліміти роздачі"
-    },
     "DT_COMMENT": {
         "message": "Коментар"
     },
@@ -734,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Вебсіди"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Рівень"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Сіди"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Піри"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Статус"
     },
     "DT_TRACKER_LIST": {
         "message": "Список трекерів"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Один URL на рядок, порожній рядок між рівнями"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Режим рейтингу роздачі"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Ліміт рейтингу роздачі"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Режим роздачі при бездіяльності"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Ліміт бездіяльності (хв)"
     },
     "DT_USE_GLOBAL": {
         "message": "Використовувати глобальні налаштування"
@@ -775,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Без обмежень"
-    },
-    "DT_APPLY": {
-        "message": "Застосувати"
     },
     "OV_COL_ACTIVITY": {
         "message": "Остання активність"
@@ -827,15 +716,6 @@
     "DT_UPLOAD_LIMIT": {
         "message": "Ліміт віддачі"
     },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Дотримуватися лімітів сесії"
-    },
-    "DT_ENABLED": {
-        "message": "Увімкнено"
-    },
-    "DT_DISABLED": {
-        "message": "Вимкнено"
-    },
     "DT_ETA_IDLE": {
         "message": "Тайм-аут бездіяльності"
     },
@@ -884,5 +764,894 @@
                 "content": "$1"
             }
         }
+    },
+    "folderAlreadyExists": {
+        "message": "Ця тека вже є у списку"
+    },
+    "restoreSkippedKeys": {
+        "message": "Недопустимі значення проігноровано"
+    },
+    "notATorrentFile": {
+        "message": "Це посилання не є торент-файлом (сервер повернув вебсторінку)"
+    },
+    "noTorrentCaptured": {
+        "message": "Цей елемент не створив торент-файл"
+    },
+    "bandwidthGroup": {
+        "message": "Група пропускної здатності"
+    },
+    "noBandwidthGroup": {
+        "message": "Без групи"
+    },
+    "loading": {
+        "message": "Завантаження…"
+    },
+    "bandwidthGroups": {
+        "message": "Групи пропускної здатності"
+    },
+    "honorsSessionLimits": {
+        "message": "Дотримуватися обмежень сеансу"
+    },
+    "noGroupsYet": {
+        "message": "Груп пропускної здатності ще немає"
+    },
+    "downloadFile": {
+        "message": "Завантажувати"
+    },
+    "applyToShownFiles": {
+        "message": "Усі показані файли"
+    },
+    "defaultTrackers": {
+        "message": "Трекери за замовчуванням"
+    },
+    "DT_PEER_LIMIT": {
+        "message": "Максимум учасників"
+    },
+    "optDiagnostic": {
+        "message": "Діагностика"
+    },
+    "diagnosticIntro": {
+        "message": "Останні попередження та помилки, збережені для звітування про проблему. Адресу сервера й облікові дані вилучено, але прочитайте звіт перед надсиланням."
+    },
+    "diagnosticEmpty": {
+        "message": "Поки нічого не записано."
+    },
+    "diagnosticCopied": {
+        "message": "Скопійовано"
+    },
+    "diagnosticClear": {
+        "message": "Очистити журнал"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Очікує перевірки"
+    },
+    "addStartMode": {
+        "message": "Під час додавання"
+    },
+    "serverDefault": {
+        "message": "Типово для сервера"
+    },
+    "knownDirectories": {
+        "message": "Використовуються торентами"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Призупинено"
+    },
+    "torrentErrorNoData": {
+        "message": "Дані не знайдено. Переконайтеся, що диск із файлами підключено, потім виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент після перевірки."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Призупинено: дані не знайдено. Переконайтеся, що диск із файлами підключено, потім знову виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Частина № $piece$ пошкоджена: виберіть «Перевірити знову».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Не вдалося зберегти «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Не вдалося перемістити «$from$» до «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Не вдалося використати метадані з «$path$» для «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Не вдалося зберегти файл відновлення: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Доступ заборонено"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Немає такого файлу або каталогу"
+    },
+    "torrentErrorNoSpace": {
+        "message": "На пристрої не залишилося місця"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Файлова система лише для читання"
+    },
+    "torrentErrorIo": {
+        "message": "Помилка введення-виведення"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Забагато відкритих файлів"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Файл завеликий"
+    },
+    "torrentErrorQuota": {
+        "message": "Перевищено дискову квоту"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Трекер не відповів"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Не вдалося підключитися до трекера"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-відповідь трекера: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Торент не зареєстровано на трекері: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Роздача"
+    },
+    "seedTimeTitle": {
+        "message": "Зупиняти роздачу через заданий час, за трекером"
+    },
+    "seedTimeHint": {
+        "message": "Завершений торрент зупиняється, коли роздає стільки годин. Кожен торрент зупиняється лише один раз: запустіть його знову, і його більше не чіпатимуть. Перевіряється кожні кілька хвилин, поки браузер відкритий. Правила, відновлені з резервної копії, спочатку вимкнені."
+    },
+    "seedTimeTracker": {
+        "message": "Хост трекера або URL анонсу"
+    },
+    "seedTimeHours": {
+        "message": "Години роздачі"
+    },
+    "seedTimeNone": {
+        "message": "Правил поки немає."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Введіть хост трекера, наприклад tracker.example.org, або його URL анонсу."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Введіть ціле число годин від 1 до $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Для цього трекера вже є правило."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Торренти, які вже роздавали стільки часу, буде зупинено зараз: $count$. Продовжити?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Не вдалося зв'язатися з сервером, щоб їх порахувати, але торренти, які вже роздавали стільки часу, буде зупинено. Продовжити?"
+    },
+    "seedTimeRuleHours": {
+        "message": "через $hours$ год",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Роздачу зупинено: досягнуто ліміту часу"
+    },
+    "andMore": {
+        "message": "і ще $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Не вдалося підключитися до трекера через $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Невідома помилка"
+    },
+    "navExtension": {
+        "message": "Розширення"
+    },
+    "navTools": {
+        "message": "Інструменти"
+    },
+    "navConnection": {
+        "message": "Підключення"
+    },
+    "navDisplay": {
+        "message": "Вигляд"
+    },
+    "navNotifications": {
+        "message": "Сповіщення"
+    },
+    "navDownloads": {
+        "message": "Завантаження"
+    },
+    "navSpeed": {
+        "message": "Швидкість"
+    },
+    "settingsSearch": {
+        "message": "Пошук налаштувань"
+    },
+    "settingsNoResult": {
+        "message": "Немає налаштувань за запитом «$query$».",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Зберегти"
+    },
+    "settingsSaved": {
+        "message": "Збережено"
+    },
+    "settingsChangedCount": {
+        "message": "Змінено налаштувань: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "змінено"
+    },
+    "saveFirst": {
+        "message": "Спочатку збережіть зміни"
+    },
+    "numberRange": {
+        "message": "Введіть ціле число від $min$ до $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Введіть число від $min$ до $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Збільшити"
+    },
+    "decrease": {
+        "message": "Зменшити"
+    },
+    "showPassword": {
+        "message": "Показати пароль"
+    },
+    "hidePassword": {
+        "message": "Сховати пароль"
+    },
+    "removeItem": {
+        "message": "Видалити $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "с"
+    },
+    "panelAccount": {
+        "message": "Вхід"
+    },
+    "panelPaths": {
+        "message": "Шляхи"
+    },
+    "panelWindow": {
+        "message": "Вікно"
+    },
+    "panelTorrentList": {
+        "message": "Список торентів"
+    },
+    "panelBackground": {
+        "message": "У фоні"
+    },
+    "panelIcon": {
+        "message": "Значок розширення"
+    },
+    "panelAdding": {
+        "message": "Додавання"
+    },
+    "panelLimits": {
+        "message": "Обмеження"
+    },
+    "panelPort": {
+        "message": "Порт і транспорт"
+    },
+    "panelDiscovery": {
+        "message": "Пошук пірів"
+    },
+    "panelRunProgram": {
+        "message": "Запуск програми"
+    },
+    "panelLog": {
+        "message": "Журнал"
+    },
+    "addressAndPort": {
+        "message": "Адреса та порт"
+    },
+    "addressMissing": {
+        "message": "Введіть адресу сервера."
+    },
+    "rpcPath": {
+        "message": "Шлях сервера"
+    },
+    "scheduleRange": {
+        "message": "Початок і кінець"
+    },
+    "folderPath": {
+        "message": "Шлях на сервері"
+    },
+    "foldersEmpty": {
+        "message": "Папок ще немає: контекстне меню додає до типової папки."
+    },
+    "restorePlaceholder": {
+        "message": "Вставте сюди резервну копію."
+    },
+    "groupDuplicate": {
+        "message": "Група з такою назвою вже є."
+    },
+    "groupSpeedInvalid": {
+        "message": "Введіть швидкості цілими числами або залиште поле порожнім, щоб не обмежувати."
+    },
+    "addressHint": {
+        "message": "IP або ім'я хоста. Типовий порт — 9091."
+    },
+    "sslHint": {
+        "message": "Шифрує обмін даними із сервером"
+    },
+    "authHint": {
+        "message": "Сервер запитує ім'я користувача та пароль"
+    },
+    "rpcPathHint": {
+        "message": "Типово /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Щоб відкривати вебінтерфейс із розширення"
+    },
+    "themeHint": {
+        "message": "Світла, темна або як у системі"
+    },
+    "speedGraphHint": {
+        "message": "У верхній частині вікна"
+    },
+    "freeSpaceHint": {
+        "message": "У нижній частині вікна"
+    },
+    "hideSeedingHint": {
+        "message": "Вони залишаються активними, але не показуються у списку"
+    },
+    "hideFinishedHint": {
+        "message": "Щоб бачити лише те, що виконується"
+    },
+    "uiIntervalHint": {
+        "message": "Коротше: список жвавіший, але більше навантаження на сервер"
+    },
+    "notifyDoneHint": {
+        "message": "Сповіщення браузера"
+    },
+    "bgIntervalHint": {
+        "message": "Коли вікно розширення закрите"
+    },
+    "badgeHint": {
+        "message": "На значку, на панелі браузера"
+    },
+    "treeViewHint": {
+        "message": "Підменю замість одного списку"
+    },
+    "defaultFolderHint": {
+        "message": "Додає до списку папку сервера"
+    },
+    "openDownloadsHint": {
+        "message": "Показує цю категорію після кожного додавання торента"
+    },
+    "startAddedHint": {
+        "message": "Інакше нові торенти чекають на паузі"
+    },
+    "trashHint": {
+        "message": "Після додавання торента"
+    },
+    "incompleteHint": {
+        "message": "Файли переміщуються після завершення завантаження"
+    },
+    "partHint": {
+        "message": "Щоб розпізнавати незавершені файли"
+    },
+    "downloadQueueHint": {
+        "message": "Скільки торентів завантажується одночасно"
+    },
+    "seedQueueHint": {
+        "message": "Скільки торентів роздається одночасно"
+    },
+    "stalledHint": {
+        "message": "Неактивний торент звільняє своє місце в черзі"
+    },
+    "ratioHint": {
+        "message": "За значення 2 ви віддали вдвічі більше за розмір торента"
+    },
+    "idleHint": {
+        "message": "Коли його вже ніхто не завантажує"
+    },
+    "peerPortHint": {
+        "message": "Його слід відкрити на роутері"
+    },
+    "upnpHint": {
+        "message": "Автоматично відкриває порт на роутері"
+    },
+    "utpHint": {
+        "message": "Поступається іншому використанню з'єднання"
+    },
+    "peerGlobalHint": {
+        "message": "Для всіх торентів разом"
+    },
+    "peerTorrentHint": {
+        "message": "З'єднання для одного торента"
+    },
+    "encryptionHint": {
+        "message": "Для обміну з іншими пірами"
+    },
+    "dhtHint": {
+        "message": "Знаходить пірів без трекера"
+    },
+    "pexHint": {
+        "message": "Піри передають одне одному свої контакти"
+    },
+    "lpdHint": {
+        "message": "Знаходить пірів у локальній мережі"
+    },
+    "blocklistHint": {
+        "message": "Відхиляє адреси зі списку"
+    },
+    "scheduleHint": {
+        "message": "Вмикає тимчасове обмеження швидкості у визначений час"
+    },
+    "scheduleRangeHint": {
+        "message": "Може переходити за північ"
+    },
+    "groupsHint": {
+        "message": "Одне обмеження на кілька торентів"
+    },
+    "scriptHint": {
+        "message": "Шлях на комп'ютері сервера"
+    },
+    "language": {
+        "message": "Мова"
+    },
+    "languageBrowser": {
+        "message": "Мова браузера"
+    },
+    "layout": {
+        "message": "Вигляд"
+    },
+    "layoutHint": {
+        "message": "Таблиця або два рядки на торент зі швидкостями"
+    },
+    "layoutClassic": {
+        "message": "Класичний"
+    },
+    "layoutModern": {
+        "message": "Сучасний"
+    },
+    "sortBy": {
+        "message": "Сортувати за"
+    },
+    "sortAscending": {
+        "message": "За зростанням"
+    },
+    "sortDescending": {
+        "message": "За спаданням"
+    },
+    "sortProgress": {
+        "message": "Прогрес"
+    },
+    "selectedCount": {
+        "message": "Вибрано: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Немає відповідних торентів"
+    },
+    "startListed": {
+        "message": "Відновити показані торенти: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Призупинити показані торенти: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Нові торенти завантажуються по порядку, щоб відео можна було дивитися до завершення"
+    },
+    "optionYes": {
+        "message": "Так"
+    },
+    "optionNo": {
+        "message": "Ні"
+    },
+    "portNotTested": {
+        "message": "Не вдалося перевірити"
+    },
+    "preferredTransports": {
+        "message": "Транспортний протокол"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP поступається іншому використанню з'єднання, TCP — ні"
+    },
+    "transportUtpFirst": {
+        "message": "Спершу uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Спершу TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Лише uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Лише TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Завершили"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Останній запит"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Наступний запит"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Випадковий порт під час запуску"
+    },
+    "peerPortRandomHint": {
+        "message": "Порт змінюється під час кожного запуску сервера, тому його не відкрити на роутері вручну"
+    },
+    "severalTorrents": {
+        "message": "На цій сторінці кілька торентів. Відкрийте її та виберіть потрібний"
+    },
+    "torrentLoginNeeded": {
+        "message": "Схоже, сайт вимагає входу. Увійдіть на ньому та спробуйте ще раз"
+    },
+    "torrentRefused": {
+        "message": "Сайт відмовився віддати торент (помилка $status$). Відкрийте посилання один раз у вкладці та спробуйте ще раз",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Перезавантажте сторінку та спробуйте ще раз"
+    },
+    "setSpeedLimit": {
+        "message": "Встановити обмеження швидкості"
+    },
+    "removeSpeedLimit": {
+        "message": "Зняти обмеження"
+    },
+    "altSpeedDisable": {
+        "message": "Вимкнути тимчасові обмеження швидкості"
+    },
+    "sessionShort": {
+        "message": "Сесія"
+    },
+    "diskSpace": {
+        "message": "Місце на диску"
+    },
+    "diskSpaceHint": {
+        "message": "Частка вільного місця, нижче якої з’являється попередження (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Мало місця на диску"
+    },
+    "diskSpaceCritical": {
+        "message": "Диск майже заповнений"
+    },
+    "diskLowHint": {
+        "message": "Помаранчевим у нижній частині вікна. 0: ніколи"
+    },
+    "diskCriticalHint": {
+        "message": "Червоним у нижній частині вікна. 0: ніколи"
+    },
+    "diskSpaceNotification": {
+        "message": "Сповіщати, коли закінчується місце"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Один раз для кожного порога"
+    },
+    "torrentAddress": {
+        "message": "Адреса торент-файлу або magnet-посилання"
+    },
+    "labelsHint": {
+        "message": "Через кому"
+    },
+    "removeOne": {
+        "message": "Видалити торент?"
+    },
+    "removeMany": {
+        "message": "Видалити торенти?"
+    },
+    "removeDataOne": {
+        "message": "Видалити торент і його файли?"
+    },
+    "removeDataMany": {
+        "message": "Видалити торенти та їхні файли?"
+    },
+    "removeKeepsData": {
+        "message": "Завантажені файли залишаться на сервері."
+    },
+    "removeErasesData": {
+        "message": "Усі завантажені дані буде видалено із сервера."
+    },
+    "folder": {
+        "message": "Папка"
+    },
+    "groupTransfer": {
+        "message": "Обмін"
+    },
+    "groupDates": {
+        "message": "Дати"
+    },
+    "groupContent": {
+        "message": "Вміст"
+    },
+    "groupSpeed": {
+        "message": "Швидкість і з'єднання"
+    },
+    "partOf": {
+        "message": "$part$ з $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "До завантаження"
+    },
+    "noMatchingFiles": {
+        "message": "Немає відповідних файлів"
+    },
+    "mixedPriority": {
+        "message": "Різний"
+    },
+    "setupBackupTitle": {
+        "message": "Відновити ваші налаштування?"
+    },
+    "setupBackupHint": {
+        "message": "У браузері є онлайн-копія налаштувань цього розширення. Ви можете продовжити з того ж місця."
+    },
+    "setupBackupServer": {
+        "message": "Ваш сервер з іменем користувача та паролем"
+    },
+    "setupBackupPrefs": {
+        "message": "Ваші вподобання"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Вигляд, сповіщення, контекстне меню та теки"
+    },
+    "setupManual": {
+        "message": "Налаштувати вручну"
+    },
+    "setupStepBackup": {
+        "message": "Ваша копія"
+    },
+    "setupStepAddress": {
+        "message": "Адреса"
+    },
+    "setupStepReady": {
+        "message": "Готово"
+    },
+    "setupAddressTitle": {
+        "message": "Де ваш сервер?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission має бути запущений, а віддалений доступ увімкнений."
+    },
+    "setupAddressLabel": {
+        "message": "Адреса Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Вставте адресу, за якою ви відкриваєте Transmission у браузері. Порт і шлях визначаться самі."
+    },
+    "setupContinue": {
+        "message": "Продовжити"
+    },
+    "setupBack": {
+        "message": "Назад"
+    },
+    "setupConnecting": {
+        "message": "Підключення…"
+    },
+    "setupConnect": {
+        "message": "Підключитися"
+    },
+    "setupAccountTitle": {
+        "message": "Ваш сервер захищений"
+    },
+    "setupAccountHint": {
+        "message": "$server$ запитує ім'я користувача та пароль Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Підключено"
+    },
+    "setupReadyHint": {
+        "message": "$server$ відповідає. Виберіть, як показувати торенти. Це можна змінити пізніше.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Зберігати онлайн-копію"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ваші налаштування разом із паролем збережуться в обліковому записі браузера для інших ваших комп'ютерів."
+    },
+    "setupOpenList": {
+        "message": "Показати мої торенти"
+    },
+    "setupUnreachable": {
+        "message": "Немає відповіді за цією адресою"
+    },
+    "setupUnreachableHint": {
+        "message": "Перевірте адресу та порт, а також чи запущений Transmission."
+    },
+    "setupCertificateHint": {
+        "message": "Якщо сервер має власний сертифікат, спершу відкрийте цю адресу у вкладці та прийміть його."
+    },
+    "setupDenied": {
+        "message": "Сервер відхиляє цей комп'ютер"
+    },
+    "setupDeniedHint": {
+        "message": "У Transmission додайте IP-адресу цього комп'ютера до білого списку віддаленого доступу та спробуйте ще раз."
+    },
+    "setupHostRefused": {
+        "message": "Сервер відхиляє це ім'я"
+    },
+    "setupHostRefusedHint": {
+        "message": "Використайте IP-адресу сервера або додайте ім'я до білого списку хостів Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Це не Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "За цією адресою щось відповідає, але це не Transmission. Перевірте порт і шлях."
+    },
+    "setupWrongAccount": {
+        "message": "Неправильне ім'я користувача або пароль"
+    },
+    "setupWrongAccountHint": {
+        "message": "Використайте дані, задані в Transmission для віддаленого доступу."
+    },
+    "setupBackupFailed": {
+        "message": "Не вдалося зберегти онлайн-копію. Ви можете спробувати ще раз у налаштуваннях."
     }
 }

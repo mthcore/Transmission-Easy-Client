@@ -19,6 +19,8 @@ export const RPC_VERSION_4_1 = 18;
 
 export interface RpcFeatures {
   labels: boolean;
+  /** torrent-add accepts labels one version after torrent-set did */
+  addLabels: boolean;
   groups: boolean;
   defaultTrackers: boolean;
   trackerList: boolean;
@@ -26,12 +28,15 @@ export interface RpcFeatures {
   extendedFileInfo: boolean;
   sequentialDownload: boolean;
   portTestIpProtocol: boolean;
+  /** Replaces utp-enabled, which is deprecated from there on */
+  preferredTransports: boolean;
 }
 
 /** Feature availability for a daemon rpc-version; all false while unknown (0). */
 export function getRpcFeatures(rpcVersion: number): RpcFeatures {
   return {
     labels: rpcVersion >= RPC_VERSION_3,
+    addLabels: rpcVersion >= RPC_VERSION_4,
     groups: rpcVersion >= RPC_VERSION_4,
     defaultTrackers: rpcVersion >= RPC_VERSION_4,
     trackerList: rpcVersion >= RPC_VERSION_4,
@@ -39,6 +44,7 @@ export function getRpcFeatures(rpcVersion: number): RpcFeatures {
     extendedFileInfo: rpcVersion >= RPC_VERSION_4,
     sequentialDownload: rpcVersion >= RPC_VERSION_4_1,
     portTestIpProtocol: rpcVersion >= RPC_VERSION_4_1,
+    preferredTransports: rpcVersion >= RPC_VERSION_4_1,
   };
 }
 

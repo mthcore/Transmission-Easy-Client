@@ -39,6 +39,8 @@ const oldConfigMap: Record<string, string> = {
   useSSL: 'ssl',
   ip: 'hostname',
   path: 'pathname',
+  guiPath: 'webPathname',
+  requireAuthentication: 'authenticationRequired',
   displayActiveTorrentCountIcon: 'showActiveCountBadge',
   showNotificationOnDownloadCompleate: 'showDownloadCompleteNotifications',
   showNotificationOnDownloadComplete: 'showDownloadCompleteNotifications',
@@ -65,32 +67,42 @@ const loadConfig = (keys: string | string[] | null): Promise<Config> => {
             return migrateConfig(oldConfig, config);
           })
           .then((config) => {
+            // Stored as they are meant to be: a backup is read from storage
+            normalizeLegacyValues(config);
             config.configVersion = 2;
             return storageSet(config as Record<string, unknown>).then(() => config);
           });
       }
       return config;
     })
-    .then((config) => {
-      if (config.selectedLabel) {
-        if (typeof config.selectedLabel.custom === 'number') {
-          config.selectedLabel.custom = !!config.selectedLabel.custom;
-        }
-      }
-
-      (['showSpeedGraph', 'treeViewContextMenu', 'showFreeSpace'] as const).forEach((key) => {
-        if (typeof config[key] === 'number') {
-          (config as Record<string, unknown>)[key] = !!config[key];
-        }
-      });
-
-      return config;
-    });
+    .then(normalizeLegacyValues);
 };
+
+/**
+ * Settings that kept their name but not their type: 0 and 1 for a switch.
+ * Installs migrated before these were converted on the way to storage still
+ * hold them so, and so do the backups made from them, whatever version they
+ * say they are.
+ */
+function normalizeLegacyValues<T extends Config>(config: T): T {
+  if (config.selectedLabel && typeof config.selectedLabel.custom === 'number') {
+    config.selectedLabel.custom = !!config.selectedLabel.custom;
+  }
+  (['showSpeedGraph', 'treeViewContextMenu', 'showFreeSpace'] as const).forEach((key) => {
+    if (typeof config[key] === 'number') {
+      (config as Record<string, unknown>)[key] = !!config[key];
+    }
+  });
+  return config;
+}
+
+/** The names settings had before version 2, which no current setting uses */
+const LEGACY_KEYS: readonly string[] = oldConfigDefaults;
 
 function migrateConfig(oldConfig: Record<string, unknown>, config: Config): Config {
   const transformMap: Record<string, (value: unknown) => unknown> = {
     useSSL: intToBoolean,
+    requireAuthentication: intToBoolean,
     displayActiveTorrentCountIcon: intToBoolean,
     showNotificationOnDownloadCompleate: intToBoolean,
     showNotificationOnDownloadComplete: intToBoolean,
@@ -106,8 +118,24 @@ function migrateConfig(oldConfig: Record<string, unknown>, config: Config): Conf
     selectedLabel: selectedLabelToLabel,
   };
 
-  Object.entries(oldConfig).forEach(([key, value]) => {
+  // Which alias wins must not be decided by the key order chrome.storage
+  // happens to return: walk oldConfigMap in declaration order (historical
+  // spelling first) and let the first alias present own the target, then pass
+  // through anything the map doesn't know — migrateConfig also runs on
+  // user-pasted restore blobs, which carry arbitrary keys.
+  const claimedTargets = new Set<string>();
+  const orderedKeys = [
+    ...Object.keys(oldConfigMap).filter((key) => key in oldConfig),
+    ...Object.keys(oldConfig).filter((key) => !(key in oldConfigMap)),
+  ];
+
+  orderedKeys.forEach((key) => {
+    let value = oldConfig[key];
     const newKey = oldConfigMap[key];
+    if (newKey) {
+      if (claimedTargets.has(newKey)) return;
+      claimedTargets.add(newKey);
+    }
 
     const transform = transformMap[key];
     if (transform) {
@@ -157,4 +185,4 @@ function migrateConfig(oldConfig: Record<string, unknown>, config: Config): Conf
 }
 
 export default loadConfig;
-export { migrateConfig };
+export { migrateConfig, normalizeLegacyValues, LEGACY_KEYS };

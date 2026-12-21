@@ -21,6 +21,18 @@ $torrent-columns: checkbox, name, order, size, sizeWhenDone, remaining, done, st
   // anchoring treats that as content shift and rewrites scrollTop, leaving the
   // rendered window stranded far from the real scroll position
   overflow-anchor: none;
+  flex-grow: 1;
+  min-height: 20px;
+  // The heading goes on over the room kept for the scrollbar
+  background: linear-gradient(
+    var(--bar-bg) 32px,
+    var(--border-color) 32px 33px,
+    var(--card-bg) 33px
+  );
+
+  // Every declaration above stays ABOVE the first nested rule: Dart Sass warns
+  // on mixed-decls for the other order and silently re-emits the trailing
+  // declarations in a separate rule, which changes their cascade position.
 
   // Fixed-height windowing needs genuinely uniform rows: a color-emoji glyph
   // in a torrent name inflates its line box (~48px instead of 33px), which
@@ -33,9 +45,6 @@ $torrent-columns: checkbox, name, order, size, sizeWhenDone, remaining, done, st
     line-height: 20px;
     overflow: hidden;
   }
-  flex-grow: 1;
-  min-height: 20px;
-  background: var(--card-bg);
 
   table {
     width: max-content;
@@ -88,7 +97,7 @@ body:not(.popup) .torrent-list-layer table {
 
 div.torrent-list-layer table {
   .name {
-    text-align: left;
+    text-align: start;
 
     div {
       overflow: hidden;
@@ -125,6 +134,7 @@ div.torrent-list-layer table {
       background-image: url(../img/error_icon.svg);
       opacity: 1;
       vertical-align: middle;
+      margin-inline-end: 4px;
     }
   }
 }
@@ -147,54 +157,42 @@ table.torrent-table-body thead {
 }
 
 // Action buttons
-div.torrent-list-layer table td.actions div.btns {
-  a,
+div.torrent-list-layer table td.actions {
+  padding: 4px 6px;
+
+  div.btns {
+    display: flex;
+    max-height: none;
+  }
+
   button {
+    @include button-base;
+    position: relative;
     width: 20px;
     height: 20px;
-    cursor: pointer;
-    display: inline-block;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: 10px;
-    background-color: transparent;
-    border: none;
     padding: 0;
-    opacity: 0.5;
-    vertical-align: middle;
     border-radius: $radius-sm;
-    transition: opacity $transition-base, background-color $transition-base;
-    filter: var(--icon-filter);
+    background: transparent;
+    color: inherit;
 
     &:hover {
-      opacity: 1;
-      background-color: rgba($primary-color, 0.15);
+      background-color: var(--progress-bg);
+    }
+
+    // Nothing to start on a running torrent, nothing to stop on a stopped one
+    &.idle::before {
+      opacity: 0.3;
     }
   }
-}
 
-div.torrent-list-layer table tr:hover td.actions div.btns > a,
-div.torrent-list-layer table tr:hover td.actions div.btns > button,
-div.torrent-list-layer table tr.selected td.actions div.btns > a,
-div.torrent-list-layer table tr.selected td.actions div.btns > button {
-  opacity: 0.8;
-}
+  .start::before {
+    @include icon('../img/play.svg', 14px);
+    background-color: var(--success-color);
+  }
 
-div.torrent-list-layer table tr.selected td.actions div.btns > a,
-div.torrent-list-layer table tr.selected td.actions div.btns > button {
-  filter: invert(100%);
-}
-
-div.torrent-list-layer table td.actions div.btns > .start {
-  background-image: url('../img/play.svg');
-}
-
-div.torrent-list-layer table td.actions div.btns > .pause {
-  background-image: url('../img/pause.svg');
-}
-
-div.torrent-list-layer table td.actions div.btns > .stop {
-  background-image: url('../img/stop.svg');
+  .stop::before {
+    @include icon('../img/stop.svg', 14px);
+  }
 }
 
 // Sticky actions column, pinned to the END edge (logical: in the Hebrew RTL
@@ -208,12 +206,27 @@ div.torrent-list-layer table td.actions {
   background-color: var(--card-bg);
 }
 
+div.torrent-list-layer table th.actions {
+  background-color: var(--bar-bg);
+}
+
 div.torrent-list-layer table tr.even td.actions {
   background-color: var(--bg-color);
 }
 
 div.torrent-list-layer table tr.selected td.actions {
-  background-color: var(--primary-color);
+  background-color: var(--selected-bg);
+}
+
+// The pinned cell follows its row, or the row shows a hole under the pointer
+div.torrent-list-layer table tbody tr:not(.selected):hover td.actions {
+  background-color: var(--hover-bg);
+}
+
+.no-match {
+  margin: 24px;
+  color: var(--text-secondary);
+  text-align: center;
 }
 
 // Torrent name badges (metadata loading, etc.)
@@ -229,6 +242,6 @@ div.torrent-list-layer table tr.selected td.actions {
   color: #fff;
 
   &.metadata {
-    background-color: var(--warning-color, #e6a23c);
+    background-color: #8a5a00;
   }
 }

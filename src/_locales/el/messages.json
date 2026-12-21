@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Η επέκταση προσθέτει τη διεπαφή ιστού του Transmission στον περιηγητή σας"
+        "message": "Ελέγξτε τον διακομιστή Transmission: προσθήκη torrent και magnet με δεξί κλικ, παρακολούθηση λήψεων, επιλογή αρχείων και ορίων."
     },
     "lang": {
         "message": "el"
@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Αναλογία"
     },
-    "OV_COL_AVAIL": {
-        "message": "Διαθεσιμότητα"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Διαθ."
-    },
     "OV_COL_LABEL": {
         "message": "Ετικέτα"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Ανενεργά"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Χωρίς ετικέτα"
     },
     "OV_FL_CHECKED": {
         "message": "Ελεγμένο"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Διαγραφή .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Διαγραφή δεδομένων"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Διαγραφή .torrent + δεδομένων"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Κλείσιμο"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε το επιλεγμένο torrent;"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε τα %d επιλεγμένα torrents;"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε το επιλεγμένο torrent ΚΑΙ να διαγράψετε όλα τα ληφθέντα δεδομένα;"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε τα %d επιλεγμένα torrents ΚΑΙ να διαγράψετε όλα τα ληφθέντα δεδομένα;"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ναι"
-    },
-    "DLG_BTN_NO": {
-        "message": "Όχι"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Ακύρωση"
     },
     "DLG_BTN_APPLY": {
         "message": "Εφαρμογή"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Επικολλήστε URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Όνομα χρήστη"
@@ -239,23 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Πελάτης"
+    },
     "PRS_COL_PORT": {
         "message": "Θύρα"
-    },
-    "ST_CAPT_ADVANCED": {
-        "message": "Προηγμένα"
-    },
-    "enterNewLabel": {
-        "message": "Εισάγετε τη νέα ετικέτα για το επιλεγμένο torrent"
     },
     "defaultPath": {
         "message": "Προεπιλεγμένος φάκελος"
     },
     "add": {
         "message": "Προσθήκη"
-    },
-    "available": {
-        "message": "Διαθέσιμο"
     },
     "up": {
         "message": "Πάνω"
@@ -266,9 +224,6 @@
     "update": {
         "message": "Ενημέρωση"
     },
-    "deleteSelected": {
-        "message": "Διαγραφή επιλεγμένων"
-    },
     "torrentAdded": {
         "message": "Το torrent προστέθηκε!"
     },
@@ -278,26 +233,20 @@
     "fileSizeError": {
         "message": "Το αρχείο είναι πολύ μεγάλο"
     },
+    "privateRedirect": {
+        "message": "Ο σύνδεσμος οδηγεί σε διεύθυνση ιδιωτικού δικτύου, γι' αυτό δεν ακολουθήθηκε."
+    },
+    "backupTooBig": {
+        "message": "Αυτό το αντίγραφο είναι πολύ μεγάλο για τον διαδικτυακό χώρο του προγράμματος περιήγησης. Το υπάρχον διατηρήθηκε."
+    },
     "addInTorrentClient": {
         "message": "Προσθήκη στο Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Το αρχείο torrent πιθανόν υπάρχει ήδη!"
     },
     "currentDirectory": {
         "message": "Τρέχων φάκελος"
     },
     "openInTab": {
         "message": "Άνοιγμα σε καρτέλα"
-    },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Κύριο"
-    },
-    "optNotify": {
-        "message": "Ειδοποιήσεις"
     },
     "optCtx": {
         "message": "Μενού περιβάλλοντος"
@@ -307,12 +256,6 @@
     },
     "restore": {
         "message": "Επαναφορά"
-    },
-    "backupRestore": {
-        "message": "Αντίγραφο & Επαναφορά"
-    },
-    "backupHint": {
-        "message": "Εξαγωγή ρυθμίσεων για αποθήκευση ή συγχρονισμό στο cloud"
     },
     "restoreHint": {
         "message": "Εισαγωγή ρυθμίσεων από προηγούμενο αντίγραφο ή από το cloud"
@@ -340,9 +283,6 @@
     },
     "showSpeedGraph": {
         "message": "Εμφάνιση γραφήματος ταχύτητας"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Διάστημα ενημέρωσης λίστας torrents"
@@ -373,9 +313,6 @@
     },
     "options": {
         "message": "Επιλογές"
-    },
-    "subPath": {
-        "message": "Υποφάκελος"
     },
     "optSaveInCloud": {
         "message": "Αποθήκευση στο cloud"
@@ -456,16 +393,13 @@
         "message": "Χρώμα σήματος εικονιδίου"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Σύνδεσμος magnet"
     },
     "copy": {
         "message": "Αντιγραφή"
     },
     "shortName": {
         "message": "Σύντομο όνομα"
-    },
-    "portIncorrect": {
-        "message": "Η θύρα είναι λανθασμένη"
     },
     "search": {
         "message": "Αναζήτηση"
@@ -481,12 +415,6 @@
     },
     "themeDark": {
         "message": "Σκοτεινό"
-    },
-    "configureClient": {
-        "message": "Διαμόρφωση Transmission"
-    },
-    "configureClientHint": {
-        "message": "Παρακαλώ διαμορφώστε τη σύνδεση διακομιστή Transmission για να ξεκινήσετε."
     },
     "openOptions": {
         "message": "Άνοιγμα Ρυθμίσεων"
@@ -533,9 +461,6 @@
     "blocklistRules": {
         "message": "Κανόνες"
     },
-    "blocklistUpdateNow": {
-        "message": "Ενημέρωση λίστας αποκλεισμού τώρα"
-    },
     "peerFlags": {
         "message": "Σημαίες"
     },
@@ -547,9 +472,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Μέγιστοι peers ανά torrent"
-    },
-    "seedingSettings": {
-        "message": "Διαμοιρασμός"
     },
     "seedRatioLimited": {
         "message": "Διακοπή διαμοιρασμού σε αναλογία"
@@ -601,9 +523,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Χωρίς ετικέτα"
-    },
-    "generalSettings": {
-        "message": "Γενικά"
     },
     "startAddedTorrents": {
         "message": "Έναρξη των torrent κατά την προσθήκη"
@@ -707,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Όρια διαμοιρασμού"
-    },
     "DT_COMMENT": {
         "message": "Σχόλιο"
     },
@@ -734,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Επίπεδο"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Κατάσταση"
     },
     "DT_TRACKER_LIST": {
         "message": "Λίστα trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Ένα URL ανά γραμμή, κενή γραμμή μεταξύ επιπέδων"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Λειτουργία αναλογίας διαμοιρασμού"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Όριο αναλογίας διαμοιρασμού"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Λειτουργία αδράνειας διαμοιρασμού"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Όριο αδράνειας διαμοιρασμού (λεπ)"
     },
     "DT_USE_GLOBAL": {
         "message": "Χρήση καθολικών ρυθμίσεων"
@@ -775,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Απεριόριστο"
-    },
-    "DT_APPLY": {
-        "message": "Εφαρμογή"
     },
     "OV_COL_ACTIVITY": {
         "message": "Τελευταία δραστηριότητα"
@@ -827,15 +716,6 @@
     "DT_UPLOAD_LIMIT": {
         "message": "Όριο αποστολής"
     },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Τήρηση ορίων συνεδρίας"
-    },
-    "DT_ENABLED": {
-        "message": "Ενεργοποιημένο"
-    },
-    "DT_DISABLED": {
-        "message": "Απενεργοποιημένο"
-    },
     "DT_ETA_IDLE": {
         "message": "Όριο αδράνειας"
     },
@@ -884,5 +764,894 @@
                 "content": "$1"
             }
         }
+    },
+    "folderAlreadyExists": {
+        "message": "Αυτός ο φάκελος υπάρχει ήδη στη λίστα"
+    },
+    "restoreSkippedKeys": {
+        "message": "Οι μη έγκυρες τιμές αγνοήθηκαν"
+    },
+    "notATorrentFile": {
+        "message": "Αυτός ο σύνδεσμος δεν είναι αρχείο torrent (ο διακομιστής επέστρεψε ιστοσελίδα)"
+    },
+    "noTorrentCaptured": {
+        "message": "Αυτό το στοιχείο δεν παρήγαγε κανένα αρχείο torrent"
+    },
+    "bandwidthGroup": {
+        "message": "Ομάδα εύρους ζώνης"
+    },
+    "noBandwidthGroup": {
+        "message": "Καμία ομάδα"
+    },
+    "loading": {
+        "message": "Φόρτωση…"
+    },
+    "bandwidthGroups": {
+        "message": "Ομάδες εύρους ζώνης"
+    },
+    "honorsSessionLimits": {
+        "message": "Τήρηση ορίων συνεδρίας"
+    },
+    "noGroupsYet": {
+        "message": "Δεν υπάρχουν ακόμη ομάδες εύρους ζώνης"
+    },
+    "downloadFile": {
+        "message": "Λήψη"
+    },
+    "applyToShownFiles": {
+        "message": "Όλα τα εμφανιζόμενα αρχεία"
+    },
+    "defaultTrackers": {
+        "message": "Προεπιλεγμένοι ιχνηλάτες"
+    },
+    "DT_PEER_LIMIT": {
+        "message": "Μέγιστος αριθμός ομότιμων"
+    },
+    "optDiagnostic": {
+        "message": "Διαγνωστικά"
+    },
+    "diagnosticIntro": {
+        "message": "Πρόσφατες προειδοποιήσεις και σφάλματα, για να αναφέρετε ένα πρόβλημα. Η διεύθυνση του διακομιστή και τα διαπιστευτήρια αφαιρούνται, αλλά διαβάστε την αναφορά πριν την κοινοποιήσετε."
+    },
+    "diagnosticEmpty": {
+        "message": "Δεν έχει καταγραφεί τίποτα ακόμη."
+    },
+    "diagnosticCopied": {
+        "message": "Αντιγράφηκε"
+    },
+    "diagnosticClear": {
+        "message": "Εκκαθάριση αρχείου"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Σε ουρά ελέγχου"
+    },
+    "addStartMode": {
+        "message": "Κατά την προσθήκη"
+    },
+    "serverDefault": {
+        "message": "Προεπιλογή διακομιστή"
+    },
+    "knownDirectories": {
+        "message": "Σε χρήση από torrent"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Σε παύση"
+    },
+    "torrentErrorNoData": {
+        "message": "Δεν βρέθηκαν δεδομένα. Βεβαιωθείτε ότι ο δίσκος με τα αρχεία είναι συνδεδεμένος και, στη συνέχεια, χρησιμοποιήστε το «Αναγκαστικός επανέλεγχος». Για νέα λήψη, ξεκινήστε το torrent μετά τον έλεγχο."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Σε παύση επειδή δεν βρέθηκαν δεδομένα. Βεβαιωθείτε ότι ο δίσκος με τα αρχεία είναι συνδεδεμένος και χρησιμοποιήστε ξανά το «Αναγκαστικός επανέλεγχος». Για νέα λήψη, ξεκινήστε το torrent."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Το κομμάτι αρ. $piece$ είναι κατεστραμμένο: χρησιμοποιήστε το «Αναγκαστικός επανέλεγχος».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Αδυναμία αποθήκευσης του «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Αδυναμία μετακίνησης του «$from$» στο «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Αδυναμία χρήσης των μεταδεδομένων από το «$path$» για το «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Αδυναμία αποθήκευσης του αρχείου συνέχισης: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Δεν επιτρέπεται η πρόσβαση"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Δεν υπάρχει τέτοιο αρχείο ή κατάλογος"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Δεν υπάρχει ελεύθερος χώρος στη συσκευή"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Σύστημα αρχείων μόνο για ανάγνωση"
+    },
+    "torrentErrorIo": {
+        "message": "Σφάλμα εισόδου/εξόδου"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Πάρα πολλά ανοιχτά αρχεία"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Πολύ μεγάλο αρχείο"
+    },
+    "torrentErrorQuota": {
+        "message": "Υπέρβαση ορίου χώρου δίσκου"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Ο tracker δεν απάντησε"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Αδυναμία σύνδεσης με τον tracker"
+    },
+    "torrentErrorHttp": {
+        "message": "Απόκριση HTTP του tracker: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Το torrent δεν είναι καταχωρισμένο στον tracker: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Διαμοιρασμός"
+    },
+    "seedTimeTitle": {
+        "message": "Διακοπή διαμοιρασμού μετά από χρόνο, ανά tracker"
+    },
+    "seedTimeHint": {
+        "message": "Ένα ολοκληρωμένο torrent σταματά μόλις διαμοιραστεί για τόσες ώρες. Κάθε torrent σταματά μόνο μία φορά: αν το ξεκινήσετε ξανά, δεν αγγίζεται. Ελέγχεται κάθε λίγα λεπτά όσο ο περιηγητής είναι ανοιχτός. Οι κανόνες που επαναφέρονται από αντίγραφο ασφαλείας ξεκινούν απενεργοποιημένοι."
+    },
+    "seedTimeTracker": {
+        "message": "Διακομιστής tracker ή URL ανακοίνωσης"
+    },
+    "seedTimeHours": {
+        "message": "Ώρες διαμοιρασμού"
+    },
+    "seedTimeNone": {
+        "message": "Δεν υπάρχει ακόμη κανόνας."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Εισαγάγετε τον διακομιστή ενός tracker, π.χ. tracker.example.org, ή το URL ανακοίνωσής του."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Εισαγάγετε ακέραιο αριθμό ωρών, από 1 έως $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Υπάρχει ήδη κανόνας για αυτόν τον tracker."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Τα torrent που έχουν ήδη διαμοιραστεί τόσο καιρό θα σταματήσουν τώρα: $count$. Συνέχεια;",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Ο διακομιστής δεν ήταν διαθέσιμος για καταμέτρηση, αλλά τα torrent που έχουν ήδη διαμοιραστεί τόσο καιρό θα σταματήσουν. Συνέχεια;"
+    },
+    "seedTimeRuleHours": {
+        "message": "μετά από $hours$ ώ",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Ο διαμοιρασμός σταμάτησε: συμπληρώθηκε το χρονικό όριο"
+    },
+    "andMore": {
+        "message": "και $count$ ακόμη",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Αδυναμία σύνδεσης με τον tracker μέσω $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Άγνωστο σφάλμα"
+    },
+    "navExtension": {
+        "message": "Επέκταση"
+    },
+    "navTools": {
+        "message": "Εργαλεία"
+    },
+    "navConnection": {
+        "message": "Σύνδεση"
+    },
+    "navDisplay": {
+        "message": "Εμφάνιση"
+    },
+    "navNotifications": {
+        "message": "Ειδοποιήσεις"
+    },
+    "navDownloads": {
+        "message": "Λήψεις"
+    },
+    "navSpeed": {
+        "message": "Ταχύτητα"
+    },
+    "settingsSearch": {
+        "message": "Αναζήτηση ρυθμίσεων"
+    },
+    "settingsNoResult": {
+        "message": "Καμία ρύθμιση δεν ταιριάζει με «$query$».",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Αποθήκευση"
+    },
+    "settingsSaved": {
+        "message": "Αποθηκεύτηκε"
+    },
+    "settingsChangedCount": {
+        "message": "Αλλαγμένες ρυθμίσεις: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "άλλαξε"
+    },
+    "saveFirst": {
+        "message": "Αποθηκεύστε πρώτα τις αλλαγές σας"
+    },
+    "numberRange": {
+        "message": "Εισαγάγετε ακέραιο αριθμό από $min$ έως $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Εισαγάγετε αριθμό από $min$ έως $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Αύξηση"
+    },
+    "decrease": {
+        "message": "Μείωση"
+    },
+    "showPassword": {
+        "message": "Εμφάνιση κωδικού"
+    },
+    "hidePassword": {
+        "message": "Απόκρυψη κωδικού"
+    },
+    "removeItem": {
+        "message": "Αφαίρεση $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "δ"
+    },
+    "panelAccount": {
+        "message": "Ταυτοποίηση"
+    },
+    "panelPaths": {
+        "message": "Διαδρομές"
+    },
+    "panelWindow": {
+        "message": "Παράθυρο"
+    },
+    "panelTorrentList": {
+        "message": "Λίστα torrents"
+    },
+    "panelBackground": {
+        "message": "Στο παρασκήνιο"
+    },
+    "panelIcon": {
+        "message": "Εικονίδιο επέκτασης"
+    },
+    "panelAdding": {
+        "message": "Προσθήκη"
+    },
+    "panelLimits": {
+        "message": "Όρια"
+    },
+    "panelPort": {
+        "message": "Θύρα και μεταφορά"
+    },
+    "panelDiscovery": {
+        "message": "Εύρεση peers"
+    },
+    "panelRunProgram": {
+        "message": "Εκτέλεση προγράμματος"
+    },
+    "panelLog": {
+        "message": "Αρχείο καταγραφής"
+    },
+    "addressAndPort": {
+        "message": "Διεύθυνση και θύρα"
+    },
+    "addressMissing": {
+        "message": "Εισαγάγετε τη διεύθυνση του διακομιστή."
+    },
+    "rpcPath": {
+        "message": "Διαδρομή διακομιστή"
+    },
+    "scheduleRange": {
+        "message": "Έναρξη και λήξη"
+    },
+    "folderPath": {
+        "message": "Διαδρομή στον διακομιστή"
+    },
+    "foldersEmpty": {
+        "message": "Κανένας φάκελος: το μενού περιβάλλοντος προσθέτει στον προεπιλεγμένο φάκελο."
+    },
+    "restorePlaceholder": {
+        "message": "Επικολλήστε εδώ ένα αντίγραφο ασφαλείας."
+    },
+    "groupDuplicate": {
+        "message": "Υπάρχει ήδη ομάδα με αυτό το όνομα."
+    },
+    "groupSpeedInvalid": {
+        "message": "Εισαγάγετε ταχύτητες ως ακέραιους αριθμούς ή αφήστε το πεδίο κενό για κανένα όριο."
+    },
+    "addressHint": {
+        "message": "IP ή όνομα κεντρικού υπολογιστή. Η προεπιλεγμένη θύρα είναι 9091."
+    },
+    "sslHint": {
+        "message": "Κρυπτογραφεί την επικοινωνία με τον διακομιστή"
+    },
+    "authHint": {
+        "message": "Ο διακομιστής ζητά όνομα χρήστη και κωδικό"
+    },
+    "rpcPathHint": {
+        "message": "Προεπιλογή: /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "Για άνοιγμα της διεπαφής web από την επέκταση"
+    },
+    "themeHint": {
+        "message": "Φωτεινό, σκούρο ή όπως το σύστημα"
+    },
+    "speedGraphHint": {
+        "message": "Στο επάνω μέρος του παραθύρου"
+    },
+    "freeSpaceHint": {
+        "message": "Στο κάτω μέρος του παραθύρου"
+    },
+    "hideSeedingHint": {
+        "message": "Παραμένουν ενεργά, αλλά δεν φαίνονται πλέον στη λίστα"
+    },
+    "hideFinishedHint": {
+        "message": "Για να βλέπετε μόνο όσα είναι σε εξέλιξη"
+    },
+    "uiIntervalHint": {
+        "message": "Μικρότερο: πιο ζωντανή λίστα, αλλά περισσότερη δουλειά για τον διακομιστή"
+    },
+    "notifyDoneHint": {
+        "message": "Μια ειδοποίηση του προγράμματος περιήγησης"
+    },
+    "bgIntervalHint": {
+        "message": "Όταν το παράθυρο της επέκτασης είναι κλειστό"
+    },
+    "badgeHint": {
+        "message": "Στο εικονίδιο, στη γραμμή εργαλείων του προγράμματος περιήγησης"
+    },
+    "treeViewHint": {
+        "message": "Υπομενού αντί για μία μόνο λίστα"
+    },
+    "defaultFolderHint": {
+        "message": "Προσθέτει στη λίστα τον φάκελο του διακομιστή"
+    },
+    "openDownloadsHint": {
+        "message": "Εμφανίζει αυτή την κατηγορία κάθε φορά που προστίθεται torrent"
+    },
+    "startAddedHint": {
+        "message": "Διαφορετικά, τα νέα torrents περιμένουν σε παύση"
+    },
+    "trashHint": {
+        "message": "Μόλις προστεθεί το torrent"
+    },
+    "incompleteHint": {
+        "message": "Τα αρχεία μετακινούνται όταν ολοκληρωθεί η λήψη"
+    },
+    "partHint": {
+        "message": "Για να αναγνωρίζετε τα ημιτελή αρχεία"
+    },
+    "downloadQueueHint": {
+        "message": "Πόσα torrents κατεβαίνουν ταυτόχρονα"
+    },
+    "seedQueueHint": {
+        "message": "Πόσα torrents διαμοιράζονται ταυτόχρονα"
+    },
+    "stalledHint": {
+        "message": "Ένα αδρανές torrent αφήνει τη θέση του στην ουρά"
+    },
+    "ratioHint": {
+        "message": "Στο 2, έχετε ανεβάσει το διπλάσιο μέγεθος του torrent"
+    },
+    "idleHint": {
+        "message": "Όταν δεν το κατεβάζει πλέον κανείς"
+    },
+    "peerPortHint": {
+        "message": "Πρέπει να ανοιχτεί στον δρομολογητή σας"
+    },
+    "upnpHint": {
+        "message": "Ανοίγει αυτόματα τη θύρα στον δρομολογητή σας"
+    },
+    "utpHint": {
+        "message": "Δίνει προτεραιότητα στις άλλες χρήσεις της σύνδεσης"
+    },
+    "peerGlobalHint": {
+        "message": "Για όλα τα torrents μαζί"
+    },
+    "peerTorrentHint": {
+        "message": "Συνδέσεις για ένα μόνο torrent"
+    },
+    "encryptionHint": {
+        "message": "Για την επικοινωνία με άλλους peers"
+    },
+    "dhtHint": {
+        "message": "Βρίσκει peers χωρίς tracker"
+    },
+    "pexHint": {
+        "message": "Οι peers ανταλλάσσουν τις επαφές τους"
+    },
+    "lpdHint": {
+        "message": "Βρίσκει peers στο τοπικό σας δίκτυο"
+    },
+    "blocklistHint": {
+        "message": "Απορρίπτει τις διευθύνσεις της λίστας"
+    },
+    "scheduleHint": {
+        "message": "Ενεργοποιεί το προσωρινό όριο ταχύτητας σε καθορισμένες ώρες"
+    },
+    "scheduleRangeHint": {
+        "message": "Μπορεί να περνά τα μεσάνυχτα"
+    },
+    "groupsHint": {
+        "message": "Ένα κοινό όριο για πολλά torrents"
+    },
+    "scriptHint": {
+        "message": "Διαδρομή στον υπολογιστή του διακομιστή"
+    },
+    "language": {
+        "message": "Γλώσσα"
+    },
+    "languageBrowser": {
+        "message": "Γλώσσα του προγράμματος περιήγησης"
+    },
+    "layout": {
+        "message": "Διάταξη"
+    },
+    "layoutHint": {
+        "message": "Πίνακας ή δύο γραμμές ανά torrent με τις ταχύτητες"
+    },
+    "layoutClassic": {
+        "message": "Κλασική"
+    },
+    "layoutModern": {
+        "message": "Μοντέρνα"
+    },
+    "sortBy": {
+        "message": "Ταξινόμηση κατά"
+    },
+    "sortAscending": {
+        "message": "Αύξουσα"
+    },
+    "sortDescending": {
+        "message": "Φθίνουσα"
+    },
+    "sortProgress": {
+        "message": "Πρόοδος"
+    },
+    "selectedCount": {
+        "message": "Επιλεγμένα: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Κανένα torrent δεν ταιριάζει"
+    },
+    "startListed": {
+        "message": "Συνέχιση των εμφανιζόμενων torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Παύση των εμφανιζόμενων torrents: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Τα νέα torrents κατεβαίνουν με τη σειρά, ώστε ένα βίντεο να παίζει πριν ολοκληρωθεί"
+    },
+    "optionYes": {
+        "message": "Ναι"
+    },
+    "optionNo": {
+        "message": "Όχι"
+    },
+    "portNotTested": {
+        "message": "Ο έλεγχος δεν ήταν δυνατός"
+    },
+    "preferredTransports": {
+        "message": "Πρωτόκολλο μεταφοράς"
+    },
+    "preferredTransportsHint": {
+        "message": "Το uTP δίνει προτεραιότητα στις άλλες χρήσεις της σύνδεσης, το TCP όχι"
+    },
+    "transportUtpFirst": {
+        "message": "Πρώτα uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Πρώτα TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Μόνο uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Μόνο TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Ολοκληρώθηκαν"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Τελευταία επαφή"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Επόμενη επαφή"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Τυχαία θύρα στην εκκίνηση"
+    },
+    "peerPortRandomHint": {
+        "message": "Η θύρα αλλάζει σε κάθε εκκίνηση του διακομιστή, οπότε δεν ανοίγει χειροκίνητα στον δρομολογητή"
+    },
+    "severalTorrents": {
+        "message": "Αυτή η σελίδα προσφέρει πολλά torrents. Ανοίξτε τη και επιλέξτε το σωστό"
+    },
+    "torrentLoginNeeded": {
+        "message": "Ο ιστότοπος φαίνεται να ζητά σύνδεση. Συνδεθείτε εκεί και δοκιμάστε ξανά"
+    },
+    "torrentRefused": {
+        "message": "Ο ιστότοπος αρνήθηκε να δώσει το torrent (σφάλμα $status$). Ανοίξτε τον σύνδεσμο μία φορά σε καρτέλα και δοκιμάστε ξανά",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Ανανεώστε τη σελίδα και δοκιμάστε ξανά"
+    },
+    "setSpeedLimit": {
+        "message": "Ορισμός ορίου ταχύτητας"
+    },
+    "removeSpeedLimit": {
+        "message": "Κατάργηση ορίου"
+    },
+    "altSpeedDisable": {
+        "message": "Απενεργοποίηση προσωρινών ορίων ταχύτητας"
+    },
+    "sessionShort": {
+        "message": "Συνεδρία"
+    },
+    "diskSpace": {
+        "message": "Χώρος στον δίσκο"
+    },
+    "diskSpaceHint": {
+        "message": "Το ποσοστό ελεύθερου χώρου κάτω από το οποίο εμφανίζεται προειδοποίηση (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Λίγος χώρος στον δίσκο"
+    },
+    "diskSpaceCritical": {
+        "message": "Ο δίσκος είναι σχεδόν γεμάτος"
+    },
+    "diskLowHint": {
+        "message": "Με πορτοκαλί στο κάτω μέρος του παραθύρου. 0: ποτέ"
+    },
+    "diskCriticalHint": {
+        "message": "Με κόκκινο στο κάτω μέρος του παραθύρου. 0: ποτέ"
+    },
+    "diskSpaceNotification": {
+        "message": "Ειδοποίηση όταν τελειώνει ο χώρος"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Μία φορά για κάθε όριο"
+    },
+    "torrentAddress": {
+        "message": "Διεύθυνση αρχείου torrent ή σύνδεσμος magnet"
+    },
+    "labelsHint": {
+        "message": "Χωρισμένες με κόμματα"
+    },
+    "removeOne": {
+        "message": "Αφαίρεση του torrent;"
+    },
+    "removeMany": {
+        "message": "Αφαίρεση των torrents;"
+    },
+    "removeDataOne": {
+        "message": "Αφαίρεση του torrent και των αρχείων του;"
+    },
+    "removeDataMany": {
+        "message": "Αφαίρεση των torrents και των αρχείων τους;"
+    },
+    "removeKeepsData": {
+        "message": "Τα ληφθέντα αρχεία παραμένουν στον διακομιστή."
+    },
+    "removeErasesData": {
+        "message": "Όλα τα ληφθέντα δεδομένα θα διαγραφούν από τον διακομιστή."
+    },
+    "folder": {
+        "message": "Φάκελος"
+    },
+    "groupTransfer": {
+        "message": "Μεταφορά"
+    },
+    "groupDates": {
+        "message": "Ημερομηνίες"
+    },
+    "groupContent": {
+        "message": "Περιεχόμενο"
+    },
+    "groupSpeed": {
+        "message": "Ταχύτητα και συνδέσεις"
+    },
+    "partOf": {
+        "message": "$part$ από $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Προς λήψη"
+    },
+    "noMatchingFiles": {
+        "message": "Κανένα αρχείο δεν ταιριάζει"
+    },
+    "mixedPriority": {
+        "message": "Μικτή"
+    },
+    "setupBackupTitle": {
+        "message": "Επαναφορά των ρυθμίσεών σας;"
+    },
+    "setupBackupHint": {
+        "message": "Το πρόγραμμα περιήγησης κρατά ένα διαδικτυακό αντίγραφο αυτής της επέκτασης. Μπορείτε να συνεχίσετε από εκεί που μείνατε."
+    },
+    "setupBackupServer": {
+        "message": "Ο διακομιστής σας, με όνομα χρήστη και κωδικό"
+    },
+    "setupBackupPrefs": {
+        "message": "Οι προτιμήσεις σας"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Εμφάνιση, ειδοποιήσεις, μενού περιβάλλοντος και φάκελοι"
+    },
+    "setupManual": {
+        "message": "Ρύθμιση με το χέρι"
+    },
+    "setupStepBackup": {
+        "message": "Το αντίγραφό σας"
+    },
+    "setupStepAddress": {
+        "message": "Διεύθυνση"
+    },
+    "setupStepReady": {
+        "message": "Έτοιμο"
+    },
+    "setupAddressTitle": {
+        "message": "Πού είναι ο διακομιστής σας;"
+    },
+    "setupAddressIntro": {
+        "message": "Το Transmission πρέπει να εκτελείται, με ενεργή την απομακρυσμένη πρόσβαση."
+    },
+    "setupAddressLabel": {
+        "message": "Διεύθυνση του Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Επικολλήστε τη διεύθυνση που ανοίγετε για να δείτε το Transmission. Η θύρα και η διαδρομή αναγνωρίζονται αυτόματα."
+    },
+    "setupContinue": {
+        "message": "Συνέχεια"
+    },
+    "setupBack": {
+        "message": "Πίσω"
+    },
+    "setupConnecting": {
+        "message": "Σύνδεση…"
+    },
+    "setupConnect": {
+        "message": "Σύνδεση"
+    },
+    "setupAccountTitle": {
+        "message": "Ο διακομιστής σας προστατεύεται"
+    },
+    "setupAccountHint": {
+        "message": "Το $server$ ζητά το όνομα χρήστη και τον κωδικό του Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Συνδεθήκατε"
+    },
+    "setupReadyHint": {
+        "message": "Το $server$ απαντά. Επιλέξτε πώς θα εμφανίζονται τα torrent. Μπορείτε να το αλλάξετε αργότερα.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Διατήρηση διαδικτυακού αντιγράφου"
+    },
+    "setupKeepBackupHint": {
+        "message": "Οι ρυθμίσεις σας, μαζί με τον κωδικό, θα αποθηκευτούν στον λογαριασμό του προγράμματος περιήγησης για τους άλλους υπολογιστές σας."
+    },
+    "setupOpenList": {
+        "message": "Προβολή των torrent μου"
+    },
+    "setupUnreachable": {
+        "message": "Καμία απάντηση σε αυτή τη διεύθυνση"
+    },
+    "setupUnreachableHint": {
+        "message": "Ελέγξτε τη διεύθυνση και τη θύρα, και ότι το Transmission εκτελείται."
+    },
+    "setupCertificateHint": {
+        "message": "Αν ο διακομιστής έχει δικό του πιστοποιητικό, ανοίξτε πρώτα τη διεύθυνση σε μια καρτέλα και αποδεχτείτε το."
+    },
+    "setupDenied": {
+        "message": "Ο διακομιστής απορρίπτει αυτόν τον υπολογιστή"
+    },
+    "setupDeniedHint": {
+        "message": "Στο Transmission, προσθέστε τη διεύθυνση IP αυτού του υπολογιστή στη λίστα επιτρεπόμενων της απομακρυσμένης πρόσβασης και δοκιμάστε ξανά."
+    },
+    "setupHostRefused": {
+        "message": "Ο διακομιστής απορρίπτει αυτό το όνομα"
+    },
+    "setupHostRefusedHint": {
+        "message": "Χρησιμοποιήστε τη διεύθυνση IP του ή προσθέστε το όνομα στη λίστα επιτρεπόμενων κεντρικών υπολογιστών του Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Αυτό δεν είναι το Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Κάτι απαντά σε αυτή τη διεύθυνση, αλλά δεν είναι το Transmission. Ελέγξτε τη θύρα και τη διαδρομή."
+    },
+    "setupWrongAccount": {
+        "message": "Λάθος όνομα χρήστη ή κωδικός"
+    },
+    "setupWrongAccountHint": {
+        "message": "Χρησιμοποιήστε αυτά που ορίστηκαν στο Transmission για την απομακρυσμένη πρόσβαση."
+    },
+    "setupBackupFailed": {
+        "message": "Δεν ήταν δυνατή η αποθήκευση του διαδικτυακού αντιγράφου. Μπορείτε να δοκιμάσετε ξανά στις ρυθμίσεις."
     }
 }

@@ -1,147 +1,117 @@
-import React, { ChangeEvent } from 'react';
-import stripBidiControls from '../../tools/stripBidiControls';
-import { observer } from 'mobx-react';
+import type { ChangeEvent, MouseEvent } from 'react';
+import React, { useEffect, useRef } from 'react';
 import ProgressBar from '../ProgressBar';
-import type { FileEntry } from '../../types/stores';
-
-interface FileListStore {
-  filterLevel: number;
-  setFilter: (filter: string) => void;
-}
+import type { FileRow } from '../../tools/fileTree';
+import { FILE_LEVELS } from '../../tools/filePriorities';
+import { getMessage } from '../../tools/i18n';
 
 export interface FileColumnCtx {
-  file: FileEntry;
-  handleSelect: (e: ChangeEvent<HTMLInputElement>) => void;
-  fileListStore: FileListStore;
+  row: FileRow;
+  /** As displayed, see FileListTableItem */
+  name: string;
+  /** Null when only some of the files of a folder are */
+  selected: boolean | null;
+  onSelect: (e: MouseEvent<HTMLInputElement>) => void;
+  onToggle: () => void;
+  onSetLevel: (level: number) => void;
 }
 
 type ColumnRenderer = (ctx: FileColumnCtx) => React.ReactNode;
 
 const fileColumnRenderers: Record<string, ColumnRenderer> = {
-  checkbox: ({ file, handleSelect }) => (
+  checkbox: ({ name, selected, onSelect }) => (
     <td key="checkbox" className="checkbox">
-      <input
-        checked={file.selected}
-        onChange={handleSelect}
-        type="checkbox"
-        aria-label={file.shortName}
-      />
+      <RowCheckbox name={name} selected={selected} onSelect={onSelect} />
     </td>
   ),
 
-  name: ({ file, fileListStore }) => (
+  name: ({ row, name, onToggle }) => (
     <td key="name" className="name">
-      <FileName fileStore={file} fileListStore={fileListStore} />
+      <div style={{ paddingInlineStart: row.depth * 20 }} title={name}>
+        {row.folder ? (
+          <button type="button" className="folder" aria-expanded={row.isOpen} onClick={onToggle}>
+            <bdi>{name}</bdi>
+          </button>
+        ) : (
+          <bdi>{name}</bdi>
+        )}
+      </div>
     </td>
   ),
 
-  size: ({ file }) => (
+  size: ({ row }) => (
     <td key="size" className="size">
-      <div>{file.sizeStr}</div>
+      <div>{(row.folder ?? row.file).sizeStr}</div>
     </td>
   ),
 
-  downloaded: ({ file }) => (
+  downloaded: ({ row }) => (
     <td key="downloaded" className="downloaded">
-      <div>{file.downloadedStr}</div>
+      <div>{(row.folder ?? row.file).downloadedStr}</div>
     </td>
   ),
 
-  done: ({ file }) => {
-    const isComplete = file.size === file.downloaded && file.priority !== 0;
-    const progressClass = isComplete ? 'complete' : 'downloading';
+  done: ({ row }) => {
+    const { progress, progressStr, level } = row.folder ?? row.file;
+    const isComplete = progress === 100 && level !== 0;
     return (
       <td key="done" className="done">
-        <ProgressBar progressStr={file.progressStr} progressClass={progressClass} />
+        <ProgressBar
+          progressStr={progressStr}
+          progressClass={isComplete ? 'complete' : 'downloading'}
+        />
       </td>
     );
   },
 
-  prio: ({ file }) => (
-    <td key="prio" className="prio">
-      <div>{file.priorityStr}</div>
-    </td>
-  ),
+  prio: ({ row, name, onSetLevel }) => {
+    const { level } = row.folder ?? row.file;
+    return (
+      <td key="prio" className="prio">
+        <select
+          value={level ?? ''}
+          aria-label={`${getMessage('FI_COL_PRIO')}: ${name}`}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => onSetLevel(Number(e.target.value))}
+        >
+          {level === null && (
+            <option value="" disabled hidden>
+              {getMessage('mixedPriority')}
+            </option>
+          )}
+          {FILE_LEVELS.map(({ level: value, lang }) => (
+            <option key={value} value={value}>
+              {getMessage(lang)}
+            </option>
+          ))}
+        </select>
+      </td>
+    );
+  },
 };
 
-interface FileNameProps {
-  fileStore: FileEntry;
-  fileListStore: FileListStore;
-}
+type RowCheckboxProps = Pick<FileColumnCtx, 'name' | 'selected' | 'onSelect'>;
 
-// observer, not a plain memo: this reads the observable fileListStore.filterLevel
-// while its props never change, so a memo alone left the breadcrumb frozen and
-// the folder drill-down (and its "←" back entry) never rendered
-const FileName = observer(({ fileStore, fileListStore }: FileNameProps) => {
-  const handleSetFilter = React.useCallback(
-    (level: number) => {
-      let targetLevel = level;
-      if (targetLevel === fileListStore.filterLevel) {
-        targetLevel--;
-      }
-      const filter = fileStore.nameParts.slice(0, targetLevel).join('/');
-      fileListStore.setFilter(filter);
-    },
-    [fileStore, fileListStore]
-  );
+const RowCheckbox = ({ name, selected, onSelect }: RowCheckboxProps) => {
+  const ref = useRef<HTMLInputElement>(null);
 
-  const parts: string[] = [];
-  const nameParts = fileStore.nameParts;
-  const filterLevel = fileListStore.filterLevel;
+  // Only exists as a property of the element
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = selected === null;
+  }, [selected]);
 
-  for (let i = filterLevel; i < nameParts.length; i++) {
-    parts.push(nameParts[i]);
-  }
-
-  // File names are attacker-controlled: strip bidi overrides so a U+202E
-  // cannot spoof the displayed extension in the file list
-  const filename = stripBidiControls(parts.pop() ?? '');
-  const links = parts.map((name, index) => (
-    // Key by depth: a path repeating a directory name ('Season 1/Season 1')
-    // produced duplicate sibling keys
-    <FileNamePart
-      key={`${filterLevel + index + 1}:${name}`}
-      onSetFilter={handleSetFilter}
-      level={filterLevel + index + 1}
-      name={stripBidiControls(name)}
+  return (
+    <input
+      ref={ref}
+      type="checkbox"
+      checked={selected === true}
+      // On the click, which is what says whether shift is held
+      onClick={onSelect}
+      onChange={noop}
+      aria-label={name}
     />
-  ));
-
-  if (filterLevel > 0) {
-    const name = '\u2190';
-    links.unshift(
-      <FileNamePart key="__back__" onSetFilter={handleSetFilter} level={filterLevel} name={name} />
-    );
-  }
-
-  return (
-    <div title={stripBidiControls(fileStore.shortName)}>
-      <span>
-        {links}
-        {filename}
-      </span>
-    </div>
   );
-});
+};
 
-interface FileNamePartProps {
-  level: number;
-  name: string;
-  onSetFilter: (level: number) => void;
-}
-
-const FileNamePart = React.memo<FileNamePartProps>(({ level, name, onSetFilter }) => {
-  const handleClick = React.useCallback(() => {
-    onSetFilter(level);
-  }, [level, onSetFilter]);
-
-  const classList = ['folder', `c${level - 1}`];
-
-  return (
-    <button onClick={handleClick} className={classList.join(' ')} type="button">
-      {name}
-    </button>
-  );
-});
+const noop = () => undefined;
 
 export default fileColumnRenderers;

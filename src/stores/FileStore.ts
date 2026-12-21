@@ -1,63 +1,65 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import { types } from 'mobx-state-tree';
 import { formatBytes } from '../tools/format';
+import { fileProgress, fileProgressStr } from '../tools/fileProgress';
+import type { FileSnapshot } from '../types/stores';
 
-const priorityLocaleMap = ['MF_DONT', 'MF_LOW', 'MF_NORMAL', 'MF_HIGH'];
+export type FileData = Omit<FileSnapshot, 'wanted'> & { wanted?: boolean };
 
-const FileStore = types
-  .model('FileStore', {
-    name: types.identifier,
-    shortName: types.string,
-    size: types.number,
-    downloaded: types.number,
-    priority: types.number,
-  })
-  .views((self) => {
-    let cachedNamePartsName: string | null = null;
-    let cachedNameParts: string[] = [];
+/** One file of a torrent. It never changes: see Torrent, in TorrentStore */
+export class TorrentFile {
+  readonly name: string;
+  readonly shortName: string;
+  readonly size: number;
+  readonly downloaded: number;
+  readonly priority: number;
+  /** Independent of priority: whether the daemon downloads this file */
+  readonly wanted: boolean;
 
-    return {
-      get progress(): number {
-        if (self.size === 0) return 100;
-        // Truncate like the torrent-list progress: rounding made 99.96% render
-        // as a finished '100%' while bytes were still missing
-        const percent = (self.downloaded * 100) / self.size;
-        return percent >= 100 ? 100 : Math.trunc(percent * 10) / 10;
-      },
-      get progressStr(): string {
-        const progress = this.progress;
-        if (progress < 100) {
-          return progress.toFixed(1) + '%';
-        } else {
-          return Math.round(progress) + '%';
-        }
-      },
-      get sizeStr(): string {
-        return formatBytes(self.size);
-      },
-      get downloadedStr(): string {
-        return formatBytes(self.downloaded);
-      },
-      get priorityStr(): string {
-        return chrome.i18n.getMessage(priorityLocaleMap[self.priority]);
-      },
-      get selected(): boolean {
-        const rootStore = getRoot<{
-          fileList: { _selectedIdsSet: Set<string> };
-        }>(self);
-        return rootStore.fileList._selectedIdsSet.has(self.name);
-      },
-      get nameParts(): string[] {
-        if (cachedNamePartsName !== self.shortName) {
-          cachedNamePartsName = self.shortName;
-          cachedNameParts = cachedNamePartsName.split(/[\\/]/);
-        }
-        return cachedNameParts;
-      },
-      get normalizedName(): string {
-        return this.nameParts.join('/');
-      },
-    };
-  });
+  constructor(data: FileData) {
+    this.name = data.name;
+    this.shortName = data.shortName;
+    this.size = data.size;
+    this.downloaded = data.downloaded;
+    this.priority = data.priority;
+    this.wanted = data.wanted ?? true;
+  }
 
-export type IFileStore = Instance<typeof FileStore>;
+  get progress(): number {
+    return fileProgress(this.downloaded, this.size);
+  }
+
+  get progressStr(): string {
+    return fileProgressStr(this.progress);
+  }
+
+  get sizeStr(): string {
+    return formatBytes(this.size);
+  }
+
+  get downloadedStr(): string {
+    return formatBytes(this.downloaded);
+  }
+
+  /** What the priority column shows: 0 for a file that is not downloaded */
+  get level(): number {
+    return this.wanted ? this.priority : 0;
+  }
+
+  get nameParts(): string[] {
+    return this.shortName.split(/[\\/]/);
+  }
+}
+
+const FileStore = types.custom<FileData, TorrentFile>({
+  name: 'FileStore',
+  fromSnapshot: (data) => new TorrentFile(data),
+  toSnapshot: (file) => file,
+  isTargetType: (value) => value instanceof TorrentFile,
+  getValidationMessage: (value) =>
+    typeof value?.name === 'string' && typeof value.shortName === 'string'
+      ? ''
+      : 'a file needs a name',
+});
+
+export type IFileStore = TorrentFile;
 export default FileStore;

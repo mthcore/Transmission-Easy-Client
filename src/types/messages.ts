@@ -6,6 +6,9 @@
  */
 
 import type { TorrentId } from './index';
+import type { TorrentAddOptions } from '../bg/TorrentService';
+import type { SeedTimeRule } from './seedTimeLimit';
+import type { ServerConnection } from '../tools/serverUrl';
 
 // Discriminated union of all message types
 export type BgMessage =
@@ -18,7 +21,9 @@ export type BgMessage =
   | IdActionMessage
   // File operations
   | SetPriorityMessage
+  | SetWantedMessage
   | GetFileListMessage
+  | GetFileStatesMessage
   | GetPeersMessage
   // Speed settings
   | SpeedEnabledMessage
@@ -28,6 +33,7 @@ export type BgMessage =
   | BlocklistUpdateMessage
   // Session operations
   | UpdateSettingsMessage
+  | ProbeServerMessage
   | SendFilesMessage
   | GetFreeSpaceMessage
   // Torrent modifications
@@ -38,19 +44,29 @@ export type BgMessage =
   | SessionNumberMessage
   | EncryptionMessage
   | IncompleteDirMessage
+  | DefaultTrackersMessage
+  | TorrentLimitsMessage
   | ScriptTorrentDoneFilenameMessage
   | ScriptTorrentAddedFilenameMessage
   | ScriptTorrentDoneSeedingFilenameMessage
   | PortTestMessage
+  | PreferredTransportsMessage
   | GetTorrentDetailsMessage
   | SetTrackerListMessage
+  // Bandwidth groups
+  | GetGroupsMessage
+  | SetSessionGroupMessage
+  | SetTorrentGroupMessage
   | SetSeedLimitsMessage
-  | SetSequentialDownloadMessage;
+  | SetSequentialDownloadMessage
+  | GetSeedTimeTrackersMessage
+  | PreviewSeedTimeRuleMessage;
 
 // Store sync messages
 export interface GetBgStoreDeltaMessage {
   action: 'getBgStoreDelta';
-  id: number;
+  /** The worker generation the page last synced with; null on its first sync */
+  id: number | null;
   patchId: number | null;
 }
 
@@ -91,8 +107,20 @@ export interface SetPriorityMessage {
   fileIdxs: number[];
 }
 
+export interface SetWantedMessage {
+  action: 'setWanted';
+  id: TorrentId;
+  wanted: boolean;
+  fileIdxs: number[];
+}
+
 export interface GetFileListMessage {
   action: 'getFileList';
+  id: TorrentId;
+}
+
+export interface GetFileStatesMessage {
+  action: 'getFileStates';
   id: TorrentId;
 }
 
@@ -109,6 +137,7 @@ type SpeedEnabledAction =
   | 'setBlocklistEnabled'
   | 'setSeedRatioLimited'
   | 'setIdleSeedingLimitEnabled'
+  | 'setPeerPortRandomOnStart'
   | 'setPortForwardingEnabled'
   | 'setDhtEnabled'
   | 'setPexEnabled'
@@ -119,6 +148,7 @@ type SpeedEnabledAction =
   | 'setDownloadQueueEnabled'
   | 'setSeedQueueEnabled'
   | 'setQueueStalledEnabled'
+  | 'setSequentialDownloadDefault'
   | 'setStartAddedTorrents'
   | 'setTrashOriginalTorrentFiles'
   | 'setAltSpeedTimeEnabled'
@@ -160,6 +190,12 @@ export interface SessionNumberMessage {
   value: number;
 }
 
+/** The protocols in order of preference, joined by commas: 'utp,tcp' */
+export interface PreferredTransportsMessage {
+  action: 'setPreferredTransports';
+  value: string;
+}
+
 export interface EncryptionMessage {
   action: 'setEncryption';
   mode: string;
@@ -170,13 +206,27 @@ export interface UpdateSettingsMessage {
   action: 'updateSettings';
 }
 
+/** Looks for a Transmission among these, without saving anything */
+export interface ProbeServerMessage {
+  action: 'probeServer';
+  servers: ServerConnection[];
+  account?: { login: string; password: string };
+}
+
 export interface SendFilesMessage {
   action: 'sendFiles';
   urls: string[];
   // A plain path string — this is what the dialogs actually send; typing it
   // as Folder once hid a bug where the service read `.path` off a string
   directory?: string;
+  options?: SendFilesOptions;
 }
+
+/** What the add dialog lets the user choose; anything left out is the daemon's default */
+export type SendFilesOptions = Pick<
+  TorrentAddOptions,
+  'paused' | 'bandwidthPriority' | 'labels' | 'sequentialDownload'
+>;
 
 export interface GetFreeSpaceMessage {
   action: 'getFreeSpace';
@@ -225,6 +275,33 @@ export interface IncompleteDirMessage {
   dir: string;
 }
 
+/**
+ * Per-torrent bandwidth overrides, applied together rather than one field at a
+ * time: enabling a limit and setting its value are one edit.
+ */
+export interface TorrentLimitsMessage {
+  action: 'setTorrentLimits';
+  ids: TorrentId[];
+  limits: {
+    honorsSessionLimits: boolean;
+    downloadLimited: boolean;
+    downloadLimit: number;
+    uploadLimited: boolean;
+    uploadLimit: number;
+    peerLimit: number;
+  };
+}
+
+/**
+ * The daemon's default tracker list: one announce URL per line, blank lines
+ * separating tiers. Sent whole rather than as a list, because that is the
+ * shape Transmission stores and echoes back.
+ */
+export interface DefaultTrackersMessage {
+  action: 'setDefaultTrackers';
+  trackers: string;
+}
+
 // Script on completion
 export interface ScriptTorrentDoneFilenameMessage {
   action: 'setScriptTorrentDoneFilename';
@@ -260,6 +337,44 @@ export interface SetTrackerListMessage {
   action: 'setTrackerList';
   ids: TorrentId[];
   trackerList: string;
+}
+
+// Bandwidth groups (v4.0.0+, rpc 17). Unlike the session settings these are
+// their own RPC methods (group-get / group-set) with a list-shaped result, so
+// they carry their own message types rather than joining the generic setters.
+export interface GetSeedTimeTrackersMessage {
+  action: 'getSeedTimeTrackers';
+}
+
+/** How many torrents a seed time rule would stop at once if saved */
+export interface PreviewSeedTimeRuleMessage {
+  action: 'previewSeedTimeRule';
+  rule: SeedTimeRule;
+}
+
+export interface GetGroupsMessage {
+  action: 'getGroups';
+  /** Omitted means every group the daemon knows */
+  names?: string[];
+}
+
+export interface SetSessionGroupMessage {
+  action: 'setSessionGroup';
+  name: string;
+  options: {
+    honorsSessionLimits?: boolean;
+    speedLimitDown?: number;
+    speedLimitDownEnabled?: boolean;
+    speedLimitUp?: number;
+    speedLimitUpEnabled?: boolean;
+  };
+}
+
+export interface SetTorrentGroupMessage {
+  action: 'setTorrentGroup';
+  ids: TorrentId[];
+  /** The empty string removes the torrent from its group */
+  group: string;
 }
 
 // Sequential download (v4.1.0+, rpc 18)

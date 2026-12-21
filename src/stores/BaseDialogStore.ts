@@ -1,4 +1,4 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import { getRoot, types } from 'mobx-state-tree';
 
 /**
  * Base model for all dialog stores.
@@ -22,5 +22,4 @@ const BaseDialogStore = types
     },
   }));
 
-export type IBaseDialogStore = Instance<typeof BaseDialogStore>;
 export default BaseDialogStore;

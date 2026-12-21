@@ -2,483 +2,975 @@
 // Options - Settings page styles
 // ===========================================
 
-@use "sass:color";
-@use "variables" as *;
-@use "mixins" as *;
+@use 'fira-sans';
+@use 'settings-theme' as *;
 
-* {
+// Rows start under the panel's title, clear of its icon
+$inset: 70px;
+$gutter: 20px;
+
+:root {
+  @include light;
+}
+
+[data-theme='dark'] {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  font-family: $font-family;
-  font-size: 14px;
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/21px 'Fira Sans',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
   padding: 0;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  &.loading {
-    visibility: hidden;
-  }
+  list-style: none;
 }
 
-.user-select {
-  -webkit-user-select: initial;
-  -moz-user-select: initial;
-  user-select: initial;
+::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
 }
 
-// Links. Use the theme custom properties, not the raw SCSS literals: in dark
-// mode the literals move the wrong way (hover DARKENS to 2.28:1 on the dark
-// background) while --primary-hover is the lighter shade the theme intends.
-a {
-  color: var(--primary-color);
-  text-decoration: none;
-  transition: color $transition-slow;
-
-  &:hover {
-    color: var(--primary-hover);
-  }
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
 }
 
-// Typography
-h1 {
-  margin: 0;
-  font-weight: 600;
-  font-size: 1.5rem;
-  color: var(--text-color);
-}
-
-h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-color);
-  margin: 0 0 1.5rem 0;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--primary-color);
-}
-
-h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin: 1.5rem 0 1rem 0;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-color);
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-}
-
-.hint {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin: -0.5rem 0 1rem 0;
-  font-style: italic;
+.icon {
+  flex: none;
 }
 
 // Layout
-.container {
+
+.settings {
+  display: flex;
   min-height: 100vh;
+}
+
+.page {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-div.search_panel {
-  background: var(--card-bg);
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: $shadow-sm;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-div.container > .content {
-  display: flex;
+main {
   flex: 1;
-  max-width: 1200px;
-  margin: 0 auto;
   width: 100%;
-  padding: 1.5rem;
-  gap: 1.5rem;
+  max-width: 900px;
+  padding: 32px 40px 48px;
 }
 
-// Sidebar Navigation
-div.container > .content > .left {
-  width: 220px;
-  flex-shrink: 0;
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+
+  h1 {
+    flex: 1 1 auto;
+    font-size: 30px;
+    line-height: 38px;
+    font-weight: 600;
+  }
+}
+
+// Menu
+
+.menu {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  padding: 28px 0 24px;
+  background: var(--menu);
+  color: $menu-text;
+
+  :focus-visible {
+    outline-color: #fff;
+  }
 
   a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  nav {
+    margin-top: 8px;
+    padding-inline-start: 12px;
+  }
+
+  h2 {
+    padding: 0 12px 6px;
+    color: $menu-text-soft;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+
+  nav a {
     display: flex;
     align-items: center;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.25rem;
-    border-radius: $radius;
-    color: var(--text-secondary);
-    font-weight: 500;
-    transition: all $transition-slow;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 12px;
+    padding-inline-end: 16px;
+    border-start-start-radius: 4px;
+    border-end-start-radius: 4px;
 
     &:hover {
-      background-color: var(--input-bg);
-      color: var(--text-color);
+      background: var(--menu-hover);
     }
 
+    // The open tab runs into the page
     &.active {
-      background-color: var(--primary-color);
-      color: white;
-
-      &:hover {
-        background-color: var(--primary-hover);
-      }
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
     }
   }
 }
 
-// Main Content Area
-div.container > .content > .right {
-  flex: 1;
-  min-width: 0;
+.group {
+  padding-top: 16px;
 }
 
-// Page Cards
-.page {
-  background: var(--card-bg);
-  border-radius: $radius-lg;
-  padding: 1.5rem;
-  box-shadow: $shadow-md;
+.brand {
+  padding: 0 24px 12px;
+  color: #fff;
+
+  img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 12px;
+    margin-inline-start: -4px;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .version {
+    min-height: 18px;
+    color: $menu-text-soft;
+    font-size: 13px;
+    line-height: 18px;
+  }
 }
 
-// Form Elements
-label,
-div.optionItem {
+.count {
+  min-width: 20px;
+  margin-inline-start: auto;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: $red;
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.menu-foot {
+  margin-top: auto;
+  padding: 24px 24px 0;
+}
+
+.language {
+  position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: 1rem;
-  gap: 1rem;
-}
 
-label > span:first-child {
-  color: var(--text-secondary);
-  font-weight: 500;
-  min-width: 200px;
-  flex-shrink: 0;
-}
-
-.client label > span:first-child,
-.main label > span:first-child,
-.notify label > span:first-child,
-.ctx label > span:first-child,
-.server label > span:first-child {
-  min-width: 450px;
-}
-
-// Inputs
-input[type="text"],
-input[type="password"],
-input[type="number"],
-input[type="time"] {
-  padding: 0.625rem 0.875rem;
-  border: 1px solid var(--border-color);
-  border-radius: $radius;
-  background-color: var(--input-bg);
-  color: var(--text-color);
-  font-size: 14px;
-  transition: all $transition-slow;
-  outline: none;
-
-  &:focus {
-    background-color: var(--input-focus-bg);
-    @include input-focus;
-  }
-
-  &::placeholder {
-    color: var(--text-secondary);
-  }
-}
-
-input[type="text"],
-input[type="password"] {
-  width: 220px;
-}
-
-input[type="number"] {
-  width: 100px;
-}
-
-// Toggle Switch
-.toggle-switch {
-  position: relative;
-  width: 44px;
-  height: 24px;
-  flex-shrink: 0;
-
-  input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-
-    &:checked + .toggle-slider {
-      background-color: var(--primary-color);
-    }
-
-    &:checked + .toggle-slider:before {
-      transform: translateX(20px);
-    }
-
-    &:focus + .toggle-slider {
-      box-shadow: 0 0 0 2px var(--focus-ring);
-    }
-  }
-
-  .toggle-slider {
+  .icon {
     position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--border-color);
-    transition: all 0.2s ease;
-    border-radius: 24px;
+    inset-inline-start: 11px;
+    color: $menu-text-soft;
+    pointer-events: none;
+  }
 
-    &:before {
-      position: absolute;
-      content: "";
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: all 0.2s ease;
-      border-radius: 50%;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  select {
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 6px;
+    padding-inline-start: 34px;
+    border: 1px solid #6f6f6b;
+    border-radius: 4px;
+    background: var(--menu-hover);
+    color: #fff;
+    font: inherit;
+    text-overflow: ellipsis;
+    color-scheme: dark;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $menu-text-soft;
     }
   }
 }
 
-// Legacy checkboxes (for select lists)
-input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary-color);
-  cursor: pointer;
+.menu .about {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: $menu-text-soft;
+  font-size: 13px;
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  }
 }
 
-// Buttons
-button,
-input[type="button"],
-input[type="submit"] {
-  padding: 0.625rem 1.25rem;
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  border-radius: $radius;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all $transition-slow;
-  outline: none;
+// Panels
 
-  // Removing the UA outline without a replacement left keyboard users with no
-  // idea which control was focused on this whole page
-  @include focus-ring;
+.panel {
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+
+  > header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px $gutter;
+  }
+
+  h2 {
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+}
+
+.disc {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--disc);
+  color: #fff;
+}
+
+.hint {
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.problem {
+  color: var(--bad);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.changed {
+  color: var(--red-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.result-title {
+  margin: 28px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.result:first-child .result-title {
+  margin-top: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  min-height: 62px;
+  padding-block: 11px;
+  padding-inline: $inset $gutter;
+  border-top: 1px solid var(--line);
+
+  &.dependent {
+    padding-top: 0;
+    border-top-color: transparent;
+  }
+}
+
+.text {
+  flex: 0 0 290px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.control {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.item-row {
+  min-height: 58px;
+
+  .text {
+    flex: 1 1 200px;
+  }
+
+  .control {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .switch {
+    margin-inline-end: 14px;
+  }
+}
+
+.row.empty {
+  color: var(--text-soft);
+}
+
+.pad {
+  padding-block: 2px 18px;
+  padding-inline: $inset $gutter;
+
+  > .hint {
+    margin-top: 8px;
+  }
+}
+
+.warning,
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 13px;
+  padding-inline: 28px $gutter;
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.notice {
+  margin-bottom: 20px;
+  border-radius: 5px;
+
+  > span {
+    flex: 1;
+  }
+
+  .button {
+    color: var(--text);
+  }
+}
+
+// Fields
+
+.field {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 38px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--field);
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    box-shadow 0.12s;
 
   &:hover {
-    background-color: var(--primary-hover);
-    transform: translateY(-1px);
+    border-color: var(--text-soft);
+    background: var(--field-hover);
   }
 
-  &:active {
-    transform: translateY(0);
+  // The box shows the focus for the input, which fills it
+  &:focus-within {
+    border-color: var(--text);
+    background: var(--card);
+    box-shadow: 0 0 0 3px var(--halo);
+  }
+
+  input,
+  textarea {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    outline: 0;
+    background: none;
+  }
+
+  .unit {
+    align-self: center;
+    padding-inline-end: 10px;
+    color: var(--text-soft);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  &.wide {
+    flex: 0 1 320px;
+  }
+
+  // Room for the joined button, and still beside a switch
+  &.wide:has(.end) {
+    flex-basis: 340px;
+  }
+
+  &.number {
+    flex: none;
+    width: 172px;
+
+    &:has(.end) {
+      width: auto;
+      max-width: 100%;
+
+      input {
+        flex: 0 1 100px;
+      }
+    }
+
+    input {
+      min-width: 48px;
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: center;
+    }
+  }
+
+  &.invalid {
+    border-color: var(--bad);
+    background: var(--card);
+  }
+
+  &.time {
+    flex: none;
+    width: 264px;
+
+    input {
+      text-align: center;
+    }
+
+    .dash {
+      align-self: center;
+      color: var(--text-soft);
+    }
+  }
+
+  &.color {
+    position: relative;
+    flex: none;
+    width: 148px;
+
+    .swatch {
+      flex: none;
+      width: 38px;
+    }
+
+    .hex {
+      align-self: center;
+      padding-inline-start: 12px;
+      font-weight: 600;
+    }
+
+    // Over the whole box, so the native picker opens from anywhere on it
+    input {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  &.area {
+    height: auto;
+
+    textarea {
+      display: block;
+      min-height: 132px;
+      padding: 10px 12px;
+      resize: vertical;
+      font:
+        13px/19px Consolas,
+        Menlo,
+        Monaco,
+        monospace;
+    }
+  }
+
+  &.find {
+    flex: 0 1 260px;
+    background: var(--card);
+
+    .icon {
+      align-self: center;
+      margin-inline-start: 11px;
+    }
+
+    input {
+      padding-inline-start: 8px;
+    }
+  }
+}
+
+.field .port {
+  flex: none;
+  width: 76px;
+  border-inline-start: 1px solid var(--line);
+  font-weight: 600;
+  text-align: center;
+}
+
+.field .inset {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+
+  &:first-child {
+    border-inline-end: 1px solid var(--line);
+  }
+
+  &:not(:first-child) {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  &.eye {
+    width: 40px;
+  }
+
+  &:not(:disabled):hover {
+    background: var(--hover);
+    color: var(--text);
   }
 
   &:disabled {
-    background-color: var(--border-color);
-    color: var(--text-secondary);
-    cursor: not-allowed;
-    transform: none;
+    opacity: 0.3;
   }
 }
 
-// Secondary Buttons
-.btnList {
+.field .end {
+  flex: none;
+  padding: 0 14px;
+  border: 0;
+  border-inline-start: 1px solid var(--edge);
+  background: var(--card);
+  font-weight: 600;
+
+  &:not(:disabled):hover {
+    background: var(--hover);
+  }
+
+  &:disabled {
+    color: var(--text-soft);
+    cursor: default;
+  }
+}
+
+.field .inset:focus-visible,
+.field .end:focus-visible {
+  outline-offset: -3px;
+}
+
+// Switch: the native checkbox lies over its drawing, so it keeps the click,
+// the keyboard and the focus
+
+.switch {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+
+  input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  i {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: var(--edge);
+  }
+
+  // The knob
+  i::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;
+    background: #fff;
+    transition: inset-inline-start 0.12s;
+  }
+
+  // The tick, so the state is not told by colour alone
+  i::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    inset-inline-start: 10px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+  }
+
+  :checked + i {
+    background: var(--on);
+
+    &::after {
+      inset-inline-start: 27px;
+    }
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  :focus-visible + i {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+.inline-switch {
   display: flex;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+// One choice among a few, and the days of the week
+
+.choice,
+.days {
+  display: flex;
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  :checked + span {
+    background: var(--picked);
+    color: var(--on-picked);
+    font-weight: 600;
+  }
+
+  :focus-visible + span {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+.choice {
+  // Three long words do not fit on one line in every language
   flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--field);
 
-  input[type="button"] {
-    background-color: var(--input-bg);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
+  span {
+    min-width: 84px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    color: var(--text-soft);
+    text-align: center;
+  }
 
-    &:hover:not(:disabled) {
-      background-color: var(--border-color);
-      border-color: color.adjust($border-color, $lightness: -10%);
+  label:hover :not(:checked) + span {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
+
+.days {
+  flex-wrap: wrap;
+  gap: 4px;
+
+  span {
+    min-width: 42px;
+    height: 38px;
+    padding: 0 6px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--field);
+  }
+
+  label:hover span {
+    border-color: var(--text);
+  }
+
+  :checked + span {
+    border-color: var(--picked);
+  }
+}
+
+// Buttons
+
+.button {
+  flex: none;
+  min-height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--card);
+
+  &:not(:disabled):hover {
+    background: var(--hover);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+
+  &.primary {
+    border-color: $red;
+    background: $red;
+    color: #fff;
+    font-weight: 600;
+
+    &:not(:disabled):hover {
+      background: $red;
+      filter: brightness(0.92);
     }
   }
 }
 
-// Textarea
-textarea {
-  width: 100%;
-  min-height: 300px;
-  padding: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: $radius;
-  background-color: var(--input-bg);
-  color: var(--text-color);
-  font-family: $font-family-mono;
-  font-size: $font-size-base;
-  resize: vertical;
-  outline: none;
-  transition: all $transition-slow;
-
-  &:focus {
-    background-color: var(--input-focus-bg);
-    @include input-focus;
-  }
-}
-
-// Select dropdown
-select {
-  padding: 0.625rem 0.875rem;
-  border: 1px solid var(--border-color);
-  border-radius: $radius;
-  background-color: var(--input-bg);
-  color: var(--text-color);
-  font-size: 14px;
-  outline: none;
-
-  &:focus {
-    @include input-focus;
-  }
-}
-
-// Multi-select lists (folder list, label list)
-#folderList,
-#labelList {
-  width: 100%;
-  max-width: 500px;
-  min-height: 150px;
-  padding: 0.5rem;
-
-  option {
-    padding: 0.5rem;
-  }
-}
-
-// Status Messages
-.green {
-  color: $success-color;
-  font-weight: 500;
-}
-
-.red {
-  color: $error-color;
-  font-weight: 500;
-}
-
-// Check Container (Apply button area)
-#checkContainer {
+.tool {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-color);
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+
+  &:not(:disabled):hover {
+    background: var(--hover);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.status {
+  font-size: 13px;
+
+  &:empty {
+    display: none;
+  }
+
+  &.ok {
+    color: var(--good);
+  }
+
+  &.bad {
+    color: var(--bad);
+    overflow-wrap: anywhere;
+  }
+}
+
+.port-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Lists and the form that adds to them
+
+.add-form {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 8px;
+  padding-block: 14px 16px;
+
+  > .problem {
+    flex: 1 1 100%;
+  }
+
+  .inline-switch {
+    flex: 1 1 100%;
+  }
+}
+
+.add-field {
+  flex: 1 1 150px;
+  min-width: 0;
+
+  &.wide {
+    flex: 2 1 200px;
+  }
+
+  > span:first-child {
+    display: block;
+    padding-bottom: 4px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+  }
+}
+
+.group-name {
+  flex: 2 1 200px;
+  min-width: 0;
+  padding-block: 9px;
+  overflow-wrap: anywhere;
+}
+
+// Save bar
+
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
 
   > div {
     display: flex;
     align-items: center;
+    gap: 8px;
+    max-width: 900px;
+    padding: 14px 40px;
   }
-}
 
-// Color Picker
-.selectColor {
-  display: inline-block;
-  width: 32px;
-  height: 32px;
-  border: 2px solid var(--border-color);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: all $transition-slow;
-  box-shadow: $shadow-sm;
+  [role='status'] {
+    min-width: 0;
+    margin-inline-end: auto;
+    font-size: inherit;
 
-  &:hover {
-    transform: scale(1.1);
-    border-color: var(--primary-color);
-  }
-}
-
-// Footer
-.bottom {
-  padding: 1rem;
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: $font-size-base;
-  border-top: 1px solid var(--border-color);
-  background: var(--card-bg);
-
-  a {
-    color: var(--text-secondary);
-
-    &:hover {
-      color: var(--primary-color);
+    &:empty {
+      display: block;
     }
   }
 }
 
-// Info Box
-div.info {
-  background-color: rgba($primary-color, 0.08);
-  border: 1px solid rgba($primary-color, 0.2);
-  border-left: 4px solid var(--primary-color);
-  border-radius: $radius;
-  padding: 1rem;
-  margin-bottom: 1rem;
-}
+// Before the page is ready
 
-// Context Menu Options
-.ctx {
-  .optionItem {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-
-    form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-
-      .optionItem {
-        flex-direction: row;
-        margin: 0;
-      }
-    }
-  }
-}
-
-// Loading State
 .loading {
   display: flex;
   justify-content: center;
-  align-items: center;
   padding: 2rem;
 }
 
-// Inline loading spinner
 .loading-inline {
   display: inline-block;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--border-color);
-  border-top-color: var(--primary-color);
+  border: 2px solid var(--line);
+  border-top-color: var(--text-soft);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -489,201 +981,167 @@ div.info {
   }
 }
 
-// Responsive
-@media (max-width: 768px) {
-  div.container > .content {
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  div.container > .content > .left {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    a {
-      flex: 1;
-      min-width: 120px;
-      justify-content: center;
-      text-align: center;
-    }
-  }
-
-  label {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  label > span:first-child {
-    min-width: auto !important;
-  }
-
-  input[type="text"],
-  input[type="password"] {
-    width: 100%;
-  }
-
-  textarea {
-    min-height: 200px;
-  }
-}
-
-// Utility classes
-.sectionList label {
-  display: inline-flex;
-  width: auto;
-  margin-right: 1.5rem;
-}
-
-ol.help li {
-  padding: 0.5rem 0;
-  color: var(--text-secondary);
-}
-
-.helpImgContainer {
-  text-align: center;
-  margin: 1rem 0;
-
-  img {
-    max-width: 100%;
-    border-radius: $radius;
-    box-shadow: $shadow-md;
-  }
-}
-
-// Section hint (under h3)
-.section-hint {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin: -0.5rem 0 1rem 0;
-  font-style: italic;
-}
-
-// Directory Manager
-.dir-manager {
-  .dir-form {
-    margin-bottom: 1rem;
-  }
-
-  .dir-form-row {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-
-    input[type="text"] {
-      flex: 1;
-      min-width: 120px;
-    }
-
-    button {
-      white-space: nowrap;
-    }
-  }
-
-  .dir-list-container {
-    display: flex;
-    gap: 0.5rem;
-
-    select {
-      flex: 1;
-      min-height: 120px;
-    }
-
-    .dir-list-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-
-      button {
-        padding: 0.5rem 0.75rem;
-        min-width: 36px;
-        font-size: 12px;
-      }
-    }
-  }
-}
-
-// Blocklist URL row
-.blocklist-url-row {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-
-  input[type="text"] {
-    flex: 1;
-    min-width: 200px;
-  }
-}
-
-// Day checkbox grid for alt-speed scheduling
-.day-checkboxes {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-
-  .day-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin-bottom: 0;
-    min-width: auto;
-    cursor: pointer;
-
-    span {
-      min-width: auto;
-      font-size: 0.9rem;
-    }
-  }
-}
-
-// Port test result colors
-.port-open {
-  color: #22c55e;
-  font-weight: 500;
-}
-
-.port-closed {
-  color: #ef4444;
-  font-weight: 500;
-}
-
-// Backup & Restore
-.backup-restore {
-  .backup-section {
-    margin-bottom: 1.5rem;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-
-  .backup-actions {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-
-    button {
-      min-width: 120px;
-    }
-  }
-
-  textarea {
-    min-height: 200px;
-    font-size: 12px;
-  }
-}
-
-// Shown when the initial background sync failed and startup could not finish.
-// (Duplicated from _dialogs.scss, which this page does not import.)
 .startup-error {
   padding: 24px;
   text-align: center;
-  color: var(--text-color);
 
   p {
-    margin: 0 0 12px;
-    color: var(--error-color);
+    margin-bottom: 12px;
+    color: var(--bad);
+  }
+}
+
+// Narrow windows
+
+@media (max-width: 900px) {
+  .menu {
+    width: 212px;
+  }
+
+  main {
+    padding: 24px 20px 40px;
+  }
+
+  .row,
+  .pad,
+  .warning {
+    padding-inline-start: $gutter;
+  }
+
+  .row {
+    column-gap: 16px;
+  }
+
+  .text {
+    flex-basis: 210px;
+  }
+
+  .save-bar > div {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .settings {
+    flex-direction: column;
+  }
+
+  .menu {
+    flex-flow: row wrap;
+    align-items: center;
+    width: 100%;
+    padding: 14px 0 0;
+
+    // The tabs go across, in one line that scrolls
+    nav {
+      order: 1;
+      flex: 0 0 100%;
+      display: flex;
+      margin-top: 6px;
+      padding: 0 16px;
+      overflow-x: auto;
+    }
+
+    h2,
+    .about {
+      display: none;
+    }
+
+    nav a {
+      min-height: 40px;
+      white-space: nowrap;
+      border-radius: 4px 4px 0 0;
+    }
+  }
+
+  .group {
+    display: flex;
+    padding: 0;
+  }
+
+  .menu-foot {
+    margin: 0;
+    padding: 0;
+    padding-inline-end: 16px;
+
+    select {
+      max-width: 120px;
+    }
+  }
+
+  .brand {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px 4px;
+
+    img {
+      width: 52px;
+      height: 52px;
+      margin: 0;
+    }
+  }
+
+  main {
+    padding: 20px 16px 40px;
+  }
+
+  .field.find {
+    flex: 1 1 100%;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .item-row {
+    flex-wrap: nowrap;
+  }
+
+  .text {
+    flex: 1 1 60%;
+  }
+
+  .control {
+    flex: 0 1 auto;
+    max-width: 100%;
+
+    &:has(.field, .choice, .days) {
+      flex: 1 1 100%;
+    }
+  }
+
+  .field.wide,
+  .field.wide:has(.end),
+  .choice {
+    flex: 1 1 100%;
+  }
+
+  .choice label {
+    flex: 1 1 auto;
+  }
+
+  .choice span {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
+  .days span {
+    min-width: 38px;
+  }
+
+  .save-bar > div {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 1.6s !important;
   }
 }

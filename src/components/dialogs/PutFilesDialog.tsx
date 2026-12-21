@@ -1,12 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState, FormEvent } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect from '../DirectorySelect';
+import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
+import stripBidiControls from '../../tools/stripBidiControls';
 import { useDialogClose } from '../../hooks/useDialogClose';
-import { MAX_FETCH_SIZE } from '../../constants';
+import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
+import withoutEllipsis from '../../tools/withoutEllipsis';
+import { getMessage } from '../../tools/i18n';
 
 interface PutFilesDialogStore {
   close: () => void;
@@ -23,7 +27,10 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const rootStore = useRootStore();
   const config = rootStore?.config;
   const client = rootStore?.client;
-  const folders = (config?.folders as Folder[] | undefined) ?? [];
+  // Memoised: a fresh [] per render would rebuild the handlers below each time
+  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
+  // Only configured folders decide whether to ask: a drop with none sends at
+  // once, and the destinations torrents use are offered when the dialog shows
   const hasDirectorySelect = folders.length > 0;
   const autoSubmittedRef = useRef(false);
   const [sending, setSending] = useState(false);
@@ -31,28 +38,29 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
 
   const handleSubmit = useCallback(
     (e?: FormEvent<HTMLFormElement>) => {
-      let directory: Folder | undefined = undefined;
+      let directory: string | undefined = undefined;
       if (e) {
         e.preventDefault();
         const form = e.currentTarget;
 
         const directorySelect = form.elements.namedItem('directory') as HTMLSelectElement | null;
         if (directorySelect) {
-          const directoryIndex = parseInt(directorySelect.value, 10);
-          if (directoryIndex > -1 && config?.folders) {
-            directory = config.folders[directoryIndex] as Folder;
-          }
+          const choice = readDirectoryChoice(directorySelect.value, folders);
+          if (choice.kind === 'path') directory = choice.path;
         }
       }
 
       // Same size cap as the tab-fetch path: oversized files would be read
       // fully into memory before upload
       const files = dialogStore.files.filter((file: File) => file.size <= MAX_FETCH_SIZE);
+      // Nothing to send: sendFiles([]) reached the daemon, added nothing and
+      // still closed on a success path
+      if (!dialogStore.files.length) {
+        dialogStore.close();
+        return;
+      }
       if (files.length < dialogStore.files.length) {
-        showError(
-          chrome.i18n.getMessage('OV_FL_ERROR') || 'File too large',
-          new Error('FILE_SIZE_EXCEEDED')
-        );
+        showError(getMessage('OV_FL_ERROR') || 'File too large', new Error('FILE_SIZE_EXCEEDED'));
         if (!files.length) {
           dialogStore.close();
           return;
@@ -69,7 +77,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
         // Blob URLs were created but nothing will consume them
         revokeAll();
         showError(
-          chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to send files',
+          getMessage('OV_FL_ERROR') || 'Failed to send files',
           new Error('Client not ready')
         );
         dialogStore.close();
@@ -81,7 +89,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
       // silently loses the add
       setSending(true);
       client
-        .sendFiles(urls, directory?.path ?? undefined)
+        .sendFiles(urls, directory)
         .then(
           () => {
             revokeAll();
@@ -89,7 +97,10 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           },
           (err) => {
             revokeAll();
-            showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to send files', err);
+            // The background already notified a failed add
+            if (err?.code !== TORRENT_ADD_FAILED) {
+              showError(getMessage('OV_FL_ERROR') || 'Failed to send files', err);
+            }
             dialogStore.close();
           }
         )
@@ -97,12 +108,13 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           /* close() on a destroyed store */
         });
     },
-    [client, config, dialogStore]
+    [client, folders, dialogStore]
   );
 
-  // Auto-submit when no directory selection is needed. Guarded to the first
-  // render: config.folders is live-synced, so an empty folder list arriving
-  // later would submit the files without the user asking.
+  // Auto-submit when there is no directory to choose. The ref, not the empty
+  // dependency array, is what makes this idempotent: React runs a mount effect
+  // twice under StrictMode, preserving refs across the remount, and a second
+  // submit here uploads the same torrents again.
   useEffect(() => {
     if (!hasDirectorySelect && !autoSubmittedRef.current) {
       autoSubmittedRef.current = true;
@@ -111,33 +123,34 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const directorySelect = hasDirectorySelect ? <DirectorySelect folders={folders} /> : null;
+  const { files } = dialogStore;
+  const subject =
+    files.length === 1
+      ? stripBidiControls(files[0].name)
+      : getMessage('selectedCount', [String(files.length)]);
+
+  const directorySelect = hasDirectorySelect ? (
+    <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
+  ) : null;
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
+    <Dialog onClose={handleClose} title={withoutEllipsis(getMessage('Open_file'))}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <p className="dialog-subject" title={subject}>
+            {subject}
+          </p>
           {directorySelect}
-          <div className="nf-subItem">
-            <input
-              type="submit"
-              value={sending ? '...' : chrome.i18n.getMessage('DLG_BTN_OK')}
-              disabled={sending}
-              autoFocus
-            />
-            {/* Cancel stays enabled during send: disabling every control
-                dropped focus to <body> (the Tab trap then walked the page
-                behind the modal) and Escape closed the dialog anyway — the
-                transfer itself completes either way, the blobs belong to the
-                document, not the dialog */}
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
-          </div>
-        </form>
-      </div>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary" disabled={sending} data-autofocus>
+            {sending ? '...' : getMessage('add')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

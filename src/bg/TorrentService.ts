@@ -1,8 +1,15 @@
 import getLogger from '../tools/getLogger';
+import { normalizeTorrent } from './normalizeTorrent';
 import type { TorrentId } from '../types';
 import readBlobAsArrayBuffer from '../tools/readBlobAsArrayBuffer';
 import { arrayBufferToBase64 } from '../tools/binaryConversion';
 import downloadFileFromUrl from '../tools/downloadFileFromUrl';
+import { findTorrentLinksInText } from '../tools/magnet';
+import resolveTorrent, {
+  describeTorrentError,
+  isNotTorrentAnswer,
+  type TorrentSource,
+} from '../tools/resolveTorrent';
 import { parseTransmissionResponse } from '../tools/safeJsonParse';
 import { storageGet, storageSet, storageRemove } from '../tools/chromeStorage';
 import {
@@ -11,18 +18,37 @@ import {
   RPC_VERSION_4,
   RPC_VERSION_4_1,
 } from '../tools/rpcCompat';
-import { RECENTLY_ACTIVE_THRESHOLD } from '../constants';
+import { RECENTLY_ACTIVE_THRESHOLD, TORRENT_ADD_FAILED } from '../constants';
+import ErrorWithCode from '../tools/ErrorWithCode';
+import findTorrent from './findTorrent';
 import type TransmissionTransport from './TransmissionTransport';
 import type { TransmissionResponse } from './TransmissionTransport';
 import type { BandwidthPriority } from '../types/transmission';
+import {
+  decideCompletions,
+  NOTIFIED_STORAGE_KEY,
+  type CompletionCensus,
+  type NotifiedState,
+} from './completionRules';
+import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('TorrentService');
 
-/** Order-insensitive set comparison, used to skip redundant storage writes */
-function sameIdSet<T>(a: T[] | null, b: T[]): boolean {
-  if (a === null || a.length !== b.length) return false;
-  const set = new Set(a);
-  return b.every((item) => set.has(item));
+/**
+ * The per-torrent bandwidth overrides. `honorsSessionLimits` decides whether
+ * the session-wide limits apply on top; the two `*Limited` flags are separate
+ * from their values so a limit keeps its number while switched off.
+ */
+export interface TorrentLimits {
+  honorsSessionLimits: boolean;
+  downloadLimited: boolean;
+  /** kB/s */
+  downloadLimit: number;
+  uploadLimited: boolean;
+  /** kB/s */
+  uploadLimit: number;
+  /** Maximum connected peers for this torrent alone */
+  peerLimit: number;
 }
 
 export interface PeerData {
@@ -51,6 +77,9 @@ export interface TorrentAddOptions {
   sequentialDownload?: boolean;
 }
 
+/** tr_tracker_state: the next announce has a date */
+const ANNOUNCE_WAITING = 1;
+
 export interface TrackerStat {
   id: number;
   announce: string;
@@ -58,7 +87,14 @@ export interface TrackerStat {
   seederCount: number;
   leecherCount: number;
   lastAnnounceResult: string;
+  lastAnnounceSucceeded: boolean;
   isBackup: boolean;
+  /** How many peers finished the torrent; -1 when the tracker does not say */
+  downloadCount: number;
+  /** Unix seconds; 0 when the tracker was never contacted */
+  lastAnnounceTime: number;
+  /** Unix seconds; 0 when no contact is planned */
+  nextAnnounceTime: number;
 }
 
 export interface PeersFromData {
@@ -94,12 +130,22 @@ export interface TorrentDetailData {
   uploadLimit: number;
   uploadLimited: boolean;
   honorsSessionLimits: boolean;
+  peerLimit: number;
   // v4.0.0+ (rpc 17), undefined on older daemons
   fileCount?: number;
   primaryMimeType?: string;
 }
 
-export interface NormalizedTorrent {
+/**
+ * A type alias rather than an interface, deliberately.
+ *
+ * The stores take a torrent snapshot as `{ id: number; [key: string]: unknown }`,
+ * because that is what MST applies. TypeScript gives an implicit index
+ * signature to a type alias and not to an interface, so as an interface this
+ * was not assignable to the very thing it is built to be handed to — and the
+ * cast at the construction site was what let the two sit side by side.
+ */
+export type NormalizedTorrent = {
   id: number;
   statusCode: number;
   errorCode: number;
@@ -127,7 +173,13 @@ export interface NormalizedTorrent {
   startDate: number;
   editDate: number;
   directory: string;
-  magnetLink: string;
+  /**
+   * Absent from both listFields and detailFields — it costs ~0.5-2KB per
+   * torrent per poll and the copy-magnet action rebuilds a URI from the hash.
+   * Optional so consumers have to handle the rebuild rather than trusting a
+   * value that is in practice always undefined.
+   */
+  magnetLink?: string;
   hashString?: string;
   isStalled: boolean;
   isPrivate: boolean;
@@ -137,18 +189,41 @@ export interface NormalizedTorrent {
   labels: string[];
   bandwidthPriority: number;
   sequentialDownload?: boolean;
+};
+
+/**
+ * What this service needs from the store it syncs into.
+ *
+ * Exported because TransmissionClient hands it exactly this object, and used
+ * to restate the same shape to say so. Two statements of one contract drift,
+ * and this one had: it asked for string torrent ids and a numeric-keyed map,
+ * neither of which the real store offers.
+ */
+/** A torrent as the store holds it, reduced to the fields read on this side. */
+export interface StoredTorrent {
+  id: number;
+  name: string;
+  stateText: string;
+  hashString?: string;
+  downloaded?: number;
+  completedTime?: number;
 }
 
-interface TorrentStore {
+export interface TorrentStore {
   incompleteTorrentIds: number[];
   torrentIds: number[];
-  removeTorrentByIds: (ids: TorrentId[]) => void;
+  // number[], not TorrentId[]: the only caller passes the daemon's `removed`
+  // list, which is numeric. Asking for the wider type demanded a store that
+  // accepts string ids, which the real one does not — a requirement nothing
+  // needed, that no longer held, and that the cast at the construction site
+  // kept quiet.
+  removeTorrentByIds: (ids: number[]) => void;
   syncChanges: (torrents: NormalizedTorrent[]) => void;
   sync: (torrents: NormalizedTorrent[]) => void;
-  torrents: Map<
-    number,
-    { stateText: string; hashString?: string; downloaded?: number; completedTime?: number }
-  >;
+  // Keyed by string, as every MST map is, and read-only here. `Map<number, …>`
+  // described neither: it asked for a numeric key the real map does not take,
+  // and for a mutable map nothing on this side has any business writing to.
+  torrents: { get(key: string): StoredTorrent | undefined };
   currentSpeed: { downloadSpeed: number; uploadSpeed: number };
   speedRoll: {
     add: (download: number, upload: number) => void;
@@ -157,40 +232,31 @@ interface TorrentStore {
   };
 }
 
-/**
- * Completion-notification bookkeeping, persisted across service-worker
- * restarts. Keyed by hashString (Transmission's numeric ids are unique only
- * within one daemon session) and scoped to one server, so switching servers or
- * restarting the daemon can't produce a burst of bogus "complete" toasts.
- */
-interface NotifiedState {
-  url: string;
-  /** Hashes already notified as complete */
-  completed: string[];
-  /** Every hash present on the previous poll, to spot first sightings */
-  known: string[];
-}
-
-const NOTIFIED_STORAGE_KEY = '_notifiedState';
-
-/**
- * How recently a torrent must have finished for a first-sighting completion to
- * be announced (seconds). Wide enough to cover a background poll gap and a
- * service-worker restart, short enough that a browser reopened the next day
- * doesn't replay every completion that happened meanwhile.
- */
-const COMPLETION_NOTIFY_WINDOW = 15 * 60;
-
-/** Session-scoped, so the recently-active window survives an SW restart */
+/** Written by earlier versions; removed on start, see hasFullList */
 const RESPONSE_TIME_STORAGE_KEY = '_torrentsResponseTime';
 
 /** Session-scoped speed-graph history, restored after an SW restart */
 const SPEED_ROLL_STORAGE_KEY = '_speedRoll';
 
-interface TorrentNotifier {
-  torrentCompleteNotify: (torrent: { stateText: string }) => void;
-  torrentAddedNotify: (torrent: { id: number; name?: string }) => void;
-  torrentIsExistsNotify: (torrent: { id: number; name?: string }) => void;
+/**
+ * How often the speed roll is written. Only an SW restart ever reads it back,
+ * so this trades a few seconds of graph history for not re-serializing five
+ * minutes of samples on every one-second poll.
+ */
+const SPEED_ROLL_PERSIST_INTERVAL = 10_000;
+
+/**
+ * The notifications this service raises.
+ *
+ * Every one of these ends up as an OS toast built from the torrent's id and
+ * name. Asking for less than that — a completion was declared as
+ * `{ stateText }` alone — did not make the dependency smaller, it only stopped
+ * the compiler seeing it.
+ */
+export interface TorrentNotifier {
+  torrentCompleteNotify: (torrent: { id: number; name: string; stateText?: string }) => void;
+  torrentAddedNotify: (torrent: { id: number; name: string }) => void;
+  torrentIsExistsNotify: (torrent: { id: number; name: string }) => void;
   torrentErrorNotify: (message: string) => void;
 }
 
@@ -201,6 +267,8 @@ interface TorrentServiceOptions {
   getShowNotifications: () => boolean;
   /** Whether any visible column needs the (very heavy) trackerStats field */
   getNeedsTrackerStats?: () => boolean;
+  /** True once another server took over: its list must not land in that one's store */
+  isRetired?: () => boolean;
 }
 
 class TorrentService {
@@ -209,7 +277,16 @@ class TorrentService {
   private notifier: TorrentNotifier;
   private getShowNotifications: () => boolean;
   private getNeedsTrackerStats: () => boolean;
+  private isRetired: () => boolean;
   private torrentsResponseTime: number;
+  /**
+   * Whether THIS instance has applied a full list since the daemon session
+   * began. A 'recently-active' delta only updates torrents already in the
+   * store, so it is only meaningful on top of a full list.
+   */
+  private hasFullList = false;
+  /** Bumped by resetResponseTime, so a response to an older request can tell */
+  private sessionEpoch = 0;
   private _notifiedStatePromise: Promise<NotifiedState | null>;
   private _inFlightUpdate: Promise<TransmissionResponse> | null = null;
   /** Monotonic request counter, so out-of-order responses can be dropped */
@@ -217,6 +294,8 @@ class TorrentService {
   private _lastAppliedSeq = 0;
   /** Detects a change in the requested field set (Seeds/Peers column toggle) */
   private _lastNeedsTrackerStats = false;
+  /** Last time the speed roll was written to session storage (see persistSpeedRoll) */
+  private _lastSpeedPersist = 0;
 
   constructor(options: TorrentServiceOptions) {
     this.transport = options.transport;
@@ -224,19 +303,16 @@ class TorrentService {
     this.notifier = options.notifier;
     this.getShowNotifications = options.getShowNotifications;
     this.getNeedsTrackerStats = options.getNeedsTrackerStats ?? (() => false);
+    this.isRetired = options.isRetired ?? (() => false);
     this.torrentsResponseTime = 0;
 
-    // Restore the recently-active window across service-worker restarts. The
-    // MV3 worker is killed after ~30s idle, so an instance-only value meant the
-    // 2-minute background poll ALWAYS refetched the full list.
-    storageGet<Record<string, number | undefined>>(RESPONSE_TIME_STORAGE_KEY, 'session')
-      .then((data) => {
-        const stored = data[RESPONSE_TIME_STORAGE_KEY];
-        if (typeof stored === 'number' && stored > this.torrentsResponseTime) {
-          this.torrentsResponseTime = stored;
-        }
-      })
-      .catch(() => {});
+    // The recently-active window used to be restored from session storage
+    // across service-worker restarts. The torrent list is not: a woken worker
+    // starts with an empty store, so the delta it then asked for only ever held
+    // the active torrents. Completion tracking forgot every idle one and, on
+    // the next full poll, saw recent completions for the first time and
+    // notified them a second time.
+    storageRemove(RESPONSE_TIME_STORAGE_KEY, 'session').catch(() => {});
 
     // Restore the speed-graph history the previous worker generation collected
     storageGet<Record<string, { download: number; upload: number; time: number }[] | undefined>>(
@@ -267,7 +343,8 @@ class TorrentService {
 
   resetResponseTime(): void {
     this.torrentsResponseTime = 0;
-    storageRemove(RESPONSE_TIME_STORAGE_KEY, 'session').catch(() => {});
+    this.hasFullList = false;
+    this.sessionEpoch++;
   }
 
   /**
@@ -316,6 +393,7 @@ class TorrentService {
     // never be applied on top of a newer one, or it resurrects torrents the
     // user just removed.
     const requestSeq = ++this._requestSeq;
+    const epoch = this.sessionEpoch;
 
     // Toggling the Seeds/Peers column changes WHICH fields we ask for, and a
     // recently-active delta only refreshes active torrents: without one full
@@ -323,10 +401,17 @@ class TorrentService {
     // column (the earlier polls wrote 0 because the field wasn't requested)
     const needsTrackerStats = this.getNeedsTrackerStats();
     const fieldsChanged = needsTrackerStats !== this._lastNeedsTrackerStats;
-    this._lastNeedsTrackerStats = needsTrackerStats;
+    // NOT committed here: a full refetch discarded by the out-of-order guard
+    // below would still have cleared the flag, so no later poll would ever ask
+    // for the new field set again and idle torrents kept showing 0 seeds.
 
     let isRecently = false;
-    if (!full && !fieldsChanged && now - this.torrentsResponseTime < RECENTLY_ACTIVE_THRESHOLD) {
+    if (
+      !full &&
+      !fieldsChanged &&
+      this.hasFullList &&
+      now - this.torrentsResponseTime < RECENTLY_ACTIVE_THRESHOLD
+    ) {
       isRecently = true;
     }
 
@@ -390,18 +475,30 @@ class TorrentService {
 
     // The notified state is read when the RESPONSE lands, not when the request
     // is issued: two overlapping polls would otherwise compute completions from
-    // the same stale baseline and both notify.
-    return requestPromise.then((response) =>
-      this._notifiedStatePromise.then((previousState) => {
+    // the same stale baseline and both notify. It is also REPLACED inside the
+    // same link, so a second poll waits on this one's result instead of
+    // reading the baseline it is about to invalidate.
+    return requestPromise.then((response) => {
+      const nextStatePromise = this._notifiedStatePromise.then((previousState) => {
         // A response older than one already applied carries a pre-action view
         // of the list: applying it would undo what the user just did
-        if (requestSeq < this._lastAppliedSeq) {
-          return response;
+        if (requestSeq < this._lastAppliedSeq || this.isRetired()) {
+          return previousState;
         }
         this._lastAppliedSeq = requestSeq;
-        if (now > this.torrentsResponseTime) {
-          this.torrentsResponseTime = now;
-          storageSet({ [RESPONSE_TIME_STORAGE_KEY]: now }, 'session').catch(() => {});
+        this._lastNeedsTrackerStats = needsTrackerStats;
+        // A new daemon session (token refresh, i.e. a restart) began while this
+        // was in flight. Its answer must not reopen the recently-active window:
+        // the request that met the 409 was re-sent unchanged, so stamping it
+        // undid the reset, and torrents idle since the restart kept the ids the
+        // old session gave them — ids that now name other torrents.
+        if (epoch === this.sessionEpoch) {
+          if (now > this.torrentsResponseTime) {
+            this.torrentsResponseTime = now;
+          }
+          if (!isRecently) {
+            this.hasFullList = true;
+          }
         }
 
         if (isRecently) {
@@ -411,10 +508,10 @@ class TorrentService {
           };
 
           this.clientStore.removeTorrentByIds(removed);
-          this.clientStore.syncChanges(torrents.map(this.normalizeTorrent));
+          this.clientStore.syncChanges(torrents.map(normalizeTorrent));
         } else {
           const { torrents } = response.arguments as { torrents: Record<string, unknown>[] };
-          this.clientStore.sync(torrents.map(this.normalizeTorrent));
+          this.clientStore.sync(torrents.map(normalizeTorrent));
         }
 
         // Completion detection, keyed by hashString and scoped to this server.
@@ -424,89 +521,56 @@ class TorrentService {
           const { downloadSpeed, uploadSpeed } = this.clientStore.currentSpeed;
           this.clientStore.speedRoll.add(downloadSpeed, uploadSpeed);
           this.persistSpeedRoll();
-          return response;
+          // Drop the baseline instead of freezing it. Kept, it stops at the
+          // moment the user turned notifications off, so every torrent that
+          // finished while they were off still looks like one we watched
+          // finish and arrives as a burst on the first poll after re-enabling.
+          // Cleared, that first poll behaves like a new server: silent for one
+          // cycle, accurate from the next.
+          if (previousState !== null) {
+            storageRemove(NOTIFIED_STORAGE_KEY).catch(() => {});
+          }
+          return null;
         }
+        // Census first, decision second: walking the store and applying the
+        // rules were interleaved here, which is what made this the hardest
+        // code in the file to follow.
         const incompleteIds = new Set(this.clientStore.incompleteTorrentIds);
-        const knownHashes: string[] = [];
-        const completedHashes: string[] = [];
-        const completedTorrents: {
-          hash: string;
-          torrent: { stateText: string; downloaded?: number; completedTime?: number };
-        }[] = [];
+        // Typed by what the store holds, not by what the rules read: the
+        // rules hand these same objects back and the toast needs the id and
+        // the name.
+        const census: CompletionCensus<StoredTorrent> = { known: [], completed: [] };
         for (const id of this.clientStore.torrentIds) {
-          const torrent = this.clientStore.torrents.get(id);
+          const torrent = this.clientStore.torrents.get(String(id));
           const hash = torrent?.hashString;
           if (!torrent || !hash) continue;
-          knownHashes.push(hash);
-          if (!incompleteIds.has(id)) {
-            completedHashes.push(hash);
-            completedTorrents.push({ hash, torrent });
-          }
+          census.known.push(hash);
+          if (!incompleteIds.has(id)) census.completed.push({ hash, torrent });
         }
 
-        // A different server (or no state yet) means nothing here was ever
-        // "just completed" — stay silent for one cycle instead of announcing
-        // every finished torrent the other daemon holds
-        const sameServer = previousState !== null && previousState.url === this.transport.url;
-        if (sameServer) {
-          const alreadyNotified = new Set(previousState.completed);
-          const seenBefore = new Set(previousState.known);
-          for (const { hash, torrent } of completedTorrents) {
-            if (alreadyNotified.has(hash)) continue;
-            if (seenBefore.has(hash)) {
-              // Watched it finish: always worth announcing
-              this.notifier.torrentCompleteNotify(torrent);
-              continue;
-            }
-            // Never seen before, yet already complete. That is either a torrent
-            // added and finished between two polls (worth announcing) or one
-            // that finished long ago — while the browser was closed, or added
-            // for data already on disk. downloadedEver rules out the latter,
-            // completedTime rules out the former; without both we stay silent.
-            const downloadedSomething = (torrent.downloaded ?? 0) > 0;
-            const completedRecently =
-              typeof torrent.completedTime === 'number' &&
-              torrent.completedTime > 0 &&
-              now - torrent.completedTime < COMPLETION_NOTIFY_WINDOW;
-            if (downloadedSomething && completedRecently) {
-              this.notifier.torrentCompleteNotify(torrent);
-            }
-          }
-        }
-
-        // Keep hashes already notified while their torrent is still listed, so
-        // a re-check that dips below 100% doesn't re-notify on the way back up
-        const presentHashes = new Set(knownHashes);
-        const persistedCompleted = sameServer
-          ? Array.from(
-              new Set([
-                ...previousState.completed.filter((hash) => presentHashes.has(hash)),
-                ...completedHashes,
-              ])
-            )
-          : completedHashes;
-        const nextState: NotifiedState = {
-          url: this.transport.url,
-          completed: persistedCompleted,
-          known: knownHashes,
-        };
-
-        if (
-          !sameServer ||
-          !sameIdSet(previousState.completed, persistedCompleted) ||
-          !sameIdSet(previousState.known, knownHashes)
-        ) {
+        const { notify, nextState, shouldPersist } = decideCompletions(
+          previousState,
+          census,
+          this.transport.url,
+          now
+        );
+        for (const torrent of notify) this.notifier.torrentCompleteNotify(torrent);
+        if (shouldPersist) {
           storageSet({ [NOTIFIED_STORAGE_KEY]: nextState }).catch(() => {});
         }
-        this._notifiedStatePromise = Promise.resolve(nextState);
 
         const { downloadSpeed, uploadSpeed } = this.clientStore.currentSpeed;
         this.clientStore.speedRoll.add(downloadSpeed, uploadSpeed);
         this.persistSpeedRoll();
 
-        return response;
-      })
-    );
+        return nextState;
+      });
+
+      // A rejected link must not strand every later poll on a promise that
+      // never settles, so the chain carries on from a null baseline instead.
+      this._notifiedStatePromise = nextStatePromise.catch(() => null);
+      return nextStatePromise.then(() => response);
+    });
   }
 
   /**
@@ -515,6 +579,14 @@ class TorrentService {
    * open. Session storage matches its lifetime (gone on browser restart).
    */
   private persistSpeedRoll(): void {
+    // Called on every applied poll — once a second while a page is open — and
+    // the roll keeps five minutes of samples, so writing it each time
+    // serialized ~300 objects per second purely to survive an SW restart.
+    // The restart is the only reader, so a coarse cadence loses nothing but
+    // the last few seconds of graph history.
+    const now = Date.now();
+    if (now - this._lastSpeedPersist < SPEED_ROLL_PERSIST_INTERVAL) return;
+    this._lastSpeedPersist = now;
     const data = this.clientStore.speedRoll.data;
     storageSet({ [SPEED_ROLL_STORAGE_KEY]: data.map((p) => ({ ...p })) }, 'session').catch(
       () => {}
@@ -648,7 +720,7 @@ class TorrentService {
         if (err.code === 'TRANSMISSION_ERROR') {
           this.notifier.torrentErrorNotify(err.message);
         } else {
-          this.notifier.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+          this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
         }
         throw err;
       });
@@ -671,7 +743,12 @@ class TorrentService {
         if (options.priorityHigh) query.arguments['priority-high'] = options.priorityHigh;
         if (options.priorityLow) query.arguments['priority-low'] = options.priorityLow;
         if (options.priorityNormal) query.arguments['priority-normal'] = options.priorityNormal;
-        if (options.labels) query.arguments['labels'] = options.labels;
+        // torrent-add took labels only in 4.0 (rpc 17), a version after
+        // torrent-set did; an empty list is the daemon's default anyway
+        if (options.labels?.length) {
+          assertRpcVersion(transport.rpcVersion, RPC_VERSION_4, 'torrent-add labels');
+          query.arguments['labels'] = options.labels;
+        }
         // sequential download exists since Transmission 4.1 (rpc 18); the key
         // was born in the snake_case era, so snake is its canonical name
         if (options.sequentialDownload !== undefined && transport.rpcVersion >= RPC_VERSION_4_1) {
@@ -702,40 +779,65 @@ class TorrentService {
     });
   }
 
-  sendFiles(urls: string[], directory?: string): Promise<TransmissionResponse> {
+  sendFiles(
+    urls: string[],
+    directory?: string,
+    options?: TorrentAddOptions
+  ): Promise<TransmissionResponse> {
     return Promise.all(
       urls.map((url) => {
-        return downloadFileFromUrl(url)
-          .catch((err) => {
-            if (err.code === 'FILE_SIZE_EXCEEDED') {
-              this.notifier.torrentErrorNotify(chrome.i18n.getMessage('fileSizeError'));
+        // A hash alone is enough to find a torrent
+        const [link = url] = /^[0-9a-f]{40}$/i.test(url) ? findTorrentLinksInText(url) : [];
+        return resolveTorrent({ url: link }, (request, foundOn) =>
+          downloadFileFromUrl(request, { pageUrl: foundOn })
+        )
+          .catch((err): TorrentSource => {
+            const { code } = err as { code?: string };
+            // Refused here, the daemon must not be sent to fetch it either: it
+            // would follow the same redirect, from inside its own network
+            if (
+              code === 'FILE_SIZE_EXCEEDED' ||
+              code === 'PRIVATE_REDIRECT' ||
+              isNotTorrentAnswer(err)
+            ) {
+              this.notifier.torrentErrorNotify(describeTorrentError(err));
               throw err;
             }
-            // Magnet links can't be downloaded; pass the URI straight to
-            // Transmission's torrent-add (filename) like the context-menu flow does.
-            if (!/^(https?|magnet):/.test(url)) {
-              this.notifier.torrentErrorNotify(chrome.i18n.getMessage('unexpectedError'));
+            if (!/^https?:/i.test(url)) {
+              this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
               throw err;
             }
-            if (err.code !== 'LINK_IS_NOT_SUPPORTED') {
-              logger.error('sendFiles: downloadFileFromUrl error, fallback to url', err);
-            }
+            // The daemon may reach what this browser cannot
+            logger.error('sendFiles: download error, fallback to url', err);
             return { url };
           })
           .then((data) => {
-            return this.putTorrent(data, directory);
+            return this.putTorrent(data, directory, options);
           })
           .then(
-            () => {
-              return { result: true };
-            },
-            (err) => {
+            (): { error?: Error } => ({}),
+            (err: Error) => {
               logger.error('sendFile error', url, err);
               return { error: err };
             }
           );
       })
-    ).then(() => this.thenUpdateTorrents({} as TransmissionResponse));
+    ).then(async (results) => {
+      // Refresh first: the links that did go through must still appear
+      const response = await this.thenUpdateTorrents({} as TransmissionResponse);
+      // Every failure was already notified above. Resolving anyway told the
+      // caller the add succeeded and cleared the footer's error state, so the
+      // failure is reported with a code that says "shown, do not notify again"
+      const failed = results.filter((result) => result.error);
+      if (failed.length) {
+        const first = failed[0].error;
+        throw new ErrorWithCode(
+          first?.message || getMessage('unexpectedError'),
+          TORRENT_ADD_FAILED
+        );
+      }
+      return response;
+    });
   }
 
   getPeers(id: TorrentId): Promise<PeerData[]> {
@@ -744,7 +846,7 @@ class TorrentService {
         {
           method: 'torrent-get',
           arguments: {
-            fields: ['id', 'peers'],
+            fields: ['id', 'hashString', 'peers'],
             ids: [id],
           },
         },
@@ -762,9 +864,9 @@ class TorrentService {
           isUTP?: boolean;
           isIncoming?: boolean;
         };
-        type TorrentPeers = { id: number; peers: RawPeer[] };
+        type TorrentPeers = { id: number; hashString?: string; peers: RawPeer[] };
         const torrents = (response.arguments as { torrents: TorrentPeers[] }).torrents;
-        const torrent = torrents.find((t) => t.id === id);
+        const torrent = findTorrent(torrents, id);
         if (!torrent) return [];
         return torrent.peers.map((peer): PeerData => ({
           address: peer.address,
@@ -783,6 +885,7 @@ class TorrentService {
   getTorrentDetails(id: TorrentId): Promise<TorrentDetailData> {
     const detailFields = [
       'id',
+      'hashString',
       'comment',
       'creator',
       'dateCreated',
@@ -805,6 +908,7 @@ class TorrentService {
       'uploadLimit',
       'uploadLimited',
       'honorsSessionLimits',
+      'peer-limit',
     ];
     if (this.transport.rpcVersion >= RPC_VERSION_4) {
       detailFields.push('file-count', 'primary-mime-type');
@@ -828,7 +932,13 @@ class TorrentService {
           seederCount: number;
           leecherCount: number;
           lastAnnounceResult: string;
+          lastAnnounceSucceeded?: boolean;
           isBackup: boolean;
+          downloadCount?: number;
+          hasAnnounced?: boolean;
+          lastAnnounceTime?: number;
+          announceState?: number;
+          nextAnnounceTime?: number;
         };
         type RawPeersFrom = {
           fromCache: number;
@@ -841,6 +951,7 @@ class TorrentService {
         };
         type RawTorrent = {
           id: number;
+          hashString?: string;
           comment: string;
           creator: string;
           dateCreated: number;
@@ -863,11 +974,12 @@ class TorrentService {
           uploadLimit?: number;
           uploadLimited?: boolean;
           honorsSessionLimits?: boolean;
+          'peer-limit'?: number;
           'file-count'?: number;
           'primary-mime-type'?: string;
         };
         const torrents = (response.arguments as { torrents: RawTorrent[] }).torrents;
-        const torrent = torrents.find((t) => t.id === id);
+        const torrent = findTorrent(torrents, id);
         if (!torrent) throw new Error(`Torrent ${id} not found`);
         return {
           comment: torrent.comment || '',
@@ -888,7 +1000,14 @@ class TorrentService {
             seederCount: ts.seederCount,
             leecherCount: ts.leecherCount,
             lastAnnounceResult: ts.lastAnnounceResult || '',
+            lastAnnounceSucceeded: ts.lastAnnounceSucceeded ?? false,
             isBackup: ts.isBackup,
+            downloadCount: ts.downloadCount ?? -1,
+            lastAnnounceTime: ts.hasAnnounced ? (ts.lastAnnounceTime ?? 0) : 0,
+            // Any state but waiting leaves an old date behind: a stopped torrent
+            // would show a contact that is not coming
+            nextAnnounceTime:
+              ts.announceState === ANNOUNCE_WAITING ? (ts.nextAnnounceTime ?? 0) : 0,
           })),
           seedRatioLimit: torrent.seedRatioLimit ?? 0,
           seedRatioMode: torrent.seedRatioMode ?? 0,
@@ -900,57 +1019,35 @@ class TorrentService {
           uploadLimit: torrent.uploadLimit ?? 0,
           uploadLimited: torrent.uploadLimited ?? false,
           honorsSessionLimits: torrent.honorsSessionLimits ?? true,
+          peerLimit: torrent['peer-limit'] ?? 0,
           fileCount: torrent['file-count'],
           primaryMimeType: torrent['primary-mime-type'],
         };
       });
   }
 
-  setDownloadLimit(
-    ids: TorrentId[],
-    limit: number,
-    enabled: boolean
-  ): Promise<TransmissionResponse> {
+  /**
+   * The per-torrent bandwidth overrides, applied together.
+   *
+   * These were four separate torrent-set calls, none of which any page could
+   * reach. One call keeps the daemon's view consistent — raising a limit and
+   * enabling it are a single edit, and two round trips could leave the torrent
+   * briefly limited to the old value — and mirrors setSeedLimits, which is the
+   * neighbouring tab doing the same job.
+   */
+  setTorrentLimits(ids: TorrentId[], limits: TorrentLimits): Promise<TransmissionResponse> {
     return this.transport
       .sendAction({
         method: 'torrent-set',
-        arguments: { ids, downloadLimit: limit, downloadLimited: enabled },
-      })
-      .then(this.thenUpdateTorrents);
-  }
-
-  setUploadLimit(ids: TorrentId[], limit: number, enabled: boolean): Promise<TransmissionResponse> {
-    return this.transport
-      .sendAction({
-        method: 'torrent-set',
-        arguments: { ids, uploadLimit: limit, uploadLimited: enabled },
-      })
-      .then(this.thenUpdateTorrents);
-  }
-
-  setHonorsSessionLimits(ids: TorrentId[], enabled: boolean): Promise<TransmissionResponse> {
-    return this.transport
-      .sendAction({
-        method: 'torrent-set',
-        arguments: { ids, honorsSessionLimits: enabled },
-      })
-      .then(this.thenUpdateTorrents);
-  }
-
-  setPeerLimit(ids: TorrentId[], limit: number): Promise<TransmissionResponse> {
-    return this.transport
-      .sendAction({
-        method: 'torrent-set',
-        arguments: { ids, 'peer-limit': limit },
-      })
-      .then(this.thenUpdateTorrents);
-  }
-
-  setQueuePosition(ids: TorrentId[], position: number): Promise<TransmissionResponse> {
-    return this.transport
-      .sendAction({
-        method: 'torrent-set',
-        arguments: { ids, queuePosition: position },
+        arguments: {
+          ids,
+          honorsSessionLimits: limits.honorsSessionLimits,
+          downloadLimited: limits.downloadLimited,
+          downloadLimit: limits.downloadLimit,
+          uploadLimited: limits.uploadLimited,
+          uploadLimit: limits.uploadLimit,
+          'peer-limit': limits.peerLimit,
+        },
       })
       .then(this.thenUpdateTorrents);
   }
@@ -1004,111 +1101,6 @@ class TorrentService {
       })
       .then(this.thenUpdateTorrents);
   }
-
-  private normalizeTorrent = (torrent: Record<string, unknown>): NormalizedTorrent => {
-    const id = torrent.id as number;
-    const statusCode = torrent.status as number;
-    const errorCode = torrent.error as number;
-    const errorString = torrent.errorString as string;
-    const name = torrent.name as string;
-    const size = torrent.totalSize as number;
-    const sizeWhenDone = (torrent.sizeWhenDone as number) ?? size;
-    const percentDone = torrent.percentDone as number;
-    const recheckProgress = torrent.recheckProgress as number;
-    const downloaded = torrent.downloadedEver as number;
-    const uploaded = torrent.uploadedEver as number;
-    const uploadRatio = torrent.uploadRatio as number;
-    // Transmission sentinels: -1 = not applicable, -2 = infinite (seeded
-    // without downloading). Mapping -2 to 0 showed the best seeders as the
-    // worst ratio; keep it as a sentinel the UI can render as ∞.
-    const shared = uploadRatio >= 0 ? Math.round(uploadRatio * 1000) : uploadRatio === -2 ? -2 : 0;
-    const uploadSpeed = torrent.rateUpload as number;
-    const downloadSpeed = torrent.rateDownload as number;
-    // Preserve sentinels: -1 = not available/infinite, -2 = unknown
-    const eta = (torrent.eta as number) ?? -1;
-    const etaIdle = (torrent.etaIdle as number) ?? -1;
-    const sequentialDownload = (torrent.sequential_download ?? torrent.sequentialDownload) as
-      boolean | undefined;
-
-    let _peers = 0;
-    let _seeds = 0;
-    const trackerStats = torrent.trackerStats as
-      Array<{ leecherCount: number; seederCount: number }> | undefined;
-    if (Array.isArray(trackerStats)) {
-      // Every tracker scrapes the SAME swarm, so summing multiplied the counts
-      // by the number of working trackers — the best estimate is the max
-      trackerStats.forEach((tracker) => {
-        if (tracker.leecherCount > _peers) {
-          _peers = tracker.leecherCount;
-        }
-        if (tracker.seederCount > _seeds) {
-          _seeds = tracker.seederCount;
-        }
-      });
-    }
-
-    const activePeers = torrent.peersGettingFromUs as number;
-    const peers = _peers;
-    const activeSeeds = torrent.peersSendingToUs as number;
-    const seeds = _seeds;
-
-    const order = torrent.queuePosition as number;
-    const addedTime = torrent.addedDate as number;
-    const completedTime = torrent.doneDate as number;
-    const activityDate = (torrent.activityDate as number) ?? 0;
-    const startDate = (torrent.startDate as number) ?? 0;
-    const editDate = (torrent.editDate as number) ?? 0;
-    const directory = torrent.downloadDir as string;
-    const magnetLink = torrent.magnetLink as string;
-    const hashString = (torrent.hashString as string) ?? undefined;
-    const isStalled = (torrent.isStalled as boolean) ?? false;
-    const isPrivate = (torrent.isPrivate as boolean) ?? false;
-    const isFinished = (torrent.isFinished as boolean) ?? false;
-    const metadataPercentComplete = (torrent.metadataPercentComplete as number) ?? 1;
-    const peersConnected = (torrent.peersConnected as number) ?? 0;
-    const labels = (torrent.labels as string[] | undefined) ?? [];
-    const bandwidthPriority = (torrent.bandwidthPriority as number) ?? 0;
-
-    return {
-      id,
-      statusCode,
-      errorCode,
-      errorString,
-      name,
-      size,
-      sizeWhenDone,
-      percentDone,
-      recheckProgress,
-      downloaded,
-      uploaded,
-      shared,
-      uploadSpeed,
-      downloadSpeed,
-      eta,
-      etaIdle,
-      activePeers,
-      peers,
-      activeSeeds,
-      seeds,
-      order,
-      addedTime,
-      completedTime,
-      activityDate,
-      startDate,
-      editDate,
-      directory,
-      magnetLink,
-      hashString,
-      isStalled,
-      isPrivate,
-      isFinished,
-      metadataPercentComplete,
-      peersConnected,
-      labels,
-      bandwidthPriority,
-      sequentialDownload,
-    };
-  };
 }
 
 export default TorrentService;

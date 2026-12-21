@@ -10,7 +10,7 @@
   height: 40px;
   align-items: center;
   flex-shrink: 0;
-  background: var(--card-bg);
+  background: var(--bar-bg);
   border-bottom: 1px solid var(--border-color);
   padding: 0 8px;
   gap: 4px;
@@ -49,55 +49,55 @@
     }
   }
 
-  a.btn,
-  button.btn {
-    @include icon-button;
-    background-color: transparent;
-  }
+  .btn {
+    @include button-base;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: inherit;
 
-  .refresh {
-    background-image: url("../img/refresh.svg");
-    background-size: 20px;
+    &:hover {
+      background-color: var(--hover-bg);
+    }
 
-    &.btn-loading {
-      background-image: none;
+    &:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    &.active,
+    &[aria-expanded='true'] {
+      background-color: var(--selected-bg);
     }
   }
 
-  a.wui {
-    background-image: url("../img/wui.svg");
-    background-size: 20px;
-  }
+  $icons: (
+    'refresh': 'refresh',
+    'wui': 'wui',
+    'start_all': 'play',
+    'pause_all': 'pause',
+    'add_file': 'add',
+    'add_magnet': 'magnet',
+    'alt_speed': 'alt_speed',
+    'sort': 'sort'
+  );
 
-  .start_all {
-    background-image: url("../img/play_all.svg");
-    background-size: 20px;
-  }
-
-  .pause_all {
-    background-image: url("../img/pause_all.svg");
-    background-size: 20px;
-  }
-
-  .add_file {
-    background-image: url("../img/add.svg");
-    background-size: 20px;
-  }
-
-  .add_magnet {
-    background-image: url("../img/magnet.svg");
-    background-size: 20px;
-  }
-
-  .alt_speed {
-    background-image: url("../img/alt_speed.svg");
-    background-size: 20px;
-
-    &.active {
-      background-color: rgba($primary-color, 0.15);
-      border-color: $primary-color;
-      filter: invert(45%) sepia(5%) saturate(500%) hue-rotate(180deg);
+  @each $button, $file in $icons {
+    .btn.#{$button}::before {
+      @include icon('../img/#{$file}.svg', 20px);
     }
+  }
+
+  .btn.start_all::before {
+    background-color: var(--success-color);
+  }
+
+  // Its poles are the top third of the drawing
+  .btn.add_magnet::before {
+    background-image: linear-gradient(currentcolor 33%, var(--magnet-color) 33%);
   }
 
   li.search {
@@ -114,7 +114,7 @@
         min-width: 0;
         height: 28px;
         padding: 0 8px;
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--edge-color);
         border-radius: $radius-sm;
         font-size: $font-size-sm;
         background: var(--input-bg);
@@ -122,7 +122,7 @@
 
         &:focus {
           outline: none;
-          border-color: var(--primary-color);
+          border-color: var(--text-color);
           background: var(--input-focus-bg);
         }
 
@@ -132,18 +132,106 @@
       }
     }
 
-    a.search-icon {
-      background-image: url("../img/search.svg");
-      background-size: 18px;
-      flex-shrink: 0;
+    .search-icon::before {
+      @include icon('../img/search.svg', 20px);
     }
 
-    a.clear-icon {
-      background-image: url("../img/close.svg");
-      background-size: 16px;
+    .clear-icon {
       flex-shrink: 0;
       width: 24px;
       height: 24px;
+
+      &::before {
+        @include icon('../img/close.svg', 16px);
+      }
     }
+
+    // One field, with its icon inside and no button to fold it
+    &.pinned {
+      position: relative;
+      width: 160px;
+
+      input {
+        height: 32px;
+        padding-inline: 30px 26px;
+      }
+
+      &::before {
+        @include icon('../img/search.svg', 16px);
+        position: absolute;
+        inset-inline-start: 8px;
+        pointer-events: none;
+      }
+
+      .clear-icon {
+        position: absolute;
+        inset-inline-end: 2px;
+      }
+    }
+  }
+}
+
+// The modern layout wears the dark bar of the settings page, in both themes
+.menu.modern {
+  --bar-bg: #262625;
+  --border-color: #4a4a47;
+  --edge-color: #8c8c87;
+  --hover-bg: #3a3a38;
+  --selected-bg: #55554f;
+  --text-color: #f2f2f0;
+  --text-secondary: #c6c6c1;
+  --input-bg: #3a3a38;
+  --input-focus-bg: #3a3a38;
+  --focus-ring: #fff;
+  --success-color: #6fcf8d;
+  --magnet-color: #f0625d;
+  --icon-filter: brightness(0) invert(0.9);
+
+  height: 52px;
+  padding: 0 12px;
+  color: var(--text-color);
+
+  .logo {
+    width: 34px;
+    height: 34px;
+    margin-inline-end: 6px;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .select {
+    width: 140px;
+  }
+
+  // Last drawn: the download curve, too dark for this bar
+  .graph path:last-child {
+    stroke: #a9a9a4;
+  }
+
+  .rc-select .rc-select-selector {
+    height: 32px;
+    line-height: 30px;
+
+    .rc-select-selection-item {
+      height: 30px;
+      line-height: 30px;
+    }
+  }
+
+  .rc-select .rc-select-arrow {
+    height: 30px;
+  }
+}
+
+[data-theme='dark'] .menu.modern {
+  --bar-bg: #151514;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .menu.modern {
+    --bar-bg: #151514;
   }
 }

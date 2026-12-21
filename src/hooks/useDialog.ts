@@ -1,4 +1,5 @@
-import { useRef, useEffect, RefObject } from 'react';
+import type { RefObject } from 'react';
+import { useRef, useEffect } from 'react';
 
 const FOCUSABLE_SELECTOR =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -20,11 +21,20 @@ export function useDialog(onClose: () => void): RefObject<HTMLDivElement | null>
     const token = tokenRef.current as symbol;
     // Cascade offset: stacked dialogs rendered at IDENTICAL coordinates with
     // no backdrop, so the lower one was completely invisible behind the upper
-    // and the user had no cue that another dialog was queued underneath
+    // and the user had no cue that another dialog was queued underneath.
+    //
+    // Offset the PANEL, never this wrapper: the wrapper has no styles of its
+    // own and the panel inside it is position:fixed, so a transform here would
+    // make the wrapper the panel's containing block. The wrapper is portalled
+    // after #root, which is height:100%, so the panel's "top: 0" would then
+    // resolve to the BOTTOM of the viewport and the dialog would vanish.
     const depth = dialogStack.length;
     dialogStack.push(token);
-    if (depth > 0 && refDialog.current) {
-      refDialog.current.style.transform = `translate(${depth * 24}px, ${depth * 24}px)`;
+    if (depth > 0) {
+      const panel = refDialog.current?.firstElementChild as HTMLElement | null;
+      if (panel) {
+        panel.style.transform = `translate(${depth * 24}px, ${depth * 24}px)`;
+      }
     }
     return () => {
       const pos = dialogStack.indexOf(token);
@@ -41,12 +51,15 @@ export function useDialog(onClose: () => void): RefObject<HTMLDivElement | null>
     // <body> as its target and used to close the dialog, losing the input.
     // Only a press that STARTED outside counts as an outside click.
     let pressedInside = false;
+    // The wrapper itself is the veil over the page, so it counts as outside
+    const isInside = (target: EventTarget | null) =>
+      target !== refDialog.current && !!refDialog.current?.contains(target as Node);
     const handleBodyPointerDown = (e: MouseEvent) => {
-      pressedInside = !!refDialog.current?.contains(e.target as Node);
+      pressedInside = isInside(e.target);
     };
     const handleBodyClick = (e: MouseEvent) => {
       if (pressedInside) return;
-      if (isTopmost() && refDialog.current && !refDialog.current.contains(e.target as Node)) {
+      if (isTopmost() && refDialog.current && !isInside(e.target)) {
         onClose();
       }
     };
@@ -88,13 +101,18 @@ export function useDialog(onClose: () => void): RefObject<HTMLDivElement | null>
     // escape the modal onto the page behind it.
     const getFocusable = () =>
       Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-        (el) => !el.hasAttribute('disabled')
+        // Tab skips what is taken out of the order, such as the tabs not
+        // shown: counted, the last of them let Tab out of the window
+        (el) => !el.hasAttribute('disabled') && el.tabIndex >= 0
       );
 
     const focusableElements = getFocusable();
     if (focusableElements.length === 0) return;
 
-    const firstElement = focusableElements[0];
+    // The close button of the header comes first in the document, but a window
+    // is opened for what is below it
+    const firstElement =
+      focusableElements.find((el) => !el.closest('[data-dialog-head]')) ?? focusableElements[0];
 
     // Respect an explicit focus target: this effect runs after the child's
     // commit, so blindly focusing the first element steals focus from the safe

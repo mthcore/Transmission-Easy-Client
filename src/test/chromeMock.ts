@@ -24,10 +24,19 @@ const chromeMock = {
     sendMessage: vi.fn(),
     lastError: null as chrome.runtime.LastError | null,
     getURL: (path: string) => `chrome-extension://test-extension-id/${path}`,
+    // Obviously not a real version, so a test that ends up asserting on it
+    // says so rather than looking like it checked the shipped one.
+    getManifest: () => ({ version: '0.0.0-test' }) as chrome.runtime.Manifest,
     openOptionsPage: vi.fn(),
     onMessage: {
       addListener: vi.fn(),
       removeListener: vi.fn(),
+    },
+    onStartup: {
+      addListener: vi.fn(),
+    },
+    onInstalled: {
+      addListener: vi.fn(),
     },
   },
   // Callback-style by default, like the real API on both Chrome and Firefox
@@ -81,13 +90,18 @@ const chromeMock = {
     updateDynamicRules: vi.fn((_options: unknown, cb?: () => void) => cb?.()),
   },
   contextMenus: {
-    create: vi.fn(),
-    removeAll: vi.fn(),
+    create: vi.fn((_details: unknown, cb?: () => void) => cb?.()),
+    // Must call back: contextMenusRemoveAll() only settles from this callback,
+    // so a bare vi.fn() makes any test of ContextMenu.create() hang forever
+    removeAll: vi.fn((cb?: () => void) => cb?.()),
     onClicked: {
       addListener: vi.fn(),
       removeListener: vi.fn(),
       hasListener: vi.fn(() => false),
     },
+  },
+  scripting: {
+    executeScript: vi.fn((_injection: unknown, cb?: (r: unknown[]) => void) => cb?.([])),
   },
 };
 

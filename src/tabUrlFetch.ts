@@ -2,15 +2,15 @@ import { arrayBufferToBase64 } from './tools/binaryConversion';
 import getLogger from './tools/getLogger';
 import ErrorWithCode from './tools/ErrorWithCode';
 import fetchWithTimeout from './tools/fetchWithTimeout';
+import { toRequestInit, type PageRequest } from './tools/pageRequest';
 import readBoundedBlob from './tools/readBoundedBlob';
 import { serializeError } from 'serialize-error';
 import { DOWNLOAD_TIMEOUT, MAX_FETCH_SIZE } from './constants';
 
 const logger = getLogger('tabUrlFetch');
 
-interface FetchMessage {
+interface FetchMessage extends Partial<PageRequest> {
   action: string;
-  url?: string;
 }
 
 interface FetchResult {
@@ -28,14 +28,27 @@ interface FetchResult {
 
 declare global {
   interface Window {
-    tabUrlFetch?: boolean;
+    /** Whether the copy already listening still belongs to the running extension */
+    tabUrlFetch?: () => boolean;
     onbeforeunload: ((this: WindowEventHandlers, ev: BeforeUnloadEvent) => unknown) | null;
   }
 }
 
-!window.tabUrlFetch &&
+function isListening(alive?: () => boolean): boolean {
+  try {
+    return Boolean(alive?.());
+  } catch {
+    return false;
+  }
+}
+
+// Once per page, and again after an update: the browser leaves the old copy
+// in the page with its extension gone, so its listener no longer answers.
+// Its own runtime loses its id then, which is what it is asked here.
+!isListening(window.tabUrlFetch) &&
   (() => {
-    window.tabUrlFetch = true;
+    const runtime = chrome.runtime;
+    window.tabUrlFetch = () => Boolean(runtime?.id);
 
     chrome.runtime.onMessage.addListener(
       (
@@ -43,44 +56,46 @@ declare global {
         _sender: chrome.runtime.MessageSender,
         response: (result: { result?: FetchResult; error?: unknown }) => void
       ) => {
-        let promise: Promise<FetchResult> | null = null;
+        // No initialiser: the cases assign and the default returns.
+        let promise: Promise<FetchResult>;
 
         switch (message && message.action) {
           case 'fetchUrl': {
             if (!message.url) {
               promise = Promise.reject(new Error('URL is required'));
             } else {
-              promise = closeLockWrap(fetchUrl(message.url));
+              promise = closeLockWrap(fetchUrl({ ...message, url: message.url }));
             }
             break;
           }
           default: {
-            promise = Promise.reject(new Error('Unknown request'));
+            // Not ours: another injected script (tabCapture.js) may own this
+            // action — answering here would win the response race with an
+            // 'Unknown request' error and silently break that script
+            return;
           }
         }
 
-        if (promise) {
-          promise
-            .then(
-              (result) => {
-                response({ result });
-              },
-              (err) => {
-                response({ error: serializeError(err) });
-              }
-            )
-            .catch((err) => {
-              logger.error('Send response error', err);
-            });
-          return true;
-        }
+        promise
+          .then(
+            (result) => {
+              response({ result });
+            },
+            (err) => {
+              response({ error: serializeError(err) });
+            }
+          )
+          .catch((err) => {
+            logger.error('Send response error', err);
+          });
+        return true;
       }
     );
 
-    function fetchUrl(url: string): Promise<FetchResult> {
+    function fetchUrl(request: PageRequest): Promise<FetchResult> {
       // Timeout spans the body read too — a stalled server must not keep the
       // closeLockWrap beforeunload handler engaged forever
-      return fetchWithTimeout(url, undefined, DOWNLOAD_TIMEOUT, (response) => {
+      return fetchWithTimeout(request.url, toRequestInit(request), DOWNLOAD_TIMEOUT, (response) => {
         if (!response.ok) {
           throw new ErrorWithCode(
             `${response.status}: ${response.statusText}`,
@@ -90,7 +105,7 @@ declare global {
 
         const contentLength = response.headers.get('Content-Length');
         if (contentLength && parseInt(contentLength, 10) > MAX_FETCH_SIZE) {
-          throw new ErrorWithCode(`Size is more then 10mb`, 'FILE_SIZE_EXCEEDED');
+          throw new ErrorWithCode(`Size is more than 10 MB`, 'FILE_SIZE_EXCEEDED');
         }
 
         const safeResponse = {

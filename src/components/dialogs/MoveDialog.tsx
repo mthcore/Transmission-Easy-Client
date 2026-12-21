@@ -1,11 +1,15 @@
-import React, { useCallback, useState, FormEvent, ChangeEvent } from 'react';
+import type { FormEvent, ChangeEvent } from 'react';
+import React, { useCallback, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect from '../DirectorySelect';
+import DialogSubject from './DialogSubject';
+import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
+import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
 import type { Folder } from '../../types/bg';
+import { getMessage } from '../../tools/i18n';
 
 interface MoveDialogStore {
   close: () => void;
@@ -23,6 +27,9 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
   const handleClose = useDialogClose(dialogStore);
   const client = rootStore?.client;
   const config = rootStore?.config;
+  const targetIds = useCapturedTorrentIds(dialogStore.torrentIds);
+  // Memoised: a fresh [] per render would rebuild the handlers below each time
+  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -33,14 +40,10 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
 
       const directorySelect = form.elements.namedItem('directory') as HTMLSelectElement | null;
       if (directorySelect) {
-        const directoryIndex = parseInt(directorySelect.value, 10);
-        if (directoryIndex > -2) {
-          if (directoryIndex === -1) {
-            location = client?.settings?.downloadDir ?? null;
-          } else {
-            location = (config?.folders as Folder[] | undefined)?.[directoryIndex]?.path ?? null;
-          }
-        }
+        const choice = readDirectoryChoice(directorySelect.value, folders);
+        if (choice.kind === 'default') location = client?.settings?.downloadDir ?? null;
+        else if (choice.kind === 'path') location = choice.path;
+        // custom, or a folder gone from under the dialog: the typed path
       }
 
       if (location === null) {
@@ -53,59 +56,61 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
 
       if (!location) {
         showError(
-          chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to move torrent',
+          getMessage('OV_FL_ERROR') || 'Failed to move torrent',
           new Error('No destination selected')
         );
         return;
       }
 
-      client?.torrentSetLocation(dialogStore.torrentIds, location).catch((err) => {
-        showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to move torrent', err);
+      client?.torrentSetLocation(targetIds, location).catch((err) => {
+        showError(getMessage('OV_FL_ERROR') || 'Failed to move torrent', err);
       });
 
       dialogStore.close();
     },
-    [client, config, dialogStore]
+    [client, folders, dialogStore, targetIds]
   );
 
-  const handleChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
-    const directoryIndex = parseInt(e.currentTarget.value, 10);
-    setShowCustomLocation(directoryIndex === -2);
-  }, []);
-
-  const folders = (config?.folders as Folder[] | undefined) || [];
+  const handleChange = useCallback(
+    (e: ChangeEvent<HTMLSelectElement>) => {
+      setShowCustomLocation(readDirectoryChoice(e.currentTarget.value, folders).kind === 'custom');
+    },
+    [folders]
+  );
 
   let customLocation: React.ReactNode = null;
   if (showCustomLocation) {
     customLocation = (
-      <div className="nf-subItem">
-        <label>{chrome.i18n.getMessage('moveNewPath')}</label>
-        <input type="text" name="location" defaultValue={dialogStore.directory} autoFocus />
-      </div>
+      <label className="dialog-field">
+        <span>{getMessage('moveNewPath')}</span>
+        <input type="text" name="location" defaultValue={dialogStore.directory} data-autofocus />
+      </label>
     );
   }
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          {customLocation}
+    <Dialog onClose={handleClose} title={getMessage('move')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <DialogSubject torrentIds={dialogStore.torrentIds} />
           <DirectorySelect
             folders={folders}
+            knownDirectories={client?.knownDirectories}
             showCustomOption={true}
             defaultValue={-2}
             onChange={handleChange}
           />
-          <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_APPLY')} />
-            <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CANCEL')}
-            />
-          </div>
-        </form>
-      </div>
+          {customLocation}
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="primary">
+            {getMessage('move')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

@@ -1,4 +1,4 @@
-import { types, Instance } from 'mobx-state-tree';
+import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
 const MoveDialogStore = types.compose(
@@ -11,5 +11,4 @@ const MoveDialogStore = types.compose(
   })
 );
 
-export type IMoveDialogStore = Instance<typeof MoveDialogStore>;
 export default MoveDialogStore;

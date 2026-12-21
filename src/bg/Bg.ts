@@ -1,15 +1,27 @@
 import getLogger from '../tools/getLogger';
 import Daemon, { ALARM_NAME } from './Daemon';
 import ContextMenu from './ContextMenu';
-import BgStore, { IBgStore } from '../stores/BgStore';
+import type { IBgStore } from '../stores/BgStore';
+import BgStore from '../stores/BgStore';
 import { autorun } from 'mobx';
 import TransmissionClient from './TransmissionClient';
+import probeServer from './probeServer';
 import updateWebUiAuthRule from './webUiAuthRule';
 import MobxPatchLine from '../tools/MobxPatchLine';
 import { serializeError } from 'serialize-error';
 import stripBidiControls from '../tools/stripBidiControls';
-import type { BgMessage, IBgForDaemon, IBgForContextMenu } from '../types';
+import { formatBytes } from '../tools/format';
+import type { DiskSpaceWarning } from './DiskSpaceService';
+import type { BgMessage } from '../types';
 import { getSnapshot } from 'mobx-state-tree';
+import { FIRST_LIST_WAIT_MS } from '../constants';
+import {
+  describeSetting,
+  type DispatchableSetting,
+  type SettingAction,
+} from '../protocol/settings';
+import { getLanguage, getMessage, loadLanguage } from '../tools/i18n';
+import { badgeColorOf } from '../tools/badgeColor';
 
 const logger = getLogger('background');
 
@@ -25,6 +37,11 @@ interface TorrentInfo {
   stateText?: string;
 }
 
+type SettingMessage = Extract<BgMessage, { action: SettingAction }>;
+
+const isSettingMessage = (message: BgMessage): message is SettingMessage =>
+  describeSetting(message.action) !== undefined;
+
 class Bg {
   bgStore: IBgStore;
   bgStorePathLine: MobxPatchLine;
@@ -32,6 +49,19 @@ class Bg {
   daemon: Daemon | null;
   contextMenu: ContextMenu | null;
   initPromise: Promise<void> | null;
+  /**
+   * Settles once the current client's first torrent list has been applied, or
+   * has failed. Until then the store holds an EMPTY list that says nothing
+   * about the daemon.
+   *
+   * A page that outlives the service worker (a full-page view left in a
+   * background tab for more than ~30s) comes back holding a cursor from the
+   * previous worker, so it is answered with a snapshot — and the snapshot used
+   * to be taken at once, from that empty store. The page's selection was
+   * cleared, its file panel and its properties dialog closed with whatever was
+   * being edited in them, and the list blinked before filling again.
+   */
+  firstListSettled: Promise<void> = Promise.resolve();
 
   constructor() {
     this.bgStore = BgStore.create();
@@ -56,11 +86,21 @@ class Bg {
     chrome.alarms.onAlarm.addListener(this.handleAlarm);
     // Clicking a notification used to do nothing at all
     chrome.notifications.onClicked.addListener(this.handleNotificationClick);
-    // Cast needed because MST types with 'maybe' are complex
-    this.daemon = new Daemon(this as unknown as IBgForDaemon);
-    this.contextMenu = new ContextMenu(this as unknown as IBgForContextMenu);
+    // Nothing else wakes the worker when the browser starts. Alarms are not
+    // guaranteed to survive a browser restart, and without this the background
+    // poll (badge, completion notifications) waited for the popup to be opened.
+    // The listener is empty on purpose: waking the worker runs init(), whose
+    // daemon autorun recreates the alarm.
+    chrome.runtime.onStartup.addListener(() => {});
+    chrome.runtime.onInstalled.addListener(watchOpenTabs);
+    this.daemon = new Daemon(this);
+    this.contextMenu = new ContextMenu(this);
 
-    return (this.initPromise = this.bgStore.fetchConfig().then(() => {
+    return (this.initPromise = this.bgStore.fetchConfig().then(async () => {
+      // Before the menus and notifications that are worded in it
+      const language = this.bgStore.config?.language;
+      if (language) await loadLanguage(language);
+
       const autorunLogger = getLogger('autorun');
 
       autorun(() => {
@@ -82,12 +122,17 @@ class Bg {
         ];
 
         if (dep.length) {
+          this.client?.destroy();
           this.bgStore.flushClient();
-          // Cast needed for TransmissionClient's Bg interface expectations
-          this.client = new TransmissionClient(this as never);
+          this.client = new TransmissionClient(this);
+          // Before the first connection there is no one to ask
+          if (!config.hostname) {
+            this.firstListSettled = Promise.resolve();
+            return;
+          }
           // session-get first so the daemon's rpc-version is known before the
           // first torrent-get; still poll torrents if session-get fails
-          this.client
+          this.firstListSettled = this.client
             .updateSettings()
             .catch((err) => {
               autorunLogger.error('client', 'updateSettings error', err);
@@ -95,7 +140,8 @@ class Bg {
             .then(() => this.client?.updateTorrents())
             .catch((err) => {
               autorunLogger.error('client', 'updateTorrents error', err);
-            });
+            })
+            .then(() => undefined);
         }
       });
 
@@ -147,6 +193,11 @@ class Bg {
       });
 
       autorun(() => {
+        autorunLogger.info('language');
+        void loadLanguage(this.bgStore.config?.language ?? '');
+      });
+
+      autorun(() => {
         autorunLogger.info('contextMenu');
         const config = this.bgStore.config;
         if (!config) return;
@@ -155,10 +206,13 @@ class Bg {
           config.folders.length,
           config.treeViewContextMenu,
           config.putDefaultPathInContextMenu,
+          getLanguage(),
         ];
 
         if (dep.length) {
-          this.contextMenu?.create();
+          this.contextMenu?.create().catch((err) => {
+            autorunLogger.error('contextMenu', 'create error', err);
+          });
         }
       });
     }));
@@ -189,18 +243,54 @@ class Bg {
     // full-page view legitimately run IN a tab (options_ui.open_in_tab), while
     // a content script reports the web page's own URL.
     const ownOrigin = chrome.runtime.getURL('');
-    if (sender.id !== chrome.runtime.id || (sender.url && !sender.url.startsWith(ownOrigin))) {
+    // sender.url is required, not merely checked when present: a sender that
+    // reports our extension id but no url would otherwise walk straight past
+    // the boundary and read the daemon password.
+    if (sender.id !== chrome.runtime.id || !sender.url?.startsWith(ownOrigin)) {
       logger.warn('Rejected a message from outside the extension', sender.id, sender.url);
       return;
     }
 
-    let promise: Promise<unknown> | null = null;
+    // Every uniform session setting is served from the descriptor table
+    // instead of a case label of its own. The table's keys are literal types,
+    // so what reaches the switch below is still an exhaustive union minus
+    // these — a new setting that is added to the table but forgotten in the
+    // message types fails to compile, and one added to the message types but
+    // forgotten in the table falls through to the exhaustiveness check.
+    if (isSettingMessage(message)) {
+      const action = message.action;
+      // Defined: the guard above is exactly `describeSetting(action) !== undefined`
+      const setting = describeSetting(action) as DispatchableSetting;
+      const value = (message as unknown as Record<string, boolean | number | string>)[setting.arg];
+      return this.respond(
+        this.whenReady().then(() => this.requireClient().applySetting(action, value)),
+        response
+      );
+    }
+
+    // No initialiser: every case below assigns, the default one included
+    let promise: Promise<unknown>;
 
     // Type narrowing happens automatically in each case block
     switch (message.action) {
       case 'getBgStoreDelta': {
         promise = this.whenReady().then(() => {
-          return this.bgStorePathLine.getDelta(message.id, message.patchId);
+          const getDelta = () => this.bgStorePathLine.getDelta(message.id, message.patchId);
+          // Only a page that already shows a list waits: one opening for the
+          // first time sends no id, has nothing to lose, and should not sit on
+          // a spinner while a slow daemon answers. The wait is bounded, and a
+          // failed first list ends it at once — with the daemon gone, an empty
+          // list is the truth.
+          const outlivedWorker =
+            typeof message.id === 'number' && message.id !== this.bgStorePathLine.id;
+          if (!outlivedWorker) return getDelta();
+          let timer: ReturnType<typeof setTimeout>;
+          const waitedEnough = new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, FIRST_LIST_WAIT_MS);
+          });
+          return Promise.race([this.firstListSettled, waitedEnough])
+            .finally(() => clearTimeout(timer))
+            .then(getDelta);
         });
         break;
       }
@@ -215,6 +305,9 @@ class Bg {
         promise = this.whenReady().then(() => {
           return this.requireClient().updateTorrents(message.force);
         });
+        // The page reads the changes from the store. The raw answer, megabytes on
+        // a long list, was copied to it for nothing
+        promise = promise.then(() => undefined);
         break;
       }
       case 'start':
@@ -238,48 +331,22 @@ class Bg {
         );
         break;
       }
+      case 'setWanted': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().setWanted(message.id, message.wanted, message.fileIdxs)
+        );
+        break;
+      }
       case 'getFileList': {
         promise = this.whenReady().then(() => this.requireClient().getFileList(message.id));
         break;
       }
+      case 'getFileStates': {
+        promise = this.whenReady().then(() => this.requireClient().getFileStates(message.id));
+        break;
+      }
       case 'getPeers': {
         promise = this.whenReady().then(() => this.requireClient().getPeers(message.id));
-        break;
-      }
-      case 'setDownloadSpeedLimitEnabled':
-      case 'setUploadSpeedLimitEnabled':
-      case 'setAltSpeedEnabled':
-      case 'setBlocklistEnabled':
-      case 'setSeedRatioLimited':
-      case 'setIdleSeedingLimitEnabled':
-      case 'setPortForwardingEnabled':
-      case 'setDhtEnabled':
-      case 'setPexEnabled':
-      case 'setLpdEnabled':
-      case 'setUtpEnabled':
-      case 'setIncompleteDirEnabled':
-      case 'setRenamePartialFiles':
-      case 'setDownloadQueueEnabled':
-      case 'setSeedQueueEnabled':
-      case 'setQueueStalledEnabled':
-      case 'setStartAddedTorrents':
-      case 'setTrashOriginalTorrentFiles':
-      case 'setAltSpeedTimeEnabled':
-      case 'setScriptTorrentDoneEnabled':
-      case 'setScriptTorrentAddedEnabled':
-      case 'setScriptTorrentDoneSeedingEnabled': {
-        const action = message.action;
-        const enabled = message.enabled;
-        promise = this.whenReady().then(() => this.requireClient()[action](enabled));
-        break;
-      }
-      case 'setDownloadSpeedLimit':
-      case 'setUploadSpeedLimit':
-      case 'setAltUploadSpeedLimit':
-      case 'setAltDownloadSpeedLimit': {
-        const action = message.action;
-        const speed = message.speed;
-        promise = this.whenReady().then(() => this.requireClient()[action](speed));
         break;
       }
       case 'updateSettings': {
@@ -292,9 +359,14 @@ class Bg {
           .then(() => this.requireClient().updateSettings());
         break;
       }
+      case 'probeServer': {
+        // Not the client: it belongs to the saved settings, and there are none yet
+        promise = probeServer(message.servers ?? [], message.account);
+        break;
+      }
       case 'sendFiles': {
         promise = this.whenReady().then(() => {
-          return this.requireClient().sendFiles(message.urls, message.directory);
+          return this.requireClient().sendFiles(message.urls, message.directory, message.options);
         });
         break;
       }
@@ -328,44 +400,8 @@ class Bg {
         );
         break;
       }
-      case 'setPeerLimitGlobal':
-      case 'setPeerLimitPerTorrent':
-      case 'setSeedRatioLimit':
-      case 'setIdleSeedingLimit':
-      case 'setPeerPort':
-      case 'setDownloadQueueSize':
-      case 'setSeedQueueSize':
-      case 'setQueueStalledMinutes':
-      case 'setAltSpeedTimeBegin':
-      case 'setAltSpeedTimeEnd':
-      case 'setAltSpeedTimeDay': {
-        const action = message.action;
-        const value = message.value;
-        promise = this.whenReady().then(() => this.requireClient()[action](value));
-        break;
-      }
-      case 'setEncryption': {
-        promise = this.whenReady().then(() => this.requireClient().setEncryption(message.mode));
-        break;
-      }
-      case 'setBlocklistUrl': {
-        promise = this.whenReady().then(() => this.requireClient().setBlocklistUrl(message.url));
-        break;
-      }
       case 'blocklistUpdate': {
         promise = this.whenReady().then(() => this.requireClient().blocklistUpdate());
-        break;
-      }
-      case 'setIncompleteDir': {
-        promise = this.whenReady().then(() => this.requireClient().setIncompleteDir(message.dir));
-        break;
-      }
-      case 'setScriptTorrentDoneFilename':
-      case 'setScriptTorrentAddedFilename':
-      case 'setScriptTorrentDoneSeedingFilename': {
-        const action = message.action;
-        const filename = message.filename;
-        promise = this.whenReady().then(() => this.requireClient()[action](filename));
         break;
       }
       case 'portTest': {
@@ -388,6 +424,28 @@ class Bg {
         );
         break;
       }
+      case 'getGroups': {
+        promise = this.whenReady().then(() => this.requireClient().getGroups(message.names));
+        break;
+      }
+      case 'setSessionGroup': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().setSessionGroup(message.name, message.options)
+        );
+        break;
+      }
+      case 'setTorrentGroup': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().setTorrentGroup(message.ids, message.group)
+        );
+        break;
+      }
+      case 'setTorrentLimits': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().setTorrentLimits(message.ids, message.limits)
+        );
+        break;
+      }
       case 'setSeedLimits': {
         promise = this.whenReady().then(() =>
           this.requireClient().setSeedLimits(
@@ -400,6 +458,16 @@ class Bg {
         );
         break;
       }
+      case 'getSeedTimeTrackers': {
+        promise = this.whenReady().then(() => this.requireClient().getSeedTimeTrackers());
+        break;
+      }
+      case 'previewSeedTimeRule': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().previewSeedTimeRule(message.rule)
+        );
+        break;
+      }
       default: {
         // Exhaustive check - TypeScript will error if a case is missing
         const _exhaustiveCheck: never = message;
@@ -409,34 +477,44 @@ class Bg {
       }
     }
 
-    if (promise) {
-      promise
-        .then(
-          (result) => {
-            response({ result });
-          },
-          (err) => {
-            response({ error: serializeError(err) });
-          }
-        )
-        .catch((err) => {
-          logger.error('Send response error', err);
-        });
-      return true;
-    }
+    return this.respond(promise, response);
   };
+
+  /** Answer one message once the promise settles, and keep the port open */
+  private respond(promise: Promise<unknown>, response: (result: unknown) => void): boolean {
+    promise
+      .then(
+        (result) => {
+          response({ result });
+        },
+        (err) => {
+          response({ error: serializeError(err) });
+        }
+      )
+      .catch((err) => {
+        logger.error('Send response error', err);
+      });
+    return true;
+  }
 
   handleNotificationClick = (notificationId: string) => {
     chrome.notifications.clear(notificationId);
     // The popup can't be opened programmatically on every browser, so fall
     // back to the extension page in a tab
     const openPage = () => chrome.tabs.create({ url: '/index.html' });
-    const action = chrome.action as typeof chrome.action & {
-      openPopup?: () => Promise<void>;
-    };
-    if (typeof action.openPopup === 'function') {
-      Promise.resolve(action.openPopup()).catch(openPage);
-    } else {
+    const action = chrome.action as Partial<Pick<typeof chrome.action, 'openPopup'>>;
+    if (typeof action.openPopup !== 'function') {
+      openPage();
+      return;
+    }
+    // Callback form, not Promise.resolve(openPopup()).catch(): Firefox's
+    // chrome.* returns undefined, so the refusal arrived through lastError and
+    // the fallback never ran — clicking a notification did nothing there
+    try {
+      action.openPopup(() => {
+        if (chrome.runtime.lastError) openPage();
+      });
+    } catch {
       openPage();
     }
   };
@@ -445,7 +523,7 @@ class Bg {
     if (alarm.name !== ALARM_NAME) return;
     this.whenReady()
       .then(() => {
-        if (this.daemon?.isActive) {
+        if (this.daemon?.isActive && this.bgStore.config?.hostname) {
           this.daemon.handleFire();
         }
       })
@@ -456,35 +534,72 @@ class Bg {
 
   torrentAddedNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.add;
-    const statusText = chrome.i18n.getMessage('torrentAdded');
-    showNotification('added-' + torrent.id, icon, torrent.name, statusText);
+    const statusText = getMessage('torrentAdded');
+    // This is the toast shown at the moment of the add, so it is the one a
+    // spoofed name is aimed at — see torrentCompleteNotify
+    showNotification('added-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
   }
 
   torrentIsExistsNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('torrentFileIsExists');
-    showNotification('exists-' + torrent.id, icon, torrent.name, title);
-  }
-
-  torrentExistsNotify(): void {
-    const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('torrentFileExists');
-    showNotification('exists-' + Date.now(), icon, title);
+    const title = getMessage('torrentFileIsExists');
+    showNotification('exists-' + torrent.id, icon, stripBidiControls(torrent.name), title);
   }
 
   torrentCompleteNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.complete;
-    const statusText = chrome.i18n.getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
+    const statusText = getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
     // OS notifications render the raw title: a bidi override in the torrent
     // name spoofs the displayed extension right on the user's desktop
     showNotification('complete-' + torrent.id, icon, stripBidiControls(torrent.name), statusText);
   }
 
+  seedTimeLimitNotify(names: string[]): void {
+    const icon = notificationIcons.complete;
+    const title = getMessage('seedTimeLimitReached');
+    const list = names.map((name) => stripBidiControls(name));
+    const shown = list.slice(0, 3).join('\n');
+    const message =
+      list.length > 3 ? `${shown}\n${getMessage('andMore', String(list.length - 3))}` : shown;
+    showNotification('seedtime-' + Date.now(), icon, title, message);
+  }
+
+  diskSpaceNotify({ level, path, available, percent }: DiskSpaceWarning): void {
+    const title = getMessage(level === 'critical' ? 'diskSpaceCritical' : 'diskSpaceLow');
+    const left = `${getMessage('freeSpace')}: ${formatBytes(available)} (${percent.toFixed(1)}%)`;
+    // An id per level: reusing one would update the old notification in silence
+    showNotification(
+      'disk-' + level,
+      notificationIcons.error,
+      title,
+      `${left}\n${stripBidiControls(path)}`
+    );
+  }
+
   torrentErrorNotify(message: string): void {
     const icon = notificationIcons.error;
-    const title = chrome.i18n.getMessage('OV_FL_ERROR');
+    const title = getMessage('OV_FL_ERROR');
     showNotification('error-' + Date.now(), icon, title, message);
   }
+}
+
+/**
+ * Chrome runs a content script in the pages opened after an install or an
+ * update, not in those already there: the menu entry would not know which
+ * button was right-clicked in them until a reload.
+ */
+function watchOpenTabs(): void {
+  chrome.tabs.query({ url: '*://*/*', discarded: false }, (tabs) => {
+    void chrome.runtime.lastError;
+    for (const { id } of tabs ?? []) {
+      if (id === undefined) continue;
+      chrome.scripting.executeScript(
+        { target: { tabId: id, allFrames: true }, files: ['ctxTarget.js'] },
+        // Some pages refuse scripts, the extension stores among them
+        () => void chrome.runtime.lastError
+      );
+    }
+  });
 }
 
 let lastBadgeText: string | null = null;
@@ -507,13 +622,7 @@ let lastBadgeColor: string | null = null;
 function setBadgeBackgroundColor(color: string): void {
   if (color === lastBadgeColor) return;
   lastBadgeColor = color;
-  const colors = color.split(',').map((i) => parseFloat(i));
-  if (colors.length === 4) {
-    const alpha = colors.pop();
-    // Ensure minimum alpha so badge is always visible
-    colors.push(Math.round(255 * Math.max(alpha ?? 1, 0.1)));
-  }
-  chrome.action.setBadgeBackgroundColor({ color: colors as [number, number, number, number] });
+  chrome.action.setBadgeBackgroundColor({ color: badgeColorOf(color) });
 }
 
 declare const self: Window & { bg: Bg };

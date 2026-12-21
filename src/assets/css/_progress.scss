@@ -47,10 +47,10 @@ table {
         border-radius: 2px;
         z-index: 2;
         overflow: hidden;
-        transition: width 0.3s ease, background-color 0.3s ease;
+        transition: background-color 0.3s ease;
 
-        // Text overlay on top of the filled bar. White on the seeding green
-        // was 2.28:1 — a near-black label reads on every bar colour used here.
+        // Text overlay on top of the filled bar, in the colour of the text around it:
+        // the fills are chosen for that in each theme.
         // Width is set via inline style to match parent .progress_b width
         .val-light {
           position: absolute;
@@ -61,21 +61,25 @@ table {
           font-size: $font-size-xs;
           font-weight: 600;
           line-height: 16px;
-          color: #111214;
+          color: var(--text-color);
           white-space: nowrap;
         }
 
         // Progress bar colors
         &.downloading {
-          background-color: $progress-download;
+          background-color: var(--progress-download);
         }
 
         &.seeding {
-          background-color: $progress-seed;
+          background-color: var(--progress-done);
         }
 
         &.complete {
-          background-color: $progress-seed;
+          background-color: var(--progress-done);
+        }
+
+        &.error {
+          background-color: var(--progress-error);
         }
       }
     }

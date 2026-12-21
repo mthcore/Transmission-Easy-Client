@@ -1,9 +1,12 @@
-import { flow, types, Instance, cast } from 'mobx-state-tree';
-import ConfigStore, { IConfigStore } from './ConfigStore';
+import type { Instance } from 'mobx-state-tree';
+import { flow, types, cast } from 'mobx-state-tree';
+import type { IConfigStore } from './ConfigStore';
+import ConfigStore from './ConfigStore';
 import getLogger from '../tools/getLogger';
 import ClientStore from './ClientStore';
 import callApi from '../tools/callApi';
-import FileListStore, { IFileListStore } from './FileListStore';
+import type { IFileListStore } from './FileListStore';
+import FileListStore from './FileListStore';
 import TorrentListStore from './TorrentListStore';
 import PutFilesDialogStore from './PutFilesDialogStore';
 import RemoveConfirmDialogStore from './RemoveConfirmDialogStore';
@@ -13,6 +16,7 @@ import RenameDialogStore from './RenameDialogStore';
 import CopyMagnetUrlDialogStore from './CopyMagnetUrlDialogStore';
 import MoveDialogStore from './MoveDialogStore';
 import SetLabelsDialogStore from './SetLabelsDialogStore';
+import SpeedLimitDialogStore from './SpeedLimitDialogStore';
 import TorrentDetailsDialogStore from './TorrentDetailsDialogStore';
 import mobxApplyPatchLine from '../tools/mobxApplyPatchLine';
 
@@ -59,6 +63,7 @@ const RootStore = types
         CopyMagnetUrlDialogStore,
         MoveDialogStore,
         SetLabelsDialogStore,
+        SpeedLimitDialogStore,
         TorrentDetailsDialogStore
       )
     ),
@@ -122,7 +127,9 @@ const RootStore = types
         return self.torrentList;
       },
       createFileList(id: number): IFileListStore {
-        self.fileList = cast({ id });
+        // Pinned to the torrent's hash as well: see FileListStore.torrent
+        const hashString = self.client?.torrents.get(id)?.hashString || undefined;
+        self.fileList = cast({ id, hashString });
         const fileList = self.fileList;
         if (!fileList) throw new Error('FileList creation failed');
         return fileList;

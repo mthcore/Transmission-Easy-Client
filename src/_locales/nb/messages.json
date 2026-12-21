@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Utvidelsen legger til Transmission webgrensesnitt i nettleseren din"
+        "message": "Styr Transmission-serveren din: legg til torrenter og magneter med et høyreklikk, følg nedlastinger, velg filer og grenser."
     },
     "lang": {
         "message": "nb"
@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Forhold"
     },
-    "OV_COL_AVAIL": {
-        "message": "Tilgjengelighet"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Tilgj."
-    },
     "OV_COL_LABEL": {
         "message": "Etikett"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Ingen etikett"
     },
     "OV_FL_CHECKED": {
         "message": "Sjekket"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Slett .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Slett data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Slett .torrent + data"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Lukk"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten OG slette alle nedlastede data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene OG slette alle nedlastede data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nei"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Avbryt"
     },
     "DLG_BTN_APPLY": {
         "message": "Bruk"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Lim inn en torrent-URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Brukernavn"
@@ -239,23 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klient"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "ST_CAPT_ADVANCED": {
-        "message": "Avansert"
-    },
-    "enterNewLabel": {
-        "message": "Skriv inn den nye etiketten for den valgte torrenten"
     },
     "defaultPath": {
         "message": "Standardmappe"
     },
     "add": {
         "message": "Legg til"
-    },
-    "available": {
-        "message": "Tilgjengelig"
     },
     "up": {
         "message": "Opp"
@@ -266,9 +224,6 @@
     "update": {
         "message": "Oppdater"
     },
-    "deleteSelected": {
-        "message": "Slett valgte"
-    },
     "torrentAdded": {
         "message": "Torrent lagt til!"
     },
@@ -278,26 +233,20 @@
     "fileSizeError": {
         "message": "Filen er for stor"
     },
+    "privateRedirect": {
+        "message": "Lenken fører til en adresse på et privat nettverk og ble derfor ikke fulgt."
+    },
+    "backupTooBig": {
+        "message": "Denne sikkerhetskopien er for stor for nettleserens nettlagring. Den som fantes fra før, ble beholdt."
+    },
     "addInTorrentClient": {
         "message": "Legg til i Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrentfilen finnes sannsynligvis allerede!"
     },
     "currentDirectory": {
         "message": "Gjeldende mappe"
     },
     "openInTab": {
         "message": "Åpne i fane"
-    },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Hoved"
-    },
-    "optNotify": {
-        "message": "Varsler"
     },
     "optCtx": {
         "message": "Kontekstmeny"
@@ -307,12 +256,6 @@
     },
     "restore": {
         "message": "Gjenopprett"
-    },
-    "backupRestore": {
-        "message": "Sikkerhetskopiering"
-    },
-    "backupHint": {
-        "message": "Eksporter innstillingene dine for å lagre eller synkronisere til skyen"
     },
     "restoreHint": {
         "message": "Importer innstillinger fra en tidligere sikkerhetskopi eller fra skyen"
@@ -340,9 +283,6 @@
     },
     "showSpeedGraph": {
         "message": "Vis hastighetsdiagram"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Oppdateringsintervall for torrentliste"
@@ -373,9 +313,6 @@
     },
     "options": {
         "message": "Alternativer"
-    },
-    "subPath": {
-        "message": "Undermappe"
     },
     "optSaveInCloud": {
         "message": "Lagre i skyen"
@@ -456,16 +393,13 @@
         "message": "Ikonmerke-farge"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlenke"
     },
     "copy": {
         "message": "Kopier"
     },
     "shortName": {
         "message": "Kortnavn"
-    },
-    "portIncorrect": {
-        "message": "Porten er feil"
     },
     "search": {
         "message": "Søk"
@@ -481,12 +415,6 @@
     },
     "themeDark": {
         "message": "Mørkt"
-    },
-    "configureClient": {
-        "message": "Konfigurer Transmission"
-    },
-    "configureClientHint": {
-        "message": "Konfigurer Transmission-servertilkoblingen for å komme i gang."
     },
     "openOptions": {
         "message": "Åpne innstillinger"
@@ -533,9 +461,6 @@
     "blocklistRules": {
         "message": "Regler"
     },
-    "blocklistUpdateNow": {
-        "message": "Oppdater blokkeringslisten nå"
-    },
     "peerFlags": {
         "message": "Flagg"
     },
@@ -547,9 +472,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Maks antall peers per torrent"
-    },
-    "seedingSettings": {
-        "message": "Seeding"
     },
     "seedRatioLimited": {
         "message": "Stopp seeding ved delingsforhold"
@@ -601,9 +523,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Uten etikett"
-    },
-    "generalSettings": {
-        "message": "Generelt"
     },
     "startAddedTorrents": {
         "message": "Start torrents som legges til"
@@ -707,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackere"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedegrenser"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -734,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Web-seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivå"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedere"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerliste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Én URL per linje, tom linje mellom nivåer"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modus for delingsforhold"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Grense for delingsforhold"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modus for inaktiv seeding"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Grense for inaktiv seeding (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Bruk globale innstillinger"
@@ -775,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ubegrenset"
-    },
-    "DT_APPLY": {
-        "message": "Bruk"
     },
     "OV_COL_ACTIVITY": {
         "message": "Sist aktiv"
@@ -827,15 +716,6 @@
     "DT_UPLOAD_LIMIT": {
         "message": "Opplastingsgrense"
     },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Følger øktgrensene"
-    },
-    "DT_ENABLED": {
-        "message": "Aktivert"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktivert"
-    },
     "DT_ETA_IDLE": {
         "message": "Tidsgrense for inaktivitet"
     },
@@ -884,5 +764,894 @@
                 "content": "$1"
             }
         }
+    },
+    "folderAlreadyExists": {
+        "message": "Denne mappen er allerede i listen"
+    },
+    "restoreSkippedKeys": {
+        "message": "Ugyldige verdier ble ignorert"
+    },
+    "notATorrentFile": {
+        "message": "Denne lenken er ikke en torrent-fil (serveren returnerte en nettside)"
+    },
+    "noTorrentCaptured": {
+        "message": "Dette elementet produserte ingen torrent-fil"
+    },
+    "bandwidthGroup": {
+        "message": "Båndbreddegruppe"
+    },
+    "noBandwidthGroup": {
+        "message": "Ingen gruppe"
+    },
+    "loading": {
+        "message": "Laster…"
+    },
+    "bandwidthGroups": {
+        "message": "Båndbreddegrupper"
+    },
+    "honorsSessionLimits": {
+        "message": "Følg øktgrenser"
+    },
+    "noGroupsYet": {
+        "message": "Ingen båndbreddegrupper ennå"
+    },
+    "downloadFile": {
+        "message": "Last ned"
+    },
+    "applyToShownFiles": {
+        "message": "Alle viste filer"
+    },
+    "defaultTrackers": {
+        "message": "Standardsporere"
+    },
+    "DT_PEER_LIMIT": {
+        "message": "Maksimalt antall peers"
+    },
+    "optDiagnostic": {
+        "message": "Diagnostikk"
+    },
+    "diagnosticIntro": {
+        "message": "Nylige advarsler og feil, lagret så du kan rapportere et problem. Serveradressen og påloggingsinformasjonen fjernes, men les rapporten før du deler den."
+    },
+    "diagnosticEmpty": {
+        "message": "Ingenting registrert ennå."
+    },
+    "diagnosticCopied": {
+        "message": "Kopiert"
+    },
+    "diagnosticClear": {
+        "message": "Tøm logg"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "I kø for sjekk"
+    },
+    "addStartMode": {
+        "message": "Når lagt til"
+    },
+    "serverDefault": {
+        "message": "Serverens standard"
+    },
+    "knownDirectories": {
+        "message": "Brukt av torrenter"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Pauset"
+    },
+    "torrentErrorNoData": {
+        "message": "Fant ingen data. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving sjekk på nytt». Start torrenten etter kontrollen for å laste ned på nytt."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Satt på pause fordi ingen data ble funnet. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving sjekk på nytt» igjen. Start torrenten for å laste ned på nytt."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "Del nr. $piece$ er skadet: bruk «Tving sjekk på nytt».",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Kunne ikke lagre «$path$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Kunne ikke flytte «$from$» til «$to$»: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Kunne ikke bruke metadata fra «$path$» for «$magnet$»: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Kunne ikke lagre gjenopptakelsesfilen: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Tilgang nektet"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Filen eller mappen finnes ikke"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Ingen ledig plass på enheten"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Skrivebeskyttet filsystem"
+    },
+    "torrentErrorIo": {
+        "message": "Inn-/utdatafeil"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "For mange åpne filer"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "Filen er for stor"
+    },
+    "torrentErrorQuota": {
+        "message": "Diskkvoten er overskredet"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "Trackeren svarte ikke"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Kunne ikke koble til trackeren"
+    },
+    "torrentErrorHttp": {
+        "message": "HTTP-svar fra trackeren: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "Torrenten er ikke registrert hos trackeren: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Deling"
+    },
+    "seedTimeTitle": {
+        "message": "Stopp deling etter en tid, per tracker"
+    },
+    "seedTimeHint": {
+        "message": "En ferdig torrent stoppes når den har delt i så mange timer. Hver torrent stoppes bare én gang: start den igjen, så får den være. Sjekkes med noen minutters mellomrom mens nettleseren er åpen. Regler gjenopprettet fra en sikkerhetskopi starter avslått."
+    },
+    "seedTimeTracker": {
+        "message": "Trackerens vert eller announce-URL"
+    },
+    "seedTimeHours": {
+        "message": "Timer med deling"
+    },
+    "seedTimeNone": {
+        "message": "Ingen regler ennå."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Skriv inn en trackers vert, for eksempel tracker.example.org, eller dens announce-URL."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Skriv inn et helt antall timer, fra 1 til $max$.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Det finnes allerede en regel for denne trackeren."
+    },
+    "seedTimeConfirmStop": {
+        "message": "Torrenter som allerede har delt så lenge, stoppes nå: $count$. Fortsette?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "Serveren kunne ikke nås for å telle dem, men torrenter som allerede har delt så lenge, stoppes. Fortsette?"
+    },
+    "seedTimeRuleHours": {
+        "message": "etter $hours$ t",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Deling stoppet: tidsgrensen er nådd"
+    },
+    "andMore": {
+        "message": "og $count$ til",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Kunne ikke koble til trackeren via $protocol$",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Ukjent feil"
+    },
+    "navExtension": {
+        "message": "Utvidelse"
+    },
+    "navTools": {
+        "message": "Verktøy"
+    },
+    "navConnection": {
+        "message": "Tilkobling"
+    },
+    "navDisplay": {
+        "message": "Visning"
+    },
+    "navNotifications": {
+        "message": "Varsler"
+    },
+    "navDownloads": {
+        "message": "Nedlastinger"
+    },
+    "navSpeed": {
+        "message": "Hastighet"
+    },
+    "settingsSearch": {
+        "message": "Søk i innstillinger"
+    },
+    "settingsNoResult": {
+        "message": "Ingen innstilling samsvarer med «$query$».",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Lagre"
+    },
+    "settingsSaved": {
+        "message": "Lagret"
+    },
+    "settingsChangedCount": {
+        "message": "Endrede innstillinger: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "endret"
+    },
+    "saveFirst": {
+        "message": "Lagre endringene først"
+    },
+    "numberRange": {
+        "message": "Skriv inn et heltall fra $min$ til $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Skriv inn et tall fra $min$ til $max$.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Øk"
+    },
+    "decrease": {
+        "message": "Reduser"
+    },
+    "showPassword": {
+        "message": "Vis passord"
+    },
+    "hidePassword": {
+        "message": "Skjul passord"
+    },
+    "removeItem": {
+        "message": "Fjern $name$",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "s"
+    },
+    "panelAccount": {
+        "message": "Pålogging"
+    },
+    "panelPaths": {
+        "message": "Stier"
+    },
+    "panelWindow": {
+        "message": "Vindu"
+    },
+    "panelTorrentList": {
+        "message": "Torrentliste"
+    },
+    "panelBackground": {
+        "message": "I bakgrunnen"
+    },
+    "panelIcon": {
+        "message": "Utvidelsens ikon"
+    },
+    "panelAdding": {
+        "message": "Tillegging"
+    },
+    "panelLimits": {
+        "message": "Grenser"
+    },
+    "panelPort": {
+        "message": "Port og transport"
+    },
+    "panelDiscovery": {
+        "message": "Finne peers"
+    },
+    "panelRunProgram": {
+        "message": "Kjør et program"
+    },
+    "panelLog": {
+        "message": "Logg"
+    },
+    "addressAndPort": {
+        "message": "Adresse og port"
+    },
+    "addressMissing": {
+        "message": "Skriv inn adressen til serveren."
+    },
+    "rpcPath": {
+        "message": "Serversti"
+    },
+    "scheduleRange": {
+        "message": "Start og slutt"
+    },
+    "folderPath": {
+        "message": "Sti på serveren"
+    },
+    "foldersEmpty": {
+        "message": "Ingen mapper ennå: kontekstmenyen legger til i standardmappen."
+    },
+    "restorePlaceholder": {
+        "message": "Lim inn en sikkerhetskopi her."
+    },
+    "groupDuplicate": {
+        "message": "Det finnes allerede en gruppe med dette navnet."
+    },
+    "groupSpeedInvalid": {
+        "message": "Skriv inn hastigheter som heltall, eller la feltet stå tomt for ingen grense."
+    },
+    "addressHint": {
+        "message": "IP eller vertsnavn. Standardporten er 9091."
+    },
+    "sslHint": {
+        "message": "Krypterer kommunikasjonen med serveren"
+    },
+    "authHint": {
+        "message": "Serveren ber om brukernavn og passord"
+    },
+    "rpcPathHint": {
+        "message": "/transmission/rpc som standard"
+    },
+    "webPathHint": {
+        "message": "For å åpne webgrensesnittet fra utvidelsen"
+    },
+    "themeHint": {
+        "message": "Lyst, mørkt eller som systemet"
+    },
+    "speedGraphHint": {
+        "message": "Øverst i vinduet"
+    },
+    "freeSpaceHint": {
+        "message": "Nederst i vinduet"
+    },
+    "hideSeedingHint": {
+        "message": "De forblir aktive, men vises ikke lenger i listen"
+    },
+    "hideFinishedHint": {
+        "message": "For å bare se det som pågår"
+    },
+    "uiIntervalHint": {
+        "message": "Kortere: en mer levende liste, men mer arbeid for serveren"
+    },
+    "notifyDoneHint": {
+        "message": "Et varsel fra nettleseren"
+    },
+    "bgIntervalHint": {
+        "message": "Når utvidelsens vindu er lukket"
+    },
+    "badgeHint": {
+        "message": "På ikonet i nettleserens verktøylinje"
+    },
+    "treeViewHint": {
+        "message": "Undermenyer i stedet for én liste"
+    },
+    "defaultFolderHint": {
+        "message": "Legger serverens egen mappe til i listen"
+    },
+    "openDownloadsHint": {
+        "message": "Viser denne kategorien hver gang en torrent legges til"
+    },
+    "startAddedHint": {
+        "message": "Ellers venter nye torrenter på pause"
+    },
+    "trashHint": {
+        "message": "Når torrenten er lagt til"
+    },
+    "incompleteHint": {
+        "message": "Filene flyttes når nedlastingen er ferdig"
+    },
+    "partHint": {
+        "message": "For å kjenne igjen uferdige filer"
+    },
+    "downloadQueueHint": {
+        "message": "Antall torrenter som lastes ned samtidig"
+    },
+    "seedQueueHint": {
+        "message": "Antall torrenter som deles samtidig"
+    },
+    "stalledHint": {
+        "message": "En inaktiv torrent gir fra seg plassen i køen"
+    },
+    "ratioHint": {
+        "message": "Ved 2 har du lastet opp dobbelt så mye som torrentens størrelse"
+    },
+    "idleHint": {
+        "message": "Når ingen laster den ned lenger"
+    },
+    "peerPortHint": {
+        "message": "Må åpnes på ruteren din"
+    },
+    "upnpHint": {
+        "message": "Åpner porten på ruteren automatisk"
+    },
+    "utpHint": {
+        "message": "Gir plass til annen bruk av tilkoblingen"
+    },
+    "peerGlobalHint": {
+        "message": "For alle torrenter til sammen"
+    },
+    "peerTorrentHint": {
+        "message": "Tilkoblinger for én torrent"
+    },
+    "encryptionHint": {
+        "message": "For kommunikasjonen med andre peers"
+    },
+    "dhtHint": {
+        "message": "Finner peers uten tracker"
+    },
+    "pexHint": {
+        "message": "Peers deler kontaktene sine med hverandre"
+    },
+    "lpdHint": {
+        "message": "Finner peers på det lokale nettverket"
+    },
+    "blocklistHint": {
+        "message": "Avviser adressene på listen"
+    },
+    "scheduleHint": {
+        "message": "Slår på den midlertidige hastighetsgrensen til faste tider"
+    },
+    "scheduleRangeHint": {
+        "message": "Kan gå over midnatt"
+    },
+    "groupsHint": {
+        "message": "Én felles grense for flere torrenter"
+    },
+    "scriptHint": {
+        "message": "Sti på serverens maskin"
+    },
+    "language": {
+        "message": "Språk"
+    },
+    "languageBrowser": {
+        "message": "Nettleserens språk"
+    },
+    "layout": {
+        "message": "Oppsett"
+    },
+    "layoutHint": {
+        "message": "En tabell, eller to linjer per torrent med hastigheter"
+    },
+    "layoutClassic": {
+        "message": "Klassisk"
+    },
+    "layoutModern": {
+        "message": "Moderne"
+    },
+    "sortBy": {
+        "message": "Sorter etter"
+    },
+    "sortAscending": {
+        "message": "Stigende"
+    },
+    "sortDescending": {
+        "message": "Synkende"
+    },
+    "sortProgress": {
+        "message": "Fremdrift"
+    },
+    "selectedCount": {
+        "message": "Valgt: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Ingen torrent samsvarer"
+    },
+    "startListed": {
+        "message": "Gjenoppta de viste torrentene: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Pause de viste torrentene: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Nye torrenter lastes ned i rekkefølge, så en video kan spilles av før den er ferdig"
+    },
+    "optionYes": {
+        "message": "Ja"
+    },
+    "optionNo": {
+        "message": "Nei"
+    },
+    "portNotTested": {
+        "message": "Kunne ikke testes"
+    },
+    "preferredTransports": {
+        "message": "Transportprotokoll"
+    },
+    "preferredTransportsHint": {
+        "message": "uTP gir plass til annen bruk av tilkoblingen, det gjør ikke TCP"
+    },
+    "transportUtpFirst": {
+        "message": "uTP først"
+    },
+    "transportTcpFirst": {
+        "message": "TCP først"
+    },
+    "transportUtpOnly": {
+        "message": "Bare uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Bare TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Fullført"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Siste kontakt"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Neste kontakt"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Tilfeldig port ved oppstart"
+    },
+    "peerPortRandomHint": {
+        "message": "Porten endres hver gang serveren starter, så den kan ikke åpnes manuelt på ruteren"
+    },
+    "severalTorrents": {
+        "message": "Siden tilbyr flere torrenter. Åpne den og velg den riktige"
+    },
+    "torrentLoginNeeded": {
+        "message": "Nettstedet ser ut til å kreve innlogging. Logg inn der, og prøv igjen"
+    },
+    "torrentRefused": {
+        "message": "Nettstedet nektet å gi fra seg torrenten (feil $status$). Åpne lenken én gang i en fane, og prøv igjen",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Last inn siden på nytt, og prøv igjen"
+    },
+    "setSpeedLimit": {
+        "message": "Angi hastighetsgrensen"
+    },
+    "removeSpeedLimit": {
+        "message": "Fjern grensen"
+    },
+    "altSpeedDisable": {
+        "message": "Slå av midlertidige hastighetsbegrensninger"
+    },
+    "sessionShort": {
+        "message": "Økt"
+    },
+    "diskSpace": {
+        "message": "Diskplass"
+    },
+    "diskSpaceHint": {
+        "message": "Andelen ledig plass som utløser et varsel (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Lite diskplass"
+    },
+    "diskSpaceCritical": {
+        "message": "Disken er nesten full"
+    },
+    "diskLowHint": {
+        "message": "I oransje nederst i vinduet. 0: aldri"
+    },
+    "diskCriticalHint": {
+        "message": "I rødt nederst i vinduet. 0: aldri"
+    },
+    "diskSpaceNotification": {
+        "message": "Varsle når plassen tar slutt"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Én gang for hver grense"
+    },
+    "torrentAddress": {
+        "message": "Adressen til torrentfilen eller magnetlenke"
+    },
+    "labelsHint": {
+        "message": "Atskilt med komma"
+    },
+    "removeOne": {
+        "message": "Fjerne torrenten?"
+    },
+    "removeMany": {
+        "message": "Fjerne torrentene?"
+    },
+    "removeDataOne": {
+        "message": "Fjerne torrenten og filene?"
+    },
+    "removeDataMany": {
+        "message": "Fjerne torrentene og filene?"
+    },
+    "removeKeepsData": {
+        "message": "De nedlastede filene blir på serveren."
+    },
+    "removeErasesData": {
+        "message": "Alle nedlastede data slettes fra serveren."
+    },
+    "folder": {
+        "message": "Mappe"
+    },
+    "groupTransfer": {
+        "message": "Overføring"
+    },
+    "groupDates": {
+        "message": "Datoer"
+    },
+    "groupContent": {
+        "message": "Innhold"
+    },
+    "groupSpeed": {
+        "message": "Hastighet og tilkoblinger"
+    },
+    "partOf": {
+        "message": "$part$ av $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Skal lastes ned"
+    },
+    "noMatchingFiles": {
+        "message": "Ingen fil samsvarer"
+    },
+    "mixedPriority": {
+        "message": "Blandet"
+    },
+    "setupBackupTitle": {
+        "message": "Gjenopprette innstillingene dine?"
+    },
+    "setupBackupHint": {
+        "message": "Nettleseren har en sikkerhetskopi av denne utvidelsen på nett. Du kan fortsette der du slapp."
+    },
+    "setupBackupServer": {
+        "message": "Serveren din, med brukernavn og passord"
+    },
+    "setupBackupPrefs": {
+        "message": "Dine preferanser"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Visning, varsler, hurtigmeny og mapper"
+    },
+    "setupManual": {
+        "message": "Sett opp manuelt"
+    },
+    "setupStepBackup": {
+        "message": "Din sikkerhetskopi"
+    },
+    "setupStepAddress": {
+        "message": "Adresse"
+    },
+    "setupStepReady": {
+        "message": "Klart"
+    },
+    "setupAddressTitle": {
+        "message": "Hvor er serveren din?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission må kjøre, med fjerntilgang slått på."
+    },
+    "setupAddressLabel": {
+        "message": "Adressen til Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Lim inn adressen du åpner i nettleseren for å se Transmission. Port og sti blir funnet automatisk."
+    },
+    "setupContinue": {
+        "message": "Fortsett"
+    },
+    "setupBack": {
+        "message": "Tilbake"
+    },
+    "setupConnecting": {
+        "message": "Kobler til…"
+    },
+    "setupConnect": {
+        "message": "Koble til"
+    },
+    "setupAccountTitle": {
+        "message": "Serveren din er beskyttet"
+    },
+    "setupAccountHint": {
+        "message": "$server$ ber om brukernavnet og passordet til Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Du er tilkoblet"
+    },
+    "setupReadyHint": {
+        "message": "$server$ svarer. Velg hvordan torrentene vises. Du kan endre det senere.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Behold en sikkerhetskopi på nett"
+    },
+    "setupKeepBackupHint": {
+        "message": "Innstillingene dine, også passordet, lagres i nettleserkontoen din for de andre datamaskinene dine."
+    },
+    "setupOpenList": {
+        "message": "Se torrentene mine"
+    },
+    "setupUnreachable": {
+        "message": "Ingen svar på denne adressen"
+    },
+    "setupUnreachableHint": {
+        "message": "Sjekk adressen og porten, og at Transmission kjører."
+    },
+    "setupCertificateHint": {
+        "message": "Hvis serveren bruker sitt eget sertifikat, må du først åpne adressen i en fane og godta det."
+    },
+    "setupDenied": {
+        "message": "Serveren avviser denne datamaskinen"
+    },
+    "setupDeniedHint": {
+        "message": "Legg til IP-adressen til denne datamaskinen i hvitelisten for fjerntilgang i Transmission, og prøv igjen."
+    },
+    "setupHostRefused": {
+        "message": "Serveren avviser dette navnet"
+    },
+    "setupHostRefusedHint": {
+        "message": "Bruk IP-adressen i stedet, eller legg navnet til i hvitelisten for verter i Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Dette er ikke Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Noe svarer på denne adressen, men det er ikke Transmission. Sjekk porten og stien."
+    },
+    "setupWrongAccount": {
+        "message": "Feil brukernavn eller passord"
+    },
+    "setupWrongAccountHint": {
+        "message": "Bruk dem som er valgt i Transmission for fjerntilgang."
+    },
+    "setupBackupFailed": {
+        "message": "Sikkerhetskopien kunne ikke lagres på nett. Du kan prøve igjen i innstillingene."
     }
 }

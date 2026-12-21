@@ -1,4 +1,5 @@
-import { types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types } from 'mobx-state-tree';
 
 const SpeedDataPoint = types.model({
   download: types.number,
@@ -78,5 +79,4 @@ const SpeedRollStore = types
     };
   });
 
-export type ISpeedRollStore = Instance<typeof SpeedRollStore>;
 export default SpeedRollStore;

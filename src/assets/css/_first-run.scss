@@ -1,0 +1,537 @@
+// ===========================================
+// First run - The popup before it knows a server
+// ===========================================
+
+@use 'settings-theme' as *;
+
+@mixin shots($theme) {
+  .classic {
+    background-image: url('../img/layout-classic-#{$theme}.webp');
+  }
+
+  .modern {
+    background-image: url('../img/layout-modern-#{$theme}.webp');
+  }
+}
+
+.first-run {
+  @include light;
+  @include shots('light');
+
+  display: flex;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/21px 'Fira Sans',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+
+  h1,
+  p,
+  ol,
+  ul {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
+  }
+
+  .icon {
+    flex: none;
+  }
+
+  // Steps
+
+  .rail {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: 228px;
+    padding: 24px 0 20px;
+    background: var(--menu);
+    color: $menu-text;
+
+    > img {
+      width: 60px;
+      height: 60px;
+      margin-inline-start: 20px;
+    }
+
+    :focus-visible {
+      outline-color: #fff;
+    }
+  }
+
+  .app {
+    margin: 12px 22px 0;
+    font-weight: 600;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 30px;
+    padding: 0;
+    padding-inline-start: 12px;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 44px;
+      padding: 4px 10px;
+      border-start-start-radius: 4px;
+      border-end-start-radius: 4px;
+      color: $menu-text-soft;
+
+      > span {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+    }
+
+    b {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid #8c8c87;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    // The open step runs into the page
+    .active {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+
+      b {
+        border-color: $red;
+        background: $red;
+        color: #fff;
+      }
+    }
+
+    .done {
+      color: $menu-text;
+
+      b {
+        border-color: #15803d;
+        background: #15803d;
+        color: #fff;
+      }
+    }
+  }
+
+  .language {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: auto 20px 0;
+    color: $menu-text-soft;
+
+    .icon {
+      position: absolute;
+      inset-inline-start: 11px;
+      pointer-events: none;
+    }
+
+    select {
+      width: 100%;
+      height: 36px;
+      padding: 0 6px;
+      padding-inline-start: 34px;
+      border: 1px solid #6f6f6b;
+      border-radius: 4px;
+      background: var(--menu-hover);
+      color: #fff;
+      text-overflow: ellipsis;
+      color-scheme: dark;
+      cursor: pointer;
+    }
+  }
+
+  // Screen
+
+  main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .screen {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  // Scrolls for the longest translations only
+  .body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 36px 36px 8px;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+
+  .lead {
+    margin-bottom: 24px;
+    color: var(--text-soft);
+    overflow-wrap: break-word;
+  }
+
+  .foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 36px 24px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-inline-start: auto;
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 4px 20px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--card);
+
+    &:not(:disabled):hover {
+      background: var(--hover);
+    }
+
+    &.primary {
+      border-color: $red;
+      background: $red;
+      color: #fff;
+      font-weight: 600;
+
+      &:not(:disabled):hover {
+        background: $red;
+        filter: brightness(0.92);
+      }
+
+      &:disabled {
+        opacity: 0.65;
+      }
+    }
+  }
+
+  .link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--text-soft);
+    font-size: 14px;
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .spinner {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: first-run-spin 0.8s linear infinite;
+  }
+
+  // What the backup holds
+
+  .card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--card);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    div {
+      min-width: 0;
+    }
+
+    strong {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+
+  .disc {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--disc);
+    color: #fff;
+  }
+
+  // Fields
+
+  .body > label:not(.keep) {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+  }
+
+  .field {
+    display: flex;
+    height: 42px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--card);
+
+    // The box shows the focus for the input, which fills it
+    &:focus-within {
+      border-color: var(--text);
+      box-shadow: 0 0 0 3px var(--halo);
+    }
+
+    &.invalid {
+      border-color: var(--bad);
+    }
+
+    + label {
+      margin-top: 16px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 13px;
+      border: 0;
+      outline: 0;
+      background: none;
+
+      &::placeholder {
+        color: var(--text-soft);
+        opacity: 1;
+      }
+    }
+  }
+
+  .eye {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--line);
+    background: none;
+    color: var(--text-soft);
+
+    &:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  .hint {
+    margin-top: 8px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 5px;
+    background: var(--warning-bg);
+    color: var(--warning);
+    font-size: 14px;
+    line-height: 20px;
+
+    strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    p + p {
+      margin-top: 4px;
+    }
+
+    &.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+
+      p {
+        color: var(--text);
+      }
+    }
+  }
+
+  // Layouts
+
+  .layouts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    label {
+      overflow: hidden;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--edge);
+      }
+
+      &:focus-within {
+        box-shadow: 0 0 0 3px var(--halo);
+      }
+
+      &.picked {
+        border-color: $red;
+      }
+    }
+
+    .name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    input {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      outline: 0;
+      accent-color: $red;
+    }
+  }
+
+  .shot {
+    display: block;
+    height: 150px;
+    border-bottom: 1px solid var(--line);
+    background-position: left top;
+    background-size: cover;
+  }
+
+  .keep {
+    display: flex;
+    gap: 11px;
+    margin-top: 18px;
+    cursor: pointer;
+
+    input {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--on);
+    }
+
+    small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+}
+
+// An address is read from the left, and sits where the text starts
+[dir='rtl'] .first-run .field input[dir='ltr'] {
+  text-align: right;
+}
+
+[data-theme='dark'] .first-run {
+  @include dark;
+  @include shots('dark');
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .first-run {
+    @include dark;
+    @include shots('dark');
+  }
+}
+
+@keyframes first-run-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-run .spinner {
+    animation: none;
+  }
+}

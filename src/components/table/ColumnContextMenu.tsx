@@ -1,8 +1,10 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import React from 'react';
 import * as ContextMenu from '@radix-ui/react-context-menu';
 import { observer } from 'mobx-react';
 import { useColumnToggle } from '../../hooks/useColumnToggle';
 import type { Column } from './TableHeadColumn';
+import { getMessage } from '../../tools/i18n';
 
 interface ColumnContextMenuProps {
   children: ReactNode;
@@ -38,7 +40,7 @@ const ColumnContextMenuContent = observer(({ columns, onSave }: ColumnContextMen
           onSelect={() => handleToggleColumn(column)}
         >
           {column.display ? <span className="context-menu-check">●</span> : null}
-          {chrome.i18n.getMessage(column.lang)}
+          {getMessage(column.lang)}
         </ContextMenu.Item>
       ))}
     </ContextMenu.Content>

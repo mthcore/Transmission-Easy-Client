@@ -37,6 +37,8 @@ const MODERN_SESSION = {
   encryption: 'preferred',
   seed_ratio_limit: 2,
   seed_ratio_limited: true,
+  sequential_download: true,
+  preferred_transports: ['utp', 'tcp'],
 };
 
 describe('SettingsService.updateSettings', () => {
@@ -57,6 +59,7 @@ describe('SettingsService.updateSettings', () => {
     expect(normalized.seedRatioLimit).toBe(2);
     expect(normalized.seedRatioLimited).toBe(true);
     expect(normalized.scriptTorrentAddedEnabled).toBeUndefined();
+    expect(normalized.sequentialDownloadDefault).toBeUndefined();
   });
 
   it('normalizes a 4.1 (snake_case) session to the same shape', async () => {
@@ -73,17 +76,19 @@ describe('SettingsService.updateSettings', () => {
     expect(normalized.downloadSpeedLimit).toBe(100);
     expect(normalized.downloadDir).toBe('/downloads');
     expect(normalized.seedRatioLimit).toBe(2);
+    expect(normalized.sequentialDownloadDefault).toBe(true);
+    expect(normalized.preferredTransports).toBe('utp,tcp');
   });
 });
 
 describe('SettingsService version gating', () => {
   it('rejects 4.x-only calls when the daemon is known to be too old', async () => {
     const { service, sendAction } = createService(15);
-    await expect(service.setDefaultTrackers('udp://a')).rejects.toMatchObject({
+    await expect(service.applySetting('setDefaultTrackers', 'udp://a')).rejects.toMatchObject({
       code: 'UNSUPPORTED_RPC_VERSION',
     });
     await expect(service.getGroups()).rejects.toMatchObject({ code: 'UNSUPPORTED_RPC_VERSION' });
-    await expect(service.setScriptTorrentAddedEnabled(true)).rejects.toMatchObject({
+    await expect(service.applySetting('setScriptTorrentAddedEnabled', true)).rejects.toMatchObject({
       code: 'UNSUPPORTED_RPC_VERSION',
     });
     expect(sendAction).not.toHaveBeenCalled();
@@ -99,7 +104,7 @@ describe('SettingsService version gating', () => {
   it('passes through when the version is not known yet (backstop only)', async () => {
     const { service, sendAction } = createService(0);
     sendAction.mockResolvedValue({ result: 'success', arguments: {} });
-    await expect(service.setDefaultTrackers('udp://a')).resolves.toBeUndefined();
+    await expect(service.applySetting('setDefaultTrackers', 'udp://a')).resolves.toBeUndefined();
   });
 });
 

@@ -30,7 +30,7 @@ table {
 
   thead {
     text-align: center;
-    background: linear-gradient(to bottom, var(--card-bg) 0%, var(--input-bg) 100%);
+    background: var(--bar-bg);
     border-bottom: 1px solid var(--border-color);
 
     tr {
@@ -40,11 +40,9 @@ table {
     th {
       border-right: 1px solid var(--border-color);
       position: relative;
-      font-weight: 600;
-      font-size: $font-size-sm;
+      font-weight: 400;
+      font-size: $font-size-base;
       color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.025em;
 
       &:last-child {
         border-right: none;
@@ -56,7 +54,20 @@ table {
     transition: background-color $transition-fast;
 
     &:hover {
-      background-color: var(--primary-light) !important;
+      background-color: var(--hover-bg) !important;
+    }
+  }
+
+  // A number and its unit keep their order on a right-to-left page
+  .size,
+  .sizeWhenDone,
+  .remaining,
+  .downspd,
+  .upspd,
+  .upped,
+  .downloaded {
+    div {
+      unicode-bidi: plaintext;
     }
   }
 
@@ -98,15 +109,14 @@ table {
     input {
       margin: 0;
       vertical-align: middle;
-      accent-color: var(--primary-color);
+      accent-color: var(--text-color);
     }
   }
 }
 
 // Selected row
 table tbody tr.selected {
-  background-color: var(--primary-color) !important;
-  color: #fff;
+  background-color: var(--selected-bg) !important;
 }
 
 // Column resize handle
@@ -130,4 +140,12 @@ tr > th {
     width: 3px;
     margin-inline-end: 0;
   }
+}
+
+// The classic layout keeps the headings it has always had
+:root:not([data-layout='modern']) .torrent-list-layer th {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }

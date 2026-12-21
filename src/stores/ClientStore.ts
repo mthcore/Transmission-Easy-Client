@@ -1,11 +1,20 @@
-import { getRoot, types, Instance, cast } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types, cast, type SnapshotIn } from 'mobx-state-tree';
 import SpeedRollStore from './SpeedRollStore';
 import { speedToStr, formatBytes } from '../tools/format';
-import TorrentStore, { ITorrentStore } from './TorrentStore';
+import TorrentStore from './TorrentStore';
+import hasSameValues from '../tools/hasSameValues';
 import callApi from '../tools/callApi';
+import { describeSetting } from '../protocol/settings';
 import getLogger from '../tools/getLogger';
 import { getRpcFeatures, type RpcFeatures } from '../tools/rpcCompat';
 import type { PeerData, TorrentDetailData } from '../bg/TorrentService';
+import type { FileStates } from '../bg/FileService';
+import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
+import type { SendFilesOptions } from '../types/messages';
+import normalizeDirectory from '../tools/normalizeDirectory';
+import { MAX_KNOWN_DIRECTORIES } from '../constants';
+import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('ClientStore');
 
@@ -48,6 +57,7 @@ const SettingsStore = types
     idleSeedingLimit: types.optional(types.number, 30),
     idleSeedingLimitEnabled: types.optional(types.boolean, false),
     peerPort: types.optional(types.number, 51413),
+    peerPortRandomOnStart: types.optional(types.boolean, false),
     portForwardingEnabled: types.optional(types.boolean, false),
     encryption: types.optional(types.string, 'preferred'),
     dhtEnabled: types.optional(types.boolean, true),
@@ -76,6 +86,8 @@ const SettingsStore = types
     scriptTorrentDoneSeedingEnabled: types.optional(types.boolean, false),
     scriptTorrentDoneSeedingFilename: types.optional(types.string, ''),
     defaultTrackers: types.maybe(types.string),
+    sequentialDownloadDefault: types.optional(types.boolean, false),
+    preferredTransports: types.maybe(types.string),
     rpcVersion: types.optional(types.number, 0),
     rpcVersionSemver: types.maybe(types.string),
     version: types.maybe(types.string),
@@ -128,61 +140,28 @@ const ClientStore = types
         });
       },
       sync(torrents: TorrentSnapshot[]) {
-        const incomingIds = new Set<number>();
-
-        torrents.forEach((torrent) => {
-          const key = String(torrent.id);
-          const existing = self.torrents.get(key);
-          // Transmission ids are unique only within one daemon session: after a
-          // restart the same id can designate a different torrent. Drop the old
-          // node instead of reconciling stale state (and stale selection) onto
-          // it — hashString is the stable identity.
-          if (
-            existing &&
-            torrent.hashString &&
-            existing.hashString &&
-            existing.hashString !== torrent.hashString
-          ) {
-            self.torrents.delete(key);
-          }
-          incomingIds.add(torrent.id);
-          self.torrents.set(key, torrent as never);
-        });
-
-        const removedIds = (self as IClientStoreViews).torrentIds.filter(
-          (id) => !incomingIds.has(id)
+        const actions = self as unknown as IClientStoreActions;
+        actions.syncChanges(torrents);
+        const incomingIds = new Set(torrents.map((torrent) => torrent.id));
+        actions.removeTorrentByIds(
+          (self as IClientStoreViews).torrentIds.filter((id) => !incomingIds.has(id))
         );
-        // Cast needed because TypeScript can't see actions defined in the same block
-        (self as unknown as IClientStoreActions).removeTorrentByIds(removedIds);
       },
       syncChanges(torrents: TorrentSnapshot[]) {
         torrents.forEach((torrent) => {
           const key = String(torrent.id);
           const existing = self.torrents.get(key);
-          // Same session-scoped-id hazard as sync(): this is the path taken by
-          // almost every poll, including the first one after a daemon restart
-          // that renumbered the ids.
-          if (
-            existing &&
-            torrent.hashString &&
-            existing.hashString &&
-            existing.hashString !== torrent.hashString
-          ) {
-            self.torrents.delete(key);
-          }
+          if (existing && hasSameValues(existing, torrent)) return;
           self.torrents.set(key, torrent as never);
         });
       },
-      setTorrents(torrents: Map<string, ITorrentStore>) {
-        // MST cast issue - convert Map to plain object then cast
-        const torrentsObj: Record<string, ITorrentStore> = {};
-        torrents.forEach((torrent, key) => {
-          torrentsObj[key] = torrent;
-        });
-        self.torrents = cast(torrentsObj);
-      },
-      setSettings(settings: ISettingsStore) {
-        self.settings = settings;
+      // A snapshot, not an instance: what actually arrives is the daemon's
+      // session-get after normalisation, and MST builds the node from it. The
+      // instance type demanded every optional field be present, which the
+      // caller cannot promise — an older daemon omits the session stats — so
+      // the two disagreed and the cast at the wiring site settled it.
+      setSettings(settings: SnapshotIn<typeof SettingsStore>) {
+        self.settings = cast(settings);
       },
       setLastErrorMessage(message: string | undefined) {
         self.lastErrorMessage = message;
@@ -229,6 +208,27 @@ const ClientStore = types
         }
         return count;
       },
+      /**
+       * Destinations torrents already use, besides the daemon's default one:
+       * the folders a user actually downloads into, even if never configured
+       * here. The most used ones when there are too many, sorted for display.
+       */
+      get knownDirectories(): string[] {
+        const defaultDir = self.settings?.downloadDir;
+        const skip = defaultDir ? normalizeDirectory(defaultDir) : undefined;
+        const counts = new Map<string, number>();
+        for (const torrent of self.torrents.values()) {
+          if (!torrent.directory) continue;
+          const directory = normalizeDirectory(torrent.directory);
+          if (directory === skip) continue;
+          counts.set(directory, (counts.get(directory) ?? 0) + 1);
+        }
+        return Array.from(counts)
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .slice(0, MAX_KNOWN_DIRECTORIES)
+          .map(([directory]) => directory)
+          .sort((a, b) => a.localeCompare(b));
+      },
       get pausedCount(): number {
         let count = 0;
         for (const torrent of self.torrents.values()) {
@@ -248,8 +248,8 @@ const ClientStore = types
       get currentSpeedStr(): { downloadSpeedStr: string; uploadSpeedStr: string } {
         const { downloadSpeed, uploadSpeed } = this.currentSpeed;
         return {
-          downloadSpeedStr: downloadSpeed === 0 ? '-' : speedToStr(downloadSpeed),
-          uploadSpeedStr: uploadSpeed === 0 ? '-' : speedToStr(uploadSpeed),
+          downloadSpeedStr: speedToStr(downloadSpeed),
+          uploadSpeedStr: speedToStr(uploadSpeed),
         };
       },
       get sessionTotals(): { downloaded: number; uploaded: number } {
@@ -283,10 +283,7 @@ const ClientStore = types
         const total = self.torrents.size;
         if (total === 0) return '';
         // "active"/"paused" are about the run state, not about completion
-        return chrome.i18n.getMessage('sessionStats', [
-          String(this.activeCount),
-          String(this.pausedCount),
-        ]);
+        return getMessage('sessionStats', [String(this.activeCount), String(this.pausedCount)]);
       },
     };
   })
@@ -299,7 +296,10 @@ const ClientStore = types
         },
         (err) => {
           logger.error('exceptionLog', err);
-          self.setLastErrorMessage(`${err.name}: ${err.message || 'Unknown error'}`);
+          const text = err.message || 'Unknown error';
+          // What the browser rejects with when the worker is out of reach is no
+          // Error: it has a message and no name
+          self.setLastErrorMessage(err.name ? `${err.name}: ${text}` : text);
           throw err;
         },
       ];
@@ -309,12 +309,42 @@ const ClientStore = types
       return (self as IClientStoreViews).syncClient().then(() => result);
     };
 
-    // ids accept hashes too: destructive dialogs send hashStrings, which stay
-    // valid across a daemon restart while numeric ids get reassigned
+    /**
+     * A session setting, addressed by its action name. Which message field
+     * carries the value is read from the protocol table rather than restated
+     * here — the background dispatcher reads the same entry to build the
+     * daemon payload, so the two cannot drift.
+     */
+    const createSetting =
+      <T extends boolean | number | string>(action: string) =>
+      (value: T): Promise<unknown> => {
+        const setting = describeSetting(action);
+        if (!setting) {
+          return Promise.reject(new Error(`Unknown setting: ${action}`));
+        }
+        return callApi({ action, [setting.arg]: value })
+          .then(...exceptionLog())
+          .then(thenSyncClient);
+      };
+
+    // Every action leaves here addressed by hashString. Numeric ids are session
+    // scoped, and the transport re-sends a request unchanged when the daemon
+    // answers 409 — which is the daemon saying it restarted and may have handed
+    // those ids to other torrents. For a second or so after a restart the list
+    // on screen still carries the old ids, so a click in that window started,
+    // stopped or re-prioritised a different torrent. Dialogs capture hashes when
+    // they open (useCapturedTorrentIds); this covers everything else. An id
+    // with no known torrent is passed through unchanged.
+    const stableId = (id: number | string): number | string => {
+      if (typeof id !== 'number') return id;
+      return self.torrents.get(String(id))?.hashString || id;
+    };
+    const stableIds = (ids: (number | string)[]): (number | string)[] => ids.map(stableId);
+
     const createTorrentAction =
       (action: string, sync = true) =>
       (ids: (number | string)[]): Promise<unknown> => {
-        const promise = callApi({ action, ids }).then(...exceptionLog());
+        const promise = callApi({ action, ids: stableIds(ids) }).then(...exceptionLog());
         return sync ? promise.then(thenSyncClient) : promise;
       };
 
@@ -330,253 +360,142 @@ const ClientStore = types
       torrentsQueueDown: createTorrentAction('queueDown'),
       torrentsQueueBottom: createTorrentAction('queueBottom'),
       filesSetPriority(id: number, fileIdxs: number[], level: number): Promise<unknown> {
-        return callApi({ action: 'setPriority', level, id, fileIdxs }).then(...exceptionLog());
+        return callApi({ action: 'setPriority', level, id: stableId(id), fileIdxs }).then(
+          ...exceptionLog()
+        );
       },
-      setDownloadSpeedLimitEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setDownloadSpeedLimitEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
+      filesSetWanted(id: number, fileIdxs: number[], wanted: boolean): Promise<unknown> {
+        return callApi({ action: 'setWanted', id: stableId(id), fileIdxs, wanted }).then(
+          ...exceptionLog()
+        );
       },
-      setDownloadSpeedLimit(speed: number): Promise<unknown> {
-        return callApi({ action: 'setDownloadSpeedLimit', speed })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
+      setDownloadSpeedLimitEnabled: createSetting<boolean>('setDownloadSpeedLimitEnabled'),
+      setDownloadSpeedLimit: createSetting<number>('setDownloadSpeedLimit'),
+      setUploadSpeedLimitEnabled: createSetting<boolean>('setUploadSpeedLimitEnabled'),
+      setUploadSpeedLimit: createSetting<number>('setUploadSpeedLimit'),
+      setAltSpeedEnabled: createSetting<boolean>('setAltSpeedEnabled'),
+      setAltDownloadSpeedLimit: createSetting<number>('setAltDownloadSpeedLimit'),
+      setAltUploadSpeedLimit: createSetting<number>('setAltUploadSpeedLimit'),
+      setBlocklistEnabled: createSetting<boolean>('setBlocklistEnabled'),
+      setDefaultTrackers: createSetting<string>('setDefaultTrackers'),
+      setBlocklistUrl: createSetting<string>('setBlocklistUrl'),
+      setSeedRatioLimited: createSetting<boolean>('setSeedRatioLimited'),
+      setIdleSeedingLimitEnabled: createSetting<boolean>('setIdleSeedingLimitEnabled'),
+      setPeerPortRandomOnStart: createSetting<boolean>('setPeerPortRandomOnStart'),
+      setPortForwardingEnabled: createSetting<boolean>('setPortForwardingEnabled'),
+      setDhtEnabled: createSetting<boolean>('setDhtEnabled'),
+      setPexEnabled: createSetting<boolean>('setPexEnabled'),
+      setLpdEnabled: createSetting<boolean>('setLpdEnabled'),
+      setPreferredTransports: createSetting<string>('setPreferredTransports'),
+      setUtpEnabled: createSetting<boolean>('setUtpEnabled'),
+      setIncompleteDirEnabled: createSetting<boolean>('setIncompleteDirEnabled'),
+      setIncompleteDir: createSetting<string>('setIncompleteDir'),
+      setRenamePartialFiles: createSetting<boolean>('setRenamePartialFiles'),
+      setDownloadQueueEnabled: createSetting<boolean>('setDownloadQueueEnabled'),
+      setDownloadQueueSize: createSetting<number>('setDownloadQueueSize'),
+      setSeedQueueEnabled: createSetting<boolean>('setSeedQueueEnabled'),
+      setSeedQueueSize: createSetting<number>('setSeedQueueSize'),
+      setQueueStalledEnabled: createSetting<boolean>('setQueueStalledEnabled'),
+      setQueueStalledMinutes: createSetting<number>('setQueueStalledMinutes'),
+      setSequentialDownloadDefault: createSetting<boolean>('setSequentialDownloadDefault'),
+      setStartAddedTorrents: createSetting<boolean>('setStartAddedTorrents'),
+      setTrashOriginalTorrentFiles: createSetting<boolean>('setTrashOriginalTorrentFiles'),
+      setAltSpeedTimeEnabled: createSetting<boolean>('setAltSpeedTimeEnabled'),
+      setAltSpeedTimeBegin: createSetting<number>('setAltSpeedTimeBegin'),
+      setAltSpeedTimeEnd: createSetting<number>('setAltSpeedTimeEnd'),
+      setAltSpeedTimeDay: createSetting<number>('setAltSpeedTimeDay'),
+      setScriptTorrentDoneEnabled: createSetting<boolean>('setScriptTorrentDoneEnabled'),
+      setScriptTorrentDoneFilename: createSetting<string>('setScriptTorrentDoneFilename'),
+      setScriptTorrentAddedEnabled: createSetting<boolean>('setScriptTorrentAddedEnabled'),
+      setScriptTorrentAddedFilename: createSetting<string>('setScriptTorrentAddedFilename'),
+      setScriptTorrentDoneSeedingEnabled: createSetting<boolean>(
+        'setScriptTorrentDoneSeedingEnabled'
+      ),
+      setScriptTorrentDoneSeedingFilename: createSetting<string>(
+        'setScriptTorrentDoneSeedingFilename'
+      ),
+      portTest(ipProtocol?: 'ipv4' | 'ipv6'): Promise<boolean> {
+        return callApi<boolean>({ action: 'portTest', ipProtocol }).then(
+          ...exceptionLog()
+        ) as Promise<boolean>;
       },
-      setUploadSpeedLimitEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setUploadSpeedLimitEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setUploadSpeedLimit(speed: number): Promise<unknown> {
-        return callApi({ action: 'setUploadSpeedLimit', speed })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltSpeedEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setAltSpeedEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltDownloadSpeedLimit(speed: number): Promise<unknown> {
-        return callApi({ action: 'setAltDownloadSpeedLimit', speed })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltUploadSpeedLimit(speed: number): Promise<unknown> {
-        return callApi({ action: 'setAltUploadSpeedLimit', speed })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setBlocklistEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setBlocklistEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setBlocklistUrl(url: string): Promise<unknown> {
-        return callApi({ action: 'setBlocklistUrl', url })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setSeedRatioLimited(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setSeedRatioLimited', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setIdleSeedingLimitEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setIdleSeedingLimitEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setPortForwardingEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setPortForwardingEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setDhtEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setDhtEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setPexEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setPexEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setLpdEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setLpdEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setUtpEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setUtpEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setIncompleteDirEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setIncompleteDirEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setIncompleteDir(dir: string): Promise<unknown> {
-        return callApi({ action: 'setIncompleteDir', dir })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setRenamePartialFiles(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setRenamePartialFiles', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setDownloadQueueEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setDownloadQueueEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setDownloadQueueSize(size: number): Promise<unknown> {
-        return callApi({ action: 'setDownloadQueueSize', value: size })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setSeedQueueEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setSeedQueueEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setSeedQueueSize(size: number): Promise<unknown> {
-        return callApi({ action: 'setSeedQueueSize', value: size })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setQueueStalledEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setQueueStalledEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setQueueStalledMinutes(minutes: number): Promise<unknown> {
-        return callApi({ action: 'setQueueStalledMinutes', value: minutes })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setStartAddedTorrents(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setStartAddedTorrents', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setTrashOriginalTorrentFiles(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setTrashOriginalTorrentFiles', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltSpeedTimeEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setAltSpeedTimeEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltSpeedTimeBegin(minutes: number): Promise<unknown> {
-        return callApi({ action: 'setAltSpeedTimeBegin', value: minutes })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltSpeedTimeEnd(minutes: number): Promise<unknown> {
-        return callApi({ action: 'setAltSpeedTimeEnd', value: minutes })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setAltSpeedTimeDay(day: number): Promise<unknown> {
-        return callApi({ action: 'setAltSpeedTimeDay', value: day })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setScriptTorrentDoneEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setScriptTorrentDoneEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setScriptTorrentDoneFilename(filename: string): Promise<unknown> {
-        return callApi({ action: 'setScriptTorrentDoneFilename', filename })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setScriptTorrentAddedEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setScriptTorrentAddedEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setScriptTorrentAddedFilename(filename: string): Promise<unknown> {
-        return callApi({ action: 'setScriptTorrentAddedFilename', filename })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setScriptTorrentDoneSeedingEnabled(enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setScriptTorrentDoneSeedingEnabled', enabled })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setScriptTorrentDoneSeedingFilename(filename: string): Promise<unknown> {
-        return callApi({ action: 'setScriptTorrentDoneSeedingFilename', filename })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      portTest(): Promise<boolean> {
-        return callApi<boolean>({ action: 'portTest' }).then(...exceptionLog()) as Promise<boolean>;
-      },
-      setPeerLimitGlobal(limit: number): Promise<unknown> {
-        return callApi({ action: 'setPeerLimitGlobal', value: limit })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setPeerLimitPerTorrent(limit: number): Promise<unknown> {
-        return callApi({ action: 'setPeerLimitPerTorrent', value: limit })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setSeedRatioLimit(limit: number): Promise<unknown> {
-        return callApi({ action: 'setSeedRatioLimit', value: limit })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setIdleSeedingLimit(limit: number): Promise<unknown> {
-        return callApi({ action: 'setIdleSeedingLimit', value: limit })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setPeerPort(port: number): Promise<unknown> {
-        return callApi({ action: 'setPeerPort', value: port })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
-      setEncryption(mode: string): Promise<unknown> {
-        return callApi({ action: 'setEncryption', mode })
-          .then(...exceptionLog())
-          .then(thenSyncClient);
-      },
+      setPeerLimitGlobal: createSetting<number>('setPeerLimitGlobal'),
+      setPeerLimitPerTorrent: createSetting<number>('setPeerLimitPerTorrent'),
+      setSeedRatioLimit: createSetting<number>('setSeedRatioLimit'),
+      setIdleSeedingLimit: createSetting<number>('setIdleSeedingLimit'),
+      setPeerPort: createSetting<number>('setPeerPort'),
+      setEncryption: createSetting<string>('setEncryption'),
       blocklistUpdate(): Promise<{ blocklistSize: number }> {
         return callApi<{ blocklistSize: number }>({ action: 'blocklistUpdate' })
           .then(...exceptionLog())
           .then(thenSyncClient) as Promise<{ blocklistSize: number }>;
       },
       getTorrentFiles(id: number): Promise<FileData[]> {
-        return callApi<FileData[]>({ action: 'getFileList', id }).then(
+        return callApi<FileData[]>({ action: 'getFileList', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<FileData[]>;
       },
+      getTorrentFileStates(id: number): Promise<FileStates> {
+        return callApi<FileStates>({ action: 'getFileStates', id: stableId(id) }).then(
+          ...exceptionLog()
+        ) as Promise<FileStates>;
+      },
       getPeers(id: number): Promise<PeerData[]> {
-        return callApi<PeerData[]>({ action: 'getPeers', id }).then(...exceptionLog()) as Promise<
-          PeerData[]
-        >;
+        return callApi<PeerData[]>({ action: 'getPeers', id: stableId(id) }).then(
+          ...exceptionLog()
+        ) as Promise<PeerData[]>;
       },
       getTorrentDetails(id: number): Promise<TorrentDetailData> {
-        return callApi<TorrentDetailData>({ action: 'getTorrentDetails', id }).then(
+        return callApi<TorrentDetailData>({ action: 'getTorrentDetails', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<TorrentDetailData>;
       },
-      setTrackerList(ids: number[], trackerList: string): Promise<unknown> {
-        return callApi({ action: 'setTrackerList', ids, trackerList })
+      getGroups(names?: string[]): Promise<NormalizedBandwidthGroup[]> {
+        return callApi<NormalizedBandwidthGroup[]>({ action: 'getGroups', names }).then(
+          ...exceptionLog()
+        ) as Promise<NormalizedBandwidthGroup[]>;
+      },
+      setSessionGroup(
+        name: string,
+        options: {
+          honorsSessionLimits?: boolean;
+          speedLimitDown?: number;
+          speedLimitDownEnabled?: boolean;
+          speedLimitUp?: number;
+          speedLimitUpEnabled?: boolean;
+        }
+      ): Promise<unknown> {
+        // No syncClient: group-set changes no torrent and no session setting the
+        // mirror holds, so the caller re-reads the groups instead.
+        return callApi({ action: 'setSessionGroup', name, options }).then(...exceptionLog());
+      },
+      setTorrentGroup(ids: (number | string)[], group: string): Promise<unknown> {
+        return callApi({ action: 'setTorrentGroup', ids: stableIds(ids), group })
+          .then(...exceptionLog())
+          .then(thenSyncClient);
+      },
+      setTrackerList(ids: (number | string)[], trackerList: string): Promise<unknown> {
+        return callApi({ action: 'setTrackerList', ids: stableIds(ids), trackerList })
+          .then(...exceptionLog())
+          .then(thenSyncClient);
+      },
+      setTorrentLimits(
+        ids: (number | string)[],
+        limits: {
+          honorsSessionLimits: boolean;
+          downloadLimited: boolean;
+          downloadLimit: number;
+          uploadLimited: boolean;
+          uploadLimit: number;
+          peerLimit: number;
+        }
+      ): Promise<unknown> {
+        return callApi({ action: 'setTorrentLimits', ids: stableIds(ids), limits })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
       setSeedLimits(
-        ids: number[],
+        ids: (number | string)[],
         seedRatioMode: number,
         seedRatioLimit: number,
         seedIdleMode: number,
@@ -584,7 +503,7 @@ const ClientStore = types
       ): Promise<unknown> {
         return callApi({
           action: 'setSeedLimits',
-          ids,
+          ids: stableIds(ids),
           seedRatioMode,
           seedRatioLimit,
           seedIdleMode,
@@ -598,41 +517,46 @@ const ClientStore = types
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      sendFiles(urls: string[], directory?: string): Promise<unknown> {
-        return callApi({ action: 'sendFiles', urls, directory })
+      sendFiles(urls: string[], directory?: string, options?: SendFilesOptions): Promise<unknown> {
+        return callApi({ action: 'sendFiles', urls, directory, options })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number }> {
-        return callApi<{ path: string; sizeBytes: number }>({ action: 'getFreeSpace', path }).then(
-          ...exceptionLog()
-        ) as Promise<{ path: string; sizeBytes: number }>;
+      getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number; totalSize?: number }> {
+        return callApi<{ path: string; sizeBytes: number; totalSize?: number }>({
+          action: 'getFreeSpace',
+          path,
+        }).then(...exceptionLog()) as Promise<{
+          path: string;
+          sizeBytes: number;
+          totalSize?: number;
+        }>;
       },
-      reannounce(ids: number[]): Promise<unknown> {
-        return callApi({ action: 'reannounce', ids }).then(...exceptionLog());
+      reannounce(ids: (number | string)[]): Promise<unknown> {
+        return callApi({ action: 'reannounce', ids: stableIds(ids) }).then(...exceptionLog());
       },
-      rename(ids: number[], path: string, name: string): Promise<unknown> {
-        return callApi({ action: 'rename', ids, path, name })
+      rename(ids: (number | string)[], path: string, name: string): Promise<unknown> {
+        return callApi({ action: 'rename', ids: stableIds(ids), path, name })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      torrentSetLocation(ids: number[], location: string): Promise<unknown> {
-        return callApi({ action: 'torrentSetLocation', ids, location })
+      torrentSetLocation(ids: (number | string)[], location: string): Promise<unknown> {
+        return callApi({ action: 'torrentSetLocation', ids: stableIds(ids), location })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      setLabels(ids: number[], labels: string[]): Promise<unknown> {
-        return callApi({ action: 'setLabels', ids, labels })
+      setLabels(ids: (number | string)[], labels: string[]): Promise<unknown> {
+        return callApi({ action: 'setLabels', ids: stableIds(ids), labels })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
-      setBandwidthPriority(ids: number[], priority: number): Promise<unknown> {
-        return callApi({ action: 'setBandwidthPriority', ids, priority })
+      setBandwidthPriority(ids: (number | string)[], priority: number): Promise<unknown> {
+        return callApi({ action: 'setBandwidthPriority', ids: stableIds(ids), priority })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
       setSequentialDownload(ids: number[], enabled: boolean): Promise<unknown> {
-        return callApi({ action: 'setSequentialDownload', ids, enabled })
+        return callApi({ action: 'setSequentialDownload', ids: stableIds(ids), enabled })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },
@@ -651,6 +575,7 @@ const ClientStore = types
 // Interface for actions that need to be referenced before they're visible to TypeScript
 interface IClientStoreActions {
   removeTorrentByIds(ids: number[]): void;
+  syncChanges(torrents: TorrentSnapshot[]): void;
 }
 
 interface IClientStoreViews extends Instance<typeof ClientStore> {

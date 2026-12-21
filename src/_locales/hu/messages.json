@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "A bővítmény hozzáadja a Transmission webes felületét a böngészőhöz"
+        "message": "Irányítsa Transmission szerverét: torrentek és magnetek hozzáadása jobb kattintással, letöltések követése, fájlok, korlátok."
     },
     "lang": {
         "message": "hu"
@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Arány"
     },
-    "OV_COL_AVAIL": {
-        "message": "Elérhetőség"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Elérh."
-    },
     "OV_COL_LABEL": {
         "message": "Címke"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktív"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Nincs címke"
     },
     "OV_FL_CHECKED": {
         "message": "Ellenőrizve"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent törlése"
     },
-    "ML_DELETE_DATA": {
-        "message": "Adatok törlése"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + adatok törlése"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Bezárás"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott torrentet?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott %d torrentet?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott torrentet ÉS törölni az összes letöltött adatot?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Biztosan el szeretnéd távolítani a kiválasztott %d torrentet ÉS törölni az összes letöltött adatot?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Igen"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nem"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Mégse"
     },
     "DLG_BTN_APPLY": {
         "message": "Alkalmaz"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Illessz be egy torrent URL-t"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Felhasználónév"
@@ -239,23 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Kliens"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "ST_CAPT_ADVANCED": {
-        "message": "Haladó"
-    },
-    "enterNewLabel": {
-        "message": "Add meg az új címkét a kiválasztott torrenthez"
     },
     "defaultPath": {
         "message": "Alapértelmezett mappa"
     },
     "add": {
         "message": "Hozzáadás"
-    },
-    "available": {
-        "message": "Elérhető"
     },
     "up": {
         "message": "Fel"
@@ -266,9 +224,6 @@
     "update": {
         "message": "Frissítés"
     },
-    "deleteSelected": {
-        "message": "Kijelöltek törlése"
-    },
     "torrentAdded": {
         "message": "Torrent hozzáadva!"
     },
@@ -278,26 +233,20 @@
     "fileSizeError": {
         "message": "A fájl túl nagy"
     },
+    "privateRedirect": {
+        "message": "A hivatkozás egy magánhálózati címre mutat, ezért nem lett megnyitva."
+    },
+    "backupTooBig": {
+        "message": "Ez a biztonsági mentés túl nagy a böngésző online tárhelyéhez. A meglévőt megtartottuk."
+    },
     "addInTorrentClient": {
         "message": "Hozzáadás a Transmissionhöz"
-    },
-    "torrentFileExists": {
-        "message": "A torrent fájl valószínűleg már létezik!"
     },
     "currentDirectory": {
         "message": "Jelenlegi mappa"
     },
     "openInTab": {
         "message": "Megnyitás új fülön"
-    },
-    "optClient": {
-        "message": "Transmission"
-    },
-    "optMain": {
-        "message": "Fő"
-    },
-    "optNotify": {
-        "message": "Értesítések"
     },
     "optCtx": {
         "message": "Helyi menü"
@@ -307,12 +256,6 @@
     },
     "restore": {
         "message": "Visszaállítás"
-    },
-    "backupRestore": {
-        "message": "Mentés és visszaállítás"
-    },
-    "backupHint": {
-        "message": "Beállítások exportálása mentéshez vagy felhőbe szinkronizáláshoz"
     },
     "restoreHint": {
         "message": "Beállítások importálása korábbi mentésből vagy felhőből"
@@ -340,9 +283,6 @@
     },
     "showSpeedGraph": {
         "message": "Sebesség grafikon megjelenítése"
-    },
-    "ms": {
-        "message": "ms"
     },
     "popupUpdateInterval": {
         "message": "Torrent lista frissítési időköz"
@@ -373,9 +313,6 @@
     },
     "options": {
         "message": "Beállítások"
-    },
-    "subPath": {
-        "message": "Almappa"
     },
     "optSaveInCloud": {
         "message": "Mentés felhőbe"
@@ -456,16 +393,13 @@
         "message": "Ikon jelvény színe"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet link"
     },
     "copy": {
         "message": "Másolás"
     },
     "shortName": {
         "message": "Rövid név"
-    },
-    "portIncorrect": {
-        "message": "A port helytelen"
     },
     "search": {
         "message": "Keresés"
@@ -481,12 +415,6 @@
     },
     "themeDark": {
         "message": "Sötét"
-    },
-    "configureClient": {
-        "message": "Transmission beállítása"
-    },
-    "configureClientHint": {
-        "message": "Kérjük, állítsd be a Transmission szerver kapcsolatot a kezdéshez."
     },
     "openOptions": {
         "message": "Beállítások megnyitása"
@@ -533,9 +461,6 @@
     "blocklistRules": {
         "message": "Szabályok"
     },
-    "blocklistUpdateNow": {
-        "message": "Tiltólista frissítése most"
-    },
     "peerFlags": {
         "message": "Jelzők"
     },
@@ -547,9 +472,6 @@
     },
     "peerLimitPerTorrent": {
         "message": "Peerek maximális száma torrentenként"
-    },
-    "seedingSettings": {
-        "message": "Seedelés"
     },
     "seedRatioLimited": {
         "message": "Seedelés leállítása ennél az aránynál"
@@ -601,9 +523,6 @@
     },
     "OV_CAT_NO_LABEL": {
         "message": "Nincs címke"
-    },
-    "generalSettings": {
-        "message": "Általános"
     },
     "startAddedTorrents": {
         "message": "Hozzáadott torrentek elindítása"
@@ -707,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackerek"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seed korlátok"
-    },
     "DT_COMMENT": {
         "message": "Megjegyzés"
     },
@@ -734,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Web seedek"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Szint"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedek"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peerek"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Állapot"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker lista"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Soronként egy URL, a szinteket üres sor választja el"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seed arány mód"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seed arány korlát"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Tétlen seedelés mód"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Tétlen seedelés korlátja (perc)"
     },
     "DT_USE_GLOBAL": {
         "message": "Globális beállítások használata"
@@ -775,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Korlátlan"
-    },
-    "DT_APPLY": {
-        "message": "Alkalmaz"
     },
     "OV_COL_ACTIVITY": {
         "message": "Utolsó aktivitás"
@@ -827,15 +716,6 @@
     "DT_UPLOAD_LIMIT": {
         "message": "Feltöltési korlát"
     },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Globális korlátok betartása"
-    },
-    "DT_ENABLED": {
-        "message": "Engedélyezve"
-    },
-    "DT_DISABLED": {
-        "message": "Letiltva"
-    },
     "DT_ETA_IDLE": {
         "message": "Tétlenségi időkorlát"
     },
@@ -884,5 +764,894 @@
                 "content": "$1"
             }
         }
+    },
+    "folderAlreadyExists": {
+        "message": "Ez a mappa már szerepel a listában"
+    },
+    "restoreSkippedKeys": {
+        "message": "Az érvénytelen értékek figyelmen kívül hagyva"
+    },
+    "notATorrentFile": {
+        "message": "Ez a hivatkozás nem torrentfájl (a kiszolgáló weboldalt adott vissza)"
+    },
+    "noTorrentCaptured": {
+        "message": "Ez az elem nem hozott létre torrentfájlt"
+    },
+    "bandwidthGroup": {
+        "message": "Sávszélesség-csoport"
+    },
+    "noBandwidthGroup": {
+        "message": "Nincs csoport"
+    },
+    "loading": {
+        "message": "Betöltés…"
+    },
+    "bandwidthGroups": {
+        "message": "Sávszélesség-csoportok"
+    },
+    "honorsSessionLimits": {
+        "message": "Munkamenet-korlátok betartása"
+    },
+    "noGroupsYet": {
+        "message": "Még nincsenek sávszélesség-csoportok"
+    },
+    "downloadFile": {
+        "message": "Letöltés"
+    },
+    "applyToShownFiles": {
+        "message": "Minden megjelenített fájl"
+    },
+    "defaultTrackers": {
+        "message": "Alapértelmezett követők"
+    },
+    "DT_PEER_LIMIT": {
+        "message": "Partnerek maximális száma"
+    },
+    "optDiagnostic": {
+        "message": "Diagnosztika"
+    },
+    "diagnosticIntro": {
+        "message": "Legutóbbi figyelmeztetések és hibák, hogy jelenthess egy problémát. A kiszolgáló címe és a belépési adatok eltávolításra kerülnek, de olvasd el a jelentést a megosztás előtt."
+    },
+    "diagnosticEmpty": {
+        "message": "Még nincs rögzített bejegyzés."
+    },
+    "diagnosticCopied": {
+        "message": "Másolva"
+    },
+    "diagnosticClear": {
+        "message": "Napló törlése"
+    },
+    "OV_FL_QUEUED_CHECK": {
+        "message": "Ellenőrzésre vár"
+    },
+    "addStartMode": {
+        "message": "Hozzáadáskor"
+    },
+    "serverDefault": {
+        "message": "Szerver alapértelmezése"
+    },
+    "knownDirectories": {
+        "message": "Torrentek által használt"
+    },
+    "OV_CAT_PAUSED": {
+        "message": "Szüneteltetve"
+    },
+    "torrentErrorNoData": {
+        "message": "Nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez az ellenőrzés után indítsd el a torrentet."
+    },
+    "torrentErrorNoDataPaused": {
+        "message": "Szüneteltetve, mert nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd újra a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez indítsd el a torrentet."
+    },
+    "torrentErrorCorruptPiece": {
+        "message": "A(z) $piece$. darab sérült: használd a(z) „Kényszerített újraellenőrzés” parancsot.",
+        "placeholders": {
+            "piece": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorSave": {
+        "message": "Nem sikerült menteni: „$path$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            },
+            "code": {
+                "content": "$3"
+            }
+        }
+    },
+    "torrentErrorMove": {
+        "message": "Nem sikerült áthelyezni: „$from$” → „$to$”: $error$ ($code$)",
+        "placeholders": {
+            "from": {
+                "content": "$1"
+            },
+            "to": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorMetainfo": {
+        "message": "Nem sikerült a(z) „$path$” metaadatait használni ehhez: „$magnet$”: $error$ ($code$)",
+        "placeholders": {
+            "path": {
+                "content": "$1"
+            },
+            "magnet": {
+                "content": "$2"
+            },
+            "error": {
+                "content": "$3"
+            },
+            "code": {
+                "content": "$4"
+            }
+        }
+    },
+    "torrentErrorResume": {
+        "message": "Nem sikerült menteni a folytatási fájlt: $error$",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
+    },
+    "torrentErrorPermission": {
+        "message": "Hozzáférés megtagadva"
+    },
+    "torrentErrorNoSuchFile": {
+        "message": "Nincs ilyen fájl vagy könyvtár"
+    },
+    "torrentErrorNoSpace": {
+        "message": "Nincs több hely az eszközön"
+    },
+    "torrentErrorReadOnly": {
+        "message": "Csak olvasható fájlrendszer"
+    },
+    "torrentErrorIo": {
+        "message": "Bemeneti/kimeneti hiba"
+    },
+    "torrentErrorTooManyFiles": {
+        "message": "Túl sok megnyitott fájl"
+    },
+    "torrentErrorFileTooLarge": {
+        "message": "A fájl túl nagy"
+    },
+    "torrentErrorQuota": {
+        "message": "Lemezkvóta túllépve"
+    },
+    "torrentErrorTrackerTimeout": {
+        "message": "A tracker nem válaszolt"
+    },
+    "torrentErrorTrackerConnect": {
+        "message": "Nem sikerült csatlakozni a trackerhez"
+    },
+    "torrentErrorHttp": {
+        "message": "A tracker HTTP-válasza: $status$ ($text$)",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "text": {
+                "content": "$2"
+            }
+        }
+    },
+    "torrentErrorUnregistered": {
+        "message": "A torrent nincs regisztrálva a trackernél: $message$",
+        "placeholders": {
+            "message": {
+                "content": "$1"
+            }
+        }
+    },
+    "optSeeding": {
+        "message": "Seedelés"
+    },
+    "seedTimeTitle": {
+        "message": "Seedelés leállítása adott idő után, trackerenként"
+    },
+    "seedTimeHint": {
+        "message": "A kész torrent leáll, amint ennyi órát seedelt. Minden torrent csak egyszer áll le: indítsa újra, és többé nem nyúl hozzá. Néhány percenként ellenőrizve, amíg a böngésző nyitva van. A biztonsági mentésből visszaállított szabályok kikapcsolva indulnak."
+    },
+    "seedTimeTracker": {
+        "message": "Tracker gazdagépe vagy announce URL"
+    },
+    "seedTimeHours": {
+        "message": "Seedelési órák"
+    },
+    "seedTimeNone": {
+        "message": "Még nincs szabály."
+    },
+    "seedTimeInvalidTracker": {
+        "message": "Adja meg a tracker gazdagépét, például tracker.example.org, vagy az announce URL-jét."
+    },
+    "seedTimeInvalidHours": {
+        "message": "Adjon meg egész számú órát 1 és $max$ között.",
+        "placeholders": {
+            "max": {
+                "content": "$1",
+                "example": "8760"
+            }
+        }
+    },
+    "seedTimeDuplicate": {
+        "message": "Ehhez a trackerhez már van szabály."
+    },
+    "seedTimeConfirmStop": {
+        "message": "A már ennyi ideje seedelő torrentek most leállnak: $count$. Folytatja?",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "seedTimeConfirmUnknown": {
+        "message": "A szerver nem volt elérhető a megszámolásukhoz, de a már ennyi ideje seedelő torrentek leállnak. Folytatja?"
+    },
+    "seedTimeRuleHours": {
+        "message": "$hours$ óra után",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "48"
+            }
+        }
+    },
+    "seedTimeLimitReached": {
+        "message": "Seedelés leállítva: elérte az időkorlátot"
+    },
+    "andMore": {
+        "message": "és még $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "torrentErrorTrackerProtocol": {
+        "message": "Nem sikerült csatlakozni a trackerhez $protocol$ protokollon",
+        "placeholders": {
+            "protocol": {
+                "content": "$1",
+                "example": "IPv4"
+            }
+        }
+    },
+    "torrentErrorUnknown": {
+        "message": "Ismeretlen hiba"
+    },
+    "navExtension": {
+        "message": "Bővítmény"
+    },
+    "navTools": {
+        "message": "Eszközök"
+    },
+    "navConnection": {
+        "message": "Kapcsolat"
+    },
+    "navDisplay": {
+        "message": "Megjelenés"
+    },
+    "navNotifications": {
+        "message": "Értesítések"
+    },
+    "navDownloads": {
+        "message": "Letöltések"
+    },
+    "navSpeed": {
+        "message": "Sebesség"
+    },
+    "settingsSearch": {
+        "message": "Keresés a beállításokban"
+    },
+    "settingsNoResult": {
+        "message": "Nincs a következőnek megfelelő beállítás: „$query$”.",
+        "placeholders": {
+            "query": {
+                "content": "$1",
+                "example": "theme"
+            }
+        }
+    },
+    "save": {
+        "message": "Mentés"
+    },
+    "settingsSaved": {
+        "message": "Mentve"
+    },
+    "settingsChangedCount": {
+        "message": "Módosított beállítások: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "settingChanged": {
+        "message": "módosítva"
+    },
+    "saveFirst": {
+        "message": "Először mentse a módosításokat"
+    },
+    "numberRange": {
+        "message": "Adjon meg egy egész számot $min$ és $max$ között.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "numberRangeDecimal": {
+        "message": "Adjon meg egy számot $min$ és $max$ között.",
+        "placeholders": {
+            "min": {
+                "content": "$1",
+                "example": "1"
+            },
+            "max": {
+                "content": "$2",
+                "example": "9999"
+            }
+        }
+    },
+    "increase": {
+        "message": "Növelés"
+    },
+    "decrease": {
+        "message": "Csökkentés"
+    },
+    "showPassword": {
+        "message": "Jelszó megjelenítése"
+    },
+    "hidePassword": {
+        "message": "Jelszó elrejtése"
+    },
+    "removeItem": {
+        "message": "$name$ eltávolítása",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "/data/films"
+            }
+        }
+    },
+    "seconds": {
+        "message": "mp"
+    },
+    "panelAccount": {
+        "message": "Bejelentkezés"
+    },
+    "panelPaths": {
+        "message": "Útvonalak"
+    },
+    "panelWindow": {
+        "message": "Ablak"
+    },
+    "panelTorrentList": {
+        "message": "Torrentlista"
+    },
+    "panelBackground": {
+        "message": "A háttérben"
+    },
+    "panelIcon": {
+        "message": "A bővítmény ikonja"
+    },
+    "panelAdding": {
+        "message": "Hozzáadás"
+    },
+    "panelLimits": {
+        "message": "Korlátok"
+    },
+    "panelPort": {
+        "message": "Port és átvitel"
+    },
+    "panelDiscovery": {
+        "message": "Peerek keresése"
+    },
+    "panelRunProgram": {
+        "message": "Program futtatása"
+    },
+    "panelLog": {
+        "message": "Napló"
+    },
+    "addressAndPort": {
+        "message": "Cím és port"
+    },
+    "addressMissing": {
+        "message": "Adja meg a szerver címét."
+    },
+    "rpcPath": {
+        "message": "Szerver útvonala"
+    },
+    "scheduleRange": {
+        "message": "Kezdés és befejezés"
+    },
+    "folderPath": {
+        "message": "Útvonal a szerveren"
+    },
+    "foldersEmpty": {
+        "message": "Még nincs mappa: a helyi menü az alapértelmezett mappába ad hozzá."
+    },
+    "restorePlaceholder": {
+        "message": "Illesszen be ide egy biztonsági mentést."
+    },
+    "groupDuplicate": {
+        "message": "Már létezik ilyen nevű csoport."
+    },
+    "groupSpeedInvalid": {
+        "message": "A sebességeket egész számként adja meg, vagy hagyja üresen a mezőt, ha nincs korlát."
+    },
+    "addressHint": {
+        "message": "IP-cím vagy gépnév. Az alapértelmezett port a 9091."
+    },
+    "sslHint": {
+        "message": "Titkosítja a szerverrel folytatott kommunikációt"
+    },
+    "authHint": {
+        "message": "A szerver felhasználónevet és jelszót kér"
+    },
+    "rpcPathHint": {
+        "message": "Alapértelmezés: /transmission/rpc"
+    },
+    "webPathHint": {
+        "message": "A webes felület megnyitásához a bővítményből"
+    },
+    "themeHint": {
+        "message": "Világos, sötét, vagy a rendszerrel egyező"
+    },
+    "speedGraphHint": {
+        "message": "Az ablak tetején"
+    },
+    "freeSpaceHint": {
+        "message": "Az ablak alján"
+    },
+    "hideSeedingHint": {
+        "message": "Aktívak maradnak, de már nem szerepelnek a listában"
+    },
+    "hideFinishedHint": {
+        "message": "Hogy csak a folyamatban lévők látszódjanak"
+    },
+    "uiIntervalHint": {
+        "message": "Rövidebb: élőbb lista, de több munka a szervernek"
+    },
+    "notifyDoneHint": {
+        "message": "A böngésző értesítése"
+    },
+    "bgIntervalHint": {
+        "message": "Amikor a bővítmény ablaka be van zárva"
+    },
+    "badgeHint": {
+        "message": "Az ikonon, a böngésző eszköztárán"
+    },
+    "treeViewHint": {
+        "message": "Almenük egyetlen lista helyett"
+    },
+    "defaultFolderHint": {
+        "message": "A szerver saját mappáját is felveszi a listára"
+    },
+    "openDownloadsHint": {
+        "message": "Minden torrent hozzáadásakor ezt a kategóriát mutatja"
+    },
+    "startAddedHint": {
+        "message": "Különben az új torrentek szüneteltetve várnak"
+    },
+    "trashHint": {
+        "message": "Miután a torrent hozzá lett adva"
+    },
+    "incompleteHint": {
+        "message": "A fájlok a letöltés végén kerülnek át a helyükre"
+    },
+    "partHint": {
+        "message": "A befejezetlen fájlok felismeréséhez"
+    },
+    "downloadQueueHint": {
+        "message": "Egyszerre ennyi torrent töltődik le"
+    },
+    "seedQueueHint": {
+        "message": "Egyszerre ennyi torrent seedel"
+    },
+    "stalledHint": {
+        "message": "A tétlen torrent átadja a helyét a sorban"
+    },
+    "ratioHint": {
+        "message": "2-nél a torrent méretének kétszeresét töltötte fel"
+    },
+    "idleHint": {
+        "message": "Amikor már senki sem tölti le"
+    },
+    "peerPortHint": {
+        "message": "Meg kell nyitni az útválasztón"
+    },
+    "upnpHint": {
+        "message": "Automatikusan megnyitja a portot az útválasztón"
+    },
+    "utpHint": {
+        "message": "Elsőbbséget ad a kapcsolat többi használatának"
+    },
+    "peerGlobalHint": {
+        "message": "Az összes torrentre együtt"
+    },
+    "peerTorrentHint": {
+        "message": "Kapcsolatok egyetlen torrenthez"
+    },
+    "encryptionHint": {
+        "message": "A többi peerrel folytatott kommunikációhoz"
+    },
+    "dhtHint": {
+        "message": "Tracker nélkül talál peereket"
+    },
+    "pexHint": {
+        "message": "A peerek átadják egymásnak a kapcsolataikat"
+    },
+    "lpdHint": {
+        "message": "Peereket talál a helyi hálózaton"
+    },
+    "blocklistHint": {
+        "message": "Elutasítja a listán szereplő címeket"
+    },
+    "scheduleHint": {
+        "message": "Megadott időpontokban bekapcsolja az ideiglenes sebességkorlátot"
+    },
+    "scheduleRangeHint": {
+        "message": "Átnyúlhat éjfélen"
+    },
+    "groupsHint": {
+        "message": "Több torrentre közösen érvényes korlát"
+    },
+    "scriptHint": {
+        "message": "Útvonal a szerver gépén"
+    },
+    "language": {
+        "message": "Nyelv"
+    },
+    "languageBrowser": {
+        "message": "A böngésző nyelve"
+    },
+    "layout": {
+        "message": "Elrendezés"
+    },
+    "layoutHint": {
+        "message": "Táblázat, vagy torrentenként két sor a sebességekkel"
+    },
+    "layoutClassic": {
+        "message": "Klasszikus"
+    },
+    "layoutModern": {
+        "message": "Modern"
+    },
+    "sortBy": {
+        "message": "Rendezés"
+    },
+    "sortAscending": {
+        "message": "Növekvő"
+    },
+    "sortDescending": {
+        "message": "Csökkenő"
+    },
+    "sortProgress": {
+        "message": "Folyamat"
+    },
+    "selectedCount": {
+        "message": "Kijelölve: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noMatchingTorrents": {
+        "message": "Nincs megfelelő torrent"
+    },
+    "startListed": {
+        "message": "Megjelenített torrentek folytatása: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "stopListed": {
+        "message": "Megjelenített torrentek szüneteltetése: $count$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sequentialDownloadHint": {
+        "message": "Az új torrentek sorrendben töltődnek le, így egy videó már a vége előtt lejátszható"
+    },
+    "optionYes": {
+        "message": "Igen"
+    },
+    "optionNo": {
+        "message": "Nem"
+    },
+    "portNotTested": {
+        "message": "Nem sikerült tesztelni"
+    },
+    "preferredTransports": {
+        "message": "Átviteli protokoll"
+    },
+    "preferredTransportsHint": {
+        "message": "Az uTP elsőbbséget ad a kapcsolat többi használatának, a TCP nem"
+    },
+    "transportUtpFirst": {
+        "message": "Előbb uTP"
+    },
+    "transportTcpFirst": {
+        "message": "Előbb TCP"
+    },
+    "transportUtpOnly": {
+        "message": "Csak uTP"
+    },
+    "transportTcpOnly": {
+        "message": "Csak TCP"
+    },
+    "DT_TRACKER_COMPLETED": {
+        "message": "Befejezve"
+    },
+    "DT_TRACKER_LAST": {
+        "message": "Utolsó kapcsolat"
+    },
+    "DT_TRACKER_NEXT": {
+        "message": "Következő kapcsolat"
+    },
+    "peerPortRandomOnStart": {
+        "message": "Véletlenszerű port indításkor"
+    },
+    "peerPortRandomHint": {
+        "message": "A port a szerver minden indításakor változik, ezért kézzel nem nyitható meg a routeren"
+    },
+    "severalTorrents": {
+        "message": "Ez az oldal több torrentet kínál. Nyissa meg, és válassza ki a megfelelőt"
+    },
+    "torrentLoginNeeded": {
+        "message": "Úgy tűnik, az oldal bejelentkezést kér. Jelentkezzen be, majd próbálja újra"
+    },
+    "torrentRefused": {
+        "message": "Az oldal nem adta ki a torrentet ($status$ hiba). Nyissa meg egyszer a hivatkozást egy lapon, majd próbálja újra",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "403"
+            }
+        }
+    },
+    "reloadPageFirst": {
+        "message": "Töltse újra az oldalt, majd próbálja újra"
+    },
+    "setSpeedLimit": {
+        "message": "Sebességkorlát beállítása"
+    },
+    "removeSpeedLimit": {
+        "message": "Korlát eltávolítása"
+    },
+    "altSpeedDisable": {
+        "message": "Ideiglenes sebességkorlátok kikapcsolása"
+    },
+    "sessionShort": {
+        "message": "Munkamenet"
+    },
+    "diskSpace": {
+        "message": "Lemezterület"
+    },
+    "diskSpaceHint": {
+        "message": "A szabad hely aránya, amely alatt figyelmeztetés jelenik meg (Transmission 4.0+)"
+    },
+    "diskSpaceLow": {
+        "message": "Kevés a szabad lemezterület"
+    },
+    "diskSpaceCritical": {
+        "message": "A lemez majdnem megtelt"
+    },
+    "diskLowHint": {
+        "message": "Narancssárgával az ablak alján. 0: soha"
+    },
+    "diskCriticalHint": {
+        "message": "Pirossal az ablak alján. 0: soha"
+    },
+    "diskSpaceNotification": {
+        "message": "Értesítés, ha fogy a hely"
+    },
+    "diskSpaceNotificationHint": {
+        "message": "Határértékenként egyszer"
+    },
+    "torrentAddress": {
+        "message": "A torrentfájl címe vagy magnet link"
+    },
+    "labelsHint": {
+        "message": "Vesszővel elválasztva"
+    },
+    "removeOne": {
+        "message": "Eltávolítod a torrentet?"
+    },
+    "removeMany": {
+        "message": "Eltávolítod a torrenteket?"
+    },
+    "removeDataOne": {
+        "message": "Eltávolítod a torrentet és a fájljait?"
+    },
+    "removeDataMany": {
+        "message": "Eltávolítod a torrenteket és a fájljaikat?"
+    },
+    "removeKeepsData": {
+        "message": "A letöltött fájlok a szerveren maradnak."
+    },
+    "removeErasesData": {
+        "message": "Az összes letöltött adat törlődik a szerverről."
+    },
+    "folder": {
+        "message": "Mappa"
+    },
+    "groupTransfer": {
+        "message": "Adatforgalom"
+    },
+    "groupDates": {
+        "message": "Dátumok"
+    },
+    "groupContent": {
+        "message": "Tartalom"
+    },
+    "groupSpeed": {
+        "message": "Sebesség és kapcsolatok"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Letöltendő"
+    },
+    "noMatchingFiles": {
+        "message": "Nincs megfelelő fájl"
+    },
+    "mixedPriority": {
+        "message": "Vegyes"
+    },
+    "setupBackupTitle": {
+        "message": "Visszaállítod a beállításaidat?"
+    },
+    "setupBackupHint": {
+        "message": "A böngésző online mentést őriz erről a bővítményről. Pontosan onnan folytathatod, ahol abbahagytad."
+    },
+    "setupBackupServer": {
+        "message": "A szervered, felhasználónévvel és jelszóval"
+    },
+    "setupBackupPrefs": {
+        "message": "A beállításaid"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Megjelenítés, értesítések, helyi menü és mappák"
+    },
+    "setupManual": {
+        "message": "Beállítás kézzel"
+    },
+    "setupStepBackup": {
+        "message": "A mentésed"
+    },
+    "setupStepAddress": {
+        "message": "Cím"
+    },
+    "setupStepReady": {
+        "message": "Kész"
+    },
+    "setupAddressTitle": {
+        "message": "Hol van a szervered?"
+    },
+    "setupAddressIntro": {
+        "message": "A Transmissionnek futnia kell, bekapcsolt távoli eléréssel."
+    },
+    "setupAddressLabel": {
+        "message": "A Transmission címe"
+    },
+    "setupAddressHint": {
+        "message": "Illeszd be azt a címet, amelyen a böngészőben megnyitod a Transmissiont. A portot és az útvonalat magától felismeri."
+    },
+    "setupContinue": {
+        "message": "Tovább"
+    },
+    "setupBack": {
+        "message": "Vissza"
+    },
+    "setupConnecting": {
+        "message": "Kapcsolódás…"
+    },
+    "setupConnect": {
+        "message": "Kapcsolódás"
+    },
+    "setupAccountTitle": {
+        "message": "A szervered védett"
+    },
+    "setupAccountHint": {
+        "message": "A(z) $server$ a Transmission felhasználónevét és jelszavát kéri.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Kapcsolódva"
+    },
+    "setupReadyHint": {
+        "message": "A(z) $server$ válaszol. Válaszd ki, hogyan jelenjenek meg a torrentek; később módosíthatod.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Online mentés megőrzése"
+    },
+    "setupKeepBackupHint": {
+        "message": "A beállításaid, a jelszóval együtt, a böngészőfiókodba kerülnek a többi számítógéped számára."
+    },
+    "setupOpenList": {
+        "message": "Torrentjeim megnyitása"
+    },
+    "setupUnreachable": {
+        "message": "Nincs válasz ezen a címen"
+    },
+    "setupUnreachableHint": {
+        "message": "Ellenőrizd a címet és a portot, és hogy fut-e a Transmission."
+    },
+    "setupCertificateHint": {
+        "message": "Ha a szerver saját tanúsítványt használ, előbb nyisd meg ezt a címet egy lapon, és fogadd el."
+    },
+    "setupDenied": {
+        "message": "A szerver elutasítja ezt a számítógépet"
+    },
+    "setupDeniedHint": {
+        "message": "A Transmissionben add hozzá a számítógép IP-címét a távoli elérés engedélyezési listájához, majd próbáld újra."
+    },
+    "setupHostRefused": {
+        "message": "A szerver elutasítja ezt a nevet"
+    },
+    "setupHostRefusedHint": {
+        "message": "Használd inkább az IP-címét, vagy add hozzá a nevet a Transmission engedélyezett gépneveihez."
+    },
+    "setupNotTransmission": {
+        "message": "Ez nem Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Valami válaszol ezen a címen, de nem a Transmission. Ellenőrizd a portot és az útvonalat."
+    },
+    "setupWrongAccount": {
+        "message": "Hibás felhasználónév vagy jelszó"
+    },
+    "setupWrongAccountHint": {
+        "message": "Azokat használd, amelyeket a Transmissionben a távoli eléréshez választottak."
+    },
+    "setupBackupFailed": {
+        "message": "Az online mentés nem sikerült. A beállításokban újra megpróbálhatod."
     }
 }

@@ -1,4 +1,5 @@
 import { storageGet, storageSet, storageRemove } from './chromeStorage';
+import { getMessage } from './i18n';
 
 /**
  * Cloud backup storage, chunked across several sync keys.
@@ -75,6 +76,15 @@ export function splitIntoChunks(value: string): string[] {
   return chunks;
 }
 
+/** What sync storage counts: each key, and its value as JSON, in UTF-8 */
+function bytesOf(items: Record<string, unknown>): number {
+  const encoder = new TextEncoder();
+  return Object.entries(items).reduce(
+    (sum, [key, value]) => sum + encoder.encode(key + JSON.stringify(value)).length,
+    0
+  );
+}
+
 export async function saveCloudBackup(value: string): Promise<void> {
   // An accidental save of an emptied textarea must not wipe the existing
   // backup — clearing the cloud copy has its own explicit button.
@@ -90,6 +100,14 @@ export async function saveCloudBackup(value: string): Promise<void> {
   });
 
   const existing = await storageGet<Record<string, unknown>>(null, 'sync');
+
+  // What can never fit is refused before anything is spent: the quota path
+  // below frees the previous generation first, and would be left with none
+  const others = Object.fromEntries(Object.entries(existing).filter(([key]) => !isBackupKey(key)));
+  const quota = chrome.storage.sync.QUOTA_BYTES ?? 102400;
+  if (bytesOf(others) + bytesOf({ ...items, [META_KEY]: meta }) > quota) {
+    throw new Error(getMessage('backupTooBig'));
+  }
   // Never list a key this save is about to write — the meta key name is shared
   // across generations, so cleaning it up would delete the new meta
   const written = new Set([...Object.keys(items), META_KEY]);
@@ -97,7 +115,8 @@ export async function saveCloudBackup(value: string): Promise<void> {
 
   // Chunks first, then the meta that points at them: a reader that sees the new
   // meta is guaranteed to find its chunks. The previous generation is only
-  // dropped afterwards, so a failed write leaves the old backup restorable.
+  // dropped afterwards, so a failed write leaves the old backup restorable —
+  // except on the quota path below, which has to spend it to make room.
   const staleChunks = stale.filter((key) => key !== META_KEY);
   try {
     await storageSet(items, 'sync');
@@ -106,7 +125,15 @@ export async function saveCloudBackup(value: string): Promise<void> {
     // chunks and retry: losing the previous copy beats being unable to save.
     if (!staleChunks.length) throw err;
     await storageRemove(staleChunks, 'sync');
-    await storageSet(items, 'sync');
+    try {
+      await storageSet(items, 'sync');
+    } catch (retryErr) {
+      // The old chunks are spent and the new ones still didn't fit, so the
+      // meta key now points at nothing. Clear it and any partial write rather
+      // than leaving a backup that lists as present and restores as null.
+      await storageRemove([...Object.keys(items), META_KEY], 'sync').catch(() => {});
+      throw retryErr;
+    }
   }
   await storageSet({ [META_KEY]: meta }, 'sync');
   if (stale.length) {

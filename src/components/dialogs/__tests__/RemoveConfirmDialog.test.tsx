@@ -4,10 +4,14 @@ import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import RemoveConfirmDialog from '../RemoveConfirmDialog';
 import RootStoreCtx from '../../../tools/rootStoreCtx';
 
+vi.mock('../../../tools/i18n', () => ({
+  getMessage: (key: string, values?: string[]) => [key, ...(values ?? [])].join(' '),
+}));
+
 /**
  * The confirm dialog for a destructive action: the safe button must own the
  * focus, and the two "remove" variants must reach the right RPC. Nothing
- * covered this before, which is how a fix that focused "Yes" could ship.
+ * covered this before, which is how a fix that focused the removal could ship.
  */
 
 const torrentsRemoveTorrent = vi.fn().mockResolvedValue(undefined);
@@ -52,20 +56,20 @@ describe('RemoveConfirmDialog', () => {
     cleanup();
   });
 
-  it('focuses the safe "No" button, not the destructive submit', () => {
+  it('focuses the safe Cancel button, not the destructive submit', () => {
     renderDialog();
-    const no = screen.getByDisplayValue('DLG_BTN_NO');
-    const yes = screen.getByDisplayValue('DLG_BTN_YES');
+    const cancel = screen.getByText('DLG_BTN_CANCEL');
+    const remove = screen.getByText('ML_REMOVE');
 
     // The focus trap runs after the child's commit, so it must not steal
-    // focus back to the first focusable element (the "Yes" submit)
-    expect(document.activeElement).toBe(no);
-    expect(document.activeElement).not.toBe(yes);
+    // focus back to the first focusable element (the submit)
+    expect(document.activeElement).toBe(cancel);
+    expect(document.activeElement).not.toBe(remove);
   });
 
   it('removes the torrents without touching their data by default', () => {
     const dialogStore = renderDialog(false);
-    fireEvent.submit(screen.getByDisplayValue('DLG_BTN_YES').closest('form')!);
+    fireEvent.submit(screen.getByText('ML_REMOVE').closest('form')!);
 
     expect(torrentsRemoveTorrent).toHaveBeenCalledWith([7, 9]);
     expect(torrentsRemoveTorrentFiles).not.toHaveBeenCalled();
@@ -74,19 +78,31 @@ describe('RemoveConfirmDialog', () => {
 
   it('deletes local data only when the dialog was opened for it', () => {
     renderDialog(true);
-    fireEvent.submit(screen.getByDisplayValue('DLG_BTN_YES').closest('form')!);
+    fireEvent.submit(screen.getByText('ML_REMOVE').closest('form')!);
 
     expect(torrentsRemoveTorrentFiles).toHaveBeenCalledWith([7, 9]);
     expect(torrentsRemoveTorrent).not.toHaveBeenCalled();
   });
 
-  it('closes without removing anything when "No" is clicked', () => {
+  it('closes without removing anything when Cancel is clicked', () => {
     const dialogStore = renderDialog(true);
-    fireEvent.click(screen.getByDisplayValue('DLG_BTN_NO'));
+    fireEvent.click(screen.getByText('DLG_BTN_CANCEL'));
 
     expect(torrentsRemoveTorrent).not.toHaveBeenCalled();
     expect(torrentsRemoveTorrentFiles).not.toHaveBeenCalled();
     expect(dialogStore.close).toHaveBeenCalled();
+  });
+
+  it('says what becomes of the files, and how many torrents go', () => {
+    renderDialog(true);
+    expect(screen.getByText('removeDataMany')).toBeTruthy();
+    expect(screen.getByText('removeErasesData')).toBeTruthy();
+    expect(screen.getByText('selectedCount 2')).toBeTruthy();
+    cleanup();
+
+    renderDialog(false);
+    expect(screen.getByText('removeMany')).toBeTruthy();
+    expect(screen.getByText('removeKeepsData')).toBeTruthy();
   });
 
   it('addresses torrents by hash captured at open, surviving a daemon restart', () => {
@@ -102,7 +118,7 @@ describe('RemoveConfirmDialog', () => {
     rootStore.client.torrents.set(7, { hashString: 'EVIL77' } as never);
     rootStore.client.torrents.set(9, { hashString: 'EVIL99' } as never);
 
-    fireEvent.submit(screen.getByDisplayValue('DLG_BTN_YES').closest('form')!);
+    fireEvent.submit(screen.getByText('ML_REMOVE').closest('form')!);
     expect(torrentsRemoveTorrentFiles).toHaveBeenCalledWith(['aaa111', 'bbb222']);
 
     rootStore.client.torrents.clear();

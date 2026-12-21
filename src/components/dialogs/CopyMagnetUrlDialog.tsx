@@ -1,12 +1,16 @@
-import React, { useCallback, FormEvent } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
+import DialogSubject from './DialogSubject';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import showError from '../../tools/showError';
+import { getMessage } from '../../tools/i18n';
 
 interface CopyMagnetUrlDialogStore {
   close: () => void;
   magnetLink: string;
+  torrentIds: number[];
 }
 
 interface CopyMagnetUrlDialogProps {
@@ -15,6 +19,9 @@ interface CopyMagnetUrlDialogProps {
 
 const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps) => {
   const handleClose = useDialogClose(dialogStore);
+  // A second Enter or click while the first copy lands would close a window
+  // already gone
+  const copying = useRef(false);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -27,10 +34,21 @@ const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps)
       // reject (Firefox permission, focus lost between click and write), and
       // closing anyway claimed success with nothing on the clipboard. On
       // failure the dialog stays open — the URI is right there to copy by hand.
+      // Property access, not a rejected promise: without a clipboard object at
+      // all this threw synchronously out of the submit handler, so nothing was
+      // reported and the dialog never closed
+      if (!navigator.clipboard) {
+        magnetLinkInput.select();
+        showError(getMessage('OV_FL_ERROR') || 'Copy failed', new Error('Clipboard unavailable'));
+        return;
+      }
+      if (copying.current) return;
+      copying.current = true;
       navigator.clipboard.writeText(magnetLink).then(
         () => dialogStore.close(),
         (err) => {
-          showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Copy failed', err as Error);
+          copying.current = false;
+          showError(getMessage('OV_FL_ERROR') || 'Copy failed', err as Error);
           magnetLinkInput.select();
         }
       );
@@ -39,23 +57,28 @@ const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps)
   );
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          <div className="nf-subItem">
-            <label>{chrome.i18n.getMessage('magnetUri')}</label>
-            <input type="text" name="magnetLink" defaultValue={dialogStore.magnetLink} />
-          </div>
-          <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('copy')} autoFocus />
+    <Dialog onClose={handleClose} title={getMessage('magnetUri')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <DialogSubject torrentIds={dialogStore.torrentIds} />
+          <div className="dialog-field">
             <input
-              onClick={handleClose}
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_CLOSE')}
+              type="text"
+              name="magnetLink"
+              aria-label={getMessage('magnetUri')}
+              defaultValue={dialogStore.magnetLink}
             />
           </div>
-        </form>
-      </div>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CLOSE')}
+          </button>
+          <button type="submit" className="primary" data-autofocus>
+            {getMessage('copy')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

@@ -1,10 +1,13 @@
-import React, { useCallback, useState, FormEvent } from 'react';
+import type { FormEvent } from 'react';
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
+import DialogSubject from './DialogSubject';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
-import stripBidiControls from '../../tools/stripBidiControls';
+import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
+import { getMessage } from '../../tools/i18n';
 
 interface RemoveConfirmDialogStore {
   close: () => void;
@@ -21,18 +24,10 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
   const client = rootStore?.client;
   const handleClose = useDialogClose(dialogStore);
 
-  // Hashes captured the moment the dialog opens: numeric ids are session
-  // scoped, so a daemon restart while this confirmation sits open can hand
-  // the same id to a DIFFERENT torrent — and "delete with data" would then
-  // destroy that torrent's files. The hash addresses the torrent immutably;
-  // the RPC accepts both forms in `ids`.
-  const [removalIds] = useState<(number | string)[]>(() =>
-    dialogStore.torrentIds.map((id) => {
-      const hash = (rootStore?.client?.torrents.get(id) as { hashString?: string } | undefined)
-        ?.hashString;
-      return hash ?? id;
-    })
-  );
+  // Hashes captured the moment the dialog opens — see useCapturedTorrentIds.
+  // Here the stake is highest: "delete with data" on a reassigned id would
+  // destroy a different torrent's files.
+  const removalIds = useCapturedTorrentIds(dialogStore.torrentIds);
 
   const handleSubmit = useCallback(
     (e: FormEvent) => {
@@ -45,7 +40,7 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
         : client.torrentsRemoveTorrent;
 
       removeMethod(removalIds).catch((err) => {
-        showError(chrome.i18n.getMessage('OV_FL_ERROR') || 'Failed to remove torrent', err);
+        showError(getMessage('OV_FL_ERROR') || 'Failed to remove torrent', err);
       });
 
       dialogStore.close();
@@ -53,50 +48,33 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
     [client, dialogStore, removalIds]
   );
 
-  let label: React.ReactNode = null;
-  let filename: React.ReactNode = null;
-
-  const count = dialogStore.torrentIds.length;
-  const deleteData = dialogStore.deleteData;
-
-  if (count === 1) {
-    const id = dialogStore.torrentIds[0];
-    const torrent = client?.torrents.get(id);
-    if (torrent) {
-      // Strip bidi overrides: the delete confirmation is exactly where a
-      // spoofed extension must not mislead the user
-      filename = <span className="fileName">{stripBidiControls(torrent.name)}</span>;
-    }
-
-    const messageKey = deleteData ? 'OV_CONFIRM_DELETE_DATA_ONE' : 'OV_CONFIRM_DELETE_ONE';
-    label = <label>{chrome.i18n.getMessage(messageKey)}</label>;
-  } else {
-    const messageKey = deleteData
-      ? 'OV_CONFIRM_DELETE_DATA_MULTIPLE'
-      : 'OV_CONFIRM_DELETE_MULTIPLE';
-    label = <label>{chrome.i18n.getMessage(messageKey).replace('%d', String(count))}</label>;
-  }
+  const { deleteData } = dialogStore;
+  const several = dialogStore.torrentIds.length > 1;
+  let title = getMessage(several ? 'removeMany' : 'removeOne');
+  if (deleteData) title = getMessage(several ? 'removeDataMany' : 'removeDataOne');
 
   return (
-    <Dialog onClose={handleClose} isAlert>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          <div className="nf-subItem">
-            {label}
-            {filename}
-          </div>
-          <div className="nf-subItem">
-            <input type="submit" value={chrome.i18n.getMessage('DLG_BTN_YES')} />
-            <input
-              onClick={handleClose}
-              autoFocus
-              data-autofocus
-              type="button"
-              value={chrome.i18n.getMessage('DLG_BTN_NO')}
-            />
-          </div>
-        </form>
-      </div>
+    <Dialog onClose={handleClose} title={title} isAlert>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <DialogSubject torrentIds={dialogStore.torrentIds} />
+          <p>
+            {deleteData ? (
+              <strong>{getMessage('removeErasesData')}</strong>
+            ) : (
+              getMessage('removeKeepsData')
+            )}
+          </p>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose} data-autofocus>
+            {getMessage('DLG_BTN_CANCEL')}
+          </button>
+          <button type="submit" className="danger">
+            {getMessage('ML_REMOVE')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

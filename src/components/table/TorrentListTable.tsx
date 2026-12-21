@@ -3,11 +3,11 @@ import { observer } from 'mobx-react';
 import TorrentListTableItem from './TorrentListTableItem';
 import ColumnContextMenu from './ColumnContextMenu';
 import TableHeadColumnRenderer from './TableHeadColumnRenderer';
+import NoMatch from '../NoMatch';
 import type { Column } from './TableHeadColumn';
 import useRootStore from '../../hooks/useRootStore';
 import { useScrollSync } from '../../hooks/useScrollSync';
 import { useVirtualRows, type VirtualRows } from '../../hooks/useVirtualRows';
-import type { Torrent } from '../../types/stores';
 
 // Column's `display` is typed boolean here but the MST ColumnStore models it
 // as number (0/1); this cast is a pre-existing, cross-cutting mismatch
@@ -25,7 +25,7 @@ const TorrentListTable = observer(() => {
   // Windowing: only the viewport's rows (plus overscan) exist in the DOM —
   // with the whole library rendered, a sort or select-all on 2000 torrents
   // re-rendered 2000 rows and froze the popup for most of a second
-  const rowCount = rootStore.torrentList.sortedTorrents.length;
+  const rowCount = rootStore.torrentList.visibleCount;
   const virtual = useVirtualRows(refLayer, rowCount);
 
   const { onScroll: onVirtualScroll } = virtual;
@@ -69,10 +69,19 @@ const TorrentListTable = observer(() => {
           <TorrentListTableHead />
         </table>
       </ColumnContextMenu>
-      <table className="torrent-table-body" border={0} cellSpacing={0} cellPadding={0}>
+      {/* aria-rowcount is the FULL list: only ~30 rows exist in the DOM, so
+          without it a screen reader announces a 2000-torrent library as 30 */}
+      <table
+        className="torrent-table-body"
+        aria-rowcount={rowCount}
+        border={0}
+        cellSpacing={0}
+        cellPadding={0}
+      >
         <TorrentListTableHead />
         <TorrentListTableTorrents virtual={virtual} />
       </table>
+      <NoMatch />
     </div>
   );
 });
@@ -141,6 +150,7 @@ const TorrentListTableTorrents = observer(({ virtual }: { virtual: VirtualRows }
 
   const { start, end, padTop, padBottom, bodyRef } = virtual;
   const slice = torrentListStore.sortedTorrents.slice(start, end);
+  const selectedIds = torrentListStore._selectedIdsSet;
 
   return (
     <tbody ref={bodyRef}>
@@ -152,11 +162,14 @@ const TorrentListTableTorrents = observer(({ virtual }: { virtual: VirtualRows }
       {slice.map((torrent, index) => (
         <TorrentListTableItem
           key={torrent.id}
-          torrent={torrent as unknown as Torrent}
+          torrent={torrent}
+          selected={selectedIds.has(torrent.id)}
           // Striping follows the ABSOLUTE index: with a spacer row shifting
           // DOM positions as the window moves, :nth-child stripes swapped on
           // every scroll step
           even={(start + index) % 2 === 1}
+          // 1-based, and row 1 is the header
+          rowIndex={start + index + 2}
         />
       ))}
       {padBottom > 0 && (

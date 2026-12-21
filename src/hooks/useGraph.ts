@@ -1,5 +1,7 @@
-import { useRef, useEffect, RefObject } from 'react';
-import { autorun, IReactionDisposer } from 'mobx';
+import type { RefObject } from 'react';
+import { useRef, useEffect } from 'react';
+import type { IReactionDisposer } from 'mobx';
+import { autorun } from 'mobx';
 
 interface SpeedDataPoint {
   time: number;
@@ -51,12 +53,9 @@ function generatePath(
   valueKey: 'upload' | 'download'
 ): string {
   if (!data || data.length === 0) return '';
-  if (data.length === 1) {
-    const x = xScale(data[0].time);
-    const y = yScale(data[0][valueKey]);
-    return `M${x},${y}`;
-  }
 
+  // A single sample needs no special case: the loop below does not run, and
+  // the move command alone is exactly what one used to be spelled out for.
   let path = `M${xScale(data[0].time)},${yScale(data[0][valueKey])}`;
 
   for (let i = 1; i < data.length; i++) {
@@ -117,7 +116,6 @@ export function useGraph(
 
     let width: number | null = null;
     const height = 30;
-    let minTime = speedRoll.minTime;
 
     const drawGraph = () => {
       if (!chartRef.current) return;
@@ -137,14 +135,13 @@ export function useGraph(
       yScale.domain([speedRoll.minSpeed, speedRoll.maxSpeed || 1]);
       xScale.domain([speedRoll.minTime, speedRoll.maxTime]);
 
-      if (minTime < Date.now() - 5 * 60 * 1000) {
-        minTime = speedRoll.minTime;
-      }
-
       // Never fetch points older than the x-domain start: they map to
       // negative coordinates and drew a spurious lead-in segment entering the
-      // plot from outside after a speed spike aged out of the window
-      const data = speedRoll.getDataFromTime(Math.max(minTime, speedRoll.minTime));
+      // plot from outside after a speed spike aged out of the window.
+      // speedRoll.minTime only ever advances, so it IS that start — the local
+      // "furthest back we've seen" copy this used to Math.max against could
+      // never win, and its staleness check was unreachable.
+      const data = speedRoll.getDataFromTime(speedRoll.minTime);
 
       const uploadD = generatePath(data, xScale, yScale, 'upload');
       const downloadD = generatePath(data, xScale, yScale, 'download');
@@ -161,10 +158,12 @@ export function useGraph(
     // data changed: the graph kept a stale width after a resize (indefinitely
     // when polling was paused or the daemon was unreachable)
     let resizeObserver: ResizeObserver | null = null;
+    // Just redraw. Disposing the autorun and creating a new one ran on every
+    // frame of a resize drag — and ResizeObserver fires once immediately on
+    // observe(), so it tore down the autorun created two lines earlier.
     const redraw = () => {
       width = null;
-      graphAutorunRef.current?.();
-      graphAutorunRef.current = autorun(drawGraph);
+      drawGraph();
     };
     if (typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(redraw);

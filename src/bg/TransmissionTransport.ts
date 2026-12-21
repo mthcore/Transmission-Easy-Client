@@ -26,7 +26,8 @@ interface TransportOptions {
   url: string;
   getConfig: () => TransportConfig;
   onConnected: () => void;
-  onTokenRefresh?: () => void;
+  /** Called with the RPC method whose request met the new session id */
+  onTokenRefresh?: (method: string) => void;
 }
 
 const MAX_RETRIES = 3;
@@ -72,7 +73,7 @@ class TransmissionTransport {
   rpcVersion = 0;
   private getConfig: () => TransportConfig;
   private onConnected: () => void;
-  private onTokenRefresh?: () => void;
+  private onTokenRefresh?: (method: string) => void;
   /** Requests gate on the cached-token restore — see the constructor */
   private tokenRestored: Promise<void>;
 
@@ -133,7 +134,7 @@ class TransmissionTransport {
     // endpoint accepts them on every daemon from 2.x through 4.2+.
     return this.tokenRestored
       .then(() =>
-        this.retryIfTokenInvalid(() => {
+        this.retryIfTokenInvalid(String(body.method), () => {
           return this.fetchWithRetry(body, customParser, 0, timeoutMs, deadline);
         })
       )
@@ -217,12 +218,12 @@ class TransmissionTransport {
     });
   }
 
-  private retryIfTokenInvalid<T>(callback: () => Promise<T>): Promise<T> {
+  private retryIfTokenInvalid<T>(method: string, callback: () => Promise<T>): Promise<T> {
     return Promise.resolve(callback()).catch((err: ErrorWithToken) => {
       if (err.code === 'INVALID_TOKEN') {
         this.token = err.token || null;
         this.persistToken();
-        this.onTokenRefresh?.();
+        this.onTokenRefresh?.(method);
         return callback();
       }
       throw err;

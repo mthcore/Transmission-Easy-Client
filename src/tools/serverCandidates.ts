@@ -1,0 +1,35 @@
+import parseServerAddress from './parseServerAddress';
+import type { ServerConnection } from './serverUrl';
+import rpcPaths, { splitPath } from './rpcPaths';
+
+export const DEFAULT_PORT = 9091;
+export { DEFAULT_RPC_PATH } from './rpcPaths';
+
+/**
+ * The servers an address can stand for, the likeliest first. People paste what
+ * is in the address bar of their browser, or type a bare host: what the text
+ * leaves out is tried instead of asked for.
+ *
+ * Encrypted comes first when the text does not say, and an address typed with
+ * https is never tried without it.
+ */
+export default function serverCandidates(input: string): ServerConnection[] {
+  const [origin, path] = splitPath(input.trim());
+  const { hostname, port, ssl } = parseServerAddress(origin);
+  if (!hostname || /[\s/@]/.test(hostname)) return [];
+
+  let schemes = [true, false];
+  if (ssl !== undefined) schemes = ssl ? [true] : [false, true];
+  const standard = (secure: boolean) => ({ ssl: secure, port: secure ? 443 : 80 });
+  const usual = (secure: boolean) => ({ ssl: secure, port: DEFAULT_PORT });
+
+  let ends;
+  if (port !== undefined) ends = schemes.map((secure) => ({ ssl: secure, port }));
+  // A bare host is a machine at home; a URL without a port is what it says
+  else if (ssl === undefined) ends = [...schemes.map(usual), ...schemes.map(standard)];
+  else ends = [...schemes.map(standard), ...schemes.map(usual)];
+
+  return ends.flatMap((end) =>
+    rpcPaths(path).map((pathname) => ({ ssl: end.ssl, hostname, port: end.port, pathname }))
+  );
+}

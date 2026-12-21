@@ -1,4 +1,4 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import { getRoot, types } from 'mobx-state-tree';
 import ListSelectStore from './ListSelectStore';
 import {
   createColumnSorter,
@@ -8,7 +8,7 @@ import {
 import type { ITorrentStore } from './TorrentStore';
 import searchNormalize from '../tools/searchNormalize';
 
-const customLabels = ['ALL', 'DL', 'SEEDING', 'COMPL', 'ACTIVE', 'INACTIVE'] as const;
+const customLabels = ['ALL', 'DL', 'SEEDING', 'COMPL', 'ACTIVE', 'INACTIVE', 'PAUSED'] as const;
 
 const NO_LABEL = 'NO_LABEL';
 
@@ -22,6 +22,8 @@ interface Filter {
 const TorrentListStore = types
   .compose('TorrentListStore', ListSelectStore, types.model({}))
   .views((self) => {
+    let lastIds: number[] = [];
+
     return {
       get filters(): Filter[] {
         // client is types.maybe on RootStore: state can be 'done' with client
@@ -50,7 +52,7 @@ const TorrentListStore = types
           // Add "No Label" filter
           result.push({ label: NO_LABEL, custom: true });
           // Add each unique label as a non-custom filter
-          const sorted = Array.from(labelSet).sort();
+          const sorted = Array.from(labelSet).sort((a, b) => a.localeCompare(b));
           for (const label of sorted) {
             result.push({ label, custom: false });
           }
@@ -112,6 +114,14 @@ const TorrentListStore = types
                 }
                 break;
               }
+              case 'PAUSED': {
+                // Stopped by the user or by a seed limit; INACTIVE also holds
+                // running torrents that merely transfer nothing right now
+                if (torrent.isStopped) {
+                  result.push(torrent);
+                }
+                break;
+              }
               case NO_LABEL: {
                 if (!torrent.labels || torrent.labels.length === 0) {
                   result.push(torrent);
@@ -135,7 +145,13 @@ const TorrentListStore = types
             if (hideSeedingTorrents && torrent.isSeeding) {
               return false;
             }
-            if (hideFinishedTorrents && torrent.isFinished) {
+            // What the list calls finished: stopped with nothing left to get,
+            // or stopped by the daemon at its seeding limit. Transmission's
+            // own flag is only the second, so torrents shown as finished stayed
+            if (
+              hideFinishedTorrents &&
+              (torrent.isFinished || (torrent.isStopped && torrent.percentDone === 1))
+            ) {
               return false;
             }
             return true;
@@ -165,8 +181,23 @@ const TorrentListStore = types
           direction
         ) as unknown as ITorrentStore[];
       },
+      /** The same array while the order is the same: most news of a torrent does not move it */
       get sortedTorrentIds(): number[] {
-        return this.sortedTorrents.map((torrent) => torrent.id);
+        const ids = this.sortedTorrents.map((torrent) => torrent.id);
+        if (ids.length !== lastIds.length || ids.some((id, i) => id !== lastIds[i])) lastIds = ids;
+        return lastIds;
+      },
+      get visibleCount(): number {
+        return this.filteredTorrents.length;
+      },
+      /** Whether a category or a search, both in sight, leaves torrents out */
+      get isNarrowed(): boolean {
+        const { config } = getRoot<{
+          config?: { selectedLabel: { label: string; custom: boolean }; searchQuery: string };
+        }>(self);
+        if (!config) return false;
+        const { label, custom } = config.selectedLabel;
+        return !!config.searchQuery || !custom || label !== 'ALL';
       },
       get _sortedIds(): number[] {
         return this.sortedTorrentIds;
@@ -184,5 +215,4 @@ const TorrentListStore = types
     };
   });
 
-export type ITorrentListStore = Instance<typeof TorrentListStore>;
 export default TorrentListStore;

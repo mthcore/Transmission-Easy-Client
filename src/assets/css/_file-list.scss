@@ -8,153 +8,316 @@
 div.file-list-layer-temp {
   position: fixed;
   z-index: 3;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  background-color: rgba(#000, 0.3);
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.36);
 }
 
 .file-list-warpper {
   @include absolute-fill;
   display: flex;
   justify-content: center;
-  padding: 20px;
+  padding: 20px 24px;
 }
 
-// Column widths via CSS custom properties (set on container via JS)
-$file-columns: checkbox, name, size, downloaded, done, prio;
+.file-list {
+  // What the browser gives a <dialog>
+  position: static;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
 
-div.fl-layer {
-  position: relative;
-  overflow: auto;
-  flex-grow: 1;
+  z-index: 4;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 1040px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 
-  @each $col in $file-columns {
-    th.#{$col},
-    td.#{$col} {
-      min-width: var(--col-#{$col}-w);
-      max-width: var(--col-#{$col}-w);
-    }
+  .dialog-close.update::before {
+    @include icon('../img/refresh.svg', 18px);
   }
 }
 
-div.file-list {
-  z-index: 4;
-  @include card;
-  border-radius: $radius;
+.fl-bar {
+  flex: none;
   display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  overflow: hidden;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-block: 1px solid var(--border-color);
+  background-color: var(--bar-bg);
+
+  button,
+  select {
+    @include dialog-button;
+    flex: none;
+    min-width: 0;
+    height: 30px;
+    padding: 0 11px;
+  }
+
+  select {
+    padding: 0 6px;
+  }
 }
 
-table.fl-table-head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  @include no-select;
+.fl-search {
+  position: relative;
+  flex: 0 1 210px;
+  min-width: 110px;
+
+  &::before {
+    @include icon('../img/search.svg', 15px);
+    position: absolute;
+    inset: 7px auto auto;
+    inset-inline-start: 9px;
+    pointer-events: none;
+  }
+
+  input {
+    @include dialog-field;
+    height: 30px;
+    padding-inline-start: 32px;
+    background-color: var(--card-bg);
+  }
 }
 
-table.fl-table-body thead {
-  display: none;
+.fl-count {
+  @include text-ellipsis;
+  flex: 1;
+  min-width: 0;
+  padding-inline-end: 4px;
+  text-align: end;
+  color: var(--text-secondary);
 }
 
-div.fl-layer tr:nth-child(even) {
-  background-color: var(--bg-color);
+.fl-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 32px;
+  padding: 0 14px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bar-bg);
+  color: var(--text-secondary);
+  white-space: nowrap;
+
+  .path {
+    @include text-ellipsis;
+    flex: 1;
+    min-width: 0;
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
 
-div.fl-layer table {
-  .name > div {
-    text-align: left;
-    text-overflow: ellipsis;
+// Column widths via CSS custom properties (set on container via JS)
+$file-columns: checkbox, size, downloaded, done, prio;
+
+.fl-layer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+
+  // Over the middle of the list, instead of pushing it down from a corner
+  > .loading {
+    position: absolute;
+    top: calc(50% - 15px);
+    left: calc(50% - 15px);
+    z-index: 3;
+  }
+
+  .fl-empty {
+    display: block;
+    margin: 24px;
+    color: var(--text-secondary);
+  }
+
+  table {
+    width: 100%;
+    // Collapsed, the line under the headings would scroll away with the rows
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  // The name has no width of its own: the table is at least as wide as all of
+  // them together, and it takes what the others leave
+  @each $col in $file-columns {
+    th.#{$col} {
+      width: var(--col-#{$col}-w);
+    }
+  }
+
+  th,
+  td {
+    height: 31px;
+    padding: 0 8px;
+  }
+
+  // Not its cells: each would then cover half of the handle that resizes the
+  // one before it
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border: 0;
+  }
+
+  th {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    text-align: start;
+    @include no-select;
+
+    &:hover {
+      color: var(--text-color);
+    }
+
+    > div:first-child {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+    }
+
+    .arrow {
+      display: none;
+    }
+
+    &.sortUp > div:first-child,
+    &.sortDown > div:first-child {
+      max-width: calc(100% - 14px);
+    }
+
+    &.sortUp .arrow,
+    &.sortDown .arrow {
+      position: static;
+      display: inline-block;
+      vertical-align: middle;
+      transform: none;
+    }
+
+    &.sortUp .arrow {
+      transform: rotate(180deg);
+    }
+  }
+
+  .checkbox {
+    padding: 0;
+    padding-inline-start: 12px;
+    text-align: start;
+
+    > div:first-child {
+      max-width: none;
+    }
+
+    input {
+      display: block;
+    }
   }
 
   .size,
   .downloaded {
     text-align: right;
-  }
 
-  .prio {
-    text-align: center;
-
-    div {
-      white-space: nowrap;
-      text-overflow: ellipsis;
+    [dir='rtl'] & {
+      text-align: left;
     }
   }
-}
 
-div.fl-layer td div {
-  white-space: normal;
-  word-wrap: break-word;
-}
-
-// Bottom menu
-div.file-list div.bottom-menu {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border-color);
-  gap: 8px;
-
-  input {
-    font-size: $font-size-base;
-    border: none;
+  tr.excluded {
     color: var(--text-secondary);
-    flex-grow: 99;
-    background: transparent;
   }
 
-  .space {
-    flex-grow: 1;
+  td.name > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  a {
-    @include icon-button(28px);
+  td.name bdi {
+    @include text-ellipsis;
+    min-width: 0;
+  }
+
+  .file-row .name > div::before {
+    @include icon('../img/file.svg', 15px);
+  }
+
+  // Under the icon of its folder, past the arrow: there is none above the others
+  .in-folder .name > div::before {
+    margin-inline-start: 18px;
+  }
+
+  button.folder {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-sm;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    @include focus-ring;
+
+    &::before {
+      @include icon('../img/chevron.svg', 12px);
+      transition: transform $transition-fast;
+    }
+
+    [dir='rtl'] &::before {
+      transform: scaleX(-1);
+    }
+
+    &[aria-expanded='true']::before {
+      transform: rotate(90deg);
+    }
+
+    bdi::before {
+      @include icon('../img/folder.svg', 15px);
+      display: inline-block;
+      margin-inline-end: 6px;
+      vertical-align: -3px;
+    }
+  }
+
+  .prio select {
+    width: calc(100% + 9px);
+    height: 26px;
+    margin-inline-start: -9px;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    border-radius: $radius-sm;
     background-color: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    @include focus-ring;
 
-    &.update {
-      background-image: url("../img/refresh.svg");
-      background-size: 18px;
-    }
-
-    &.close {
-      background-image: url('../img/close.svg');
-      background-size: 18px;
+    option {
+      background-color: var(--card-bg);
+      color: var(--text-color);
     }
   }
-}
 
-// Folder tags
-div.fl-layer a.folder,
-div.fl-layer button.folder {
-  background-color: var(--input-bg);
-  border-radius: $radius-sm;
-  color: var(--text-color);
-  margin-right: 2px;
-  padding: 1px 4px;
-  text-decoration: none;
-  font-size: $font-size-sm;
-  border: none;
-  cursor: pointer;
-  transition: background-color $transition-base;
-
-  &:hover {
-    background-color: var(--border-color);
-  }
-}
-
-// Folder color variants. The palette is a set of light pastels, so the label
-// colour must be pinned dark here — inheriting --text-color made the chips
-// light-on-light (1.5:1) and unreadable in dark mode, including the "back" entry.
-@each $index, $color in $folder-colors {
-  div.fl-layer a.folder.c#{$index},
-  div.fl-layer button.folder.c#{$index} {
-    background-color: $color;
-    color: #111214;
+  tr:hover .prio select,
+  .prio select:focus {
+    border-color: var(--edge-color);
+    background-color: var(--card-bg);
   }
 }

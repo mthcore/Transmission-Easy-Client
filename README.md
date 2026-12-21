@@ -1,157 +1,204 @@
-# Transmission Easy Client
+<p align="center">
+  <img src="src/assets/icons/icon_128.png" width="96" alt="">
+</p>
 
-A browser extension that adds a Transmission WebUI directly in your web browser. Manage your torrents without leaving your browser.
+<h1 align="center">Transmission Easy Client</h1>
 
-> **Forked from [Feverqwe/Transmission](https://github.com/Feverqwe/Transmission)**
+<p align="center">
+  Manage the torrents of your <a href="https://transmissionbt.com">Transmission</a> server from your browser.
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf"><b>Install for Chrome</b></a>
+  &nbsp;|&nbsp; <a href="RELEASE_NOTES.md">Release notes</a>
+  &nbsp;|&nbsp; <a href="https://github.com/mthcore/Transmission-Easy-Client/issues">Report a problem</a>
+</p>
 
 ## Features
 
-- Add torrents via URL, magnet links, or torrent files
-- Context menu integration for quick torrent adding
-- Real-time torrent status monitoring
-- Speed graphs and statistics
-- File priority management
-- Label/category organization
-- Multiple download directories support
-- Notifications on download completion
-- Alternative speed limits (turtle mode)
-- Cloud settings sync
-- **Dark mode** with system preference detection
-- **Search/filter** torrents by name
-- **Keyboard shortcuts** for power users
-- **Transmission 4.x support** - sequential download toggle, daemon version display, file count/content type in torrent details, while staying fully compatible with older 2.x/3.x daemons
-- **Torrent Details dialog** with tabbed info, tracker management, and per-torrent seed limits
-- Secure Web UI login (no credentials in the URL) and hardened backup/restore
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/1-classic.png" alt="The list of torrents in the classic layout"></td>
+<td width="50%">
 
-## Supported Browsers
+### Follow your downloads
 
-- Google Chrome (101+)
-- Mozilla Firefox (140+)
-- Opera
+- **Progress, speed, ratio and time left** of each torrent
+- **Search** by name, and **sort** on any column
+- **Filters** by state and by label
+- **Notification** when a download completes
+- **Speeds, totals and free disk space** at the bottom
 
-## Supported Languages
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/4-add.png" alt="The window that adds a torrent by URL, with its options"></td>
+<td width="50%">
 
-All 24 languages are fully translated: Czech, Danish, Dutch, English, French,
-German, Greek, Hebrew, Hungarian, Indonesian, Italian, Norwegian Bokmål,
-Polish, Portuguese (Brazil), Romanian, Russian, Simplified Chinese, Spanish,
-Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese.
+### Add torrents
 
-## Installation
+- **Right-click** a link, a magnet or a download button, then **Add in Transmission**
+- **Selected text**: a magnet, a link or a hash
+- **Several links** pasted at once
+- **`.torrent` files**, picked or dropped on the popup
+- **Sites you are signed in to**, with your session
+- **Options for a link**: folder, priority, labels, start paused, sequential download
 
-### From Source
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/6-files.png" alt="The files of a torrent in their folders"></td>
+<td width="50%">
 
-Requires Node.js 22.22+, 24.15+, or 26+ (an Active or Maintenance LTS line).
+### Manage a torrent
+
+- **Files in their folders**: choose what to download and give priorities
+- **Start, stop, check, move or remove** one torrent or a whole selection
+- **Trackers and peers**: see their state, edit the trackers
+- **Limits of its own** for speed, peers, ratio and idle time
+- **Rename it**, give it labels, change its place in the queue
+
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/3-dark.png" alt="The menu of speed limits, in the dark theme"></td>
+<td width="50%">
+
+### Control speed and disk space
+
+- **Speed limits** in one click, from 50 kB/s to 50 MB/s or your own value
+- **Temporary limits**, by hand or on a schedule
+- **Automatic stop of seeding** at a ratio, or after a time set for each tracker
+- **Low disk space** shown in orange, then red, with a notification if you want one
+
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/2-modern.png" alt="The list of torrents in the modern layout"></td>
+<td width="50%">
+
+### Make it yours
+
+- **Two layouts**: classic, in columns, or modern, on two lines
+- **Light and dark themes**, or the one of your system
+- **24 languages**, changed from the menu
+- **[Keyboard shortcuts](#keyboard-shortcuts)** for the common actions
+
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/5-settings.png" alt="The settings page"></td>
+<td width="50%">
+
+### Set up the server
+
+- **Guided first connection** in the popup
+- **Server settings**: folders, queue, network, port, blocklist, scripts
+- **Search** through all the settings
+- **Backup** as text or in your browser account
+- **Diagnostics** that list the recent errors
+
+</td>
+</tr>
+</table>
+
+## Install
+
+| Browser | How |
+| --- | --- |
+| Chrome 111 or later | [Chrome Web Store](https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf) |
+| Firefox 140 or later | [Build it from source](#build-from-source) |
+| Opera | [Build it from source](#build-from-source) |
+
+It works with Transmission 2.x, 3.x and 4.x. What needs a recent server is only shown when yours supports it.
+
+The interface is available in 24 languages: Chinese (Simplified and Traditional), Czech, Danish, Dutch,
+English, French, German, Greek, Hebrew, Hungarian, Indonesian, Italian, Norwegian, Polish, Portuguese (Brazil),
+Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.
+
+## Connect to your server
+
+1. In Transmission, turn on remote access.
+2. Open the popup. The first time, it asks for the address of your server: paste the one you open in your browser,
+   for example `http://192.168.1.10:9091`.
+3. Enter the username and the password if the server asks for them.
+
+On a new computer, the popup offers to restore your online backup instead, if you made one. The connection can be
+changed later in the settings, under **Connection**.
+
+If it fails, **Diagnostics** in the settings lists the recent errors, without your address or password, ready to
+paste into a [report](https://github.com/mthcore/Transmission-Easy-Client/issues).
+
+## Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+O` | Add torrent files |
+| `Ctrl+U` | Add by URL |
+| `Ctrl+A` | Select or deselect all |
+| `Enter` | Start or stop the selection |
+| `Delete` | Remove the selection |
+| `F2` | Rename |
+| `Ctrl+M` | Move |
+| `Ctrl+I` | Properties |
+| `Ctrl+Shift+R` | Start all |
+| `Ctrl+Shift+S` | Stop all |
+| `R` | Refresh |
+| `Escape` | Close the window on top |
+
+## Versions
+
+| Date | Version | In short |
+| --- | --- | --- |
+| December 2026 | [4.0.0](RELEASE_NOTES.md#400) | Guided first connection, modern layout, new settings page, files in their folders |
+| August 2026 | [3.4.0](RELEASE_NOTES.md#340) | About 150 fixes, and the Firefox version works again |
+| August 2026 | [3.3.0](RELEASE_NOTES.md#330) | Transmission 4 support, 24 complete translations |
+| February 2026 | [3.2.0](RELEASE_NOTES.md#320) | Torrent properties, trackers, seeding limits, labels |
+| January 2026 | [3.0.0](RELEASE_NOTES.md#300) | New start from the original project, on Manifest V3 |
+
+Everything that changed is in the [release notes](RELEASE_NOTES.md).
+
+## Build from source
+
+You need Node.js 22.22+, 24.15+ or 26+.
 
 ```bash
-# Clone the repository
 git clone https://github.com/mthcore/Transmission-Easy-Client.git
 cd Transmission-Easy-Client
-
-# Install dependencies
 npm install
-
-# Build for all browsers
-npm run release
+npm run build:firefox
 ```
 
-The built extension will be in the `./dist` folder.
+| Command | Result |
+| --- | --- |
+| `npm run build` | Chrome, in `dist/chrome/src` |
+| `npm run build:firefox` | Firefox, in `dist/firefox/src` |
+| `npm run build:opera` | Opera, in `dist/opera/src` |
+| `npm run release` | All three, packaged |
+| `npm run watch` | Chrome, rebuilt at each change (`watch:firefox` for Firefox) |
+| `npm test` | Unit tests |
 
-### Build Commands
+Then load the folder:
 
-| Command                  | Description                        |
-| ------------------------ | ---------------------------------- |
-| `npm run build`          | Build for Chrome (production)      |
-| `npm run build:firefox`  | Build for Firefox (production)     |
-| `npm run build:opera`    | Build for Opera (production)       |
-| `npm run watch`          | Build for Chrome with watch mode   |
-| `npm run watch:firefox`  | Build for Firefox with watch mode  |
-| `npm run release`        | Build and package for all browsers |
+- **Chrome:** `chrome://extensions`, developer mode, **Load unpacked**.
+- **Opera:** `opera://extensions`, developer mode, **Load unpacked**.
+- **Firefox:** `about:debugging#/runtime/this-firefox`, **Load Temporary Add-on**, and pick `manifest.json`.
+  Firefox removes it when it closes.
 
-## Configuration
+## Privacy
 
-1. Click on the extension icon and go to **Options**
-2. Configure your Transmission server:
-   - **IP Address**: Your Transmission server address
-   - **Port**: RPC port (default: 9091)
-   - **Path**: RPC path (default: /transmission/rpc)
-   - **Username/Password**: If authentication is enabled
-   - **Use SSL**: Enable for HTTPS connections
+Nothing is collected. The extension talks to your server, and to a site only when you add a torrent from it.
+The details are in the [privacy policy](privacy.md).
 
-## Usage
+## Contribute
 
-- **Popup**: Click the extension icon to view and manage torrents
-- **Context Menu**: Right-click on any torrent/magnet link to add it
-- **Drag & Drop**: Drag torrent files onto the popup
-- **Search**: Click the magnifying glass icon to filter torrents by name
+Bug reports and pull requests are welcome. Branch from `develop`, and run `npm test` and `npm run lint` before
+you open the pull request.
 
-## Keyboard Shortcuts
+Forks are welcome too. If you publish one, please give it **its own name, icon and version numbers**, so that
+people can tell which extension they have and where to report a problem.
 
-| Shortcut | Action |
-| -------- | ------ |
-| `R` | Refresh torrent list |
-| `Ctrl+A` | Select/deselect all torrents |
-| `Ctrl+O` | Add torrent from file |
-| `Ctrl+U` | Add torrent from URL |
-| `Ctrl+I` | Show torrent properties |
-| `Ctrl+M` | Move selected torrents |
-| `F2` | Rename selected torrent |
-| `Ctrl+Shift+R` | Start all torrents |
-| `Ctrl+Shift+S` | Stop all torrents |
-| `Delete` | Remove selected torrents |
-| `Enter` | Start/stop selected torrents |
-| `Escape` | Close dialogs or file list |
+## Credits and license
 
----
-
-## Changelog
-
-> See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full release history.
-
-### Version 3.4.0 (August 2026)
-
-- **Deep audit: three review passes, ~150 verified bug fixes** — see
-  [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full list
-- **Firefox build repaired** — it declared a background type Firefox never
-  supported and could not be installed at all
-- **Security** — the Basic-auth header is scoped to the Transmission paths,
-  requests are not followed onto private addresses, and the background only
-  answers the extension's own pages
-
-### Version 3.3.0 (August 2026)
-
-- **Transmission 4.0-4.2 support**, with 2.x/3.x compatibility kept
-- **Sequential download** toggle, daemon version display, file count/content type in torrent details
-- **Web UI login fixed** and hardened - credentials injected as a header instead of leaking into the URL
-- **Backup/restore hardened**, with validation before repointing the extension at a different server
-- **All 24 languages fully translated**
-- Crash fix on the Server settings page, plus numerous correctness and security fixes
-- 351 tests (up from 157)
-
-### Version 3.2.0 (February 2026)
-
-- **Torrent Details dialog** with tabbed info (Info, Trackers, Seed Limits)
-- **Tracker management** and **per-torrent seed limits**
-- **Label filtering**, **resizable columns**, and 17 new server settings
-
-### Version 2.2.2 (Original)
-
-Last version from [Feverqwe/Transmission](https://github.com/Feverqwe/Transmission).
-
----
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Credits
-
-- Original project by [Feverqwe](https://github.com/Feverqwe)
-- Fork maintained by [mthcore](https://github.com/mthcore)
+Based on [Transmission](https://github.com/Feverqwe/Transmission) by [Feverqwe](https://github.com/Feverqwe), and
+maintained by [mthcore](https://github.com/mthcore). Released under the [MIT license](LICENSE).

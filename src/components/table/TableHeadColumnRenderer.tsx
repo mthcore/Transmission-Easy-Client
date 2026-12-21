@@ -1,7 +1,12 @@
-import React, { useCallback, ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React, { useCallback } from 'react';
 import { observer } from 'mobx-react';
-import { Column } from './TableHeadColumn';
+import type { Column } from './TableHeadColumn';
 import { useTableHeadColumn } from '../../hooks/useTableHeadColumn';
+import { getMessage } from '../../tools/i18n';
+
+/** The only headings with a short form: asking for any other is a missing message to the browser */
+const SHORT_HEADINGS = new Set(['OV_COL_ORDER', 'OV_COL_SEEDS_PEERS']);
 
 interface TableHeadColumnRendererProps {
   column: Column;
@@ -30,23 +35,16 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
     onToggleSelectAll,
   } = props;
 
-  const {
-    refTh,
-    handleDragStart,
-    handleDragOver,
-    handleDrop,
-    handleResizeClick,
-    handleResizeMouseDown,
-    handleSort,
-  } = useTableHeadColumn({
-    type,
-    column,
-    onMoveColumn,
-    onSaveColumns,
-    onSort,
-    isSorted,
-    sortDirection,
-  });
+  const { refTh, handleDragStart, handleDragOver, handleDrop, handleResizeMouseDown, handleSort } =
+    useTableHeadColumn({
+      type,
+      column,
+      onMoveColumn,
+      onSaveColumns,
+      onSort,
+      isSorted,
+      sortDirection,
+    });
 
   const handleSelectAll = useCallback(
     (_e: ChangeEvent<HTMLInputElement>) => {
@@ -62,7 +60,7 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
 
   const isFixedColumn = fixedColumns.includes(column.column);
 
-  let body: React.ReactNode = null;
+  let body: React.ReactNode;
   if (column.column === 'checkbox') {
     body = (
       <div>
@@ -70,7 +68,7 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
           checked={isSelectedAll}
           onChange={handleSelectAll}
           type="checkbox"
-          aria-label={chrome.i18n.getMessage('selectAll')}
+          aria-label={getMessage('selectAll')}
         />
       </div>
     );
@@ -79,7 +77,7 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
   } else {
     body = (
       <div>
-        {chrome.i18n.getMessage(column.lang + '_SHORT') || chrome.i18n.getMessage(column.lang)}
+        {getMessage(SHORT_HEADINGS.has(column.lang) ? column.lang + '_SHORT' : column.lang)}
       </div>
     );
   }
@@ -90,7 +88,7 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
   }
 
   const onClick = column.order ? handleSort : undefined;
-  const title = isFixedColumn ? '' : chrome.i18n.getMessage(column.lang);
+  const title = isFixedColumn ? '' : getMessage(column.lang);
 
   let ariaSort: 'ascending' | 'descending' | 'none' | undefined;
   if (column.order !== 0) {
@@ -123,7 +121,6 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
           role="separator"
           aria-orientation="vertical"
           draggable={false}
-          onClick={handleResizeClick}
           onMouseDown={handleResizeMouseDown}
         />
       )}

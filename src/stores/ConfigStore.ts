@@ -1,32 +1,11 @@
-import {
-  getPropertyMembers,
-  getSnapshot,
-  resolveIdentifier,
-  types,
-  Instance,
-  cast,
-} from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getPropertyMembers, getSnapshot, resolveIdentifier, types, cast } from 'mobx-state-tree';
 import { storageSet } from '../tools/chromeStorage';
 import getLogger from '../tools/getLogger';
+import { buildServerUrl } from '../tools/serverUrl';
 import { BG_UPDATE_INTERVAL, UI_UPDATE_INTERVAL } from '../constants';
 
 const logger = getLogger('ConfigStore');
-
-/**
- * Builds the daemon URL without Node's `url` module: importing it pulled qs and
- * punycode into both shipped bundles, whose Function-constructor calls make
- * every AMO review flag the add-on for eval usage.
- */
-function buildServerUrl(ssl: boolean, hostname: string, port: number, pathname: string): string {
-  const protocol = ssl ? 'https' : 'http';
-  // IPv6 literals are stored unbracketed (the RPC transport brackets them)
-  const host = hostname.includes(':') && !hostname.startsWith('[') ? `[${hostname}]` : hostname;
-  let path = pathname || '';
-  if (path && !path.startsWith('/')) {
-    path = `/${path}`;
-  }
-  return `${protocol}://${host}:${port}${path}`;
-}
 
 interface ColumnDef {
   column: string;
@@ -93,12 +72,13 @@ const defaultTorrentListColumnListPopup: ColumnDef[] = [
 ];
 
 const defaultFileListColumnList: ColumnDef[] = [
-  { column: 'checkbox', display: 1, order: 0, width: 33, lang: 'selectAll' },
-  { column: 'size', display: 1, order: 1, width: 62, lang: 'FI_COL_SIZE' },
-  { column: 'downloaded', display: 1, order: 1, width: 101, lang: 'OV_COL_DOWNLOADED' },
-  { column: 'done', display: 1, order: 1, width: 100, lang: 'OV_COL_DONE' },
-  { column: 'name', display: 1, order: 1, width: 342, lang: 'FI_COL_NAME' },
-  { column: 'prio', display: 1, order: 1, width: 100, lang: 'FI_COL_PRIO' },
+  { column: 'checkbox', display: 1, order: 0, width: 34, lang: 'selectAll' },
+  // The least it is given: it takes all the room the others leave
+  { column: 'name', display: 1, order: 1, width: 260, lang: 'FI_COL_NAME' },
+  { column: 'size', display: 1, order: 1, width: 82, lang: 'FI_COL_SIZE' },
+  { column: 'downloaded', display: 1, order: 1, width: 98, lang: 'OV_COL_DOWNLOADED' },
+  { column: 'done', display: 1, order: 1, width: 98, lang: 'OV_COL_DONE' },
+  { column: 'prio', display: 1, order: 1, width: 156, lang: 'FI_COL_PRIO' },
 ];
 
 const ColumnStore = types
@@ -126,6 +106,13 @@ const FilesColumnStore = types.compose('FilesColumnsStore', ColumnStore, types.m
 const FolderStore = types.model('FolderStore', {
   name: types.string,
   path: types.string,
+});
+
+/** Stop a torrent once it has seeded this long on this tracker */
+const SeedTimeRuleStore = types.model('SeedTimeRuleStore', {
+  tracker: types.string,
+  hours: types.number,
+  enabled: types.boolean,
 });
 
 const SelectedLabelStore = types
@@ -172,11 +159,21 @@ const ConfigStore = types
     badgeColor: types.optional(types.string, '0,0,0,0.40'),
 
     showFreeSpace: types.optional(types.boolean, true),
+    /** In percent of the disk; 0 turns a level off */
+    diskLowPercent: types.optional(types.number, 5),
+    diskCriticalPercent: types.optional(types.number, 1),
+    diskSpaceNotification: types.optional(types.boolean, false),
 
     searchQuery: types.optional(types.string, ''),
+    /** A folder of _locales, or '' to follow the browser */
+    language: types.optional(types.string, ''),
     theme: types.optional(types.enumeration(['light', 'dark', 'system']), 'system'),
+    /** How the torrent list is drawn: the table, or two lines per torrent */
+    layout: types.optional(types.enumeration(['classic', 'modern']), 'classic'),
 
     folders: types.array(FolderStore),
+
+    seedTimeLimits: types.array(SeedTimeRuleStore),
 
     isPopupMode: types.optional(types.boolean, false),
 
@@ -200,13 +197,12 @@ const ConfigStore = types
         by: types.string,
         direction: types.optional(types.number, 1),
       }),
-      { by: 'size' }
+      { by: 'name' }
     ),
 
     selectedLabel: types.optional(SelectedLabelStore, { label: 'ALL', custom: true }),
 
     detailPeerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
-    detailTrackerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
 
     configVersion: types.optional(types.number, 2),
   })
@@ -227,15 +223,6 @@ const ConfigStore = types
       },
       setPopupMode(isPopup: boolean) {
         self.isPopupMode = isPopup;
-      },
-      addFolder(path: string, name = '') {
-        self.folders.push({ path, name });
-        return storageSet({
-          folders: self.folders.toJSON(),
-        });
-      },
-      hasFolder(path: string): boolean {
-        return self.folders.some((folder) => folder.path === path);
       },
       moveTorrentsColumn(from: string, to: string) {
         const sourceColumns = self.isPopupMode ? self.torrentColumnsPopup : self.torrentColumns;
@@ -327,50 +314,31 @@ const ConfigStore = types
         Object.assign(self, obj);
         return storageSet(obj);
       },
-      removeFolders(selectedFolders: Instance<typeof FolderStore>[]) {
-        // Compute with live nodes (identity matching), assign snapshots: the
-        // same live-node-vs-snapshot pitfall as moveTorrentsColumn above
-        const remaining = removeItems(self.folders.slice(0), selectedFolders);
-        self.folders = cast(remaining.map((folder) => getSnapshot(folder)));
-        return storageSet({
-          folders: self.folders.toJSON(),
-        });
-      },
-      moveFolders(selectedFolders: Instance<typeof FolderStore>[], index: number) {
-        const reordered = moveItems(self.folders.slice(0), selectedFolders, index);
-        self.folders = cast(reordered.map((folder) => getSnapshot(folder)));
-        return storageSet({
-          folders: self.folders.toJSON(),
-        });
-      },
       setSearchQuery(query: string) {
         self.searchQuery = query;
-      },
-      setTheme(theme: 'light' | 'dark' | 'system') {
-        self.theme = theme;
-        return storageSet({ theme });
       },
       setDetailPeerWidths(widths: Record<string, number>) {
         self.detailPeerWidths = widths;
         return storageSet({ detailPeerWidths: widths });
-      },
-      setDetailTrackerWidths(widths: Record<string, number>) {
-        self.detailTrackerWidths = widths;
-        return storageSet({ detailTrackerWidths: widths });
       },
     };
   })
   .views((self) => {
     return {
       get url(): string {
-        return buildServerUrl(self.ssl, self.hostname, self.port, self.pathname);
+        return buildServerUrl(self);
       },
       get webUiUrl(): string {
         // Credentials are deliberately NOT embedded in the URL: browsers leak
         // them into DOM/history and don't apply them to the page's background
         // RPC requests. Authentication is injected as an Authorization header
         // by the background declarativeNetRequest rule (src/bg/webUiAuthRule.ts).
-        return buildServerUrl(self.ssl, self.hostname, self.port, self.webPathname);
+        return buildServerUrl({
+          ssl: self.ssl,
+          hostname: self.hostname,
+          port: self.port,
+          pathname: self.webPathname,
+        });
       },
       get activeTorrentColumns() {
         return self.isPopupMode ? self.torrentColumnsPopup : self.torrentColumns;
@@ -439,48 +407,9 @@ function moveColumn<T>(columns: T[], column: T, columnTarget: T): T[] {
   return columns;
 }
 
-function removeItems<T>(array: T[], items: T[]): T[] {
-  items.forEach((folder) => {
-    const pos = array.indexOf(folder);
-    if (pos !== -1) {
-      array.splice(pos, 1);
-    }
-  });
-  return array;
-}
-
-/**
- * Move the selected entries one step up (index < 0) or down. Each selected
- * entry moves by one position, so a non-contiguous selection keeps its
- * relative order — collapsing everything to a single insertion point used to
- * teleport later entries past unrelated ones.
- */
-function moveItems<T>(array: T[], items: T[], index: number): T[] {
-  const selected = new Set(items);
-  const up = index < 0;
-  // Walk from the edge the items move toward, so an already-moved neighbour
-  // blocks the next one instead of being leapfrogged
-  const positions = array
-    .map((item, pos) => (selected.has(item) ? pos : -1))
-    .filter((pos) => pos !== -1);
-  if (!up) positions.reverse();
-
-  for (const pos of positions) {
-    const target = up ? pos - 1 : pos + 1;
-    if (target < 0 || target >= array.length) continue;
-    if (selected.has(array[target])) continue;
-    [array[pos], array[target]] = [array[target], array[pos]];
-  }
-
-  return array;
-}
-
 const configKeys = Object.keys(getPropertyMembers(ConfigStore).properties);
 
 export type IConfigStore = Instance<typeof ConfigStore>;
-export type IColumnStore = Instance<typeof ColumnStore>;
-export type IFolderStore = Instance<typeof FolderStore>;
-export type ISelectedLabelStore = Instance<typeof SelectedLabelStore>;
 export default ConfigStore;
 export {
   configKeys,

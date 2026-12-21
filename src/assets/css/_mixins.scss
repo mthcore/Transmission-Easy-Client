@@ -10,9 +10,21 @@
 // confirm dialog means not knowing whether Enter says Yes or No.
 @mixin focus-ring {
   &:focus-visible {
-    outline: 2px solid var(--focus-ring, #2563eb);
-    outline-offset: 2px;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
   }
+}
+
+// Draws an icon in the text colour, so it follows the theme and what it sits on
+@mixin icon($url, $size) {
+  content: '';
+  flex: none;
+  display: block;
+  width: $size;
+  height: $size;
+  background: currentcolor;
+  -webkit-mask: url($url) center / contain no-repeat;
+  mask: url($url) center / contain no-repeat;
 }
 
 // Button base
@@ -52,14 +64,14 @@
 // Input focus
 @mixin input-focus {
   outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.15);
+  border-color: var(--text-color);
+  box-shadow: 0 0 0 3px rgba(140, 140, 135, 0.2);
 
   // The subtle halo above is invisible on both card backgrounds, so keyboard
   // focus still needs a real ring (pointer clicks don't trigger :focus-visible)
   &:focus-visible {
-    outline: 2px solid var(--focus-ring, #2563eb);
-    outline-offset: 2px;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -1px;
   }
 }
 
@@ -72,7 +84,7 @@
 
 // Card style
 @mixin card {
-  background: $card-bg;
+  background: var(--card-bg);
   border-radius: $radius;
   box-shadow: $shadow-md;
 }
@@ -96,4 +108,74 @@
   left: 0;
   right: 0;
   bottom: 0;
+}
+
+// Button of a window
+@mixin dialog-button {
+  height: 32px;
+  min-width: 92px;
+  padding: 0 14px;
+  border: 1px solid var(--edge-color);
+  border-radius: $radius-sm;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color $transition-base;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background-color: var(--hover-bg);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &.primary,
+  &.danger {
+    border-color: transparent;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+
+    &:focus-visible {
+      outline-offset: 2px;
+    }
+  }
+
+  &.primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+  }
+
+  // The red of the light theme in both: white is not readable on the other
+  &.danger {
+    background-color: $error-color;
+
+    &:hover:not(:disabled) {
+      background-color: #8f1d17;
+    }
+  }
+}
+
+// What can be typed in or opened
+@mixin dialog-field {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--edge-color);
+  border-radius: $radius-sm;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  font: inherit;
+
+  &:focus {
+    @include input-focus;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
 }

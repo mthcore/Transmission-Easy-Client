@@ -147,6 +147,15 @@ describe('createColumnSorter with column mapping', () => {
     ).toEqual(['A', 'C']);
   });
 
+  it('keeps torrents without an estimate last in both directions', () => {
+    const items = [
+      { name: 'A', eta: -1 },
+      { name: 'B', eta: 100 },
+      { name: 'C', eta: 50 },
+    ];
+    expect(sorter(items, 'eta', -1).map((i) => i.name)).toEqual(['B', 'C', 'A']);
+  });
+
   it('applies date handler (0 treated as Infinity)', () => {
     const items = [
       { name: 'A', addedTime: 0 },
@@ -168,5 +177,40 @@ describe('file column mapping', () => {
     ];
     const result = sorter(items, 'done', 1);
     expect(result.map((i) => i.name)).toEqual(['b.txt', 'a.txt']);
+  });
+});
+
+describe('the order of the names, which is remembered', () => {
+  const names = (list: string[]) => list.map((name, i) => ({ name, i }));
+
+  it('places a name that was not there the time before', () => {
+    const sorter = createColumnSorter();
+    sorter(names(['b', 'd']), 'name', 1);
+    const sorted = sorter(names(['d', 'c10', 'b', 'c9', 'A']), 'name', 1);
+    expect(sorted.map(({ name }) => name)).toEqual(['A', 'b', 'c9', 'c10', 'd']);
+  });
+
+  it('leaves names that differ by case or accents only as they came', () => {
+    const sorter = createColumnSorter();
+    const list = names(['é', 'b', 'E', 'e']);
+    expect(sorter(list, 'name', 1).map(({ name }) => name)).toEqual(['b', 'é', 'E', 'e']);
+    expect(sorter(list, 'name', -1).map(({ name }) => name)).toEqual(['é', 'E', 'e', 'b']);
+  });
+
+  it('does not mix the texts of two columns', () => {
+    const sorter = createColumnSorter();
+    const list = [
+      { name: 'a', path: 'z' },
+      { name: 'b', path: 'y' },
+    ];
+    expect(sorter(list, 'name', 1)[0].name).toBe('a');
+    expect(sorter(list, 'path', 1)[0].name).toBe('b');
+    expect(sorter(list, 'name', 1)[0].name).toBe('a');
+  });
+
+  it('still sorts once it has forgotten the names long gone', () => {
+    const sorter = createColumnSorter();
+    sorter(names(Array.from({ length: 1500 }, (_, i) => `old ${i}`)), 'name', 1);
+    expect(sorter(names(['b', 'a']), 'name', 1).map(({ name }) => name)).toEqual(['a', 'b']);
   });
 });

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import ConfigStore from '../../stores/ConfigStore';
 import type { BgMessage } from '../../types';
 
@@ -48,6 +48,7 @@ const CLIENT_METHODS = [
   'sendFiles',
   'getFreeSpace',
   'getFileList',
+  'getFileStates',
   'getPeers',
   'setPriority',
   'rename',
@@ -70,6 +71,7 @@ const CLIENT_METHODS = [
   'getTorrentDetails',
   'setTrackerList',
   'setSeedLimits',
+  'applySetting',
 ] as const;
 
 type ClientStub = Record<(typeof CLIENT_METHODS)[number], Mock>;
@@ -82,8 +84,15 @@ function createClientStub(): ClientStub {
   return client as ClientStub;
 }
 
-/** A message from one of the extension's own pages (popup/options) */
-const ownPageSender = { id: chrome.runtime.id } as chrome.runtime.MessageSender;
+/**
+ * A message from one of the extension's own pages (popup/options). The url is
+ * part of the fixture because Chrome always sets it — the boundary requires it
+ * rather than only checking it when present.
+ */
+const ownPageSender = {
+  id: chrome.runtime.id,
+  url: `${chrome.runtime.getURL('')}index.html#popup`,
+} as chrome.runtime.MessageSender;
 
 function dispatch(message: BgMessage, sender: chrome.runtime.MessageSender = ownPageSender) {
   const calls: ResponseBody[] = [];
@@ -147,6 +156,18 @@ describe('Bg.handleMessage — sender trust boundary', () => {
     await expect(responded).resolves.toEqual({ result: { from: 'updateSettings' } });
   });
 
+  it('ignores a sender that reports no url at all', () => {
+    // A url-less sender used to pass: the check only ran when sender.url was
+    // truthy, so anything claiming our extension id walked straight through to
+    // the daemon password.
+    const { returned, calls } = dispatch({ action: 'getConfigStore' }, {
+      id: chrome.runtime.id,
+    } as chrome.runtime.MessageSender);
+
+    expect(returned).toBeUndefined();
+    expect(calls).toHaveLength(0);
+  });
+
   it('ignores a message from another extension', () => {
     const { returned, calls } = dispatch({ action: 'getConfigStore' }, {
       id: 'some-other-extension',
@@ -198,27 +219,35 @@ describe('Bg.handleMessage — id actions', () => {
   });
 });
 
+/**
+ * These settings are dispatched from the descriptor table rather than from a
+ * case label, so what is asserted is the pair the table produces: the action
+ * name it forwards, and the message field it read the value from. That is the
+ * same property the per-method assertions pinned before — picking `enabled`
+ * for a boolean setter and `speed` for a speed setter — stated once per field
+ * kind instead of once per setting.
+ */
 describe('Bg.handleMessage — session setters', () => {
   it('unwraps `enabled` for boolean session setters', async () => {
     const { responded } = dispatch({ action: 'setDhtEnabled', enabled: false });
 
-    await expect(responded).resolves.toEqual({ result: { from: 'setDhtEnabled' } });
-    expect(client.setDhtEnabled).toHaveBeenCalledWith(false);
+    await expect(responded).resolves.toEqual({ result: { from: 'applySetting' } });
+    expect(client.applySetting).toHaveBeenCalledWith('setDhtEnabled', false);
   });
 
   it('unwraps `speed` for speed setters', async () => {
     const { responded } = dispatch({ action: 'setAltUploadSpeedLimit', speed: 512 });
 
     await responded;
-    expect(client.setAltUploadSpeedLimit).toHaveBeenCalledWith(512);
-    expect(client.setDownloadSpeedLimit).not.toHaveBeenCalled();
+    expect(client.applySetting).toHaveBeenCalledWith('setAltUploadSpeedLimit', 512);
+    expect(client.applySetting).toHaveBeenCalledTimes(1);
   });
 
   it('unwraps `value` for numeric session setters', async () => {
     const { responded } = dispatch({ action: 'setPeerLimitGlobal', value: 240 });
 
     await responded;
-    expect(client.setPeerLimitGlobal).toHaveBeenCalledWith(240);
+    expect(client.applySetting).toHaveBeenCalledWith('setPeerLimitGlobal', 240);
   });
 
   it('unwraps `filename` for script setters', async () => {
@@ -228,21 +257,24 @@ describe('Bg.handleMessage — session setters', () => {
     });
 
     await responded;
-    expect(client.setScriptTorrentDoneFilename).toHaveBeenCalledWith('/opt/done.sh');
+    expect(client.applySetting).toHaveBeenCalledWith(
+      'setScriptTorrentDoneFilename',
+      '/opt/done.sh'
+    );
   });
 
   it('unwraps `mode` for setEncryption', async () => {
     const { responded } = dispatch({ action: 'setEncryption', mode: 'required' });
 
     await responded;
-    expect(client.setEncryption).toHaveBeenCalledWith('required');
+    expect(client.applySetting).toHaveBeenCalledWith('setEncryption', 'required');
   });
 
   it('passes 0 through instead of dropping it', async () => {
     const { responded } = dispatch({ action: 'setAltSpeedTimeBegin', value: 0 });
 
     await responded;
-    expect(client.setAltSpeedTimeBegin).toHaveBeenCalledWith(0);
+    expect(client.applySetting).toHaveBeenCalledWith('setAltSpeedTimeBegin', 0);
   });
 });
 
@@ -306,6 +338,14 @@ describe('Bg.handleMessage — torrent detail / 4.x actions', () => {
 
     await dispatch({ action: 'updateTorrentList' }).responded;
     expect(client.updateTorrents).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('updateTorrentList keeps the raw answer of the server to itself', async () => {
+    client.updateTorrents.mockResolvedValueOnce({ arguments: { torrents: [{ id: 1 }] } });
+
+    expect(await dispatch({ action: 'updateTorrentList' }).responded).toEqual({
+      result: undefined,
+    });
   });
 });
 
@@ -426,14 +466,14 @@ describe('Bg.handleMessage — init gating', () => {
     await flush();
     // Still waiting for init: no answer yet, and the client was never touched.
     expect(calls).toHaveLength(0);
-    expect(client.setAltSpeedEnabled).not.toHaveBeenCalled();
+    expect(client.applySetting).not.toHaveBeenCalled();
 
     // init completes and installs the client, exactly as the config autorun does.
     bg.client = client;
     init.resolve();
 
-    await expect(responded).resolves.toEqual({ result: { from: 'setAltSpeedEnabled' } });
-    expect(client.setAltSpeedEnabled).toHaveBeenCalledWith(true);
+    await expect(responded).resolves.toEqual({ result: { from: 'applySetting' } });
+    expect(client.applySetting).toHaveBeenCalledWith('setAltSpeedEnabled', true);
   });
 
   it('reports "Client not initialized" through {error} when init finished without a client', async () => {
@@ -485,5 +525,73 @@ describe('Bg.handleMessage — init gating', () => {
 
     expect(returned).toBe(true);
     expect(response.error).toMatchObject({ message: 'Client not initialized' });
+  });
+});
+
+describe('Bg.handleMessage — a page that outlived the service worker', () => {
+  /**
+   * Such a page holds a cursor from the previous worker, so it gets a snapshot.
+   * Taken at once, that snapshot came from a store whose first list had not
+   * arrived: the page's selection, file panel and open dialog were wiped by an
+   * empty list that said nothing about the daemon.
+   */
+  const handle = bg as unknown as {
+    firstListSettled: Promise<void>;
+    bgStorePathLine: { id?: number; getDelta: Mock };
+  };
+
+  afterEach(() => {
+    vi.useRealTimers();
+    handle.firstListSettled = Promise.resolve();
+  });
+
+  const flush = async () => {
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+  };
+
+  it('is answered only once the first list of this worker has settled', async () => {
+    let settle!: () => void;
+    handle.firstListSettled = new Promise<void>((resolve) => {
+      settle = resolve;
+    });
+    handle.bgStorePathLine.id = 999;
+
+    const { responded } = dispatch({ action: 'getBgStoreDelta', id: 12, patchId: 4 });
+    await flush();
+    expect(handle.bgStorePathLine.getDelta).not.toHaveBeenCalled();
+
+    settle();
+    await responded;
+    expect(handle.bgStorePathLine.getDelta).toHaveBeenCalledWith(12, 4);
+  });
+
+  it('does not wait forever on a daemon that never answers', async () => {
+    vi.useFakeTimers();
+    handle.firstListSettled = new Promise<void>(() => {});
+    handle.bgStorePathLine.id = 999;
+
+    const { responded } = dispatch({ action: 'getBgStoreDelta', id: 12, patchId: 4 });
+    await vi.advanceTimersByTimeAsync(10_000);
+
+    await expect(responded).resolves.toHaveProperty('result');
+  });
+
+  it('answers a page on its first sync at once', async () => {
+    // Nothing on screen to lose, and no reason to sit on a spinner
+    handle.firstListSettled = new Promise<void>(() => {});
+    handle.bgStorePathLine.id = 999;
+
+    const { responded } = dispatch({ action: 'getBgStoreDelta', id: null, patchId: null });
+
+    await expect(responded).resolves.toHaveProperty('result');
+  });
+
+  it('answers a page of the current worker at once', async () => {
+    handle.firstListSettled = new Promise<void>(() => {});
+    handle.bgStorePathLine.id = 12;
+
+    const { responded } = dispatch({ action: 'getBgStoreDelta', id: 12, patchId: 4 });
+
+    await expect(responded).resolves.toHaveProperty('result');
   });
 });

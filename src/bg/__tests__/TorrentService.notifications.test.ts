@@ -12,11 +12,14 @@ type Torrent = {
 
 /** Stub store keeping the pieces of TorrentStore the service reads */
 function createClientStore() {
-  const torrents = new Map<number, Torrent>();
+  // Keyed by string, as MST maps are. It used to be keyed by number here,
+  // which is a shape the real store never had — the fake was agreeing with the
+  // service's declared contract rather than with the store it stands in for.
+  const torrents = new Map<string, Torrent>();
   return {
     torrents,
     get torrentIds() {
-      return Array.from(torrents.keys());
+      return Array.from(torrents.values()).map((t) => t.id);
     },
     get incompleteTorrentIds() {
       return Array.from(torrents.values())
@@ -27,7 +30,7 @@ function createClientStore() {
     syncChanges: vi.fn(),
     sync: vi.fn((incoming: Torrent[]) => {
       torrents.clear();
-      for (const t of incoming) torrents.set(t.id, t);
+      for (const t of incoming) torrents.set(String(t.id), t);
     }),
     currentSpeed: { downloadSpeed: 0, uploadSpeed: 0 },
     speedRoll: { add: vi.fn(), setData: vi.fn(), data: [] },
@@ -131,8 +134,13 @@ describe('TorrentService completion notifications', () => {
       Object.assign(storage, items);
       cb();
     }) as never);
-    vi.mocked(chrome.storage.local.remove).mockImplementation(((_keys: unknown, cb: () => void) =>
-      cb()) as never);
+    vi.mocked(chrome.storage.local.remove).mockImplementation(((
+      keys: string | string[],
+      cb: () => void
+    ) => {
+      for (const key of Array.isArray(keys) ? keys : [keys]) delete storage[key];
+      cb();
+    }) as never);
   });
 
   it('stays silent on the very first poll of a server', async () => {
@@ -243,6 +251,43 @@ describe('TorrentService completion notifications', () => {
     expect(second.notifier.torrentCompleteNotify).not.toHaveBeenCalled();
   });
 
+  it('does not replay completions that happened while notifications were off', async () => {
+    // The baseline used to freeze at the moment notifications were turned off,
+    // so everything that finished meanwhile still looked like a torrent we had
+    // watched finish, and arrived as a burst on the first poll after re-enabling
+    const url = 'http://nas:9091/rpc';
+
+    const watching = makeService(url, [rawTorrent(1, 'aaa', 0.5)]);
+    await watching.service.updateTorrents(true);
+
+    const off = makeService(url, [rawTorrent(1, 'aaa', 1)], { showNotifications: false });
+    await off.service.updateTorrents(true);
+    expect(off.notifier.torrentCompleteNotify).not.toHaveBeenCalled();
+
+    const back = makeService(url, [rawTorrent(1, 'aaa', 1)]);
+    await back.service.updateTorrents(true);
+    expect(back.notifier.torrentCompleteNotify).not.toHaveBeenCalled();
+
+    // ...and it does not start announcing it on the poll after that either
+    const later = makeService(url, [rawTorrent(1, 'aaa', 1)]);
+    await later.service.updateTorrents(true);
+    expect(later.notifier.torrentCompleteNotify).not.toHaveBeenCalled();
+  });
+
+  it('still announces a torrent that finishes after notifications come back on', async () => {
+    const url = 'http://nas:9091/rpc';
+
+    const off = makeService(url, [rawTorrent(1, 'aaa', 0.5)], { showNotifications: false });
+    await off.service.updateTorrents(true);
+
+    const back = makeService(url, [rawTorrent(1, 'aaa', 0.5)]);
+    await back.service.updateTorrents(true);
+
+    const done = makeService(url, [rawTorrent(1, 'aaa', 1)]);
+    await done.service.updateTorrents(true);
+    expect(done.notifier.torrentCompleteNotify).toHaveBeenCalledTimes(1);
+  });
+
   it('coalesces periodic polls but never downgrades a forced refresh', async () => {
     const { service, transport, requests, release } = makeService(
       'http://nas:9091/rpc',
@@ -265,5 +310,57 @@ describe('TorrentService completion notifications', () => {
     expect(transport.sendAction).toHaveBeenCalledTimes(2);
     // The forced request must not carry the 'recently-active' filter
     expect(requests).toContain(undefined);
+  });
+});
+
+describe('TorrentService — when a delta is allowed', () => {
+  /**
+   * 'recently-active' only updates torrents already in the store, so it is
+   * only correct on top of a full list this instance applied itself, within
+   * the current daemon session.
+   */
+  it('asks for the full list first, even on a periodic poll', async () => {
+    // A woken service worker starts with an empty store. The delta it used to
+    // ask for held only active torrents, and completion tracking forgot the rest
+    const { service, requests } = makeService('http://nas:9091/rpc', [rawTorrent(1, 'aaa', 1)]);
+    await service.updateTorrents(false);
+    expect(requests).toEqual([undefined]);
+  });
+
+  it('switches to deltas once a full list was applied', async () => {
+    const { service, requests } = makeService('http://nas:9091/rpc', [rawTorrent(1, 'aaa', 1)]);
+    await service.updateTorrents(false);
+    await service.updateTorrents(false);
+    expect(requests).toEqual([undefined, 'recently-active']);
+  });
+
+  it('goes back to a full list after a daemon session change', async () => {
+    const { service, requests } = makeService('http://nas:9091/rpc', [rawTorrent(1, 'aaa', 1)]);
+    await service.updateTorrents(false);
+    service.resetResponseTime();
+    await service.updateTorrents(false);
+    expect(requests).toEqual([undefined, undefined]);
+  });
+
+  it('does not let a delta in flight across the session change reopen the window', async () => {
+    // The request that met the 409 is re-sent unchanged, so its answer used to
+    // re-stamp the window the token refresh had just closed. Idle torrents then
+    // kept ids the restarted daemon had given to other torrents.
+    const { service, requests, release } = makeService(
+      'http://nas:9091/rpc',
+      [rawTorrent(1, 'aaa', 1)],
+      { deferResponse: true }
+    );
+    const first = service.updateTorrents(false);
+    release();
+    await first;
+    const delta = service.updateTorrents(false);
+    service.resetResponseTime(); // the token refresh, mid-request
+    release();
+    await delta;
+    const next = service.updateTorrents(false);
+    release();
+    await next;
+    expect(requests).toEqual([undefined, 'recently-active', undefined]);
   });
 });

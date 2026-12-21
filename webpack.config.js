@@ -1,12 +1,11 @@
 require('./builder/defaultBuildEnv');
 const {DefinePlugin, ProvidePlugin} = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const {CleanWebpackPlugin} = require('clean-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
+const transformManifest = require('./builder/transformManifest');
 
 const outputPath = BUILD_ENV.outputPath;
 const mode = BUILD_ENV.mode;
@@ -20,12 +19,16 @@ const config = {
     index: './src/pages/index',
     options: './src/pages/Options',
     tabUrlFetch: './src/tabUrlFetch',
+    // Context-menu capture for JS download buttons (see ContextMenu.onCapture)
+    ctxTarget: './src/ctxTarget',
+    tabCapture: './src/tabCapture',
+    tabCaptureMain: './src/tabCaptureMain',
   },
   output: {
     filename: '[name].js',
     chunkFilename: '[name].chunk.js',
     path: path.join(outputPath, 'src'),
-    clean: false,
+    clean: true,
     environment: {
       // Every browser this ships to has globalThis, so webpack can stop
       // emitting its `new Function("return this")` fallback — which AMO's
@@ -35,6 +38,8 @@ const config = {
   },
   mode: mode,
   devtool: devtool,
+  // The files are read from the disk, not downloaded: advice on size is for sites
+  performance: { hints: false },
   optimization: {
     // Enable module concatenation for smaller bundles
     concatenateModules: true,
@@ -45,11 +50,13 @@ const config = {
       // Only split chunks for index and options, NOT for bg (service worker needs single file)
       chunks: chunk => ['index', 'options'].includes(chunk.name),
       cacheGroups: {
-        // Vendor chunk for node_modules shared between index and options
+        // node_modules used by both index and options. What only one of them uses
+        // stays with it: the popup would otherwise read the router of the options
         vendor: {
           test: /[\\/]node_modules[\\/]/,
           name: 'vendor',
           chunks: chunk => ['index', 'options'].includes(chunk.name),
+          minChunks: 2,
           priority: 20,
           reuseExistingChunk: true,
         },
@@ -87,14 +94,6 @@ const config = {
           },
         },
         extractComments: false,
-      }),
-      new CssMinimizerPlugin({
-        minimizerOptions: {
-          preset: ['default', {
-            discardComments: { removeAll: true },
-            normalizeWhitespace: true,
-          }],
-        },
       }),
     ],
   },
@@ -140,17 +139,25 @@ const config = {
         use: [
           MiniCssExtractPlugin.loader,
           'css-loader',
+          // Also what minifies the CSS: Sass compresses it in production
           'sass-loader'
         ]
       },
       {
-        test: /\.(gif|png|svg)$/,
+        test: /\.(gif|png|svg|webp)$/,
         type: 'asset',
         parser: {
           dataUrlCondition: {
             maxSize: 8192
           }
         }
+      },
+      {
+        test: /\.woff2$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'assets/fonts/[name][ext]',
+        },
       },
     ]
   },
@@ -167,63 +174,21 @@ const config = {
     }
   },
   plugins: [
-    new CleanWebpackPlugin({
-      cleanStaleWebpackAssets: false,
-      cleanOnceBeforeBuildPatterns: [
-        outputPath,
-      ]
-    }),
     new CopyWebpackPlugin({
       patterns: [
         {
           from: './src/manifest.json',
-          transform: (content) => {
-            const manifest = JSON.parse(content);
-            if (browser === 'firefox') {
-              // Firefox V3: add gecko settings, remove Chrome-specific
-              delete manifest.minimum_chrome_version;
-              // Firefox has no extension service workers: an MV3 add-on
-              // declaring only background.service_worker is REJECTED at install
-              // ("background.service_worker is currently disabled"). The bundle
-              // is a classic script, so an event page runs it as-is.
-              manifest.background = {
-                scripts: [manifest.background.service_worker],
-              };
-              // addons-linter makes a missing id a hard ERROR on MV3
-              // (ADDON_ID_REQUIRED), so AMO rejects the upload at validation.
-              // It MUST equal the GUID of the existing AMO listing, which the
-              // release workflow also passes as FIREFOX_ADDON_GUID — set that
-              // same value in FIREFOX_ADDON_ID for release builds; the default
-              // below only keeps local builds lintable.
-              const addonId = process.env.FIREFOX_ADDON_ID || 'transmission-easy-client@mthcore';
-              manifest.browser_specific_settings = {
-                gecko: {
-                  id: addonId,
-                  // 140 is the first release where BOTH pieces work: host
-                  // permissions granted at install (127+) and the data
-                  // collection metadata below (140+). Declaring 127 made
-                  // addons-linter warn that the consent data is ignored.
-                  strict_min_version: '140.0',
-                  // Required by AMO since 2025-11: declare that nothing is collected
-                  data_collection_permissions: {
-                    required: ['none'],
-                  },
-                },
-                // Android got data_collection_permissions two releases later
-                gecko_android: {
-                  strict_min_version: '142.0',
-                },
-              };
-              // navigator.clipboard.writeText outside a user gesture needs this
-              // on Firefox (Chrome grants it implicitly to extension pages)
-              manifest.permissions = [...manifest.permissions, 'clipboardWrite'];
-            }
-            return JSON.stringify(manifest, null, 4);
-          }
+          // The per-browser rewrite lives in builder/transformManifest.js so it
+          // can be unit-tested: it decides whether the add-on installs at all,
+          // and the test suite cannot otherwise see this code path.
+          transform: (content) =>
+            JSON.stringify(transformManifest(JSON.parse(content), browser), null, 4)
         },
         {from: './src/assets/icons', to: './assets/icons'},
         {from: './src/assets/img/notification_*.png', to: './assets/img/[name][ext]'},
         {from: './src/_locales', to: './_locales'},
+        // The font licence has to travel with the font files
+        {from: './src/assets/fonts/fira-sans/OFL.txt', to: './assets/fonts/OFL.txt'},
       ]
     }),
     new MiniCssExtractPlugin({

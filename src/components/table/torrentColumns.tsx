@@ -1,10 +1,14 @@
-import React, { ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
+import React from 'react';
 import TorrentName from '../TorrentName';
 import ProgressBar from '../ProgressBar';
+import progressClass from '../../tools/progressClass';
 import type { Torrent } from '../../types/stores';
+import { getMessage } from '../../tools/i18n';
 
 export interface TorrentColumnCtx {
   torrent: Torrent;
+  selected: boolean;
   handleSelect: (e: ChangeEvent<HTMLInputElement>) => void;
   handleStart: () => void;
   handleStop: () => void;
@@ -15,14 +19,9 @@ export interface TorrentColumnCtx {
 type ColumnRenderer = (ctx: TorrentColumnCtx, width: number) => React.ReactNode;
 
 const torrentColumnRenderers: Record<string, ColumnRenderer> = {
-  checkbox: ({ torrent, handleSelect }) => (
+  checkbox: ({ torrent, selected, handleSelect }) => (
     <td key="checkbox" className="checkbox">
-      <input
-        checked={torrent.selected}
-        onChange={handleSelect}
-        type="checkbox"
-        aria-label={torrent.name}
-      />
+      <input checked={selected} onChange={handleSelect} type="checkbox" aria-label={torrent.name} />
     </td>
   ),
 
@@ -30,7 +29,7 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     // Build a rich tooltip with key torrent info
     const tipLines: string[] = [torrent.name];
     if (torrent.isPrivate) {
-      tipLines.push(`[${chrome.i18n.getMessage('DT_PRIVATE')}]`);
+      tipLines.push(`[${getMessage('DT_PRIVATE')}]`);
     }
     if (torrent.directory) {
       tipLines.push(torrent.directory);
@@ -39,9 +38,7 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
       tipLines.push(torrent.hash);
     }
     if (torrent.sizeWhenDoneStr && torrent.sizeWhenDoneStr !== torrent.sizeStr) {
-      tipLines.push(
-        `${chrome.i18n.getMessage('OV_COL_SIZE_WHEN_DONE')}: ${torrent.sizeWhenDoneStr}`
-      );
+      tipLines.push(`${getMessage('OV_COL_SIZE_WHEN_DONE')}: ${torrent.sizeWhenDoneStr}`);
     }
     const title = tipLines.join('\n');
 
@@ -51,7 +48,7 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
       metaBadge = (
         <span
           className="torrent-badge metadata"
-          title={`${chrome.i18n.getMessage('DT_METADATA')} ${(torrent.metadataPercentComplete * 100).toFixed(0)}%`}
+          title={`${getMessage('DT_METADATA')} ${(torrent.metadataPercentComplete * 100).toFixed(0)}%`}
         >
           M
         </span>
@@ -81,7 +78,7 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     const sizeWhenDone = torrent.sizeWhenDoneStr;
     const title =
       sizeWhenDone !== torrent.sizeStr
-        ? `${torrent.sizeStr} (${chrome.i18n.getMessage('OV_COL_SIZE_WHEN_DONE')}: ${sizeWhenDone})`
+        ? `${torrent.sizeStr} (${getMessage('OV_COL_SIZE_WHEN_DONE')}: ${sizeWhenDone})`
         : torrent.sizeStr;
     return (
       <td key="size" className="size">
@@ -103,10 +100,9 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
   ),
 
   done: ({ torrent }) => {
-    const progressClass = torrent.isSeeding ? 'seeding' : 'downloading';
     return (
       <td key="done" className="done">
-        <ProgressBar progressStr={torrent.progressStr} progressClass={progressClass} />
+        <ProgressBar progressStr={torrent.progressStr} progressClass={progressClass(torrent)} />
       </td>
     );
   },
@@ -114,8 +110,10 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
   status: ({ torrent }) => {
     let errorIcon: React.ReactNode = null;
     const errorMessage = torrent.errorMessage;
-    // A tracker warning (errorCode 1) still shows its text in the tooltip via
-    // errorMessage, but only real errors get the red icon
+    // Only real errors (errorCode > 1) get the red icon; a tracker warning
+    // (errorCode 1) surfaces through the cell tooltip below instead — without
+    // that fallback its text was unreachable anywhere in the list, because
+    // stateText never contains it.
     if (errorMessage && torrent.hasError) {
       errorIcon = (
         <i className="error_icon" title={errorMessage} role="img" aria-label={errorMessage} />
@@ -123,7 +121,7 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     }
     return (
       <td key="status" className="status">
-        <div title={torrent.stateText}>
+        <div title={errorMessage ? `${torrent.stateText} — ${errorMessage}` : torrent.stateText}>
           {errorIcon}
           {torrent.stateText}
         </div>
@@ -164,13 +162,16 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
   ),
 
   eta: ({ torrent }) => {
+    // No estimate is no news for a torrent that is not downloading: '∞' on
+    // every stopped or seeding row read as if each would take forever
+    const etaStr = torrent.eta >= 0 || torrent.isDownloading ? torrent.etaStr : '';
     const etaIdleStr = torrent.etaIdleStr;
     const title = etaIdleStr
-      ? `${torrent.etaStr} (${chrome.i18n.getMessage('DT_ETA_IDLE')}: ${etaIdleStr})`
-      : torrent.etaStr;
+      ? `${etaStr || '-'} (${getMessage('DT_ETA_IDLE')}: ${etaIdleStr})`
+      : etaStr;
     return (
       <td key="eta" className="eta">
-        <div title={title}>{torrent.etaStr}</div>
+        <div title={title}>{etaStr}</div>
       </td>
     );
   },
@@ -235,22 +236,23 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     </td>
   ),
 
-  actions: ({ handleStart, handleStop, isStarting, isStopping }) => (
+  // Both stay usable; the one with nothing to do is only dimmed
+  actions: ({ torrent, handleStart, handleStop, isStarting, isStopping }) => (
     <td key="actions" className="actions">
       <div className="btns">
         <button
           onClick={handleStart}
-          title={chrome.i18n.getMessage('ML_START')}
-          aria-label={chrome.i18n.getMessage('ML_START')}
-          className={`start${isStarting ? ' btn-loading' : ''}`}
+          title={getMessage('ML_START')}
+          aria-label={getMessage('ML_START')}
+          className={`start${torrent.isStopped ? '' : ' idle'}${isStarting ? ' btn-loading' : ''}`}
           type="button"
           disabled={isStarting}
         />
         <button
           onClick={handleStop}
-          title={chrome.i18n.getMessage('ML_STOP')}
-          aria-label={chrome.i18n.getMessage('ML_STOP')}
-          className={`stop${isStopping ? ' btn-loading' : ''}`}
+          title={getMessage('ML_STOP')}
+          aria-label={getMessage('ML_STOP')}
+          className={`stop${torrent.isStopped ? ' idle' : ''}${isStopping ? ' btn-loading' : ''}`}
           type="button"
           disabled={isStopping}
         />

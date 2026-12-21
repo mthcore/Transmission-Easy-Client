@@ -2,8 +2,36 @@
 const MAGNET = /magnet:\?[^\s"'<>\\]+/gi;
 const NAMES_A_TORRENT = /[?&]xt(?:\.\d+)?=urn:bt[im]h:[a-z0-9]/i;
 
+/**
+ * What tells two magnets apart: the v1 hash when there is one, so that a
+ * hybrid magnet, which carries both, is the same torrent as its v1 form
+ */
 const topic = (magnet: string): string =>
-  (/urn:bt[im]h:([a-z0-9]+)/i.exec(magnet)?.[1] ?? magnet).toLowerCase();
+  (
+    /urn:btih:([a-z0-9]+)/i.exec(magnet)?.[1] ??
+    /urn:btmh:([a-z0-9]+)/i.exec(magnet)?.[1] ??
+    magnet
+  ).toLowerCase();
+
+/**
+ * As the daemon reads it: it knows 'magnet:?' and 'xt=urn:btih:' in small
+ * letters only. And without what closes the sentence the magnet was written
+ * in: "(magnet:?…)." left a hash two characters too long.
+ */
+function tidy(magnet: string): string {
+  let tidied = magnet
+    .replace(/^magnet:/i, 'magnet:')
+    .replace(
+      /([?&])xt(\.\d+)?=urn:bt([im])h:/gi,
+      (_, sep: string, n = '', kind: string) => `${sep}xt${n}=urn:bt${kind.toLowerCase()}h:`
+    )
+    .replace(/[.,;:!?]+$/, '');
+  for (const [open, close] of ['()', '[]']) {
+    const count = (c: string) => tidied.split(c).length - 1;
+    while (tidied.endsWith(close) && count(close) > count(open)) tidied = tidied.slice(0, -1);
+  }
+  return tidied.replace(/[.,;:!?]+$/, '');
+}
 
 /**
  * Every different magnet in a text, a page's source included: there the '&'
@@ -12,7 +40,8 @@ const topic = (magnet: string): string =>
 export function findMagnets(text: string): string[] {
   const plain = text.replace(/&amp;|&#0*38;|&#x0*26;|\\u0026/gi, '&').replace(/\\u003d/gi, '=');
   const found = new Map<string, string>();
-  for (const [magnet] of plain.matchAll(MAGNET)) {
+  for (const [match] of plain.matchAll(MAGNET)) {
+    const magnet = tidy(match);
     if (NAMES_A_TORRENT.test(magnet) && !found.has(topic(magnet))) found.set(topic(magnet), magnet);
   }
   return [...found.values()];
@@ -20,7 +49,7 @@ export function findMagnets(text: string): string[] {
 
 /** The magnet an address is, or carries: 'https://out.example/?url=magnet%3A…' */
 export function magnetFromUrl(url: string): string | undefined {
-  if (/^magnet:/i.test(url)) return url;
+  if (/^magnet:/i.test(url)) return findMagnets(url)[0] ?? url;
   if (!/magnet(?::|%3A)/i.test(url)) return undefined;
   const direct = findMagnets(url)[0];
   try {

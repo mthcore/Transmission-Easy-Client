@@ -21,6 +21,22 @@ describe('parseTrackerHost', () => {
     expect(parseTrackerHost('tracker.example.org/announce')).toBe('tracker.example.org');
   });
 
+  it('writes a host in another script the way its announce URLs give it', () => {
+    const host = parseTrackerHost('Трекер.рф');
+    expect(host).toBe(announceHost('https://трекер.рф/announce'));
+    expect(seedTimeLimitFor([host ?? ''], [{ tracker: host ?? '', hours: 1, enabled: true }])).toBe(
+      3600
+    );
+    expect(isSeedTimeRule({ tracker: host, hours: 1, enabled: true })).toBe(true);
+  });
+
+  it('takes a tracker known by its IPv6 address, with or without brackets', () => {
+    const announced = announceHost('http://[2001:db8::1]:6969/announce');
+    expect(parseTrackerHost('2001:DB8::1')).toBe(announced);
+    expect(parseTrackerHost('http://[2001:db8::1]:6969/announce')).toBe(announced);
+    expect(isSeedTimeRule({ tracker: announced, hours: 1, enabled: true })).toBe(true);
+  });
+
   it('drops a trailing dot', () => {
     expect(parseTrackerHost('example.org.')).toBe('example.org');
   });

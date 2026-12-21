@@ -217,6 +217,9 @@ export default class SettingsDraft {
     const edited = this.edits.get(key);
     const spec = numberSpec(key);
     if (!spec) return typeof edited === 'string' && !UNTRIMMED.has(key) ? edited.trim() : edited;
+    // Its switch off, the field is hidden, and writing it would turn the
+    // switch back on at the daemon
+    if (spec.gate && !this.value(spec.gate)) return undefined;
     const value = parseNumber(edited as string);
     return isInRange(value, spec) ? toStored(value, spec) : undefined;
   }

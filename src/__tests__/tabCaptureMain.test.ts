@@ -189,4 +189,19 @@ describe('tabCaptureMain hooks', () => {
     expect(await blobAt.get(opened[0][0] as string)?.text()).toBe('%PDF-1.7');
     await disarm('n6');
   });
+
+  it('captures a torrent written into a data: address byte by byte', async () => {
+    await arm('n7');
+    const bytes = [
+      ...new TextEncoder().encode(TORRENT.replace('aaaa', '\u0000\u0000\u0000\u0000')),
+    ];
+    bytes[bytes.indexOf(0)] = 0xff; // a byte no text has, as torrent hashes do
+    const encoded = bytes.map((b) => '%' + b.toString(16).padStart(2, '0')).join('');
+    const captured = waitForMessage((d) => d.__tecCapture === true && d.type === 'captured');
+    expect(window.open('data:application/x-bittorrent,' + encoded)).toBeNull();
+
+    const got = Uint8Array.from(atob((await captured).base64 as string), (c) => c.charCodeAt(0));
+    expect([...got]).toEqual(bytes);
+    await disarm('n7');
+  });
 });

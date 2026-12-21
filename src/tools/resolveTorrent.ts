@@ -77,8 +77,9 @@ export default async function resolveTorrent(
       }
     }
     if (found.magnet) return { url: found.magnet };
-    if (found.several) throw new ErrorWithCode('Several torrents', 'SEVERAL_TORRENTS');
+    // The link chosen among several said why it failed: a login, a refusal
     if (failure && codeOf(failure) !== 'NOT_A_TORRENT') throw failure;
+    if (found.several) throw new ErrorWithCode('Several torrents', 'SEVERAL_TORRENTS');
     throw found.login
       ? new ErrorWithCode('Login page', 'LOGIN_NEEDED')
       : new ErrorWithCode('Not a torrent', 'NOT_A_TORRENT');

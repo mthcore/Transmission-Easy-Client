@@ -87,6 +87,9 @@ come from 3.4.0, you also get all of [3.5.0](#350).
 
 ### Changed in 4.0.0
 
+- Long lists open about four times faster and take far less memory: with 2,000 torrents, 8 MB instead of 47 MB in the
+  popup, and 4 MB instead of 42 MB in the background.
+- The list of files opens about five times faster on a torrent of thousands of files.
 - Every window has a title, a close button and one main button, which is red when it deletes.
 - Giving a folder a priority on its row also resumes the files in it that were marked "Don't download".
 

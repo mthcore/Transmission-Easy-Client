@@ -13,7 +13,7 @@ interface TorrentListStore {
 }
 
 /** What one torrent of the list answers to, whichever layout draws it */
-export function useTorrentRow(torrent: Torrent) {
+export function useTorrentRow({ id }: Torrent, selected: boolean) {
   const rootStore = useRootStore();
   const torrentListStore = rootStore?.torrentList as TorrentListStore | undefined;
   const { isLoading: isStarting, withLoading: withStartLoading } = useLoading();
@@ -21,26 +21,26 @@ export function useTorrentRow(torrent: Torrent) {
 
   const handleSelect = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
-      if (!torrent.selected) {
+      if (!selected) {
         if (e.nativeEvent instanceof MouseEvent && (e.nativeEvent as MouseEvent).shiftKey) {
-          torrentListStore?.addMultipleSelectedId(torrent.id);
+          torrentListStore?.addMultipleSelectedId(id);
         } else {
-          torrentListStore?.addSelectedId(torrent.id);
+          torrentListStore?.addSelectedId(id);
         }
       } else {
-        torrentListStore?.removeSelectedId(torrent.id);
+        torrentListStore?.removeSelectedId(id);
       }
     },
-    [torrent, torrentListStore]
+    [id, selected, torrentListStore]
   );
 
   const handleStart = useCallback(() => {
-    report(withStartLoading(() => torrent.start()));
-  }, [torrent, withStartLoading]);
+    report(withStartLoading(() => Promise.resolve(rootStore.client?.torrentsStart([id]))));
+  }, [rootStore, id, withStartLoading]);
 
   const handleStop = useCallback(() => {
-    report(withStopLoading(() => torrent.stop()));
-  }, [torrent, withStopLoading]);
+    report(withStopLoading(() => Promise.resolve(rootStore.client?.torrentsStop([id]))));
+  }, [rootStore, id, withStopLoading]);
 
   // Double-clicks bubbling from interactive cells must not open the file
   // list: double-clicking a row checkbox (or a start/stop button that
@@ -50,9 +50,9 @@ export function useTorrentRow(torrent: Torrent) {
       const target = e.target as HTMLElement;
       if (target.closest('input, button, a, select, label')) return;
       e.preventDefault();
-      rootStore?.createFileList(torrent.id);
+      rootStore?.createFileList(id);
     },
-    [rootStore, torrent.id]
+    [rootStore, id]
   );
 
   return { handleSelect, handleStart, handleStop, handleDoubleClick, isStarting, isStopping };

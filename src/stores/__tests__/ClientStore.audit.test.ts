@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { Instance } from 'mobx-state-tree';
-import { types, destroy } from 'mobx-state-tree';
+import { types, destroy, onPatch } from 'mobx-state-tree';
 import ClientStore from '../ClientStore';
 
 const syncClientMock = vi.fn(() => Promise.resolve());
@@ -193,13 +193,22 @@ describe('ClientStore — counts and totals', () => {
   });
 });
 
-describe('ClientStore — sync keeps nodes it can', () => {
-  it('keeps the node when the incoming snapshot carries no hash', () => {
-    const r = createRoot([makeTorrent({ id: 1, hashString: 'aaa' })]);
-    const node = r.client.torrents.get('1');
-    r.client.syncChanges([makeTorrent({ id: 1, name: 'renamed' })]);
-    expect(r.client.torrents.get('1')).toBe(node);
-    expect(r.client.torrents.get('1')?.name).toBe('renamed');
+describe('ClientStore — sync replaces only what changed', () => {
+  it('leaves alone a torrent the report says nothing new about', () => {
+    const r = createRoot([makeTorrent({ id: 1, labels: ['a'] }), makeTorrent({ id: 2 })]);
+    const [idle, moving] = [r.client.torrents.get('1'), r.client.torrents.get('2')];
+    const patches: string[] = [];
+    onPatch(r as never, ({ path }) => patches.push(path));
+
+    r.client.syncChanges([
+      makeTorrent({ id: 1, labels: ['a'] }),
+      makeTorrent({ id: 2, name: 'renamed' }),
+    ]);
+
+    expect(r.client.torrents.get('1')).toBe(idle);
+    expect(r.client.torrents.get('2')).not.toBe(moving);
+    expect(r.client.torrents.get('2')?.name).toBe('renamed');
+    expect(patches).toEqual(['/client/torrents/2']);
   });
 
   it('sync with an empty list removes everything', () => {

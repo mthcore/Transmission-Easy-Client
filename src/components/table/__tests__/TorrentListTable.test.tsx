@@ -47,6 +47,8 @@ const store = vi.hoisted(() => ({
   config: undefined as unknown,
   torrentList: {
     sortedTorrents: [] as { id: number }[],
+    visibleCount: 0,
+    _selectedIdsSet: new Set<number>(),
     isSelectedAll: false,
     toggleSelectAll: vi.fn(),
   },
@@ -90,6 +92,8 @@ beforeEach(() => {
   };
   store.torrentList = {
     sortedTorrents: Array.from({ length: 100 }, (_, id) => ({ id })),
+    visibleCount: 100,
+    _selectedIdsSet: new Set([1]),
     isSelectedAll: false,
     toggleSelectAll: vi.fn(),
   };
@@ -112,6 +116,12 @@ describe('TorrentListTable — windowing', () => {
     draw();
 
     expect(document.querySelectorAll('[data-testid="row"]')).toHaveLength(3);
+  });
+
+  it('tells each row whether it is selected', () => {
+    draw();
+
+    expect(rows.current.map((props) => props.selected)).toEqual([false, true, false]);
   });
 
   it('renders the slice the window asks for, not the first rows', () => {

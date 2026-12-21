@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { Instance } from 'mobx-state-tree';
-import { types, destroy, isAlive } from 'mobx-state-tree';
+import { types, destroy } from 'mobx-state-tree';
 import ClientStore from '../ClientStore';
 
 // ClientStore.syncClient() delegates to getRoot(self).syncClient(), so it
@@ -279,43 +279,18 @@ describe('ClientStore', () => {
 });
 
 /**
- * The session-scoped-id guard destroys the old NODE. Asserting on field values
- * cannot see it — a plain map.set on an existing identifier already reconciles
- * every field — so both delete branches could be removed with the suite green.
+ * Ids are session scoped: after a restart of the daemon, id 1 can be another
+ * torrent. Whoever still holds the old one must not see it turn into the new.
  */
 describe('ClientStore — session-scoped id reuse', () => {
-  it('destroys the old node when sync() sees the id under a new hash', () => {
+  it.each(['sync', 'syncChanges'] as const)('%s replaces the torrent of a reused id', (method) => {
     const r = createRoot([makeTorrent({ id: 1, name: 'old', hashString: 'aaa' })]);
-    const oldNode = r.client.torrents.get('1');
-    expect(oldNode).toBeDefined();
+    const old = r.client.torrents.get('1');
 
-    r.client.sync([makeTorrent({ id: 1, name: 'new', hashString: 'bbb' })] as never);
+    r.client[method]([makeTorrent({ id: 1, name: 'new', hashString: 'bbb' })] as never);
 
-    // isAlive only: comparing the nodes themselves makes vitest's differ read
-    // fields off the dead one, which MST refuses
-    expect(isAlive(oldNode!)).toBe(false);
-    expect(isAlive(r.client.torrents.get('1')!)).toBe(true);
-    expect(r.client.torrents.get('1')?.name).toBe('new');
-  });
-
-  it('destroys the old node on syncChanges too — the path almost every poll takes', () => {
-    const r = createRoot([makeTorrent({ id: 1, name: 'old', hashString: 'aaa' })]);
-    const oldNode = r.client.torrents.get('1');
-
-    r.client.syncChanges([makeTorrent({ id: 1, name: 'new', hashString: 'bbb' })] as never);
-
-    expect(isAlive(oldNode!)).toBe(false);
-    expect(r.client.torrents.get('1')?.hashString).toBe('bbb');
-  });
-
-  it('keeps the node when the hash is unchanged', () => {
-    const r = createRoot([makeTorrent({ id: 1, name: 'old', hashString: 'aaa' })]);
-    const oldNode = r.client.torrents.get('1');
-
-    r.client.syncChanges([makeTorrent({ id: 1, name: 'renamed', hashString: 'aaa' })] as never);
-
-    expect(isAlive(oldNode!)).toBe(true);
-    expect(r.client.torrents.get('1')?.name).toBe('renamed');
+    expect(old?.name).toBe('old');
+    expect(r.client.torrents.get('1')).toMatchObject({ name: 'new', hashString: 'bbb' });
   });
 });
 

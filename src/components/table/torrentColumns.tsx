@@ -8,6 +8,7 @@ import { getMessage } from '../../tools/i18n';
 
 export interface TorrentColumnCtx {
   torrent: Torrent;
+  selected: boolean;
   handleSelect: (e: ChangeEvent<HTMLInputElement>) => void;
   handleStart: () => void;
   handleStop: () => void;
@@ -18,14 +19,9 @@ export interface TorrentColumnCtx {
 type ColumnRenderer = (ctx: TorrentColumnCtx, width: number) => React.ReactNode;
 
 const torrentColumnRenderers: Record<string, ColumnRenderer> = {
-  checkbox: ({ torrent, handleSelect }) => (
+  checkbox: ({ torrent, selected, handleSelect }) => (
     <td key="checkbox" className="checkbox">
-      <input
-        checked={torrent.selected}
-        onChange={handleSelect}
-        type="checkbox"
-        aria-label={torrent.name}
-      />
+      <input checked={selected} onChange={handleSelect} type="checkbox" aria-label={torrent.name} />
     </td>
   ),
 

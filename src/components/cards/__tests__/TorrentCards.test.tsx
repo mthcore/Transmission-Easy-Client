@@ -22,6 +22,8 @@ const store = vi.hoisted(() => ({
   },
   torrentList: {
     sortedTorrents: [] as unknown[],
+    visibleCount: 0,
+    _selectedIdsSet: new Set<number>(),
     selectedIds: [] as number[],
     isSelectedAll: false,
     toggleSelectAll: vi.fn(),
@@ -38,7 +40,6 @@ const torrent = (state: Record<string, unknown> = {}) => ({
   id: 7,
   name: 'debian.iso',
   directory: '/data',
-  selected: false,
   hasError: false,
   errorMessage: '',
   isChecking: false,
@@ -55,13 +56,12 @@ const torrent = (state: Record<string, unknown> = {}) => ({
   etaStr: '46s',
   downloadSpeedStr: '6.2 MB/s',
   uploadSpeedStr: '',
-  start: vi.fn(() => Promise.resolve()),
-  stop: vi.fn(() => Promise.resolve()),
   ...state,
 });
 
 const draw = (...list: ReturnType<typeof torrent>[]) => {
   store.torrentList.sortedTorrents = list;
+  store.torrentList.visibleCount = list.length;
   store.client.torrents = new Map(list.map((one) => [one.id, one]));
   return render(<TorrentCards />);
 };
@@ -117,16 +117,14 @@ describe('TorrentCard', () => {
   });
 
   it('stops what runs and starts what is stopped', async () => {
-    const running = torrent();
-    const stopped = torrent({ id: 8, name: 'b.iso', isStopped: true });
-    draw(running, stopped);
+    draw(torrent(), torrent({ id: 8, name: 'b.iso', isStopped: true }));
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'ML_STOP: debian.iso' }));
       fireEvent.click(screen.getByRole('button', { name: 'ML_START: b.iso' }));
     });
 
-    expect(running.stop).toHaveBeenCalledOnce();
-    expect(stopped.start).toHaveBeenCalledOnce();
+    expect(store.client.torrentsStop).toHaveBeenCalledExactlyOnceWith([7]);
+    expect(store.client.torrentsStart).toHaveBeenCalledExactlyOnceWith([8]);
   });
 
   it('opens the files on a double click, but not from its controls', () => {

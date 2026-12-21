@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import React, { useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { getMessage } from '../../tools/i18n';
 import type { ServerConnection } from '../../tools/serverUrl';
 import type { ProbeStatus } from '../../types/probe';
@@ -47,7 +47,7 @@ interface ScreenProps {
 const Screen = ({ title, intro, children, actions, aside, onSubmit }: ScreenProps) => {
   const form = useRef<HTMLFormElement>(null);
   // Each step is a new screen: the keyboard starts at what it asks for
-  useEffect(() => form.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(), []);
+  useLayoutEffect(() => form.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(), []);
   return (
     <form
       ref={form}

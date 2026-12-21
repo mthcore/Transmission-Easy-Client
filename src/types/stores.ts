@@ -38,15 +38,13 @@ export interface TorrentSnapshot {
   isFinished?: boolean;
   metadataPercentComplete?: number;
   peersConnected?: number;
-  labels?: string[];
+  labels?: readonly string[];
   bandwidthPriority?: number;
   sequentialDownload?: boolean;
 }
 
 // Torrent store views (computed properties)
 export interface TorrentViews {
-  start(): Promise<void>;
-  stop(): Promise<void>;
   readonly remaining: number;
   readonly remainingStr: string;
   readonly isCompleted: boolean;
@@ -72,7 +70,6 @@ export interface TorrentViews {
   readonly errorMessage: string;
   /** True only for real errors (codes 2/3), not a tracker warning (1) */
   readonly hasError: boolean;
-  readonly selected: boolean;
   readonly isStopped: boolean;
   readonly isQueuedToCheckFiles: boolean;
   readonly isChecking: boolean;
@@ -109,7 +106,6 @@ export interface FileViews {
   readonly sizeStr: string;
   readonly downloadedStr: string;
   readonly level: number;
-  readonly selected: boolean;
   readonly nameParts: string[];
 }
 

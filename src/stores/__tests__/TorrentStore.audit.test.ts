@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { types } from 'mobx-state-tree';
+import { describe, it, expect } from 'vitest';
+import { getSnapshot, types } from 'mobx-state-tree';
 import TorrentStore from '../TorrentStore';
 import { getLocale } from '../../tools/i18n';
 
@@ -32,42 +32,22 @@ function snapshot(overrides: Record<string, unknown> = {}) {
 const create = (overrides: Record<string, unknown> = {}) =>
   TorrentStore.create(snapshot(overrides) as never);
 
-describe('TorrentStore — start / stop go through the client with this id', () => {
-  const torrentsStart = vi.fn(() => Promise.resolve());
-  const torrentsStop = vi.fn(() => Promise.resolve());
-  const Root = types.model('Root', {
-    client: types.model('Client', { t: types.map(TorrentStore) }).actions(() => ({
-      torrentsStart,
-      torrentsStop,
-    })),
+describe('TorrentStore — one plain object per torrent', () => {
+  const Root = types.model('Root', { t: types.map(TorrentStore) });
+
+  it('carries its data and nothing else to the pages', () => {
+    const root = Root.create({ t: { 1: snapshot({ labels: ['a'] }) as never } });
+    const sent = JSON.parse(JSON.stringify(getSnapshot(root)));
+    expect(sent.t['1']).toMatchObject(snapshot({ labels: ['a'] }));
+    expect(Object.keys(sent.t['1'])).not.toContain('stateText');
+    expect(getSnapshot(Root.create(sent))).toEqual(getSnapshot(root));
   });
 
-  it('start() asks the client to start only this torrent', async () => {
-    const root = Root.create({ client: { t: { 5: snapshot({ id: 5 }) as never } } });
-    await root.client.t.get('5')!.start();
-    expect(torrentsStart).toHaveBeenCalledWith([5]);
-  });
-
-  it('stop() asks the client to stop only this torrent', async () => {
-    const root = Root.create({ client: { t: { 5: snapshot({ id: 5 }) as never } } });
-    await root.client.t.get('5')!.stop();
-    expect(torrentsStop).toHaveBeenCalledWith([5]);
-  });
-});
-
-describe('TorrentStore — selected', () => {
-  const Root = types.model('Root', {
-    t: types.map(TorrentStore),
-    torrentList: types.frozen<{ _selectedIdsSet: Set<number> }>(),
-  });
-
-  it('reads the selection from the root list store', () => {
-    const root = Root.create({
-      t: { 1: snapshot({ id: 1 }), 2: snapshot({ id: 2 }) } as never,
-      torrentList: { _selectedIdsSet: new Set([2]) },
-    });
-    expect(root.t.get('1')!.selected).toBe(false);
-    expect(root.t.get('2')!.selected).toBe(true);
+  it('refuses what is no torrent', () => {
+    expect(TorrentStore.is({ id: 1 })).toBe(false);
+    expect(TorrentStore.is({ name: 'x' })).toBe(false);
+    expect(TorrentStore.is(null)).toBe(false);
+    expect(TorrentStore.is(snapshot())).toBe(true);
   });
 });
 

@@ -36,7 +36,7 @@ const Root = types
       self.client.torrents.delete(String(id));
     },
     putTorrent(torrent: Record<string, unknown>) {
-      self.client.torrents.put(torrent as never);
+      self.client.torrents.set(String(torrent.id), torrent as never);
     },
     setSearch(query: string) {
       self.config.searchQuery = query;

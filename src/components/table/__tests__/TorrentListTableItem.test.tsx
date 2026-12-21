@@ -64,9 +64,6 @@ afterEach(cleanup);
 function torrent(overrides: Record<string, unknown> = {}) {
   return {
     id: 7,
-    selected: false,
-    start: vi.fn().mockResolvedValue(undefined),
-    stop: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
 }
@@ -86,7 +83,7 @@ beforeEach(() => {
 });
 
 const draw = (props: Record<string, unknown> = {}) =>
-  render(<TorrentListTableItem torrent={torrent() as never} {...props} />);
+  render(<TorrentListTableItem torrent={torrent() as never} selected={false} {...props} />);
 
 const checkbox = () => document.querySelector('input[type="checkbox"]') as HTMLInputElement;
 const row = () => document.querySelector('tr') as HTMLTableRowElement;
@@ -108,14 +105,14 @@ describe('TorrentListTableItem — selecting', () => {
   });
 
   it('removes a row that was already selected', () => {
-    draw({ torrent: torrent({ selected: true }) as never });
+    draw({ selected: true });
     fireEvent.click(checkbox());
 
     expect(store.torrentList.removeSelectedId).toHaveBeenCalledWith(7);
   });
 
   it('ignores shift when deselecting, which is not a range', () => {
-    draw({ torrent: torrent({ selected: true }) as never });
+    draw({ selected: true });
     fireEvent.click(checkbox(), { shiftKey: true });
 
     expect(store.torrentList.removeSelectedId).toHaveBeenCalledWith(7);
@@ -123,7 +120,7 @@ describe('TorrentListTableItem — selecting', () => {
   });
 
   it('marks a selected row so the styling can follow', () => {
-    draw({ torrent: torrent({ selected: true }) as never });
+    draw({ selected: true });
 
     expect(row().className).toContain('selected');
   });

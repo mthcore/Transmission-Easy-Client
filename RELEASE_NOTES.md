@@ -4,7 +4,7 @@ The newest version comes first. A feature that needs a recent server says so in 
 
 | Version | Date |
 | --- | --- |
-| [4.0.0](#400) | December 2026 |
+| [4.0.0](#400) | December 21, 2026 |
 | [3.5.0](#350) | Not released on its own, included in 4.0.0 |
 | [3.4.0](#340) | August 22, 2026 |
 | [3.3.1](#331) | August 21, 2026 |
@@ -18,7 +18,7 @@ The newest version comes first. A feature that needs a recent server says so in 
 
 ## 4.0.0
 
-_December 2026_
+_December 21, 2026_
 
 A guided first connection, a modern layout, a new settings page, and every window redone. If you
 come from 3.4.0, you also get all of [3.5.0](#350).

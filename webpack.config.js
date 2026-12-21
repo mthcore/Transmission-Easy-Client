@@ -50,11 +50,13 @@ const config = {
       // Only split chunks for index and options, NOT for bg (service worker needs single file)
       chunks: chunk => ['index', 'options'].includes(chunk.name),
       cacheGroups: {
-        // Vendor chunk for node_modules shared between index and options
+        // node_modules used by both index and options. What only one of them uses
+        // stays with it: the popup would otherwise read the router of the options
         vendor: {
           test: /[\\/]node_modules[\\/]/,
           name: 'vendor',
           chunks: chunk => ['index', 'options'].includes(chunk.name),
+          minChunks: 2,
           priority: 20,
           reuseExistingChunk: true,
         },

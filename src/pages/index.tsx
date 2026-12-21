@@ -1,4 +1,3 @@
-import 'rc-select/assets/index.css';
 import '../assets/css/stylesheet.scss';
 import React, { Fragment, useEffect, useCallback, useState, type ReactNode } from 'react';
 import Menu from '../components/menu/Menu';

@@ -41,7 +41,6 @@
     "mobx-react": "^10.0.4",
     "mobx-state-tree": "^9.0.5",
     "promise-limit": "^2.7.0",
-    "rc-select": "^14.16.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",

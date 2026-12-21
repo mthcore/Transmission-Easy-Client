@@ -268,4 +268,15 @@ describe('tabUrlFetch — sharing the page with other scripts', () => {
     await import('../tabUrlFetch');
     expect(addListener.mock.calls.length).toBe(before);
   });
+
+  it('listens again in place of a copy an update left behind', async () => {
+    // The old copy stays in the page after the extension is updated, but its
+    // extension is gone: its runtime has no id any more, and nothing answers
+    window.tabUrlFetch = () => Boolean(undefined);
+    const addListener = vi.mocked(chrome.runtime.onMessage.addListener);
+    const before = addListener.mock.calls.length;
+    vi.resetModules();
+    await import('../tabUrlFetch');
+    expect(addListener.mock.calls.length).toBe(before + 1);
+  });
 });

@@ -92,7 +92,7 @@ declare global {
 
         const contentLength = response.headers.get('Content-Length');
         if (contentLength && parseInt(contentLength, 10) > MAX_FETCH_SIZE) {
-          throw new ErrorWithCode(`Size is more then 10mb`, 'FILE_SIZE_EXCEEDED');
+          throw new ErrorWithCode(`Size is more than 10 MB`, 'FILE_SIZE_EXCEEDED');
         }
 
         const safeResponse = {

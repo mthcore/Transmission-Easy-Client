@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Розширення додає веб-інтерфейс Transmission до вашого браузера"
+        "message": "Керуйте сервером Transmission: додавайте торенти та magnet-посилання правим кліком, стежте за завантаженням, обирайте файли."
     },
     "lang": {
         "message": "uk"

@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Η επέκταση προσθέτει τη διεπαφή ιστού του Transmission στον περιηγητή σας"
+        "message": "Ελέγξτε τον διακομιστή Transmission: προσθήκη torrent και magnet με δεξί κλικ, παρακολούθηση λήψεων, επιλογή αρχείων και ορίων."
     },
     "lang": {
         "message": "el"

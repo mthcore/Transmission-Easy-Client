@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Tarayıcınıza Transmission web arayüzü ekler"
+        "message": "Transmission sunucunuzu yönetin: sağ tıkla torrent ve magnet ekleyin, indirmeleri izleyin, dosyaları ve sınırları seçin."
     },
     "lang": {
         "message": "tr"

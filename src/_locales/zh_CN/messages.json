@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "扩展添加Transmission的网页图形用户界面在网页浏览器"
+        "message": "远程管理您的 Transmission 服务器：右键添加种子和磁力链接，查看下载进度，选择文件，设置限速。"
     },
     "lang": {
         "message": "zh-CN"

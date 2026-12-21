@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Rozszerzenie dodające interfejs Transmission do przeglądarki"
+        "message": "Steruj serwerem Transmission: dodawaj torrenty i magnety prawym przyciskiem, śledź pobieranie, wybieraj pliki i limity."
     },
     "lang": {
         "message": "pl"

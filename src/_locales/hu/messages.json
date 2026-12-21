@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "A bővítmény hozzáadja a Transmission webes felületét a böngészőhöz"
+        "message": "Irányítsa Transmission szerverét: torrentek és magnetek hozzáadása jobb kattintással, letöltések követése, fájlok, korlátok."
     },
     "lang": {
         "message": "hu"

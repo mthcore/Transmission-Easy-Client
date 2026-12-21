@@ -3,7 +3,7 @@
         "message": "Transmission Easy Client"
     },
     "appDesc": {
-        "message": "Extension add Transmission web GUI in your web browser"
+        "message": "Remote control for your Transmission server: add torrents and magnets with a right-click, follow downloads, pick files, set limits."
     },
     "lang": {
         "message": "en"

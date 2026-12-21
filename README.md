@@ -14,40 +14,93 @@
   &nbsp;|&nbsp; <a href="https://github.com/mthcore/Transmission-Easy-Client/issues">Report a problem</a>
 </p>
 
-| Classic layout | Modern layout |
-| --- | --- |
-| ![The list of torrents in the classic layout](docs/screenshots/1-classic.png) | ![The same list in the modern layout](docs/screenshots/2-modern.png) |
-| **The files of a torrent** | **Speed limits, in the dark theme** |
-| ![The files of a torrent in their folders](docs/screenshots/6-files.png) | ![The menu of speed limits](docs/screenshots/3-dark.png) |
-| **Adding by URL** | **Settings** |
-| ![The window that adds a torrent by URL, with its options](docs/screenshots/4-add.png) | ![The settings page](docs/screenshots/5-settings.png) |
+## Features
 
-## What it does
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/1-classic.png" alt="The list of torrents in the classic layout"></td>
+<td width="50%">
 
-**Add torrents**
+### Follow your downloads
 
-- Right-click a link, a magnet, a hash or a download button on a web page, then **Add in Transmission**.
-  It also works with links that do not end in `.torrent` and on sites you are signed in to.
-- From the popup: paste one or more links, magnets or hashes, or pick or drop `.torrent` files.
-- Choose the folder, the priority, the labels, and whether the torrent starts at once.
+- **Progress, speed, ratio and time left** of each torrent
+- **Search** by name, and **sort** on any column
+- **Filters** by state and by label
+- **Notification** when a download completes
+- **Speeds, totals and free disk space** at the bottom
 
-**Follow and sort them**
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/4-add.png" alt="The window that adds a torrent by URL, with its options"></td>
+<td width="50%">
 
-- Two layouts, classic and modern, each in light and dark.
-- Search, sort, and filter by state or by label.
-- Get a notification when a download completes or when the disk fills up.
+### Add torrents
 
-**Control each torrent**
+- **Right-click** a link, a magnet or a download button, then **Add in Transmission**
+- **Selected text**: a magnet, a link or a hash
+- **Several links** pasted at once
+- **`.torrent` files**, picked or dropped on the popup
+- **Sites you are signed in to**, with your session
+- **Options for a link**: folder, priority, labels, start paused, sequential download
 
-- Choose files and priorities, for one file or a whole folder.
-- Edit trackers, and set speed, peer and seeding limits.
-- Stop seeding after a given time, by tracker.
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/6-files.png" alt="The files of a torrent in their folders"></td>
+<td width="50%">
 
-**Control the server**
+### Manage a torrent
 
-- Limit a speed by clicking on it, or switch to the temporary limits.
-- Change the server settings without leaving the browser: queue, folders, network, schedule, scripts.
-- Back up your settings as text, or to your browser account.
+- **Files in their folders**: choose what to download and give priorities
+- **Start, stop, check, move or remove** one torrent or a whole selection
+- **Trackers and peers**: see their state, edit the trackers
+- **Limits of its own** for speed, peers, ratio and idle time
+- **Rename it**, give it labels, change its place in the queue
+
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/3-dark.png" alt="The menu of speed limits, in the dark theme"></td>
+<td width="50%">
+
+### Control speed and disk space
+
+- **Speed limits** in one click, from 50 kB/s to 50 MB/s or your own value
+- **Temporary limits**, by hand or on a schedule
+- **Automatic stop of seeding** at a ratio, or after a time set for each tracker
+- **Low disk space** shown in orange, then red, with a notification if you want one
+
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/2-modern.png" alt="The list of torrents in the modern layout"></td>
+<td width="50%">
+
+### Make it yours
+
+- **Two layouts**: classic, in columns, or modern, on two lines
+- **Light and dark themes**, or the one of your system
+- **24 languages**, changed from the menu
+- **[Keyboard shortcuts](#keyboard-shortcuts)** for the common actions
+
+</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/5-settings.png" alt="The settings page"></td>
+<td width="50%">
+
+### Set up the server
+
+- **Guided first connection** in the popup
+- **Server settings**: folders, queue, network, port, blocklist, scripts
+- **Search** through all the settings
+- **Backup** as text or in your browser account
+- **Diagnostics** that list the recent errors
+
+</td>
+</tr>
+</table>
 
 ## Install
 

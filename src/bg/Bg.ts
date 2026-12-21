@@ -121,6 +121,7 @@ class Bg {
         ];
 
         if (dep.length) {
+          this.client?.destroy();
           this.bgStore.flushClient();
           this.client = new TransmissionClient(this);
           // session-get first so the daemon's rpc-version is known before the

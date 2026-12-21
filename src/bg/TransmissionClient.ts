@@ -112,13 +112,16 @@ class TransmissionClient {
       getShowNotifications: () => bgStore.requireConfig().showDownloadCompleteNotifications,
       // Only pay for trackerStats when a column that displays it is visible
       getNeedsTrackerStats: () => bgStore.requireConfig().needsTrackerStats,
+      isRetired: () => this.retired,
     });
 
     this.fileService = new FileService(this.transport);
 
-    this.settingsService = new SettingsService(this.transport, (settings) =>
-      bgStore.client.setSettings(settings)
-    );
+    // bgStore.client is read when the answer comes: by then it may be the
+    // store of the server that replaced this one
+    this.settingsService = new SettingsService(this.transport, (settings) => {
+      if (!this.retired) bgStore.client.setSettings(settings);
+    });
 
     this.seedTimeLimitService = new SeedTimeLimitService(
       this.transport,
@@ -134,6 +137,9 @@ class TransmissionClient {
       notifier: bg,
     });
   }
+
+  /** Set once another server took over: an answer still on its way is dropped */
+  private retired = false;
 
   private versionPromise: Promise<void> | null = null;
 
@@ -335,8 +341,9 @@ class TransmissionClient {
     return this.settingsService.portTest(ipProtocol);
   }
 
+  /** Called when another server takes over */
   destroy(): void {
-    // Cleanup
+    this.retired = true;
   }
 }
 

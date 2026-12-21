@@ -206,3 +206,28 @@ describe('TorrentService rpc-version compat', () => {
     });
   });
 });
+
+describe('TorrentService after another server took over', () => {
+  it('leaves the new store alone when the old list arrives', async () => {
+    const sendAction = vi.fn().mockResolvedValue({
+      result: 'success',
+      arguments: { torrents: [{ id: 1, name: 'from the old server' }] },
+    });
+    const clientStore = createClientStore();
+    let retired = false;
+    const service = new TorrentService({
+      transport: { sendAction, rpcVersion: 17 } as never,
+      clientStore: clientStore as never,
+      notifier: createNotifier(),
+      getShowNotifications: () => false,
+      isRetired: () => retired,
+    });
+
+    const late = service.updateTorrents();
+    retired = true;
+    await late;
+
+    expect(clientStore.sync).not.toHaveBeenCalled();
+    expect(clientStore.speedRoll.add).not.toHaveBeenCalled();
+  });
+});

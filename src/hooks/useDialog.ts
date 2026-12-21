@@ -101,7 +101,9 @@ export function useDialog(onClose: () => void): RefObject<HTMLDivElement | null>
     // escape the modal onto the page behind it.
     const getFocusable = () =>
       Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-        (el) => !el.hasAttribute('disabled')
+        // Tab skips what is taken out of the order, such as the tabs not
+        // shown: counted, the last of them let Tab out of the window
+        (el) => !el.hasAttribute('disabled') && el.tabIndex >= 0
       );
 
     const focusableElements = getFocusable();

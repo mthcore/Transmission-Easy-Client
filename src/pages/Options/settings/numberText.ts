@@ -18,9 +18,13 @@ export function formatNumber(value: number): string {
   return String(Math.round(value * 1000) / 1000).replace('.', decimalSeparator());
 }
 
-/** Reads a number typed with a comma or a point; NaN for anything else */
-export function parseNumber(text: string): number {
+/**
+ * Reads a number typed with a comma or a point; NaN for anything else. In a
+ * whole-number field either can only be a thousands sign: '1,000' is no 1
+ */
+export function parseNumber(text: string, spec?: NumberSpec): number {
   const trimmed = text.trim();
+  if (spec?.integer && /[.,]/.test(trimmed)) return NaN;
   return /^\d+(?:[.,]\d+)?$/.test(trimmed) ? Number(trimmed.replace(',', '.')) : NaN;
 }
 

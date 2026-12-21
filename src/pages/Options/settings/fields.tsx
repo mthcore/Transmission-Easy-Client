@@ -112,9 +112,10 @@ interface NumberFieldProps extends FieldProps {
 export const NumberField = observer(({ name, label, unit, end }: NumberFieldProps) => {
   const draft = useDraft();
   const row = useRow();
-  const { min, max } = NUMBERS[name];
+  const spec = NUMBERS[name];
+  const { min, max } = spec;
   const text = draft.text(name);
-  const value = parseNumber(text);
+  const value = parseNumber(text, spec);
   const invalid = draft.problem(name) !== '';
   return (
     <span className={classes('field number', invalid && 'invalid')}>

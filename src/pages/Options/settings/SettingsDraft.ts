@@ -134,7 +134,7 @@ export default class SettingsDraft {
 
   step(key: NumberKey, direction: 1 | -1): void {
     const spec: NumberSpec = NUMBERS[key];
-    const current = parseNumber(this.text(key));
+    const current = parseNumber(this.text(key), spec);
     const next = Number.isNaN(current) ? spec.min : current + direction * spec.step;
     this.edit(key, formatNumber(Math.min(spec.max, Math.max(spec.min, next))));
   }
@@ -170,7 +170,7 @@ export default class SettingsDraft {
     const spec = numberSpec(key);
     if (spec) {
       if (spec.gate && !this.value(spec.gate)) return '';
-      if (isInRange(parseNumber(this.text(key as NumberKey)), spec)) return '';
+      if (isInRange(parseNumber(this.text(key as NumberKey), spec), spec)) return '';
       return getMessage(spec.integer ? 'numberRange' : 'numberRangeDecimal', [
         formatNumber(spec.min),
         formatNumber(spec.max),
@@ -220,7 +220,7 @@ export default class SettingsDraft {
     // Its switch off, the field is hidden, and writing it would turn the
     // switch back on at the daemon
     if (spec.gate && !this.value(spec.gate)) return undefined;
-    const value = parseNumber(edited as string);
+    const value = parseNumber(edited as string, spec);
     return isInRange(value, spec) ? toStored(value, spec) : undefined;
   }
 

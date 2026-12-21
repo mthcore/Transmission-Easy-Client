@@ -128,7 +128,7 @@ const Menu = observer(() => {
       // Same guard as the page-level shortcuts: opening a file picker on top of
       // a modal (and stacking a second dialog behind it) is never wanted
       if (rootStore?.dialogs.size) return;
-      if ((e.ctrlKey || e.metaKey) && e.key === 'o') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') {
         e.preventDefault();
         handleAddFile();
       }

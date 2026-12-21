@@ -63,7 +63,7 @@ class Daemon {
           this.retryCount = 0;
           this.isBackedOff = false;
           if (hadFailed) this.remember();
-          if (wasBackedOff && this.isActive) this.start();
+          if (wasBackedOff && this.isActive) this.start(true);
         },
         (err) => {
           logger.error('updateTorrents error', err);
@@ -84,7 +84,11 @@ class Daemon {
       });
   }
 
-  start(): void {
+  /**
+   * @param reached the daemon just answered: the failures a previous worker
+   * kept are over, and must not be read back to back off again
+   */
+  start(reached = false): void {
     logger.info('Start');
     // chrome.alarms.create replaces any existing alarm with the same name,
     // so no need to clear first (chrome.alarms.clear is async and would race)
@@ -92,7 +96,12 @@ class Daemon {
     this.isBackedOff = false;
     this.retryCount = 0;
     this.schedule(this.configuredPeriod());
-    this.recalled = this.recall();
+    if (reached) {
+      this.remember();
+      this.recalled = Promise.resolve();
+    } else {
+      this.recalled = this.recall();
+    }
   }
 
   backOff(): void {

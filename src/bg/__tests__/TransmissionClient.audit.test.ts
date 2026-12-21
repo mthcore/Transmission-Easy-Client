@@ -366,7 +366,8 @@ describe('TransmissionClient — the daemon back-off', () => {
 
     captured.transport!.onConnected();
 
-    expect(start).toHaveBeenCalledTimes(1);
+    // As reached: the failures kept from before must not be read back
+    expect(start).toHaveBeenCalledExactlyOnceWith(true);
   });
 
   it('starts an inactive daemon', () => {
@@ -376,7 +377,8 @@ describe('TransmissionClient — the daemon back-off', () => {
 
     captured.transport!.onConnected();
 
-    expect(start).toHaveBeenCalledTimes(1);
+    // As reached: the failures kept from before must not be read back
+    expect(start).toHaveBeenCalledExactlyOnceWith(true);
   });
 });
 

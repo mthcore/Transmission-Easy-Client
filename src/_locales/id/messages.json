@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "Tautan mengarah ke alamat di jaringan pribadi, jadi tidak diikuti."
     },
+    "backupTooBig": {
+        "message": "Cadangan ini terlalu besar untuk penyimpanan online browser. Cadangan yang sudah ada tetap disimpan."
+    },
     "addInTorrentClient": {
         "message": "Tambah di Transmission"
     },

@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "De link leidt naar een adres in een privénetwerk en is daarom niet gevolgd."
     },
+    "backupTooBig": {
+        "message": "Deze back-up is te groot voor de online opslag van de browser. De bestaande is bewaard."
+    },
     "addInTorrentClient": {
         "message": "Toevoegen aan Transmission"
     },

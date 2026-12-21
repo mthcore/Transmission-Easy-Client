@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "Lenken fører til en adresse på et privat nettverk og ble derfor ikke fulgt."
     },
+    "backupTooBig": {
+        "message": "Denne sikkerhetskopien er for stor for nettleserens nettlagring. Den som fantes fra før, ble beholdt."
+    },
     "addInTorrentClient": {
         "message": "Legg til i Transmission"
     },

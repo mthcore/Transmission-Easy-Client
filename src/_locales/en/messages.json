@@ -254,6 +254,9 @@
     "privateRedirect": {
         "message": "The link leads to an address on a private network, so it was not followed."
     },
+    "backupTooBig": {
+        "message": "This backup is too large for the browser's online storage. The one already there was kept."
+    },
     "addInTorrentClient": {
         "message": "Add in Transmission"
     },

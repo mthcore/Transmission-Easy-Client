@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "Odkaz vede na adresu v soukromé síti, proto nebyl otevřen."
     },
+    "backupTooBig": {
+        "message": "Tato záloha je pro online úložiště prohlížeče příliš velká. Stávající zůstala zachována."
+    },
     "addInTorrentClient": {
         "message": "Přidat do Transmission"
     },

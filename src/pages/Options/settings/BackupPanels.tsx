@@ -98,6 +98,9 @@ const BackupPanels = () => {
 
   const saveToCloud = () =>
     run(async () => {
+      // Edited by hand, the text may no longer read: it must not replace
+      // the copy online that does
+      parseBackup(config);
       await saveCloudBackup(config);
       setHasCloud(true);
       save.done();

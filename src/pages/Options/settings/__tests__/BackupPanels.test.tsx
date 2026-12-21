@@ -149,6 +149,18 @@ describe('BackupPanels', () => {
     });
   });
 
+  it('keeps the copy online when the text was broken by hand', async () => {
+    areas.local = { configVersion: 2, hostname: 'nas' };
+    areas.sync = { backup: '{"hostname":"kept"}' };
+    await renderLoaded();
+    fireEvent.change(field('configData'), { target: { value: '{"hostname": "nas"' } });
+
+    await click(screen.getByText('optSaveInCloud'));
+
+    await waitFor(() => expect(document.querySelector('.status.bad')).toBeTruthy());
+    expect(areas.sync).toEqual({ backup: '{"hostname":"kept"}' });
+  });
+
   it('restores a chunked cloud backup on a first start', async () => {
     areas.local = { configVersion: 2 };
     const blob = JSON.stringify(bigConfig(), null, 2);

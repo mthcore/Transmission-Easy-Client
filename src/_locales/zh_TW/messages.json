@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "此連結指向私人網路中的位址，因此未開啟。"
     },
+    "backupTooBig": {
+        "message": "此備份太大，瀏覽器的線上儲存空間放不下。已保留原有的備份。"
+    },
     "addInTorrentClient": {
         "message": "新增至 Transmission"
     },

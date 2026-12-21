@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "A hivatkozás egy magánhálózati címre mutat, ezért nem lett megnyitva."
     },
+    "backupTooBig": {
+        "message": "Ez a biztonsági mentés túl nagy a böngésző online tárhelyéhez. A meglévőt megtartottuk."
+    },
     "addInTorrentClient": {
         "message": "Hozzáadás a Transmissionhöz"
     },

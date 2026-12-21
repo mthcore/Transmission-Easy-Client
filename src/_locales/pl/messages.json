@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "Link prowadzi do adresu w sieci prywatnej, więc nie został otwarty."
     },
+    "backupTooBig": {
+        "message": "Ta kopia jest za duża na pamięć online przeglądarki. Dotychczasowa została zachowana."
+    },
     "addInTorrentClient": {
         "message": "Dodaj do Transmission"
     },

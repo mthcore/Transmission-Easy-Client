@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "Linkul duce la o adresă dintr-o rețea privată, așa că nu a fost urmat."
     },
+    "backupTooBig": {
+        "message": "Această copie de rezervă este prea mare pentru spațiul online al browserului. Cea existentă a fost păstrată."
+    },
     "addInTorrentClient": {
         "message": "Adaugă în Transmission"
     },

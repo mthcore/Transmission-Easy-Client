@@ -254,6 +254,9 @@
     "privateRedirect": {
         "message": "该链接指向私有网络中的地址，因此未被打开。"
     },
+    "backupTooBig": {
+        "message": "此备份太大，浏览器的在线存储放不下。已保留原有的备份。"
+    },
     "addInTorrentClient": {
         "message": "添加到 Transmission"
     },

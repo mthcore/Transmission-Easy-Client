@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "Bağlantı özel bir ağdaki bir adrese gidiyor, bu yüzden izlenmedi."
     },
+    "backupTooBig": {
+        "message": "Bu yedek, tarayıcının çevrim içi depolama alanı için çok büyük. Mevcut yedek korundu."
+    },
     "addInTorrentClient": {
         "message": "Transmission'a ekle"
     },

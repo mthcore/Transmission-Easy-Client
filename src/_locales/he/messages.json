@@ -236,6 +236,9 @@
     "privateRedirect": {
         "message": "הקישור מוביל לכתובת ברשת פרטית, ולכן לא נפתח."
     },
+    "backupTooBig": {
+        "message": "הגיבוי הזה גדול מדי לאחסון המקוון של הדפדפן. הגיבוי הקיים נשמר."
+    },
     "addInTorrentClient": {
         "message": "הוסף ל-Transmission"
     },

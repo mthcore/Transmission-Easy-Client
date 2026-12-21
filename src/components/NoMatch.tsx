@@ -9,7 +9,7 @@ import { getMessage } from '../tools/i18n';
  */
 const NoMatch = observer(() => {
   const rootStore = useRootStore();
-  if (!rootStore.client?.torrents?.size || rootStore.torrentList.sortedTorrents.length) return null;
+  if (!rootStore.client?.torrents?.size || rootStore.torrentList.visibleCount) return null;
 
   return (
     <p className="no-match" role="status">

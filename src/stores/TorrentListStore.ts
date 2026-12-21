@@ -22,6 +22,8 @@ interface Filter {
 const TorrentListStore = types
   .compose('TorrentListStore', ListSelectStore, types.model({}))
   .views((self) => {
+    let lastIds: number[] = [];
+
     return {
       get filters(): Filter[] {
         // client is types.maybe on RootStore: state can be 'done' with client
@@ -179,8 +181,14 @@ const TorrentListStore = types
           direction
         ) as unknown as ITorrentStore[];
       },
+      /** The same array while the order is the same: most news of a torrent does not move it */
       get sortedTorrentIds(): number[] {
-        return this.sortedTorrents.map((torrent) => torrent.id);
+        const ids = this.sortedTorrents.map((torrent) => torrent.id);
+        if (ids.length !== lastIds.length || ids.some((id, i) => id !== lastIds[i])) lastIds = ids;
+        return lastIds;
+      },
+      get visibleCount(): number {
+        return this.filteredTorrents.length;
       },
       /** Whether a category or a search, both in sight, leaves torrents out */
       get isNarrowed(): boolean {

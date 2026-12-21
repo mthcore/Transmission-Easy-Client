@@ -9,6 +9,7 @@ import type { Torrent } from '../../types/stores';
 
 interface TorrentCardProps {
   torrent: Torrent;
+  selected: boolean;
   /** 1-based position in the FULL list, not in the rendered window */
   position: number;
   total: number;
@@ -28,9 +29,9 @@ const details = (torrent: Torrent): string[] => {
   return figures;
 };
 
-const TorrentCard = observer(({ torrent, position, total }: TorrentCardProps) => {
+const TorrentCard = observer(({ torrent, selected, position, total }: TorrentCardProps) => {
   const { handleSelect, handleStart, handleStop, handleDoubleClick, isStarting, isStopping } =
-    useTorrentRow(torrent);
+    useTorrentRow(torrent, selected);
 
   const name = stripBidiControls(torrent.name);
   const state = progressClass(torrent);
@@ -40,19 +41,14 @@ const TorrentCard = observer(({ torrent, position, total }: TorrentCardProps) =>
   return (
     <TorrentContextMenu torrentId={torrent.id}>
       <div
-        className={`torrent-card ${state}${torrent.selected ? ' selected' : ''}`}
+        className={`torrent-card ${state}${selected ? ' selected' : ''}`}
         id={String(torrent.id)}
         role="listitem"
         aria-posinset={position}
         aria-setsize={total}
         onDoubleClick={handleDoubleClick}
       >
-        <input
-          type="checkbox"
-          checked={torrent.selected}
-          onChange={handleSelect}
-          aria-label={name}
-        />
+        <input type="checkbox" checked={selected} onChange={handleSelect} aria-label={name} />
         <div className="torrent-card-body">
           <div className="line">
             <span className="name" title={[name, torrent.directory].filter(Boolean).join('\n')}>

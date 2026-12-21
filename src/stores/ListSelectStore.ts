@@ -80,7 +80,8 @@ const ListSelectStore = types
       syncSelectedIds() {
         const selfWithViews = self as unknown as IListSelectStoreViews;
         const sortedSet = new Set(selfWithViews._sortedIds);
-        self.selectedIds = cast(self.selectedIds.filter((id) => sortedSet.has(id)));
+        const kept = self.selectedIds.filter((id) => sortedSet.has(id));
+        if (kept.length !== self.selectedIds.length) self.selectedIds = cast(kept);
       },
     };
   })

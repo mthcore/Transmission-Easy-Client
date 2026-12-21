@@ -220,6 +220,36 @@ describe('FileListStore — selection', () => {
   });
 });
 
+describe('FileListStore — the refresh of every second', () => {
+  it('replaces only the files that moved', async () => {
+    const report = (downloaded: number) => [
+      { name: 'A/1', shortName: '', size: 100, downloaded, priority: 2, wanted: true },
+      { name: 'A/2', shortName: '', size: 100, downloaded: 0, priority: 2, wanted: true },
+    ];
+    const answers = [report(10), report(20), report(20).slice(1)];
+    const tree = types
+      .model({
+        config: types.frozen({ filesSort: { by: 'name', direction: 1 } }),
+        fileList: types.optional(FileListStore, { id: 1 }),
+      })
+      .volatile(() => ({ client: { getTorrentFiles: async () => answers.shift() } }))
+      .create({});
+    const { fileList } = tree;
+
+    await fileList.fetchFiles();
+    const [moving, idle] = fileList.files;
+    await fileList.fetchFiles();
+    expect(fileList.files[0]).not.toBe(moving);
+    expect(fileList.files[0].downloaded).toBe(20);
+    expect(fileList.files[1]).toBe(idle);
+
+    // A shorter list is not mixed with the one before it
+    await fileList.fetchFiles();
+    expect(fileList.files.map(({ name }) => name)).toEqual(['A/2']);
+    destroy(tree);
+  });
+});
+
 describe('FileListStore — positions sent to the daemon', () => {
   it('are those of the torrent, not those of the list', () => {
     const list = makeList(FILES);
@@ -278,18 +308,18 @@ describe('FileListStore — the torrent it belongs to', () => {
         }),
         {}
       ),
-      torrents: types.map(TorrentStore),
+      client: types.model({ torrents: types.map(TorrentStore) }),
       fileList: types.maybe(FileListStore),
     })
     .actions((self) => ({
       replaceTorrent(hashString: string) {
-        self.torrents.put(torrent(hashString));
+        self.client.torrents.set('1', torrent(hashString));
       },
     }));
 
   it('resolves its torrent while the hash still matches', () => {
     const tree = WithTorrents.create({
-      torrents: { '1': torrent('aaa') },
+      client: { torrents: { '1': torrent('aaa') } },
       fileList: { id: 1, hashString: 'aaa' },
     });
     expect(tree.fileList!.torrent?.hashString).toBe('aaa');
@@ -298,7 +328,7 @@ describe('FileListStore — the torrent it belongs to', () => {
 
   it('stops resolving it once the id belongs to another torrent', () => {
     const tree = WithTorrents.create({
-      torrents: { '1': torrent('aaa') },
+      client: { torrents: { '1': torrent('aaa') } },
       fileList: { id: 1, hashString: 'aaa' },
     });
     tree.replaceTorrent('OTHER');

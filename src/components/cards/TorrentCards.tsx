@@ -5,13 +5,12 @@ import TorrentCard from './TorrentCard';
 import NoMatch from '../NoMatch';
 import useRootStore from '../../hooks/useRootStore';
 import { useVirtualRows } from '../../hooks/useVirtualRows';
-import type { Torrent } from '../../types/stores';
 
 /** The modern layout of the torrent list: two lines per torrent, no columns */
 const TorrentCards = observer(() => {
   const rootStore = useRootStore();
   const refLayer = useRef<HTMLDivElement>(null);
-  const torrents = rootStore.torrentList.sortedTorrents;
+  const { sortedTorrents: torrents, _selectedIdsSet: selectedIds } = rootStore.torrentList;
   const { start, end, padTop, padBottom, onScroll, bodyRef } = useVirtualRows<HTMLDivElement>(
     refLayer,
     torrents.length
@@ -35,7 +34,8 @@ const TorrentCards = observer(() => {
           {torrents.slice(start, end).map((torrent, index) => (
             <TorrentCard
               key={torrent.id}
-              torrent={torrent as unknown as Torrent}
+              torrent={torrent}
+              selected={selectedIds.has(torrent.id)}
               position={start + index + 1}
               total={torrents.length}
             />

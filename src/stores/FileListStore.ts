@@ -1,11 +1,11 @@
 import type { Instance } from 'mobx-state-tree';
-import { flow, getRoot, isAlive, resolveIdentifier, types, cast } from 'mobx-state-tree';
+import { flow, getRoot, isAlive, types, cast } from 'mobx-state-tree';
 import getLogger from '../tools/getLogger';
 import ListSelectStore from './ListSelectStore';
-import type { IFileStore } from './FileStore';
+import type { FileData, IFileStore } from './FileStore';
 import FileStore from './FileStore';
+import hasSameValues from '../tools/hasSameValues';
 import type { ITorrentStore } from './TorrentStore';
-import TorrentStore from './TorrentStore';
 import { formatBytes } from '../tools/format';
 import { createColumnSorter, fileColumnMap } from '../tools/sortByColumn';
 import searchNormalize from '../tools/searchNormalize';
@@ -15,14 +15,6 @@ import { buildFileTree, fileTreeRows } from '../tools/fileTree';
 const logger = getLogger('FileListStore');
 
 const sortFiles = createColumnSorter(fileColumnMap);
-
-interface FileData {
-  name: string;
-  shortName: string;
-  size: number;
-  downloaded: number;
-  priority: number;
-}
 
 const FileListStore = types
   .compose(
@@ -63,7 +55,11 @@ const FileListStore = types
           const { dir, files } = setFilesShortName(_files);
           if (isAlive(self)) {
             self.directory = dir;
-            self.files = cast(files);
+            // Refreshed every second: a file that did not move keeps its row
+            const known = self.files.slice();
+            self.files = cast(
+              files.map((file, i) => (known[i] && hasSameValues(known[i], file) ? known[i] : file))
+            );
             self.isLoading = false;
             self.state = 'done';
           }
@@ -90,7 +86,8 @@ const FileListStore = types
   .views((self) => {
     return {
       get torrent(): ITorrentStore | undefined {
-        const torrent = resolveIdentifier(TorrentStore, self, self.id);
+        const { client } = getRoot<{ client?: { torrents: Map<number, ITorrentStore> } }>(self);
+        const torrent = client?.torrents.get(self.id);
         // After a daemon restart the id can belong to a DIFFERENT torrent. The
         // list then showed that one's files under the old selection, and
         // priority / wanted changes landed on it. Treat it as gone, which

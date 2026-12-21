@@ -3,6 +3,7 @@ import { getRoot, types, cast, type SnapshotIn } from 'mobx-state-tree';
 import SpeedRollStore from './SpeedRollStore';
 import { speedToStr, formatBytes } from '../tools/format';
 import TorrentStore from './TorrentStore';
+import hasSameValues from '../tools/hasSameValues';
 import callApi from '../tools/callApi';
 import { describeSetting } from '../protocol/settings';
 import getLogger from '../tools/getLogger';
@@ -138,51 +139,18 @@ const ClientStore = types
         });
       },
       sync(torrents: TorrentSnapshot[]) {
-        const incomingIds = new Set<number>();
-
-        torrents.forEach((torrent) => {
-          const key = String(torrent.id);
-          const existing = self.torrents.get(key);
-          // Transmission ids are unique only within one daemon session: after
-          // a restart the same id can designate a different torrent. Replace
-          // the NODE rather than reconciling the new snapshot onto the old one,
-          // so anything holding a reference to it (an open dialog, a pending
-          // action) sees a dead node instead of silently retargeting.
-          // Note this does not clear a stale selection: TorrentListStore keys
-          // selectedIds by numeric id, which deleting the node leaves alone.
-          if (
-            existing &&
-            torrent.hashString &&
-            existing.hashString &&
-            existing.hashString !== torrent.hashString
-          ) {
-            self.torrents.delete(key);
-          }
-          incomingIds.add(torrent.id);
-          self.torrents.set(key, torrent as never);
-        });
-
-        const removedIds = (self as IClientStoreViews).torrentIds.filter(
-          (id) => !incomingIds.has(id)
+        const actions = self as unknown as IClientStoreActions;
+        actions.syncChanges(torrents);
+        const incomingIds = new Set(torrents.map((torrent) => torrent.id));
+        actions.removeTorrentByIds(
+          (self as IClientStoreViews).torrentIds.filter((id) => !incomingIds.has(id))
         );
-        // Cast needed because TypeScript can't see actions defined in the same block
-        (self as unknown as IClientStoreActions).removeTorrentByIds(removedIds);
       },
       syncChanges(torrents: TorrentSnapshot[]) {
         torrents.forEach((torrent) => {
           const key = String(torrent.id);
           const existing = self.torrents.get(key);
-          // Same session-scoped-id hazard as sync(): this is the path taken by
-          // almost every poll, including the first one after a daemon restart
-          // that renumbered the ids.
-          if (
-            existing &&
-            torrent.hashString &&
-            existing.hashString &&
-            existing.hashString !== torrent.hashString
-          ) {
-            self.torrents.delete(key);
-          }
+          if (existing && hasSameValues(existing, torrent)) return;
           self.torrents.set(key, torrent as never);
         });
       },
@@ -601,6 +569,7 @@ const ClientStore = types
 // Interface for actions that need to be referenced before they're visible to TypeScript
 interface IClientStoreActions {
   removeTorrentByIds(ids: number[]): void;
+  syncChanges(torrents: TorrentSnapshot[]): void;
 }
 
 interface IClientStoreViews extends Instance<typeof ClientStore> {

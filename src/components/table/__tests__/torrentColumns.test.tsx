@@ -58,8 +58,6 @@ function createTorrent(overrides: Partial<Torrent> = {}): Torrent {
   };
 
   const derived = {
-    start: vi.fn().mockResolvedValue(undefined),
-    stop: vi.fn().mockResolvedValue(undefined),
     remaining: Math.max(0, snapshot.size - snapshot.downloaded),
     remainingStr: '2.5 MB',
     isCompleted: snapshot.percentDone === 1,
@@ -83,7 +81,6 @@ function createTorrent(overrides: Partial<Torrent> = {}): Torrent {
     stateText: 'OV_FL_DOWNLOADING',
     errorMessage: '',
     hasError: snapshot.errorCode > 1,
-    selected: false,
     isStopped: snapshot.statusCode === 0,
     isQueuedToCheckFiles: snapshot.statusCode === 1,
     isChecking: snapshot.statusCode === 2,
@@ -105,6 +102,7 @@ function createTorrent(overrides: Partial<Torrent> = {}): Torrent {
 function createCtx(overrides: Partial<TorrentColumnCtx> = {}): TorrentColumnCtx {
   return {
     torrent: createTorrent(),
+    selected: false,
     handleSelect: vi.fn(),
     handleStart: vi.fn(),
     handleStop: vi.fn(),
@@ -133,7 +131,7 @@ function renderCell(column: string, ctx: TorrentColumnCtx, width = 200) {
 describe('torrentColumnRenderers', () => {
   describe('checkbox', () => {
     it('renders an unchecked box labelled with the torrent name', () => {
-      const ctx = createCtx({ torrent: createTorrent({ selected: false }) });
+      const ctx = createCtx();
       renderCell('checkbox', ctx);
 
       const input = screen.getByRole('checkbox', {
@@ -143,7 +141,7 @@ describe('torrentColumnRenderers', () => {
     });
 
     it('reflects the selected view as the checked state', () => {
-      const ctx = createCtx({ torrent: createTorrent({ selected: true }) });
+      const ctx = createCtx({ selected: true });
       renderCell('checkbox', ctx);
 
       expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(true);

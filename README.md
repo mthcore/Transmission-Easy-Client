@@ -28,7 +28,7 @@
 
 - Right-click a link, a magnet, a hash or a download button on a web page, then **Add in Transmission**.
   It also works with links that do not end in `.torrent` and on sites you are signed in to.
-- From the popup: paste a URL, or pick or drop `.torrent` files.
+- From the popup: paste one or more links, magnets or hashes, or pick or drop `.torrent` files.
 - Choose the folder, the priority, the labels, and whether the torrent starts at once.
 
 **Follow and sort them**
@@ -47,7 +47,7 @@
 
 - Limit a speed by clicking on it, or switch to the temporary limits.
 - Change the server settings without leaving the browser: queue, folders, network, schedule, scripts.
-- Back up your settings to a file or to your browser account.
+- Back up your settings as text, or to your browser account.
 
 ## Install
 
@@ -97,7 +97,7 @@ paste into a [report](https://github.com/mthcore/Transmission-Easy-Client/issues
 
 | Date | Version | In short |
 | --- | --- | --- |
-| December 2026 | [4.0.0](RELEASE_NOTES.md#400) | Modern layout, new settings page, new windows, files in their folders |
+| December 2026 | [4.0.0](RELEASE_NOTES.md#400) | Guided first connection, modern layout, new settings page, files in their folders |
 | August 2026 | [3.4.0](RELEASE_NOTES.md#340) | About 150 fixes, and the Firefox version works again |
 | August 2026 | [3.3.0](RELEASE_NOTES.md#330) | Transmission 4 support, 24 complete translations |
 | February 2026 | [3.2.0](RELEASE_NOTES.md#320) | Torrent properties, trackers, seeding limits, labels |

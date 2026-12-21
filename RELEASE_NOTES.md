@@ -20,8 +20,8 @@ The newest version comes first. A feature that needs a recent server says so in 
 
 _December 2026_
 
-A modern layout, a new settings page, and every window redone. If you come from 3.4.0, you also get all of
-[3.5.0](#350).
+A guided first connection, a modern layout, a new settings page, and every window redone. If you
+come from 3.4.0, you also get all of [3.5.0](#350).
 
 ### Good to know when you update
 
@@ -72,6 +72,7 @@ A modern layout, a new settings page, and every window redone. If you come from 
 - Properties has four tabs: Info, Peers, Trackers and Limits. Trackers say when they were last contacted, when they
   will be next, and how many peers finished the download.
 - Stop seeding after a given time, by tracker.
+- Several links can be pasted at once when adding by URL, and a hash is found among other words.
 - When adding by URL: start paused, priority, labels, and sequential download (Transmission 4.1+).
 - The folder menu also offers the folders that your torrents already use.
 - A sort button in the toolbar, and a filter for paused torrents.
@@ -97,6 +98,19 @@ A modern layout, a new settings page, and every window redone. If you come from 
 - A torrent that the server refused was reported as added.
 - The server's error messages are shown in the language of the interface.
 - After a server upgrade, the new features appear without reloading the extension.
+- After a long server outage, the badge and the notifications stopped until the popup was opened.
+- Moving or adding a torrent could use another folder if the list of folders changed while the window was open.
+- After a server restart, the files and the peers shown could be those of another torrent.
+- **Hide finished torrents** still showed complete torrents that had been stopped.
+- A second Shift + click in the list of torrents could extend the selection from the wrong end.
+- Letter shortcuts did not work with Caps Lock on.
+- Enter on an item of the right-click menu also started or stopped the selection.
+- The search did not find letters such as ł, ø or æ when typed as l, o or ae.
+- In the folder menu shown as a tree, folders named with a number came first, and a folder `/` broke the menu.
+- A torrent being checked could show 100% before the end.
+- Some errors started with "undefined".
+- After an update from 2.2.2, the address of the web interface was lost, and some switches could be turned off.
+- A backup with a wrong port or an update interval of 0 is no longer restored as it is.
 
 ## 3.5.0
 

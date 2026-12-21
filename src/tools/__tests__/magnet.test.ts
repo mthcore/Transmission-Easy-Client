@@ -7,8 +7,8 @@ const MAGNET = `magnet:?xt=urn:btih:${HASH}&dn=x`;
 describe('findMagnets', () => {
   it.each([
     ['plain', MAGNET],
-    ['in an attribute', `<a href="${MAGNET.replace('&', '&amp;')}">`],
-    ['in a script', `{"m":"${MAGNET.replace('&', '\\u0026')}"}`],
+    ['in an attribute', `<a href="${MAGNET.replace(/&/g, '&amp;')}">`],
+    ['in a script', `{"m":"${MAGNET.replace(/&/g, '\\u0026')}"}`],
   ])('reads one %s', (_, text) => {
     expect(findMagnets(text)).toEqual([MAGNET]);
   });

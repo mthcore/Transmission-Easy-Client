@@ -1,7 +1,10 @@
+import rpcPaths from './rpcPaths';
+
 export interface ServerAddress {
   hostname: string;
   port?: number;
   ssl?: boolean;
+  pathname?: string;
 }
 
 /**
@@ -9,8 +12,11 @@ export interface ServerAddress {
  * pair or a bracketed IPv6 literal. Saved whole, each of those became a
  * hostname that can never work, such as https://[http://nas.local]:9091/.
  *
- * Only the parts the text really carries are returned. A port that is the
- * scheme's own default is not one of them: URL.port is empty for it.
+ * Only the parts the text really carries are returned. 'http://nas' says
+ * nothing of a port: it may well mean Transmission's own, so the field keeps
+ * what it had. A port written out is one, even the scheme's own, which
+ * URL.port leaves empty. And a whole address, path included, is one a
+ * browser would open: on the scheme's port, at the RPC path it leads to.
  */
 export default function parseServerAddress(input: string): ServerAddress {
   const text = input.trim();
@@ -19,9 +25,17 @@ export default function parseServerAddress(input: string): ServerAddress {
     try {
       const url = new URL(text);
       const address: ServerAddress = { hostname: url.hostname.replace(/^\[|\]$/g, '') };
-      if (url.port) address.port = parseInt(url.port, 10);
+      const written = /^[a-z][a-z0-9+.-]*:\/\/(?:[^@/?#]*@)?(?:\[[^\]]*\]|[^/:?#]*):(\d+)/i.exec(
+        text
+      );
+      const web = /^https?:$/.test(url.protocol);
+      if (written) address.port = parseInt(written[1], 10);
+      else if (web && url.pathname !== '/') address.port = url.protocol === 'https:' ? 443 : 80;
       if (url.protocol === 'https:') address.ssl = true;
       else if (url.protocol === 'http:') address.ssl = false;
+      if (web && url.pathname !== '/') {
+        address.pathname = rpcPaths(url.pathname)[0];
+      }
       return address;
     } catch {
       return { hostname: text };

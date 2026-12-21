@@ -195,10 +195,11 @@ export default class SettingsDraft {
   /** Splits a pasted URL or host:port pair over the fields it belongs to */
   normalizeAddress(): void {
     if (!this.isChanged('hostname')) return;
-    const { hostname, port, ssl } = parseServerAddress(this.value('hostname'));
+    const { hostname, port, ssl, pathname } = parseServerAddress(this.value('hostname'));
     this.set('hostname', hostname);
     if (port !== undefined) this.setText('port', String(port));
     if (ssl !== undefined) this.set('ssl', ssl);
+    if (pathname !== undefined) this.set('pathname', pathname);
   }
 
   discard(): void {

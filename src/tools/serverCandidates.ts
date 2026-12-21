@@ -1,17 +1,9 @@
 import parseServerAddress from './parseServerAddress';
 import type { ServerConnection } from './serverUrl';
+import rpcPaths, { DEFAULT_RPC_PATH } from './rpcPaths';
 
 export const DEFAULT_PORT = 9091;
-export const DEFAULT_RPC_PATH = '/transmission/rpc';
-
-/** The RPC endpoints behind the path of a page: /transmission/web/ is the web interface */
-function rpcPaths(path: string): string[] {
-  let base = path.split(/[?#]/)[0].replace(/\/index\.html$/, '');
-  while (base.endsWith('/')) base = base.slice(0, -1);
-  if (base.endsWith('/web')) return [`${base.slice(0, -'/web'.length)}/rpc`];
-  if (!base) return [DEFAULT_RPC_PATH];
-  return base.endsWith('/rpc') ? [base] : [`${base}/rpc`, base];
-}
+export { DEFAULT_RPC_PATH };
 
 /**
  * The servers an address can stand for, the likeliest first. People paste what

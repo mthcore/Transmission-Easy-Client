@@ -249,8 +249,14 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
     const mine = ++attempt.current;
     setBusy(true);
     setFailure(null);
-    const result = await callApi<ProbeResult>({ action: 'probeServer', servers, account: as });
-    return mine === attempt.current ? result : null;
+    try {
+      const result = await callApi<ProbeResult>({ action: 'probeServer', servers, account: as });
+      return mine === attempt.current ? result : null;
+    } catch (err) {
+      // Failing late, a try the user left must not speak over the next one
+      if (mine !== attempt.current) return null;
+      throw err;
+    }
   };
 
   const cancel = () => {

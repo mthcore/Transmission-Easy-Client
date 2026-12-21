@@ -1,4 +1,4 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { FocusEvent, KeyboardEvent, ReactNode } from 'react';
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -30,7 +30,7 @@ const MAX_HEIGHT = 500;
 const MARGIN = 6;
 
 /** Keys that do something here, and must not reach the shortcuts of the page */
-const OPENING = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
+const OPENING = new Set(['ArrowDown', 'ArrowUp', 'Enter', ' ']);
 
 const Content = ({ option }: { option: SelectOption | undefined }) => (
   <>
@@ -44,8 +44,9 @@ const Content = ({ option }: { option: SelectOption | undefined }) => (
 /**
  * A drop-down whose entries can carry an icon, which a native one cannot.
  *
- * The focus never leaves the control: the entry the keyboard is on is given by
- * `aria-activedescendant`, and losing the focus is what closes the list.
+ * The focus stays on the control: the entry the keyboard is on is given by
+ * `aria-activedescendant`. A screen reader can still move it into the list, where
+ * the keys do the same. The list closes once the focus is in neither.
  */
 const SelectList = ({ value, options, onChange, 'aria-label': label }: SelectListProps) => {
   const listId = useId();
@@ -68,8 +69,18 @@ const SelectList = ({ value, options, onChange, 'aria-label': label }: SelectLis
     control.focus();
   };
 
-  const choose = (chosen: string) => {
+  const dismiss = () => {
     close();
+    refControl.current?.focus();
+  };
+
+  const handleBlur = (e: FocusEvent) => {
+    const to = e.relatedTarget;
+    if (!refControl.current?.contains(to) && !refList.current?.contains(to)) close();
+  };
+
+  const choose = (chosen: string) => {
+    dismiss();
     if (chosen !== value) onChange(chosen);
   };
 
@@ -90,11 +101,11 @@ const SelectList = ({ value, options, onChange, 'aria-label': label }: SelectLis
     const last = options.length - 1;
 
     if (!open) {
-      if (!OPENING.includes(e.key)) return;
+      if (!OPENING.has(e.key)) return;
       show();
     } else if (e.key === 'Escape') {
       // Left alone, the key would close the whole popup
-      close();
+      dismiss();
     } else if (e.key === 'Enter' || e.key === ' ') {
       choose(active);
     } else {
@@ -128,7 +139,7 @@ const SelectList = ({ value, options, onChange, 'aria-label': label }: SelectLis
         aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
         onClick={open ? close : show}
         onKeyDown={handleKeyDown}
-        onBlur={close}
+        onBlur={handleBlur}
       >
         <Content option={options.find((option) => option.value === value)} />
       </div>
@@ -140,7 +151,9 @@ const SelectList = ({ value, options, onChange, 'aria-label': label }: SelectLis
             id={listId}
             className="select-list"
             role="listbox"
+            tabIndex={-1}
             aria-label={label}
+            onBlur={handleBlur}
             style={place}
             // Keeps the focus on the control, for the scrollbar too
             onMouseDown={(e) => e.preventDefault()}
@@ -150,10 +163,12 @@ const SelectList = ({ value, options, onChange, 'aria-label': label }: SelectLis
                 key={option.value}
                 id={optionId(index)}
                 role="option"
+                tabIndex={-1}
                 aria-selected={option.value === value}
                 className={option.value === active ? 'active' : undefined}
                 onMouseMove={() => setActive(option.value)}
                 onClick={() => choose(option.value)}
+                onKeyDown={handleKeyDown}
               >
                 <Content option={option} />
               </div>

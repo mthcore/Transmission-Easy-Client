@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, render, cleanup, fireEvent, screen } from '@testing-library/react';
 import SelectList from '../SelectList';
 
 afterEach(cleanup);
@@ -138,6 +138,29 @@ describe('SelectList — with the keyboard', () => {
     // false: the default action was cancelled
     expect(press('Escape')).toBe(false);
     expect(outside).not.toHaveBeenCalled();
+  });
+
+  it('works the same once a screen reader has moved the focus into the list', () => {
+    const { onChange } = draw();
+    fireEvent.click(control());
+    const option = screen.getByRole('option', { name: 'All' });
+    act(() => option.focus());
+    expect(list()).not.toBeNull();
+
+    fireEvent.keyDown(option, { key: 'End' });
+    fireEvent.keyDown(option, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('c');
+    expect(list()).toBeNull();
+    expect(control()).toHaveFocus();
+  });
+
+  it('closes when the focus leaves the list for the page', () => {
+    draw();
+    fireEvent.click(control());
+    const option = screen.getByRole('option', { name: 'All' });
+    act(() => option.focus());
+    act(() => option.blur());
+    expect(list()).toBeNull();
   });
 
   it('leaves the other keys to the page', () => {

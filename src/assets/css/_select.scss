@@ -37,6 +37,7 @@
   position: fixed;
   z-index: 1000;
   overflow-y: auto;
+  outline: none;
   border: 1px solid var(--edge-color);
   border-radius: 0 0 $radius-sm $radius-sm;
   background: var(--card-bg);
@@ -52,6 +53,7 @@
     padding-block: 8px;
     padding-inline: 12px 28px;
     line-height: 1.4;
+    outline: none;
     cursor: pointer;
     transition: background-color $transition-fast;
 

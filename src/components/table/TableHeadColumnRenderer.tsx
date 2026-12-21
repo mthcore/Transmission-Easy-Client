@@ -5,6 +5,9 @@ import type { Column } from './TableHeadColumn';
 import { useTableHeadColumn } from '../../hooks/useTableHeadColumn';
 import { getMessage } from '../../tools/i18n';
 
+/** The only headings with a short form: asking for any other is a missing message to the browser */
+const SHORT_HEADINGS = new Set(['OV_COL_ORDER', 'OV_COL_SEEDS_PEERS']);
+
 interface TableHeadColumnRendererProps {
   column: Column;
   isSorted: boolean;
@@ -72,7 +75,11 @@ const TableHeadColumnRenderer = observer((props: TableHeadColumnRendererProps) =
   } else if (isFixedColumn) {
     body = <div />;
   } else {
-    body = <div>{getMessage(column.lang + '_SHORT') || getMessage(column.lang)}</div>;
+    body = (
+      <div>
+        {getMessage(SHORT_HEADINGS.has(column.lang) ? column.lang + '_SHORT' : column.lang)}
+      </div>
+    );
   }
 
   let arrow: React.ReactNode = null;

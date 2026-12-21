@@ -423,7 +423,7 @@ function transformFoldersToTree(folders: Folder[]): MenuItem[] {
     normPath = posixNormalizePath(normPath);
     // Not the root itself: '/' would be left with no name, and the browser
     // refuses a menu item without a title, with every item made after it
-    if (/\/$/.test(normPath) && normPath !== '/') {
+    if (normPath.endsWith('/') && normPath !== '/') {
       normPath = normPath.slice(0, -1);
     }
     placeFolderMap[normPath] = folder;

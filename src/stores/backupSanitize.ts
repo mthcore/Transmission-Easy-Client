@@ -44,8 +44,10 @@ const RESTORE_ALLOWED_KEYS = new Set<string>([...configKeys, 'configVersion']);
 // and the restore still showed a green check.
 let defaultTypes: Map<string, string> | null = null;
 /** typeof, told apart for arrays, and for null, which typeof calls an object */
-const kindOf = (value: unknown): string =>
-  value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+const kindOf = (value: unknown): string => {
+  if (value === null) return 'null';
+  return Array.isArray(value) ? 'array' : typeof value;
+};
 function getDefaultTypes(): Map<string, string> {
   if (!defaultTypes) {
     defaultTypes = new Map();

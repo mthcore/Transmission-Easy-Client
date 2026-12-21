@@ -24,7 +24,7 @@ export function formatNumber(value: number): string {
  */
 export function parseNumber(text: string, spec?: NumberSpec): number {
   const trimmed = text.trim();
-  if (spec?.integer && /[.,]/.test(trimmed)) return NaN;
+  if (spec?.integer && /[.,]/.test(trimmed)) return Number.NaN;
   return /^\d+(?:[.,]\d+)?$/.test(trimmed) ? Number(trimmed.replace(',', '.')) : NaN;
 }
 

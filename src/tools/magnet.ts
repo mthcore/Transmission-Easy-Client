@@ -13,24 +13,32 @@ const topic = (magnet: string): string =>
     magnet
   ).toLowerCase();
 
+const withoutPunctuation = (text: string): string => {
+  let end = text.length;
+  while (end > 0 && '.,;:!?'.includes(text[end - 1])) end--;
+  return text.slice(0, end);
+};
+
 /**
  * As the daemon reads it: it knows 'magnet:?' and 'xt=urn:btih:' in small
  * letters only. And without what closes the sentence the magnet was written
  * in: "(magnet:?…)." left a hash two characters too long.
  */
 function tidy(magnet: string): string {
-  let tidied = magnet
-    .replace(/^magnet:/i, 'magnet:')
-    .replace(
-      /([?&])xt(\.\d+)?=urn:bt([im])h:/gi,
-      (_, sep: string, n = '', kind: string) => `${sep}xt${n}=urn:bt${kind.toLowerCase()}h:`
-    )
-    .replace(/[.,;:!?]+$/, '');
+  let tidied = withoutPunctuation(
+    magnet
+      .replace(/^magnet:/i, 'magnet:')
+      .replace(
+        /([?&])xt(\.\d+)?=urn:bt([im])h:/gi,
+        (_, sep: string, n: string | undefined, kind: string) =>
+          `${sep}xt${n ?? ''}=urn:bt${kind.toLowerCase()}h:`
+      )
+  );
   for (const [open, close] of ['()', '[]']) {
     const count = (c: string) => tidied.split(c).length - 1;
     while (tidied.endsWith(close) && count(close) > count(open)) tidied = tidied.slice(0, -1);
   }
-  return tidied.replace(/[.,;:!?]+$/, '');
+  return withoutPunctuation(tidied);
 }
 
 /**

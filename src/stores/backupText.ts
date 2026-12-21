@@ -13,10 +13,10 @@ export async function readBackup(): Promise<string> {
   for (const key of Object.keys(raw)) {
     // Background bookkeeping is '_'-prefixed and can be large: the
     // completion-notify record holds every torrent hash on the server
-    if (BACKUP_EXCLUDE_KEYS.includes(key) || key.startsWith('_')) delete raw[key];
+    const isLocal = BACKUP_EXCLUDE_KEYS.includes(key) || key.startsWith('_');
     // Left in storage by the move to version 2, which copied them under
     // their new names: they would only come back as keys a restore skips
-    else if (LEGACY_KEYS.includes(key)) delete raw[key];
+    if (isLocal || LEGACY_KEYS.includes(key)) delete raw[key];
   }
   return JSON.stringify(raw, null, 2);
 }

@@ -1,9 +1,9 @@
 import parseServerAddress from './parseServerAddress';
 import type { ServerConnection } from './serverUrl';
-import rpcPaths, { DEFAULT_RPC_PATH } from './rpcPaths';
+import rpcPaths, { splitPath } from './rpcPaths';
 
 export const DEFAULT_PORT = 9091;
-export { DEFAULT_RPC_PATH };
+export { DEFAULT_RPC_PATH } from './rpcPaths';
 
 /**
  * The servers an address can stand for, the likeliest first. People paste what
@@ -14,12 +14,12 @@ export { DEFAULT_RPC_PATH };
  * https is never tried without it.
  */
 export default function serverCandidates(input: string): ServerConnection[] {
-  const text = input.trim();
-  const [, origin, path] = /^((?:[a-z][a-z0-9+.-]*:\/\/)?[^/?#]*)(.*)$/i.exec(text) ?? ['', '', ''];
+  const [origin, path] = splitPath(input.trim());
   const { hostname, port, ssl } = parseServerAddress(origin);
   if (!hostname || /[\s/@]/.test(hostname)) return [];
 
-  const schemes = ssl === undefined ? [true, false] : [ssl, true].slice(0, ssl ? 1 : 2);
+  let schemes = [true, false];
+  if (ssl !== undefined) schemes = ssl ? [true] : [false, true];
   const standard = (secure: boolean) => ({ ssl: secure, port: secure ? 443 : 80 });
   const usual = (secure: boolean) => ({ ssl: secure, port: DEFAULT_PORT });
 

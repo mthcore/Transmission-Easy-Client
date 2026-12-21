@@ -103,7 +103,7 @@
       // Byte by byte: a torrent's raw bytes are not UTF-8, so %FF and the like
       // are no characters, and decodeURIComponent throws on them
       const raw = match[3].replace(/%([0-9a-f]{2})/gi, (_, hex: string) =>
-        String.fromCharCode(parseInt(hex, 16))
+        String.fromCodePoint(Number.parseInt(hex, 16))
       );
       const text = match[2] ? atob(raw) : raw;
       return new Blob([Uint8Array.from(text, (char) => char.charCodeAt(0))], { type: match[1] });

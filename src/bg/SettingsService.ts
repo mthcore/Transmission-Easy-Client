@@ -238,7 +238,8 @@ class SettingsService {
   ): Promise<void> {
     const args: Record<string, unknown> = { name };
     if (options.honorsSessionLimits !== undefined)
-      args['honors-session-limits'] = options.honorsSessionLimits;
+      // The one group-set key the daemon spells this way
+      args.honorsSessionLimits = options.honorsSessionLimits;
     if (options.speedLimitDown !== undefined) args['speed-limit-down'] = options.speedLimitDown;
     if (options.speedLimitDownEnabled !== undefined)
       args['speed-limit-down-enabled'] = options.speedLimitDownEnabled;

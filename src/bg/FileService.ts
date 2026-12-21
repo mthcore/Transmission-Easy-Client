@@ -3,6 +3,7 @@ import type { TorrentId } from '../types';
 import splitByPart from '../tools/splitByPart';
 import { parseTransmissionResponse } from '../tools/safeJsonParse';
 import { FILE_PRIORITY_CHUNK_SIZE } from '../constants';
+import findTorrent from './findTorrent';
 import type TransmissionTransport from './TransmissionTransport';
 
 export interface NormalizedFile {
@@ -76,8 +77,7 @@ class FileService {
     const { torrents } = response.arguments as {
       torrents: Array<T & { id: number; hashString?: string }>;
     };
-    // Asked by hash: an id goes to another torrent once the daemon restarts
-    const torrent = torrents.find((item) => item.id === id || item.hashString === id);
+    const torrent = findTorrent(torrents, id);
     if (!torrent) {
       throw new ErrorWithCode("Files don't received");
     }

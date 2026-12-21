@@ -20,6 +20,7 @@ import {
 } from '../tools/rpcCompat';
 import { RECENTLY_ACTIVE_THRESHOLD, TORRENT_ADD_FAILED } from '../constants';
 import ErrorWithCode from '../tools/ErrorWithCode';
+import findTorrent from './findTorrent';
 import type TransmissionTransport from './TransmissionTransport';
 import type { TransmissionResponse } from './TransmissionTransport';
 import type { BandwidthPriority } from '../types/transmission';
@@ -845,7 +846,7 @@ class TorrentService {
         {
           method: 'torrent-get',
           arguments: {
-            fields: ['id', 'peers'],
+            fields: ['id', 'hashString', 'peers'],
             ids: [id],
           },
         },
@@ -863,9 +864,9 @@ class TorrentService {
           isUTP?: boolean;
           isIncoming?: boolean;
         };
-        type TorrentPeers = { id: number; peers: RawPeer[] };
+        type TorrentPeers = { id: number; hashString?: string; peers: RawPeer[] };
         const torrents = (response.arguments as { torrents: TorrentPeers[] }).torrents;
-        const torrent = torrents.find((t) => t.id === id);
+        const torrent = findTorrent(torrents, id);
         if (!torrent) return [];
         return torrent.peers.map((peer): PeerData => ({
           address: peer.address,
@@ -884,6 +885,7 @@ class TorrentService {
   getTorrentDetails(id: TorrentId): Promise<TorrentDetailData> {
     const detailFields = [
       'id',
+      'hashString',
       'comment',
       'creator',
       'dateCreated',
@@ -949,6 +951,7 @@ class TorrentService {
         };
         type RawTorrent = {
           id: number;
+          hashString?: string;
           comment: string;
           creator: string;
           dateCreated: number;
@@ -976,7 +979,7 @@ class TorrentService {
           'primary-mime-type'?: string;
         };
         const torrents = (response.arguments as { torrents: RawTorrent[] }).torrents;
-        const torrent = torrents.find((t) => t.id === id);
+        const torrent = findTorrent(torrents, id);
         if (!torrent) throw new Error(`Torrent ${id} not found`);
         return {
           comment: torrent.comment || '',

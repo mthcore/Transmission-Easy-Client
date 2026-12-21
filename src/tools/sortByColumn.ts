@@ -12,54 +12,75 @@ interface Sortable {
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
 /**
+ * The place of each text among the others, equal for the texts that sort alike.
+ * Comparing two names is slow, and the lists are sorted again every second: the
+ * names are compared once, then only their places are.
+ */
+function createRanking() {
+  let ranks = new Map<string, number>();
+
+  return (texts: string[]): Map<string, number> => {
+    // Forgets the texts of torrents long gone, but not those a search leaves out
+    const isStale = ranks.size > 1000 && ranks.size > texts.length * 4;
+    if (isStale || texts.some((text) => !ranks.has(text))) {
+      const known = isStale ? texts : [...ranks.keys(), ...texts];
+      const sorted = Array.from(new Set(known)).sort(collator.compare);
+      ranks = new Map();
+      let rank = 0;
+      sorted.forEach((text, i) => {
+        if (i > 0 && collator.compare(sorted[i - 1], text) !== 0) rank++;
+        ranks.set(text, rank);
+      });
+    }
+    return ranks;
+  };
+}
+
+/**
  * Creates a sorter function for sorting items by column
  */
 export function createColumnSorter<T extends Sortable>(
   columnMap: ColumnMap = {},
   specialHandlers: SpecialHandlers = {}
 ) {
+  let rankedColumn = '';
+  let rank = createRanking();
+
   return function sortByColumn(items: T[], sortBy: string, direction: 1 | -1): T[] {
     const byColumn = columnMap[sortBy] || sortBy;
-    const result = items.slice(0);
+    // Apply the special handler if there is one for this column
+    const handler = specialHandlers[byColumn];
+    // Each value is read once, not at every comparison
+    const entries = items.map((item) => ({
+      item,
+      value: handler ? handler(item[byColumn]) : item[byColumn],
+    }));
 
-    const upDown: [number, number] = [-1, 1];
-    if (direction === 1) {
-      upDown.reverse();
+    const texts = entries.map(({ value }) => value).filter((value) => typeof value === 'string');
+    if (texts.length) {
+      if (byColumn !== rankedColumn) {
+        rankedColumn = byColumn;
+        rank = createRanking();
+      }
+      const ranks = rank(texts);
+      for (const entry of entries) {
+        if (typeof entry.value === 'string') entry.value = ranks.get(entry.value);
+      }
     }
 
-    result.sort((aa, bb) => {
-      let a = aa[byColumn];
-      let b = bb[byColumn];
-      const [up, down] = upDown;
-
-      // Apply special handlers if defined for this column
-      const handler = specialHandlers[byColumn];
-      if (handler) {
-        a = handler(a);
-        b = handler(b);
-      }
-
-      if (a === b) {
-        return 0;
-      }
+    // Anything but 1 is descending: an older version stored a 0
+    const up = direction === 1 ? 1 : -1;
+    entries.sort(({ value: a }, { value: b }) => {
+      if (a === b) return 0;
       // Missing values always land at the end, whichever direction is active
       // (returning a direction-dependent value floated them to the top when
       // sorting ascending)
-      if (a == null) return 1;
+      if (a == null) return b == null ? 0 : 1;
       if (b == null) return -1;
-      // Names must not split into an uppercase block and a lowercase one
-      if (typeof a === 'string' && typeof b === 'string') {
-        const compared = collator.compare(a, b);
-        if (compared === 0) return 0;
-        return compared > 0 ? up : down;
-      }
-      if (a > b) {
-        return up;
-      }
-      return down;
+      return a > b ? up : -up;
     });
 
-    return result;
+    return entries.map(({ item }) => item);
   };
 }
 

@@ -252,6 +252,9 @@
     "fileSizeError": {
         "message": "Файл больше 10 мб"
     },
+    "privateRedirect": {
+        "message": "Ссылка ведёт на адрес в частной сети, поэтому она не была открыта."
+    },
     "addInTorrentClient": {
         "message": "Добавить в Transmission"
     },

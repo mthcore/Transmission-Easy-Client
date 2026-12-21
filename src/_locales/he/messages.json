@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "הקובץ גדול מדי"
     },
+    "privateRedirect": {
+        "message": "הקישור מוביל לכתובת ברשת פרטית, ולכן לא נפתח."
+    },
     "addInTorrentClient": {
         "message": "הוסף ל-Transmission"
     },

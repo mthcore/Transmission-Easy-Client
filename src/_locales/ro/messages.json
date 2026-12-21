@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Fișierul este prea mare"
     },
+    "privateRedirect": {
+        "message": "Linkul duce la o adresă dintr-o rețea privată, așa că nu a fost urmat."
+    },
     "addInTorrentClient": {
         "message": "Adaugă în Transmission"
     },

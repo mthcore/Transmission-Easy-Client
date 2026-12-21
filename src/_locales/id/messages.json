@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "File terlalu besar"
     },
+    "privateRedirect": {
+        "message": "Tautan mengarah ke alamat di jaringan pribadi, jadi tidak diikuti."
+    },
     "addInTorrentClient": {
         "message": "Tambah di Transmission"
     },

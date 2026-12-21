@@ -251,6 +251,9 @@
     "fileSizeError": {
         "message": "File is too large"
     },
+    "privateRedirect": {
+        "message": "The link leads to an address on a private network, so it was not followed."
+    },
     "addInTorrentClient": {
         "message": "Add in Transmission"
     },

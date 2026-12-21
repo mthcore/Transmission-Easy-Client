@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Filen er for stor"
     },
+    "privateRedirect": {
+        "message": "Linket fører til en adresse på et privat netværk og blev derfor ikke fulgt."
+    },
     "addInTorrentClient": {
         "message": "Tilføj til Transmission"
     },

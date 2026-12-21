@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "A fájl túl nagy"
     },
+    "privateRedirect": {
+        "message": "A hivatkozás egy magánhálózati címre mutat, ezért nem lett megnyitva."
+    },
     "addInTorrentClient": {
         "message": "Hozzáadás a Transmissionhöz"
     },

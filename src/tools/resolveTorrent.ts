@@ -89,6 +89,7 @@ export default async function resolveTorrent(
 
 const MESSAGES: Record<string, string> = {
   FILE_SIZE_EXCEEDED: 'fileSizeError',
+  PRIVATE_REDIRECT: 'privateRedirect',
   LINK_IS_NOT_SUPPORTED: 'notATorrentFile',
   NOT_A_TORRENT: 'notATorrentFile',
   SEVERAL_TORRENTS: 'severalTorrents',

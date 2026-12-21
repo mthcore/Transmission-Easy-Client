@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Soubor je příliš velký"
     },
+    "privateRedirect": {
+        "message": "Odkaz vede na adresu v soukromé síti, proto nebyl otevřen."
+    },
     "addInTorrentClient": {
         "message": "Přidat do Transmission"
     },

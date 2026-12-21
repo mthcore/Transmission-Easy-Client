@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "ไฟล์ใหญ่เกินไป"
     },
+    "privateRedirect": {
+        "message": "ลิงก์นำไปยังที่อยู่ในเครือข่ายส่วนตัว จึงไม่ได้เปิด"
+    },
     "addInTorrentClient": {
         "message": "เพิ่มใน Transmission"
     },

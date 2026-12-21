@@ -792,7 +792,13 @@ class TorrentService {
         )
           .catch((err): TorrentSource => {
             const { code } = err as { code?: string };
-            if (code === 'FILE_SIZE_EXCEEDED' || isNotTorrentAnswer(err)) {
+            // Refused here, the daemon must not be sent to fetch it either: it
+            // would follow the same redirect, from inside its own network
+            if (
+              code === 'FILE_SIZE_EXCEEDED' ||
+              code === 'PRIVATE_REDIRECT' ||
+              isNotTorrentAnswer(err)
+            ) {
               this.notifier.torrentErrorNotify(describeTorrentError(err));
               throw err;
             }

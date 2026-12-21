@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "檔案太大"
     },
+    "privateRedirect": {
+        "message": "此連結指向私人網路中的位址，因此未開啟。"
+    },
     "addInTorrentClient": {
         "message": "新增至 Transmission"
     },

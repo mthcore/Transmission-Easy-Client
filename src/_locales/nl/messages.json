@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Bestand is te groot"
     },
+    "privateRedirect": {
+        "message": "De link leidt naar een adres in een privénetwerk en is daarom niet gevolgd."
+    },
     "addInTorrentClient": {
         "message": "Toevoegen aan Transmission"
     },

@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Dosya çok büyük"
     },
+    "privateRedirect": {
+        "message": "Bağlantı özel bir ağdaki bir adrese gidiyor, bu yüzden izlenmedi."
+    },
     "addInTorrentClient": {
         "message": "Transmission'a ekle"
     },

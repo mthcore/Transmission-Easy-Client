@@ -251,6 +251,9 @@
     "fileSizeError": {
         "message": "文件过大"
     },
+    "privateRedirect": {
+        "message": "该链接指向私有网络中的地址，因此未被打开。"
+    },
     "addInTorrentClient": {
         "message": "添加到 Transmission"
     },

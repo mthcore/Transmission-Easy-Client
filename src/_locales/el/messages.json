@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Το αρχείο είναι πολύ μεγάλο"
     },
+    "privateRedirect": {
+        "message": "Ο σύνδεσμος οδηγεί σε διεύθυνση ιδιωτικού δικτύου, γι' αυτό δεν ακολουθήθηκε."
+    },
     "addInTorrentClient": {
         "message": "Προσθήκη στο Transmission"
     },

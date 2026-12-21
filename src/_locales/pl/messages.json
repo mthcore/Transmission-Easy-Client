@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Plik jest za duży"
     },
+    "privateRedirect": {
+        "message": "Link prowadzi do adresu w sieci prywatnej, więc nie został otwarty."
+    },
     "addInTorrentClient": {
         "message": "Dodaj do Transmission"
     },

@@ -233,6 +233,9 @@
     "fileSizeError": {
         "message": "Файл занадто великий"
     },
+    "privateRedirect": {
+        "message": "Посилання веде на адресу в приватній мережі, тому його не відкрито."
+    },
     "addInTorrentClient": {
         "message": "Додати в Transmission"
     },

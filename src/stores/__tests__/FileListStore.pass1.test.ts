@@ -150,7 +150,7 @@ describe('FileListStore — fetching', () => {
     getTorrentFiles.mockResolvedValueOnce([file('a.txt')]);
     await root.fileList!.fetchFiles();
     expect(root.fileList!.state).toBe('done');
-    expect(root.fileList!.files.length).toBe(1);
+    expect(root.fileList!.files).toHaveLength(1);
   });
 
   it('a fetch still running is not started twice', async () => {

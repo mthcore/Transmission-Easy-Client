@@ -38,21 +38,17 @@ describe('tabCaptureMain — whose site an address is on', () => {
     await armed;
   });
 
-  it('trusts another name on the same site', async () => {
+  it.each([
+    ['trusts another name on the same site', 'https://dl.tracker.co.uk/get/42', true],
+    [
+      'does not take another site under the same country domain for it',
+      'https://ads.co.uk/',
+      false,
+    ],
+    ['leaves an unrelated site unsure', 'https://cdn.example.com/x', false],
+  ])('%s', async (_rule, address, sure) => {
     const message = next();
-    window.open('https://dl.tracker.co.uk/get/42');
-    expect((await message).sure).toBe(true);
-  });
-
-  it('does not take another site under the same country domain for it', async () => {
-    const message = next();
-    window.open('https://ads.co.uk/click');
-    expect((await message).sure).toBe(false);
-  });
-
-  it('leaves an unrelated site unsure', async () => {
-    const message = next();
-    window.open('https://cdn.example.com/x');
-    expect((await message).sure).toBe(false);
+    window.open(address);
+    expect((await message).sure).toBe(sure);
   });
 });

@@ -376,3 +376,48 @@ describe('ClientStore — actions on the wire', () => {
     expect(r.client.lastErrorMessage).toBe('Error: sync failed');
   });
 });
+
+/**
+ * Every write is addressed by hash (stableId), because ids are session scoped
+ * and the transport replays a request after a 409 (daemon restarted). So are
+ * the reads that feed those writes: by numeric id, the file list came from
+ * whatever torrent held id 1 by then, and its indexes went to the first one.
+ */
+describe('ClientStore — reads address torrents like writes do', () => {
+  it.each(['getTorrentFiles', 'getPeers', 'getTorrentDetails'] as const)(
+    '%s sends the hash of a known torrent',
+    async (method) => {
+      const r = createRoot([makeTorrent({ id: 1, hashString: 'h1' })]);
+      stubApiResult([]);
+
+      await r.client.filesSetPriority(1, [0], 1);
+      await r.client[method](1);
+
+      expect(sent(0).id).toBe('h1');
+      expect(sent(1).id).toBe('h1');
+    }
+  );
+});
+
+/**
+ * callApi rejects with chrome.runtime.lastError as is when the background
+ * cannot be reached (service worker restarting, extension updated). That
+ * object is a plain { message } with no `name`, which the footer used to show
+ * as "undefined: <message>".
+ */
+describe('ClientStore — the error message for an unreachable background', () => {
+  it('does not start with "undefined:"', async () => {
+    const r = createRoot();
+    sendMessage().mockImplementation((_m, cb) => {
+      (chrome.runtime as { lastError: unknown }).lastError = {
+        message: 'Could not establish connection. Receiving end does not exist.',
+      };
+      cb(undefined);
+    });
+
+    await expect(r.client.reannounce([1])).rejects.toBeTruthy();
+
+    expect(r.client.lastErrorMessage).not.toMatch(/^undefined/);
+    expect(r.client.lastErrorMessage).toContain('Could not establish connection');
+  });
+});

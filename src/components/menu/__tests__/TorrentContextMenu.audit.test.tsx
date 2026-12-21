@@ -341,3 +341,36 @@ describe('TorrentContextMenu — single torrent views', () => {
     }
   );
 });
+
+/**
+ * Every open of the submenu loads the groups until they are known. Left before
+ * a slow first request returned and opened again, it showed the list of the
+ * second one, then "unexpectedError" beside it once the first one failed.
+ */
+describe('TorrentContextMenu — a stale group request', () => {
+  it('cannot flag an error over a list that a later request brought', async () => {
+    let rejectFirst!: (err: Error) => void;
+    client.getGroups
+      .mockImplementationOnce(
+        () =>
+          new Promise((_resolve, reject) => {
+            rejectFirst = reject;
+          })
+      )
+      .mockResolvedValueOnce([{ name: 'seedbox' }]);
+    open();
+    openSub('extra');
+    const trigger = screen.getByText(/bandwidthGroup/);
+    fireEvent.click(trigger);
+    fireEvent.keyDown(screen.getByText('noBandwidthGroup'), { key: 'ArrowLeft' });
+    fireEvent.click(trigger);
+    await flush();
+    expect(screen.getByText('seedbox')).toBeInTheDocument();
+
+    rejectFirst(new Error('timed out'));
+    await flush();
+
+    expect(client.getGroups).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText('unexpectedError')).toBeNull();
+  });
+});

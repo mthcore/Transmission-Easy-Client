@@ -136,7 +136,7 @@ describe('TorrentListStore — the selection follows the list', () => {
     expect(r.torrentList.isSelectedAll).toBe(false);
     // The next toggle selects everything rather than clearing
     r.torrentList.toggleSelectAll();
-    expect(r.torrentList.selectedIds.length).toBe(3);
+    expect(r.torrentList.selectedIds).toHaveLength(3);
   });
 
   it('is never "all" for an empty list', () => {

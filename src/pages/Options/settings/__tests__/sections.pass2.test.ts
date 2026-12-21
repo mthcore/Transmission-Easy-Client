@@ -27,7 +27,7 @@ describe('sections — pass 2', () => {
 
   it('counts each setting on one page only', () => {
     const keys = allKeys(draftOf());
-    expect(keys.length).toBe(new Set(keys).size);
+    expect(keys).toHaveLength(new Set(keys).size);
   });
 
   it('finds a setting by the label of its row, whatever the case and accents', () => {

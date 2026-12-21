@@ -9,7 +9,7 @@ describe('sanitizeRestoreConfig', () => {
     add.mockClear();
     remove.mockClear();
     sanitizeRestoreConfig({ port: 9091 });
-    expect(remove.mock.calls.length).toBe(add.mock.calls.length);
+    expect(remove.mock.calls).toHaveLength(add.mock.calls.length);
   });
 
   it('drops a null where the setting holds an object', () => {

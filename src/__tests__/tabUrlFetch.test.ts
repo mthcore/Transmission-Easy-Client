@@ -177,7 +177,7 @@ describe('tabUrlFetch — the size limit', () => {
     const answer = await ask({ action: 'fetchUrl', url: 'https://tracker.example/big' });
 
     expect(answer.error).toBeUndefined();
-    expect(atob(answer.result!.base64).length).toBe(MAX_FETCH_SIZE);
+    expect(atob(answer.result!.base64)).toHaveLength(MAX_FETCH_SIZE);
   });
 });
 
@@ -266,7 +266,7 @@ describe('tabUrlFetch — sharing the page with other scripts', () => {
     const before = addListener.mock.calls.length;
     vi.resetModules();
     await import('../tabUrlFetch');
-    expect(addListener.mock.calls.length).toBe(before);
+    expect(addListener.mock.calls).toHaveLength(before);
   });
 
   it('listens again in place of a copy an update left behind', async () => {
@@ -277,6 +277,6 @@ describe('tabUrlFetch — sharing the page with other scripts', () => {
     const before = addListener.mock.calls.length;
     vi.resetModules();
     await import('../tabUrlFetch');
-    expect(addListener.mock.calls.length).toBe(before + 1);
+    expect(addListener.mock.calls).toHaveLength(before + 1);
   });
 });

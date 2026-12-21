@@ -150,9 +150,10 @@ export function useTableHeadColumn({
       e.preventDefault();
       // The end of a resize is not a click on the title
       if ((e.target as Element).closest('.resize-el')) return;
+      // 1 up, -1 down, as the sort menu and the stored default have it
       let direction = 1;
       if (isSorted) {
-        direction = sortDirection === 1 ? 0 : 1;
+        direction = sortDirection === 1 ? -1 : 1;
       }
       onSort(column.column, direction);
     },

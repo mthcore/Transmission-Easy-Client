@@ -81,6 +81,20 @@ const press = (name: string) => fireEvent.click(screen.getByRole('button', { nam
 const title = (name: string) => screen.findByRole('heading', { level: 1, name });
 
 describe('the first connection, by hand', () => {
+  it('puts the keyboard where each step starts', async () => {
+    await draw();
+    expect(screen.getByLabelText('setupAddressLabel')).toHaveFocus();
+    type('setupAddressLabel', 'nas');
+    answer({ status: 'auth', server: NAS });
+    press('setupContinue');
+    await title('setupAccountTitle');
+    expect(screen.getByLabelText('DLG_SETTINGS_4_CONN_16')).toHaveFocus();
+    answer({ status: 'ok', server: NAS });
+    press('setupConnect');
+    await title('setupReadyTitle');
+    expect(screen.getByRole('button', { name: 'setupOpenList' })).toHaveFocus();
+  });
+
   it('asks for the address, then the account, and saves once the server agreed', async () => {
     const { config, onDone } = await draw();
     type('setupAddressLabel', 'http://nas:9091/transmission/web/');

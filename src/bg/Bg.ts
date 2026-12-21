@@ -125,6 +125,11 @@ class Bg {
           this.client?.destroy();
           this.bgStore.flushClient();
           this.client = new TransmissionClient(this);
+          // Before the first connection there is no one to ask
+          if (!config.hostname) {
+            this.firstListSettled = Promise.resolve();
+            return;
+          }
           // session-get first so the daemon's rpc-version is known before the
           // first torrent-get; still poll torrents if session-get fails
           this.firstListSettled = this.client
@@ -514,7 +519,7 @@ class Bg {
     if (alarm.name !== ALARM_NAME) return;
     this.whenReady()
       .then(() => {
-        if (this.daemon?.isActive) {
+        if (this.daemon?.isActive && this.bgStore.config?.hostname) {
           this.daemon.handleFire();
         }
       })

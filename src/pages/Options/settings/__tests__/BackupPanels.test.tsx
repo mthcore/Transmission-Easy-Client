@@ -219,6 +219,29 @@ describe('BackupPanels', () => {
     expect(areas.local.hostname).toBeUndefined();
   });
 
+  it('still says how the restore went once the page is redrawn in its language', async () => {
+    areas.local = { configVersion: 2 };
+    // The settings page draws everything again under a new key for a new language
+    const { rerender } = render(<BackupPanels key="en" />);
+    await waitFor(() => {
+      expect(field('configData').value).not.toBe('');
+    });
+    fireEvent.change(field('restore'), { target: { value: '{not json' } });
+    await click(screen.getByText('toRestore'));
+    await waitFor(() => {
+      expect(document.querySelector('.status.bad')).toBeTruthy();
+    });
+
+    rerender(<BackupPanels key="fr" />);
+    expect(document.querySelector('.status.bad')?.textContent).toContain('OV_FL_ERROR');
+
+    // Leaving the section and coming back starts afresh
+    cleanup();
+    await act(async () => {});
+    await renderLoaded();
+    expect(document.querySelector('.status.bad')).toBeNull();
+  });
+
   it('clears chunked cloud data and disables the cloud buttons', async () => {
     areas.local = { configVersion: 2 };
     areas.sync = { backupChunks: 1, backup_0: '{}', backup: 'legacy' };

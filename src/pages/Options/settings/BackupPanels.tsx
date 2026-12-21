@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import getLogger from '../../../tools/getLogger';
 import { storageGet, storageSet } from '../../../tools/chromeStorage';
 import { parseBackup, readBackup } from '../../../stores/backupText';
@@ -30,22 +30,53 @@ interface Report {
   bad?: boolean;
 }
 
-/** The outcome shown beside a panel's buttons; a success fades, an error stays */
-function useReport() {
-  const [report, setReport] = useState<Report | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const show = useCallback((next: Report | null, fades = false) => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = fades ? setTimeout(() => setReport(null), DONE_MS) : null;
-    setReport(next);
+/**
+ * Kept outside the panels: a restore that changes the language remounts the
+ * page under them, and the outcome of that restore must still be read
+ */
+const reports = new Map<string, Report | null>();
+const fades = new Map<string, ReturnType<typeof setTimeout>>();
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+let mounted = 0;
+/** Leaving the section forgets them; a remount puts the panels back at once */
+const useReportsKept = () =>
+  useEffect(() => {
+    mounted++;
+    return () => {
+      mounted--;
+      queueMicrotask(() => {
+        if (mounted) return;
+        fades.forEach((timer) => clearTimeout(timer));
+        fades.clear();
+        reports.clear();
+      });
+    };
   }, []);
+const keep = (name: string, report: Report | null) => {
+  reports.set(name, report);
+  listeners.forEach((listener) => listener());
+};
 
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
+/** The outcome shown beside a panel's buttons; a success fades, an error stays */
+function useReport(name: string) {
+  const report = useSyncExternalStore(subscribe, () => reports.get(name) ?? null);
+
+  const show = useCallback(
+    (next: Report | null, fading = false) => {
+      clearTimeout(fades.get(name));
+      fades.delete(name);
+      if (fading)
+        fades.set(
+          name,
+          setTimeout(() => keep(name, null), DONE_MS)
+        );
+      keep(name, next);
     },
-    []
+    [name]
   );
 
   const done = useCallback(() => show({ text: '✓' }, true), [show]);
@@ -67,8 +98,9 @@ const BackupPanels = () => {
   const [backup, setBackup] = useState('');
   const [busy, setBusy] = useState(false);
   const [hasCloud, setHasCloud] = useState(false);
-  const save = useReport();
-  const restore = useReport();
+  useReportsKept();
+  const save = useReport('save');
+  const restore = useReport('restore');
   const { fail: failSave } = save;
 
   const loadConfig = useCallback(async () => {

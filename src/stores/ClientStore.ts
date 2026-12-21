@@ -459,17 +459,17 @@ const ClientStore = types
           .then(thenSyncClient) as Promise<{ blocklistSize: number }>;
       },
       getTorrentFiles(id: number): Promise<FileData[]> {
-        return callApi<FileData[]>({ action: 'getFileList', id }).then(
+        return callApi<FileData[]>({ action: 'getFileList', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<FileData[]>;
       },
       getPeers(id: number): Promise<PeerData[]> {
-        return callApi<PeerData[]>({ action: 'getPeers', id }).then(...exceptionLog()) as Promise<
-          PeerData[]
-        >;
+        return callApi<PeerData[]>({ action: 'getPeers', id: stableId(id) }).then(
+          ...exceptionLog()
+        ) as Promise<PeerData[]>;
       },
       getTorrentDetails(id: number): Promise<TorrentDetailData> {
-        return callApi<TorrentDetailData>({ action: 'getTorrentDetails', id }).then(
+        return callApi<TorrentDetailData>({ action: 'getTorrentDetails', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<TorrentDetailData>;
       },

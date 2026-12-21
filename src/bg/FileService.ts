@@ -34,7 +34,7 @@ class FileService {
         {
           method: 'torrent-get',
           arguments: {
-            fields: ['id', 'files', 'fileStats'],
+            fields: ['id', 'hashString', 'files', 'fileStats'],
             ids: [id],
           },
         },
@@ -45,12 +45,14 @@ class FileService {
         let files: NormalizedFile[] | null = null;
         type TorrentFiles = {
           id: number;
+          hashString?: string;
           files: Array<{ name: string; length: number; bytesCompleted: number }>;
           fileStats: Array<{ wanted: boolean; priority: number }>;
         };
         const torrents = (response.arguments as { torrents: TorrentFiles[] }).torrents;
         torrents.some((torrent) => {
-          if (torrent.id === id) {
+          // Asked by hash: an id goes to another torrent once the daemon restarts
+          if (torrent.id === id || torrent.hashString === id) {
             files = this.normalizeFiles(torrent);
             return true;
           }

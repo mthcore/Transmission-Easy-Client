@@ -1,7 +1,23 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getConnectionChanges, sanitizeRestoreConfig } from '../backupSanitize';
 
 describe('sanitizeRestoreConfig', () => {
+  it('leaves no store behind that keeps following the storage', () => {
+    // The first one in a page builds the default types from a store of its own
+    const add = vi.mocked(chrome.storage.onChanged.addListener);
+    const remove = vi.mocked(chrome.storage.onChanged.removeListener);
+    add.mockClear();
+    remove.mockClear();
+    sanitizeRestoreConfig({ port: 9091 });
+    expect(remove.mock.calls.length).toBe(add.mock.calls.length);
+  });
+
+  it('drops a null where the setting holds an object', () => {
+    const { config, droppedKeys } = sanitizeRestoreConfig({ selectedLabel: null });
+    expect(config).toEqual({});
+    expect(droppedKeys).toEqual(['selectedLabel']);
+  });
+
   it('restores seed time rules switched off, and drops malformed ones', () => {
     // Each rule stops torrents: a backup restored next to another server, or
     // long after it was made, must not start doing that unasked

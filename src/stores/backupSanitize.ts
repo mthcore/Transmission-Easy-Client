@@ -1,5 +1,5 @@
 import ConfigStore, { configKeys } from './ConfigStore';
-import { getSnapshot } from 'mobx-state-tree';
+import { destroy, getSnapshot } from 'mobx-state-tree';
 import { isSeedTimeRule } from '../tools/seedTimeRules';
 
 /**
@@ -42,13 +42,20 @@ const RESTORE_ALLOWED_KEYS = new Set<string>([...configKeys, 'configVersion']);
 // storageSet used to accept it, the per-key loader then silently discarded it,
 // and the restore still showed a green check.
 let defaultTypes: Map<string, string> | null = null;
+/** typeof, told apart for arrays, and for null, which typeof calls an object */
+const kindOf = (value: unknown): string =>
+  value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
 function getDefaultTypes(): Map<string, string> {
   if (!defaultTypes) {
     defaultTypes = new Map();
     try {
-      const defaults = getSnapshot(ConfigStore.create({})) as Record<string, unknown>;
+      // Destroyed at once: a live one would keep following the storage, for
+      // as long as the page is open
+      const instance = ConfigStore.create({});
+      const defaults = getSnapshot(instance) as Record<string, unknown>;
+      destroy(instance);
       for (const [key, value] of Object.entries(defaults)) {
-        defaultTypes.set(key, Array.isArray(value) ? 'array' : typeof value);
+        defaultTypes.set(key, kindOf(value));
       }
     } catch {
       // No defaults, no type checking — same behaviour as before
@@ -74,7 +81,7 @@ export function sanitizeRestoreConfig(config: Record<string, unknown>): {
       continue;
     }
     const expected = types.get(key);
-    const actual = Array.isArray(value) ? 'array' : typeof value;
+    const actual = kindOf(value);
     if (expected !== undefined && actual !== expected) {
       droppedKeys.push(key);
       continue;

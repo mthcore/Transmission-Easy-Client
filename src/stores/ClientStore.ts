@@ -327,7 +327,10 @@ const ClientStore = types
         },
         (err) => {
           logger.error('exceptionLog', err);
-          self.setLastErrorMessage(`${err.name}: ${err.message || 'Unknown error'}`);
+          const text = err.message || 'Unknown error';
+          // What the browser rejects with when the worker is out of reach is no
+          // Error: it has a message and no name
+          self.setLastErrorMessage(err.name ? `${err.name}: ${text}` : text);
           throw err;
         },
       ];

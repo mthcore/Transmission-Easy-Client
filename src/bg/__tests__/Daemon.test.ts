@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import Daemon, { ALARM_NAME } from '../Daemon';
 import type { IBgForDaemon } from '../../types';
+import { DAEMON_MAX_RETRIES } from '../../constants';
 
 /** The one config field Daemon reads, mutable so a case can change it. */
 let interval = 120000;
@@ -89,11 +90,11 @@ describe('Daemon', () => {
   });
 
   describe('handleFire', () => {
-    it('calls updateTorrents when client exists', () => {
+    it('calls updateTorrents when client exists', async () => {
       const bg = createMockBg();
       const daemon = new Daemon(bg);
       daemon.handleFire();
-      expect(bg.client!.updateTorrents).toHaveBeenCalled();
+      await vi.waitFor(() => expect(bg.client!.updateTorrents).toHaveBeenCalled());
     });
 
     it('does not fire when already in progress', () => {
@@ -201,6 +202,69 @@ describe('Daemon', () => {
       const daemon = new Daemon(bg);
       daemon.handleFire();
       await vi.waitFor(() => expect(daemon.inProgress).toBe(false));
+    });
+  });
+
+  describe('across service worker restarts', () => {
+    /** chrome.storage.session, which outlives the worker */
+    let session: Record<string, unknown>;
+    beforeEach(() => {
+      interval = 120000;
+      session = {};
+      vi.mocked(chrome.storage.session.get).mockImplementation(((
+        key: string,
+        cb: (items: Record<string, unknown>) => void
+      ) => cb(key in session ? { [key]: session[key] } : {})) as never);
+      vi.mocked(chrome.storage.session.set).mockImplementation(((
+        items: Record<string, unknown>,
+        cb: () => void
+      ) => {
+        Object.assign(session, items);
+        cb();
+      }) as never);
+    });
+
+    /** A fresh worker woken by the alarm: new Daemon, start(), then the fire */
+    const wake = async (bg: IBgForDaemon) => {
+      const daemon = new Daemon(bg);
+      daemon.start();
+      daemon.handleFire();
+      await vi.waitFor(() => expect(daemon.inProgress).toBe(false));
+      return daemon;
+    };
+
+    it('backs off after enough failures, though each worker saw only one', async () => {
+      const bg = createMockBg();
+      vi.mocked(bg.client!.updateTorrents).mockRejectedValue(new Error('down'));
+      let daemon!: Daemon;
+      for (let i = 0; i <= DAEMON_MAX_RETRIES; i++) daemon = await wake(bg);
+      expect(daemon.isBackedOff).toBe(true);
+      expect(chrome.alarms.create).toHaveBeenLastCalledWith(ALARM_NAME, {
+        delayInMinutes: 15,
+        periodInMinutes: 15,
+      });
+    });
+
+    it('stays backed off when the next worker wakes', async () => {
+      session.daemonState = { retryCount: DAEMON_MAX_RETRIES + 1, isBackedOff: true };
+      const daemon = new Daemon(createMockBg({ client: null as never }));
+      daemon.start();
+      await vi.waitFor(() => expect(daemon.isBackedOff).toBe(true));
+      expect(chrome.alarms.create).toHaveBeenLastCalledWith(ALARM_NAME, {
+        delayInMinutes: 15,
+        periodInMinutes: 15,
+      });
+    });
+
+    it('forgets the failures once the server answers again', async () => {
+      session.daemonState = { retryCount: DAEMON_MAX_RETRIES + 1, isBackedOff: true };
+      const daemon = await wake(createMockBg());
+      await vi.waitFor(() => expect(daemon.isBackedOff).toBe(false));
+      expect(session.daemonState).toEqual({ retryCount: 0, isBackedOff: false });
+      expect(chrome.alarms.create).toHaveBeenLastCalledWith(ALARM_NAME, {
+        delayInMinutes: 2,
+        periodInMinutes: 2,
+      });
     });
   });
 });

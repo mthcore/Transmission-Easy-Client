@@ -4,6 +4,7 @@ The newest version comes first. A feature that needs a recent server says so in 
 
 | Version | Date |
 | --- | --- |
+| [4.0.1](#401) | Not released yet |
 | [4.0.0](#400) | December 21, 2026 |
 | [3.5.0](#350) | Not released on its own, included in 4.0.0 |
 | [3.4.0](#340) | August 22, 2026 |
@@ -15,6 +16,15 @@ The newest version comes first. A feature that needs a recent server says so in 
 | [3.1.0](#310) | January 2026 |
 | [3.0.0](#300) | January 2026 |
 | [2.2.2](#222) | April 2021 |
+
+## 4.0.1
+
+_Not released yet_
+
+- Two libraries fewer: the list of filters and the menu of the settings are now drawn by the extension itself. They
+  look and work as before.
+- In Hebrew, the tick in the list of filters no longer touches the icon.
+- When the popup is short, the list of filters scrolls instead of going past its edge.
 
 ## 4.0.0
 

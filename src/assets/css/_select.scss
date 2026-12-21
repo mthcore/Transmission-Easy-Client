@@ -1,184 +1,95 @@
 // ===========================================
-// Select - RC Select dropdown styles (v14)
+// Select - Drop-down list with icons
 // ===========================================
 
-@use "sass:color";
 @use "variables" as *;
 @use "mixins" as *;
 
-.rc-select {
-  color: var(--text-color);
+.select-control {
+  display: flex;
+  align-items: center;
   width: 100%;
-  outline: 0;
+  height: 28px;
+  padding-inline: 10px 30px;
+  border: 1px solid var(--edge-color);
+  border-radius: $radius-sm;
+  outline: none;
+  background-color: var(--input-bg);
+  color: var(--text-color);
   font-size: $font-size-base;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color $transition-base, box-shadow $transition-base, background-color $transition-base;
 
-  .rc-select-selector {
-    outline: none;
-    border: 1px solid var(--edge-color) !important;
-    border-radius: $radius-sm;
-    white-space: nowrap;
-    height: 28px;
-    line-height: 26px;
-    background-color: var(--input-bg) !important;
-    transition: border-color $transition-base, box-shadow $transition-base, background-color $transition-base;
-    padding: 0 !important;
-
-    &:hover {
-      border-color: var(--text-secondary) !important;
-      background-color: var(--input-focus-bg) !important;
-    }
-
-    .rc-select-selection-wrap {
-      display: flex;
-      align-items: center;
-      height: 100%;
-    }
-
-    .rc-select-selection-search {
-      position: absolute;
-      inset: 0;
-
-      .rc-select-selection-search-input {
-        width: 100%;
-        height: 100%;
-        background: transparent;
-        border: none;
-        outline: none;
-        cursor: pointer;
-      }
-    }
-
-    .rc-select-selection-item,
-    .rc-select-selection-placeholder {
-      position: relative;
-      display: flex;
-      align-items: center;
-      height: 26px;
-      line-height: 26px;
-      padding: 0 30px 0 10px;
-      font-weight: normal;
-      @include text-ellipsis;
-    }
+  &:hover {
+    border-color: var(--text-secondary);
+    background-color: var(--input-focus-bg);
   }
 
-  &.rc-select-focused .rc-select-selector {
-    border-color: var(--text-color) !important;
+  &:focus,
+  &[aria-expanded='true'] {
+    border-color: var(--text-color);
     box-shadow: 0 0 0 3px rgba(140, 140, 135, 0.2);
-  }
-
-  &.rc-select-open .rc-select-selector {
-    border-color: var(--text-color) !important;
-  }
-
-  .rc-select-arrow {
-    position: absolute;
-    right: 0;
-    top: 0;
-    height: 26px;
-    width: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-
-    .rc-select-arrow-icon::after {
-      content: '';
-      width: 0;
-      height: 0;
-      border: 5px solid transparent;
-      border-top-color: var(--text-secondary);
-      display: block;
-      margin-top: 4px;
-      transition: transform $transition-slow;
-    }
-  }
-
-  &.rc-select-open .rc-select-arrow .rc-select-arrow-icon::after {
-    transform: rotate(180deg);
-    margin-top: -4px;
   }
 }
 
-// Dropdown
-.rc-select-dropdown {
-  border: 1px solid var(--edge-color);
-  color: var(--text-color);
+.select-list {
+  position: fixed;
   z-index: 1000;
-  box-shadow: $shadow-md;
+  overflow-y: auto;
+  outline: none;
+  border: 1px solid var(--edge-color);
   border-radius: 0 0 $radius-sm $radius-sm;
   background: var(--card-bg);
-  min-height: auto;
-  max-height: none;
-  overflow: hidden;
+  box-shadow: $shadow-md;
+  color: var(--text-color);
+  font-size: $font-size-base;
+  user-select: none;
 
-  .rc-virtual-list-scrollbar,
-  .rc-virtual-list-scrollbar-vertical {
-    display: none !important;
-  }
-
-  .rc-select-item {
+  [role='option'] {
     position: relative;
     display: flex;
     align-items: center;
-    padding: 8px 28px 8px 12px;
-    color: var(--text-color);
-    font-size: $font-size-base;
+    padding-block: 8px;
+    padding-inline: 12px 28px;
     line-height: 1.4;
-    transition: background-color $transition-fast;
+    outline: none;
     cursor: pointer;
+    transition: background-color $transition-fast;
 
-    .rc-select-item-option-content {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      min-width: 0;
-
-      > span:last-child {
-        @include text-ellipsis;
-      }
-    }
-
-    .rc-select-item-option-state {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-color);
-      font-size: 12px;
-    }
-
-    &.rc-select-item-option-active {
+    &.active {
       background-color: var(--input-bg);
     }
 
-    &.rc-select-item-option-selected {
-      color: #fff;
+    &[aria-selected='true'] {
       background-color: var(--primary-color);
+      color: #fff;
 
       .image {
         filter: brightness(0) invert(1);
       }
 
-      .rc-select-item-option-state {
-        color: #fff;
+      &::after {
+        content: '✓';
+        position: absolute;
+        inset-inline-end: 10px;
+        font-size: 12px;
       }
-    }
-
-    &:last-child {
-      border-bottom-left-radius: $radius-sm;
-      border-bottom-right-radius: $radius-sm;
     }
   }
 }
 
-// Category icons
-.rc-select-selection-item,
-.rc-select-item {
+.select-control,
+.select-list {
+  .text {
+    min-width: 0;
+    @include text-ellipsis;
+  }
+
+  // Category icons
   .image {
-    display: inline-block;
     width: 16px;
     height: 16px;
-    vertical-align: middle;
     margin-inline-end: 8px;
     flex-shrink: 0;
     filter: var(--icon-filter);
@@ -216,15 +127,5 @@
     &[data-image="PAUSED"] {
       background-image: url('../img/pause.svg');
     }
-  }
-
-  > span:last-child {
-    @include text-ellipsis;
-  }
-}
-
-.rc-select-selection-item {
-  .image {
-    vertical-align: text-bottom;
   }
 }

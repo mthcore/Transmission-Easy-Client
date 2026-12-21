@@ -43,15 +43,15 @@ beforeEach(() => {
 
 const draw = () => render(<LabelSelect />);
 
+const control = () => screen.getByRole('combobox');
+
 /** What the closed control currently displays. */
-const shown = () => document.querySelector('.rc-select-selection-item')?.textContent ?? '';
+const shown = () => control().textContent ?? '';
 
 /** Open the dropdown and read the entries it offers. */
 function openOptions() {
-  fireEvent.mouseDown(document.querySelector('.rc-select-selector') as HTMLElement);
-  return Array.from(document.querySelectorAll('.rc-select-item-option-content')).map(
-    (el) => el.textContent ?? ''
-  );
+  fireEvent.click(control());
+  return screen.getAllByRole('option').map((el) => el.textContent ?? '');
 }
 
 describe('LabelSelect — a selection that no longer exists', () => {

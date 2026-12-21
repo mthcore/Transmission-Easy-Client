@@ -38,7 +38,7 @@
         "page": "options.html",
         "open_in_tab": true
     },
-    "version": "4.0.0",
+    "version": "4.0.1",
     "content_scripts": [
         {
             "matches": [

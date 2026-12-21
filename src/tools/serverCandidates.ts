@@ -13,6 +13,14 @@ function rpcPaths(path: string): string[] {
   return base.endsWith('/rpc') ? [base] : [`${base}/rpc`, base];
 }
 
+/** 'https://nas:9091/web/' -> 'https://nas:9091' and '/web/', scheme or not */
+function splitPath(address: string): [origin: string, path: string] {
+  const scheme = /^[a-z][a-z0-9+.-]*:\/\//i.exec(address)?.[0] ?? '';
+  const start = address.slice(scheme.length).search(/[/?#]/);
+  if (start === -1) return [address, ''];
+  return [address.slice(0, scheme.length + start), address.slice(scheme.length + start)];
+}
+
 /**
  * The servers an address can stand for, the likeliest first. People paste what
  * is in the address bar of their browser, or type a bare host: what the text
@@ -22,12 +30,12 @@ function rpcPaths(path: string): string[] {
  * https is never tried without it.
  */
 export default function serverCandidates(input: string): ServerConnection[] {
-  const text = input.trim();
-  const [, origin, path] = /^((?:[a-z][a-z0-9+.-]*:\/\/)?[^/?#]*)(.*)$/i.exec(text) ?? ['', '', ''];
+  const [origin, path] = splitPath(input.trim());
   const { hostname, port, ssl } = parseServerAddress(origin);
   if (!hostname || /[\s/@]/.test(hostname)) return [];
 
-  const schemes = ssl === undefined ? [true, false] : [ssl, true].slice(0, ssl ? 1 : 2);
+  let schemes = [true, false];
+  if (ssl !== undefined) schemes = ssl ? [true] : [false, true];
   const standard = (secure: boolean) => ({ ssl: secure, port: secure ? 443 : 80 });
   const usual = (secure: boolean) => ({ ssl: secure, port: DEFAULT_PORT });
 

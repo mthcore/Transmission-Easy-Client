@@ -80,9 +80,10 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         return;
       }
 
-      // Several links pasted at once arrive on one line: each is its own torrent
+      // Several links pasted at once arrive on one line: each is its own
+      // torrent. A hash with its label ("Info hash: …") is one of them too
       const found = findTorrentLinksInText(url);
-      const urls = found.length > 1 ? found : [url];
+      const urls = found.length ? found : [url];
 
       // Default, or a configured folder gone from under the dialog: the
       // daemon's default directory

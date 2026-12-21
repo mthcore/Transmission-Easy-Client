@@ -232,6 +232,8 @@ describe('the online backup', () => {
     expect(screen.getByLabelText('setupAddressLabel')).toHaveValue('http://nas:9091');
     expect(screen.getByRole('alert')).toHaveTextContent('setupUnreachable');
     expect(onDone).not.toHaveBeenCalled();
+    // Closed here, the popup must open on the wizard again
+    expect(areas.local).toMatchObject({ hostname: '', layout: 'modern' });
   });
 
   it('leaves the account to correct when it changed since', async () => {
@@ -280,6 +282,19 @@ describe('the online backup', () => {
     await arrives();
     await title('setupAddressTitle');
     expect(screen.getByRole('button', { name: 'toRestore' })).toBeInTheDocument();
+  });
+
+  it('leaves the message about the address behind when the backup arrives', async () => {
+    await draw();
+    await title('setupAddressTitle');
+    press('setupContinue');
+    expect(await screen.findByRole('alert')).toHaveTextContent('addressMissing');
+    await act(async () => {
+      keepOnline(BACKUP);
+      listeners.forEach((listener) => listener({}, 'sync'));
+    });
+    await title('setupBackupTitle');
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('is made at the end for who wants one', async () => {

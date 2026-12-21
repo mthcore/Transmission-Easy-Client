@@ -300,6 +300,9 @@ class Bg {
         promise = this.whenReady().then(() => {
           return this.requireClient().updateTorrents(message.force);
         });
+        // The page reads the changes from the store. The raw answer, megabytes on
+        // a long list, was copied to it for nothing
+        promise = promise.then(() => undefined);
         break;
       }
       case 'start':

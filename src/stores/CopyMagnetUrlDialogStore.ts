@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -12,5 +11,4 @@ const CopyMagnetUrlDialogStore = types.compose(
   })
 );
 
-export type ICopyMagnetUrlDialogStore = Instance<typeof CopyMagnetUrlDialogStore>;
 export default CopyMagnetUrlDialogStore;

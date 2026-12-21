@@ -31,7 +31,7 @@ describe('FileService.getFileList', () => {
     vi.clearAllMocks();
   });
 
-  it('requests exactly the three fields it needs, for one id', async () => {
+  it('requests exactly the fields it needs, for one id', async () => {
     transport = createTransport({
       result: 'success',
       arguments: { torrents: [{ id: 7, files: [], fileStats: [] }] },
@@ -43,11 +43,32 @@ describe('FileService.getFileList', () => {
     const [query, parser] = transport.sendAction.mock.calls[0];
     expect(query).toEqual({
       method: 'torrent-get',
-      arguments: { fields: ['id', 'files', 'fileStats'], ids: [7] },
+      arguments: { fields: ['id', 'hashString', 'files', 'fileStats'], ids: [7] },
     });
     // A custom parser is passed: file names are arbitrary bytes and the daemon
     // can emit control characters that strict JSON.parse rejects
     expect(typeof parser).toBe('function');
+  });
+
+  it('finds the torrent asked by its hash', async () => {
+    transport = createTransport({
+      result: 'success',
+      arguments: {
+        torrents: [
+          {
+            id: 3,
+            hashString: 'abc',
+            files: [file('a.mkv', 10, 5)],
+            fileStats: [{ wanted: true, priority: 0 }],
+          },
+        ],
+      },
+    });
+    const service = new FileService(transport as never);
+
+    const files = await service.getFileList('abc');
+
+    expect(files.map(({ name }) => name)).toEqual(['a.mkv']);
   });
 
   it('maps every field of a file, with shortName equal to the full name', async () => {

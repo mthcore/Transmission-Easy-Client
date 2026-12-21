@@ -314,3 +314,23 @@ describe('tabCapture relay', () => {
     }
   });
 });
+
+describe('tabCapture — injected again', () => {
+  const listens = async () => {
+    const addListener = vi.mocked(chrome.runtime.onMessage.addListener);
+    const before = addListener.mock.calls.length;
+    vi.resetModules();
+    await import('../tabCapture');
+    return addListener.mock.calls.length - before;
+  };
+
+  it('listens only once while its extension runs', async () => {
+    expect(await listens()).toBe(0);
+  });
+
+  it('listens again in place of a copy an update left behind', async () => {
+    // That copy's runtime has no id any more: its listener answers nothing
+    window.tabCapture = () => Boolean(undefined);
+    expect(await listens()).toBe(1);
+  });
+});

@@ -60,8 +60,10 @@ const locationField = () =>
 const submit = () => fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
 /** Choose an entry in the directory select, as the user would. */
+/** An entry, a configured folder by its place in FOLDERS */
 function choose(value: number) {
-  fireEvent.change(select(), { target: { value: String(value) } });
+  const folder = FOLDERS[value];
+  fireEvent.change(select(), { target: { value: folder ? `path:${folder.path}` : String(value) } });
 }
 
 describe('MoveDialog — where the files go', () => {

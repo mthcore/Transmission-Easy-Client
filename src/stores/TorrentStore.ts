@@ -106,7 +106,8 @@ const TorrentStore = types
         }
       },
       get recheckProgressStr(): string {
-        return (self.recheckProgress * 100).toFixed(1) + '%';
+        // Cut, like the progress column: rounded, 99.96% would read 100.0%
+        return (Math.trunc(self.recheckProgress * 1000) / 10).toFixed(1) + '%';
       },
       get uploadSpeedStr(): string {
         if (self.uploadSpeed === 0) {
@@ -175,10 +176,6 @@ const TorrentStore = types
         } else {
           return new Date(self.editDate * 1000).toLocaleString(getLocale());
         }
-      },
-      get metadataStatusStr(): string {
-        if (self.metadataPercentComplete >= 1) return '';
-        return `${(self.metadataPercentComplete * 100).toFixed(0)}%`;
       },
       get stateText(): string {
         // Metadata progress for magnets, but only while the torrent is

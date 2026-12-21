@@ -3,7 +3,8 @@ import type { SeedTimeRule } from '../types/seedTimeLimit';
 /** A year: past that a limit is a typo, and hours * 3600 stays exact */
 export const MAX_SEED_TIME_HOURS = 24 * 365;
 
-const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)*$/;
+// A name as the URL parser writes it (punycode for an IDN), or an IPv6 address
+const HOST = /^(?:[a-z0-9-]+(\.[a-z0-9-]+)*|\[[0-9a-f:.]+\])$/;
 
 export function isSeedTimeRule(value: unknown): value is SeedTimeRule {
   if (typeof value !== 'object' || value === null) return false;
@@ -21,15 +22,16 @@ export function isSeedTimeRule(value: unknown): value is SeedTimeRule {
 
 /** Normalise what the user typed: a host, or a pasted announce URL */
 export function parseTrackerHost(input: string): string | null {
-  const text = input.trim().toLowerCase();
+  let text = input.trim().toLowerCase();
   if (!text) return null;
-  let host = text;
-  if (text.includes('/') || text.includes(':')) {
-    try {
-      host = new URL(text.includes('://') ? text : `http://${text}`).hostname;
-    } catch {
-      return null;
-    }
+  // A bare IPv6 address reads as a host and a port without its brackets
+  if (/^[0-9a-f]*:[0-9a-f]*:[0-9a-f:.]*$/.test(text)) text = `[${text}]`;
+  let host: string;
+  try {
+    // Written as the announce URLs are, so that an IDN matches them
+    host = new URL(text.includes('://') ? text : `http://${text}`).hostname;
+  } catch {
+    return null;
   }
   host = host.replace(/\.$/, '');
   return HOST.test(host) ? host : null;

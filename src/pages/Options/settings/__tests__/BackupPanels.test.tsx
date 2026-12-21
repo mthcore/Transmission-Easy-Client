@@ -149,6 +149,18 @@ describe('BackupPanels', () => {
     });
   });
 
+  it('keeps the copy online when the text was broken by hand', async () => {
+    areas.local = { configVersion: 2, hostname: 'nas' };
+    areas.sync = { backup: '{"hostname":"kept"}' };
+    await renderLoaded();
+    fireEvent.change(field('configData'), { target: { value: '{"hostname": "nas"' } });
+
+    await click(screen.getByText('optSaveInCloud'));
+
+    await waitFor(() => expect(document.querySelector('.status.bad')).toBeTruthy());
+    expect(areas.sync).toEqual({ backup: '{"hostname":"kept"}' });
+  });
+
   it('restores a chunked cloud backup on a first start', async () => {
     areas.local = { configVersion: 2 };
     const blob = JSON.stringify(bigConfig(), null, 2);
@@ -205,6 +217,29 @@ describe('BackupPanels', () => {
       expect(document.querySelector('.status.bad')).toBeTruthy();
     });
     expect(areas.local.hostname).toBeUndefined();
+  });
+
+  it('still says how the restore went once the page is redrawn in its language', async () => {
+    areas.local = { configVersion: 2 };
+    // The settings page draws everything again under a new key for a new language
+    const { rerender } = render(<BackupPanels key="en" />);
+    await waitFor(() => {
+      expect(field('configData').value).not.toBe('');
+    });
+    fireEvent.change(field('restore'), { target: { value: '{not json' } });
+    await click(screen.getByText('toRestore'));
+    await waitFor(() => {
+      expect(document.querySelector('.status.bad')).toBeTruthy();
+    });
+
+    rerender(<BackupPanels key="fr" />);
+    expect(document.querySelector('.status.bad')?.textContent).toContain('OV_FL_ERROR');
+
+    // Leaving the section and coming back starts afresh
+    cleanup();
+    await act(async () => {});
+    await renderLoaded();
+    expect(document.querySelector('.status.bad')).toBeNull();
   });
 
   it('clears chunked cloud data and disables the cloud buttons', async () => {

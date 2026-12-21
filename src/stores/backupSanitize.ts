@@ -1,6 +1,7 @@
 import ConfigStore, { configKeys } from './ConfigStore';
-import { getSnapshot } from 'mobx-state-tree';
+import { destroy, getSnapshot } from 'mobx-state-tree';
 import { isSeedTimeRule } from '../tools/seedTimeRules';
+import { numberSpec, type SettingKey } from '../pages/Options/settings/settingKeys';
 
 /**
  * Transient/local-only keys that never belong in a backup blob.
@@ -42,13 +43,22 @@ const RESTORE_ALLOWED_KEYS = new Set<string>([...configKeys, 'configVersion']);
 // storageSet used to accept it, the per-key loader then silently discarded it,
 // and the restore still showed a green check.
 let defaultTypes: Map<string, string> | null = null;
+/** typeof, told apart for arrays, and for null, which typeof calls an object */
+const kindOf = (value: unknown): string => {
+  if (value === null) return 'null';
+  return Array.isArray(value) ? 'array' : typeof value;
+};
 function getDefaultTypes(): Map<string, string> {
   if (!defaultTypes) {
     defaultTypes = new Map();
     try {
-      const defaults = getSnapshot(ConfigStore.create({})) as Record<string, unknown>;
+      // Destroyed at once: a live one would keep following the storage, for
+      // as long as the page is open
+      const instance = ConfigStore.create({});
+      const defaults = getSnapshot(instance) as Record<string, unknown>;
+      destroy(instance);
       for (const [key, value] of Object.entries(defaults)) {
-        defaultTypes.set(key, Array.isArray(value) ? 'array' : typeof value);
+        defaultTypes.set(key, kindOf(value));
       }
     } catch {
       // No defaults, no type checking — same behaviour as before
@@ -74,14 +84,33 @@ export function sanitizeRestoreConfig(config: Record<string, unknown>): {
       continue;
     }
     const expected = types.get(key);
-    const actual = Array.isArray(value) ? 'array' : typeof value;
+    const actual = kindOf(value);
     if (expected !== undefined && actual !== expected) {
       droppedKeys.push(key);
       continue;
     }
+    if (key === 'port' && !isPort(value)) {
+      droppedKeys.push(key);
+      continue;
+    }
     result[key] = key === 'seedTimeLimits' ? restoreSeedTimeRules(value as unknown[]) : value;
+    if (typeof value === 'number') result[key] = withinLimits(key, value);
   }
   return { config: result, droppedKeys };
+}
+
+const isPort = (value: unknown): boolean =>
+  Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 65535;
+
+/**
+ * Brought within what the settings page accepts: an interval of 0 would have
+ * the popup ask the daemon without a pause
+ */
+function withinLimits(key: string, value: number): number {
+  const spec = numberSpec(key as SettingKey);
+  if (!spec) return value;
+  const shown = Math.min(spec.max, Math.max(spec.min, value / spec.scale));
+  return spec.scale === 1 ? shown : Math.round(shown * spec.scale);
 }
 
 /**

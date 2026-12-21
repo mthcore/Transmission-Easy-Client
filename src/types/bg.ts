@@ -24,7 +24,6 @@ export interface IBg {
   whenReady(): Promise<void>;
   torrentAddedNotify(torrent: { id: number; name: string }): void;
   torrentIsExistsNotify(torrent: { id: number; name: string }): void;
-  torrentExistsNotify(): void;
   torrentCompleteNotify(torrent: { id: number; name: string; stateText?: string }): void;
   torrentErrorNotify(message: string): void;
 }

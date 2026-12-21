@@ -257,3 +257,13 @@ describe('SeedTimeLimitService — for the options page', () => {
     expect(await build().getTrackerHosts()).toEqual(['a.example.net', 'b.example.org']);
   });
 });
+
+describe('SeedTimeLimitService — after a failure', () => {
+  it('tries again at the next poll, not one interval later', async () => {
+    torrents = [torrent('a')];
+    const service = build();
+    sendAction.mockRejectedValueOnce(new Error('down'));
+    await expect(service.check()).rejects.toThrow('down');
+    expect(await service.check()).toEqual(['Torrent a']);
+  });
+});

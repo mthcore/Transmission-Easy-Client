@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -12,5 +11,4 @@ const SetLabelsDialogStore = types.compose(
   })
 );
 
-export type ISetLabelsDialogStore = Instance<typeof SetLabelsDialogStore>;
 export default SetLabelsDialogStore;

@@ -110,6 +110,17 @@ describe('cloudBackup storage', () => {
     await expect(loadCloudBackup()).resolves.toBe('{"chunked":true}');
   });
 
+  it('refuses a backup sync storage can never hold, and keeps the one it has', async () => {
+    // Saving spends the previous copy to make room: one that can never fit
+    // left the user with no backup at all
+    await saveCloudBackup('{"kept":true}');
+    const tooBig = JSON.stringify({ folders: 'x'.repeat(110_000) });
+
+    await expect(saveCloudBackup(tooBig)).rejects.toThrow('backupTooBig');
+
+    await expect(loadCloudBackup()).resolves.toBe('{"kept":true}');
+  });
+
   it('round-trips a small backup through generation-tagged chunk keys', async () => {
     await saveCloudBackup('{"hostname":"nas"}');
     const meta = syncStore.backupMeta as { gen: string; chunks: number; length: number };

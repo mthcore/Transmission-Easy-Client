@@ -1,7 +1,23 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getConnectionChanges, sanitizeRestoreConfig } from '../backupSanitize';
 
 describe('sanitizeRestoreConfig', () => {
+  it('leaves no store behind that keeps following the storage', () => {
+    // The first one in a page builds the default types from a store of its own
+    const add = vi.mocked(chrome.storage.onChanged.addListener);
+    const remove = vi.mocked(chrome.storage.onChanged.removeListener);
+    add.mockClear();
+    remove.mockClear();
+    sanitizeRestoreConfig({ port: 9091 });
+    expect(remove.mock.calls).toHaveLength(add.mock.calls.length);
+  });
+
+  it('drops a null where the setting holds an object', () => {
+    const { config, droppedKeys } = sanitizeRestoreConfig({ selectedLabel: null });
+    expect(config).toEqual({});
+    expect(droppedKeys).toEqual(['selectedLabel']);
+  });
+
   it('restores seed time rules switched off, and drops malformed ones', () => {
     // Each rule stops torrents: a backup restored next to another server, or
     // long after it was made, must not start doing that unasked
@@ -139,5 +155,32 @@ describe('sanitizeRestoreConfig — value types', () => {
 
     expect(config._notifiedState).toBeUndefined();
     expect(droppedKeys).toContain('_notifiedState');
+  });
+});
+
+describe('sanitizeRestoreConfig — numbers', () => {
+  it('drops a port no address can hold, and reports it', () => {
+    for (const port of [0, 70000, 90.5]) {
+      const { config, droppedKeys } = sanitizeRestoreConfig({ port });
+      expect(config).toEqual({});
+      expect(droppedKeys).toEqual(['port']);
+    }
+    expect(sanitizeRestoreConfig({ port: 443 }).config).toEqual({ port: 443 });
+  });
+
+  it('brings a number within what the settings page accepts', () => {
+    const { config, droppedKeys } = sanitizeRestoreConfig({
+      uiUpdateInterval: 0,
+      backgroundUpdateInterval: 10 * 24 * 3600 * 1000,
+      diskLowPercent: 150,
+      diskCriticalPercent: 2,
+    });
+    expect(config).toEqual({
+      uiUpdateInterval: 100,
+      backgroundUpdateInterval: 1440 * 60000,
+      diskLowPercent: 99,
+      diskCriticalPercent: 2,
+    });
+    expect(droppedKeys).toEqual([]);
   });
 });

@@ -134,7 +134,7 @@ export default class SettingsDraft {
 
   step(key: NumberKey, direction: 1 | -1): void {
     const spec: NumberSpec = NUMBERS[key];
-    const current = parseNumber(this.text(key));
+    const current = parseNumber(this.text(key), spec);
     const next = Number.isNaN(current) ? spec.min : current + direction * spec.step;
     this.edit(key, formatNumber(Math.min(spec.max, Math.max(spec.min, next))));
   }
@@ -170,7 +170,7 @@ export default class SettingsDraft {
     const spec = numberSpec(key);
     if (spec) {
       if (spec.gate && !this.value(spec.gate)) return '';
-      if (isInRange(parseNumber(this.text(key as NumberKey)), spec)) return '';
+      if (isInRange(parseNumber(this.text(key as NumberKey), spec), spec)) return '';
       return getMessage(spec.integer ? 'numberRange' : 'numberRangeDecimal', [
         formatNumber(spec.min),
         formatNumber(spec.max),
@@ -195,10 +195,11 @@ export default class SettingsDraft {
   /** Splits a pasted URL or host:port pair over the fields it belongs to */
   normalizeAddress(): void {
     if (!this.isChanged('hostname')) return;
-    const { hostname, port, ssl } = parseServerAddress(this.value('hostname'));
+    const { hostname, port, ssl, pathname } = parseServerAddress(this.value('hostname'));
     this.set('hostname', hostname);
     if (port !== undefined) this.setText('port', String(port));
     if (ssl !== undefined) this.set('ssl', ssl);
+    if (pathname !== undefined) this.set('pathname', pathname);
   }
 
   discard(): void {
@@ -216,7 +217,10 @@ export default class SettingsDraft {
     const edited = this.edits.get(key);
     const spec = numberSpec(key);
     if (!spec) return typeof edited === 'string' && !UNTRIMMED.has(key) ? edited.trim() : edited;
-    const value = parseNumber(edited as string);
+    // Its switch off, the field is hidden, and writing it would turn the
+    // switch back on at the daemon
+    if (spec.gate && !this.value(spec.gate)) return undefined;
+    const value = parseNumber(edited as string, spec);
     return isInRange(value, spec) ? toStored(value, spec) : undefined;
   }
 

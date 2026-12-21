@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Forhold"
     },
-    "OV_COL_AVAIL": {
-        "message": "Tilgængelighed"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Tilg."
-    },
     "OV_COL_LABEL": {
         "message": "Mærkat"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Ingen mærkat"
     },
     "OV_FL_CHECKED": {
         "message": "Kontrolleret"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Slet .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Slet data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Slet .torrent + data"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klient"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Tilføj"
-    },
-    "available": {
-        "message": "Tilgængelig"
     },
     "up": {
         "message": "Op"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Filen er for stor"
     },
+    "privateRedirect": {
+        "message": "Linket fører til en adresse på et privat netværk og blev derfor ikke fulgt."
+    },
+    "backupTooBig": {
+        "message": "Denne sikkerhedskopi er for stor til browserens onlinelager. Den eksisterende blev bevaret."
+    },
     "addInTorrentClient": {
         "message": "Tilføj til Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrentfilen findes sandsynligvis allerede!"
     },
     "currentDirectory": {
         "message": "Nuværende mappe"

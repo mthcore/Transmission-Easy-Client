@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Tỷ lệ"
     },
-    "OV_COL_AVAIL": {
-        "message": "Khả dụng"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "KD"
-    },
     "OV_COL_LABEL": {
         "message": "Nhãn"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Không hoạt động"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Không có nhãn"
     },
     "OV_FL_CHECKED": {
         "message": "Đã kiểm tra"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Xóa .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Xóa dữ liệu"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Xóa .torrent + dữ liệu"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Trình khách"
+    },
     "PRS_COL_PORT": {
         "message": "Cổng"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Thêm"
-    },
-    "available": {
-        "message": "Có sẵn"
     },
     "up": {
         "message": "Lên"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Tệp quá lớn"
     },
+    "privateRedirect": {
+        "message": "Liên kết dẫn đến một địa chỉ trong mạng riêng nên không được mở."
+    },
+    "backupTooBig": {
+        "message": "Bản sao lưu này quá lớn so với bộ nhớ trực tuyến của trình duyệt. Bản đã có vẫn được giữ."
+    },
     "addInTorrentClient": {
         "message": "Thêm vào Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Tệp torrent có thể đã tồn tại!"
     },
     "currentDirectory": {
         "message": "Thư mục hiện tại"

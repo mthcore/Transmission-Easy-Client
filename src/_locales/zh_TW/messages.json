@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "分享率"
     },
-    "OV_COL_AVAIL": {
-        "message": "可用性"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "可用"
-    },
     "OV_COL_LABEL": {
         "message": "標籤"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "非活動"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "無標籤"
     },
     "OV_FL_CHECKED": {
         "message": "已檢查"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "刪除 .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "刪除資料"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "刪除 .torrent + 資料"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "用戶端"
+    },
     "PRS_COL_PORT": {
         "message": "連接埠"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "新增"
-    },
-    "available": {
-        "message": "可連線"
     },
     "up": {
         "message": "上移"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "檔案太大"
     },
+    "privateRedirect": {
+        "message": "此連結指向私人網路中的位址，因此未開啟。"
+    },
+    "backupTooBig": {
+        "message": "此備份太大，瀏覽器的線上儲存空間放不下。已保留原有的備份。"
+    },
     "addInTorrentClient": {
         "message": "新增至 Transmission"
-    },
-    "torrentFileExists": {
-        "message": "種子檔案可能已存在！"
     },
     "currentDirectory": {
         "message": "目前目錄"

@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -12,5 +11,4 @@ const RemoveConfirmDialogStore = types.compose(
   })
 );
 
-export type IRemoveConfirmDialogStore = Instance<typeof RemoveConfirmDialogStore>;
 export default RemoveConfirmDialogStore;

@@ -43,6 +43,9 @@ export async function withReferer<T>(
   const id = nextRuleId++;
   try {
     await updateSessionRules({
+      // Session rules outlive a worker stopped mid-request, and its counter
+      // starts again: a rule left under this id would refuse the new one
+      removeRuleIds: [id],
       addRules: [
         {
           id,

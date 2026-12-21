@@ -300,6 +300,23 @@ describe('TorrentContextMenu — the bandwidth group submenu', () => {
 
     expect(screen.getByText('unexpectedError')).toBeInTheDocument();
   });
+
+  it('drops the error once a later try brings the list', async () => {
+    client.getGroups.mockRejectedValueOnce(new Error('daemon said 500'));
+    open();
+    openSub('extra');
+    const trigger = screen.getByText(/bandwidthGroup/);
+    fireEvent.click(trigger);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // Away from the submenu and back, the menu itself still open
+    fireEvent.keyDown(screen.getByText('noBandwidthGroup'), { key: 'ArrowLeft' });
+    fireEvent.click(trigger);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(client.getGroups).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('seedbox')).toBeInTheDocument();
+    expect(screen.queryByText('unexpectedError')).toBeNull();
+  });
 });
 
 describe('TorrentContextMenu — when there is nothing to act on', () => {

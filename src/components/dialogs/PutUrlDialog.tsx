@@ -11,6 +11,7 @@ import { TORRENT_ADD_FAILED } from '../../constants';
 import type { SendFilesOptions } from '../../types/messages';
 import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
+import { findTorrentLinksInText } from '../../tools/magnet';
 
 interface Folder {
   name?: string;
@@ -79,7 +80,10 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         return;
       }
 
-      const urls = [url];
+      // Several links pasted at once arrive on one line: each is its own
+      // torrent. A hash with its label ("Info hash: …") is one of them too
+      const found = findTorrentLinksInText(url);
+      const urls = found.length ? found : [url];
 
       // Default, or a configured folder gone from under the dialog: the
       // daemon's default directory

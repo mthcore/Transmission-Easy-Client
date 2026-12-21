@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Raport"
     },
-    "OV_COL_AVAIL": {
-        "message": "Disponibilitate"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Disp."
-    },
     "OV_COL_LABEL": {
         "message": "Etichetă"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Fără etichetă"
     },
     "OV_FL_CHECKED": {
         "message": "Verificat"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Șterge .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Șterge datele"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Șterge .torrent + date"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Client"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Adaugă"
-    },
-    "available": {
-        "message": "Disponibil"
     },
     "up": {
         "message": "Sus"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Fișierul este prea mare"
     },
+    "privateRedirect": {
+        "message": "Linkul duce la o adresă dintr-o rețea privată, așa că nu a fost urmat."
+    },
+    "backupTooBig": {
+        "message": "Această copie de rezervă este prea mare pentru spațiul online al browserului. Cea existentă a fost păstrată."
+    },
     "addInTorrentClient": {
         "message": "Adaugă în Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Fișierul torrent probabil există deja!"
     },
     "currentDirectory": {
         "message": "Director curent"

@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Ratio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Beschikbaarheid"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Besch."
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactief"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Geen label"
     },
     "OV_FL_CHECKED": {
         "message": "Gecontroleerd"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent verwijderen"
     },
-    "ML_DELETE_DATA": {
-        "message": "Data verwijderen"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + data verwijderen"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Client"
+    },
     "PRS_COL_PORT": {
         "message": "Poort"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Toevoegen"
-    },
-    "available": {
-        "message": "Beschikbaar"
     },
     "up": {
         "message": "Omhoog"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Bestand is te groot"
     },
+    "privateRedirect": {
+        "message": "De link leidt naar een adres in een privénetwerk en is daarom niet gevolgd."
+    },
+    "backupTooBig": {
+        "message": "Deze back-up is te groot voor de online opslag van de browser. De bestaande is bewaard."
+    },
     "addInTorrentClient": {
         "message": "Toevoegen aan Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrentbestand bestaat waarschijnlijk al!"
     },
     "currentDirectory": {
         "message": "Huidige map"

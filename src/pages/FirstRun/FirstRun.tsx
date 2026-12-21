@@ -125,6 +125,11 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
   const [failure, setFailure] = useState<Failure | null>(null);
   /** Counts the attempts, so that the answer to a cancelled one is dropped */
   const attempt = useRef(0);
+  /** The step on screen, for a backup that the browser brings while it waits */
+  const shownStep = useRef(step);
+  useEffect(() => {
+    shownStep.current = step;
+  }, [step]);
 
   const go = useCallback((next: Step, why: Failure | null = null) => {
     setStep(next);
@@ -153,15 +158,16 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
       if (area !== 'sync') return;
       void findBackup().then((found) => {
         setBackup(found);
-        setStep((now) => {
-          if (found) return now === 'address' && !address && !busy ? 'backup' : now;
-          return now === 'backup' && !busy ? 'address' : now;
-        });
+        if (busy) return;
+        // Through go: a message about the screen one leaves must not follow
+        const now = shownStep.current;
+        if (found && now === 'address' && !address) go('backup');
+        else if (!found && now === 'backup') go('address');
       });
     };
     chrome.storage.onChanged.addListener(handleChange);
     return () => chrome.storage.onChanged.removeListener(handleChange);
-  }, [address, busy]);
+  }, [address, busy, go]);
 
   if (!config) return null;
 
@@ -170,8 +176,14 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
     const mine = ++attempt.current;
     setBusy(true);
     setFailure(null);
-    const result = await callApi<ProbeResult>({ action: 'probeServer', servers, account: as });
-    return mine === attempt.current ? result : null;
+    try {
+      const result = await callApi<ProbeResult>({ action: 'probeServer', servers, account: as });
+      return mine === attempt.current ? result : null;
+    } catch (err) {
+      // Failing late, a try the user left must not speak over the next one
+      if (mine !== attempt.current) return null;
+      throw err;
+    }
   };
 
   const cancel = () => {
@@ -212,12 +224,17 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
       const from = serverOf(backup);
       const as = accountOf(backup);
       setBusy(true);
-      // Into this page at once: its own copy only follows the storage later
-      config.setKeyValue(backup);
-      await storageSet(backup);
+      // Everything but the server at once, into this page too: its own copy
+      // only follows the storage later. The server waits for its answer, or a
+      // popup closed now would open next time on a server that is not there.
+      const settings = { ...backup, hostname: '' };
+      config.setKeyValue(settings);
+      await storageSet(settings);
       const result = await probe([from], as);
       if (!result) return;
       if (result.status === 'ok') {
+        config.setKeyValue({ hostname: backup.hostname });
+        await storageSet({ hostname: backup.hostname });
         onDone();
         return;
       }

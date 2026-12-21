@@ -18,9 +18,13 @@ const ListSelectStore = types
   .model('ListSelectStore', {
     selectedIds: types.array(types.number),
   })
+  // The row a shift-click extends from: the last one clicked alone, not the
+  // last of a range, which is its bottom row whichever way it went
+  .volatile(() => ({ anchorId: null as number | null }))
   .actions((self) => {
     return {
       addSelectedId(id: number, reset?: boolean) {
+        self.anchorId = id;
         const ids = self.selectedIds.slice(0);
         if (reset) {
           ids.splice(0);
@@ -35,6 +39,7 @@ const ListSelectStore = types
         return (self as unknown as IListSelectStoreViews)._selectedIdsSet.has(id);
       },
       removeSelectedId(id: number) {
+        self.anchorId = id;
         const ids = self.selectedIds.slice(0);
         const pos = ids.indexOf(id);
         if (pos !== -1) {
@@ -49,8 +54,10 @@ const ListSelectStore = types
           return;
         }
 
-        const fromId = self.selectedIds.slice(-1)[0];
         const ids = selfWithViews._sortedIds;
+        const anchor = self.anchorId;
+        const fromId =
+          anchor !== null && ids.includes(anchor) ? anchor : self.selectedIds.slice(-1)[0];
         const fromPos = ids.indexOf(fromId);
         const toPos = ids.indexOf(toId);
         if (fromPos < toPos) {
@@ -116,5 +123,5 @@ const ListSelectStore = types
     };
   });
 
-export type IListSelectStore = Instance<typeof ListSelectStore>;
+type IListSelectStore = Instance<typeof ListSelectStore>;
 export default ListSelectStore;

@@ -30,6 +30,7 @@ interface TransportOptions {
 const captured = vi.hoisted(() => ({
   transport: null as (TransportOptions & { rpcVersion: number }) | null,
   torrentOptions: null as Record<string, unknown> | null,
+  applySettings: null as ((settings: unknown) => void) | null,
 }));
 
 const spies = vi.hoisted(() => ({
@@ -67,6 +68,9 @@ vi.mock('../FileService', () => ({ default: class {} }));
 
 vi.mock('../SettingsService', () => ({
   default: class {
+    constructor(_transport: unknown, apply: (settings: unknown) => void) {
+      captured.applySettings = apply;
+    }
     updateSettings = spies.updateSettings;
   },
 }));
@@ -94,7 +98,7 @@ function createBg(overrides: { daemon?: unknown } = {}) {
   return {
     bgStore: {
       requireConfig: () => CONFIG,
-      client: {},
+      client: { setSettings: vi.fn() },
       flushClient: vi.fn(),
     },
     daemon: 'daemon' in overrides ? overrides.daemon : daemon,
@@ -387,5 +391,46 @@ describe('TransmissionClient — seed time limits', () => {
     const client = new TransmissionClient(createBg());
 
     await expect(client.updateTorrents()).resolves.toEqual({ result: 'success' });
+  });
+});
+
+describe('TransmissionClient — replaced by another server', () => {
+  it('sends one session read when the page and the alarm both start', async () => {
+    // Bg reads the session as the client is made, and the woken alarm polls
+    // straight after: the poll waits on that read rather than sending its own
+    let release!: () => void;
+    spies.updateSettings.mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          release = resolve;
+        })
+    );
+    const client = new TransmissionClient(createBg());
+
+    const reading = client.updateSettings();
+    const polling = client.updateTorrents();
+    release();
+    await Promise.all([reading, polling]);
+
+    expect(spies.updateSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves the new server its settings when the old one answers late', () => {
+    const bg = createBg();
+    const client = new TransmissionClient(bg);
+    const apply = captured.applySettings!;
+
+    client.destroy();
+    apply({ downloadDir: '/old/server' });
+
+    expect(bg.bgStore.client.setSettings).not.toHaveBeenCalled();
+  });
+
+  it('tells its torrent list to drop what still comes', () => {
+    const client = new TransmissionClient(createBg());
+    const isRetired = captured.torrentOptions!.isRetired as () => boolean;
+    expect(isRetired()).toBe(false);
+    client.destroy();
+    expect(isRetired()).toBe(true);
   });
 });

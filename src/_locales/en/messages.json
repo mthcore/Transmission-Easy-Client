@@ -72,13 +72,6 @@
     "OV_COL_SHARED": {
         "message": "Ratio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Availability"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Avail.",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -117,9 +110,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "No Label"
     },
     "OV_FL_CHECKED": {
         "message": "Checking",
@@ -183,9 +173,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Delete .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Delete Data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Delete .torrent + Data"
     },
@@ -226,6 +213,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Client"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -236,10 +226,6 @@
     },
     "add": {
         "message": "Add"
-    },
-    "available": {
-        "message": "Accessible",
-        "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
         "message": "Move Up",
@@ -265,11 +251,14 @@
     "fileSizeError": {
         "message": "File is too large"
     },
+    "privateRedirect": {
+        "message": "The link leads to an address on a private network, so it was not followed."
+    },
+    "backupTooBig": {
+        "message": "This backup is too large for the browser's online storage. The one already there was kept."
+    },
     "addInTorrentClient": {
         "message": "Add in Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Probably the torrent file already exists!"
     },
     "currentDirectory": {
         "message": "Current directory"

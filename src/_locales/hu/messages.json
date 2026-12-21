@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Arány"
     },
-    "OV_COL_AVAIL": {
-        "message": "Elérhetőség"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Elérh."
-    },
     "OV_COL_LABEL": {
         "message": "Címke"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktív"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Nincs címke"
     },
     "OV_FL_CHECKED": {
         "message": "Ellenőrizve"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent törlése"
     },
-    "ML_DELETE_DATA": {
-        "message": "Adatok törlése"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + adatok törlése"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Kliens"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Hozzáadás"
-    },
-    "available": {
-        "message": "Elérhető"
     },
     "up": {
         "message": "Fel"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "A fájl túl nagy"
     },
+    "privateRedirect": {
+        "message": "A hivatkozás egy magánhálózati címre mutat, ezért nem lett megnyitva."
+    },
+    "backupTooBig": {
+        "message": "Ez a biztonsági mentés túl nagy a böngésző online tárhelyéhez. A meglévőt megtartottuk."
+    },
     "addInTorrentClient": {
         "message": "Hozzáadás a Transmissionhöz"
-    },
-    "torrentFileExists": {
-        "message": "A torrent fájl valószínűleg már létezik!"
     },
     "currentDirectory": {
         "message": "Jelenlegi mappa"

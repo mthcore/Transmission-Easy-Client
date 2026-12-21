@@ -28,14 +28,27 @@ interface FetchResult {
 
 declare global {
   interface Window {
-    tabUrlFetch?: boolean;
+    /** Whether the copy already listening still belongs to the running extension */
+    tabUrlFetch?: () => boolean;
     onbeforeunload: ((this: WindowEventHandlers, ev: BeforeUnloadEvent) => unknown) | null;
   }
 }
 
-!window.tabUrlFetch &&
+function isListening(alive?: () => boolean): boolean {
+  try {
+    return Boolean(alive?.());
+  } catch {
+    return false;
+  }
+}
+
+// Once per page, and again after an update: the browser leaves the old copy
+// in the page with its extension gone, so its listener no longer answers.
+// Its own runtime loses its id then, which is what it is asked here.
+!isListening(window.tabUrlFetch) &&
   (() => {
-    window.tabUrlFetch = true;
+    const runtime = chrome.runtime;
+    window.tabUrlFetch = () => Boolean(runtime?.id);
 
     chrome.runtime.onMessage.addListener(
       (
@@ -92,7 +105,7 @@ declare global {
 
         const contentLength = response.headers.get('Content-Length');
         if (contentLength && parseInt(contentLength, 10) > MAX_FETCH_SIZE) {
-          throw new ErrorWithCode(`Size is more then 10mb`, 'FILE_SIZE_EXCEEDED');
+          throw new ErrorWithCode(`Size is more than 10 MB`, 'FILE_SIZE_EXCEEDED');
         }
 
         const safeResponse = {

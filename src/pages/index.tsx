@@ -79,13 +79,17 @@ const Index = observer(() => {
       // most natural flow of all, select-then-Delete, goes dead.
       const target = e.target as HTMLElement;
       if (isTextEntry(target)) return;
-      // Enter on a focused button/link activates that control; firing the
+      // A menu, list or dialog that took the key for itself has used it up
+      if (e.defaultPrevented) return;
+      // Caps Lock makes 'a' into 'A', and Shift with it the other way round
+      const letter = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      // Enter on a focused button, link or menu item activates that control; firing the
       // start/stop shortcut at the same time acted on the whole selection
       // behind the user's back. (A focused checkbox is fine: Enter is inert
       // on checkboxes, so the shortcut may run.)
       if (
         e.key === 'Enter' &&
-        (target.closest('button, a, [role="button"]') !== null ||
+        (target.closest('button, a, [role="button"], [role^="menuitem"]') !== null ||
           (target.tagName === 'INPUT' &&
             ['button', 'submit'].includes((target as HTMLInputElement).type)))
       ) {
@@ -110,7 +114,7 @@ const Index = observer(() => {
 
       // R - Refresh. Guarded like the toolbar button: key auto-repeat used to
       // fire dozens of forced full refreshes per second.
-      if (e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.repeat) {
+      if (letter === 'r' && !e.ctrlKey && !e.metaKey && !e.repeat) {
         if (rootStore.isRefreshing) return;
         rootStore.setRefreshing(true);
         report(
@@ -127,14 +131,14 @@ const Index = observer(() => {
       }
 
       // Ctrl+A - Toggle select all
-      if ((e.ctrlKey || e.metaKey) && e.key === 'a') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'a') {
         e.preventDefault();
         rootStore.torrentList.toggleSelectAll();
         return;
       }
 
       // Ctrl+U - Add URL
-      if ((e.ctrlKey || e.metaKey) && e.key === 'u') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'u') {
         e.preventDefault();
         rootStore.createDialog({ type: 'putUrl' });
         return;
@@ -183,7 +187,7 @@ const Index = observer(() => {
       }
 
       // Ctrl+M - Move selected torrent
-      if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'm') {
         e.preventDefault();
         if (rootStore.torrentList.selectedIds.length) {
           const id = rootStore.torrentList.selectedIds[0];
@@ -201,7 +205,7 @@ const Index = observer(() => {
       }
 
       // Ctrl+I - Show properties
-      if ((e.ctrlKey || e.metaKey) && e.key === 'i') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'i') {
         e.preventDefault();
         if (rootStore.torrentList.selectedIds.length === 1) {
           rootStore.createDialog({
@@ -214,14 +218,14 @@ const Index = observer(() => {
 
       // Ctrl+Shift+S - Stop all. e.repeat guarded like 'r': holding the chord
       // auto-repeats, and each repeat costs an RPC plus a chained refetch.
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'S' && !e.repeat) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && letter === 's' && !e.repeat) {
         e.preventDefault();
         report(rootStore.client.torrentsStop(rootStore.client.torrentIds));
         return;
       }
 
       // Ctrl+Shift+R - Start all
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'R' && !e.repeat) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && letter === 'r' && !e.repeat) {
         e.preventDefault();
         report(rootStore.client.torrentsStart(rootStore.client.torrentIds));
         return;

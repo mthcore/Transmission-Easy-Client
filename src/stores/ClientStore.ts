@@ -2,7 +2,6 @@ import type { Instance } from 'mobx-state-tree';
 import { getRoot, types, cast, type SnapshotIn } from 'mobx-state-tree';
 import SpeedRollStore from './SpeedRollStore';
 import { speedToStr, formatBytes } from '../tools/format';
-import type { ITorrentStore } from './TorrentStore';
 import TorrentStore from './TorrentStore';
 import callApi from '../tools/callApi';
 import { describeSetting } from '../protocol/settings';
@@ -187,14 +186,6 @@ const ClientStore = types
           self.torrents.set(key, torrent as never);
         });
       },
-      setTorrents(torrents: Map<string, ITorrentStore>) {
-        // MST cast issue - convert Map to plain object then cast
-        const torrentsObj: Record<string, ITorrentStore> = {};
-        torrents.forEach((torrent, key) => {
-          torrentsObj[key] = torrent;
-        });
-        self.torrents = cast(torrentsObj);
-      },
       // A snapshot, not an instance: what actually arrives is the daemon's
       // session-get after normalisation, and MST builds the node from it. The
       // instance type demanded every optional field be present, which the
@@ -336,7 +327,10 @@ const ClientStore = types
         },
         (err) => {
           logger.error('exceptionLog', err);
-          self.setLastErrorMessage(`${err.name}: ${err.message || 'Unknown error'}`);
+          const text = err.message || 'Unknown error';
+          // What the browser rejects with when the worker is out of reach is no
+          // Error: it has a message and no name
+          self.setLastErrorMessage(err.name ? `${err.name}: ${text}` : text);
           throw err;
         },
       ];
@@ -468,17 +462,17 @@ const ClientStore = types
           .then(thenSyncClient) as Promise<{ blocklistSize: number }>;
       },
       getTorrentFiles(id: number): Promise<FileData[]> {
-        return callApi<FileData[]>({ action: 'getFileList', id }).then(
+        return callApi<FileData[]>({ action: 'getFileList', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<FileData[]>;
       },
       getPeers(id: number): Promise<PeerData[]> {
-        return callApi<PeerData[]>({ action: 'getPeers', id }).then(...exceptionLog()) as Promise<
-          PeerData[]
-        >;
+        return callApi<PeerData[]>({ action: 'getPeers', id: stableId(id) }).then(
+          ...exceptionLog()
+        ) as Promise<PeerData[]>;
       },
       getTorrentDetails(id: number): Promise<TorrentDetailData> {
-        return callApi<TorrentDetailData>({ action: 'getTorrentDetails', id }).then(
+        return callApi<TorrentDetailData>({ action: 'getTorrentDetails', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<TorrentDetailData>;
       },

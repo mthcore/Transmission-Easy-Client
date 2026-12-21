@@ -238,6 +238,18 @@ describe('TorrentListStore', () => {
       expect(r.torrentList.filteredTorrents[0].id).toBe(1);
     });
 
+    it('hides what the list shows as finished: stopped and complete', () => {
+      const r = createRoot(
+        { selectedLabel: { label: 'ALL', custom: true }, hideFinishedTorrents: true },
+        [
+          makeTorrent({ id: 1, statusCode: 0, percentDone: 0.5 }), // stopped halfway
+          makeTorrent({ id: 2, statusCode: 0, percentDone: 1 }), // finished
+          makeTorrent({ id: 3, statusCode: 6, percentDone: 1 }), // seeding: its own option
+        ]
+      );
+      expect(r.torrentList.filteredTorrents.map((t) => t.id)).toEqual([1, 3]);
+    });
+
     it('applies search query filter', () => {
       const r = createRoot(
         { selectedLabel: { label: 'ALL', custom: true }, searchQuery: 'alpha' },

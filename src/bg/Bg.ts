@@ -21,6 +21,7 @@ import {
   type SettingAction,
 } from '../protocol/settings';
 import { getLanguage, getMessage, loadLanguage } from '../tools/i18n';
+import { badgeColorOf } from '../tools/badgeColor';
 
 const logger = getLogger('background');
 
@@ -121,6 +122,7 @@ class Bg {
         ];
 
         if (dep.length) {
+          this.client?.destroy();
           this.bgStore.flushClient();
           this.client = new TransmissionClient(this);
           // session-get first so the daemon's rpc-version is known before the
@@ -532,12 +534,6 @@ class Bg {
     showNotification('exists-' + torrent.id, icon, stripBidiControls(torrent.name), title);
   }
 
-  torrentExistsNotify(): void {
-    const icon = notificationIcons.error;
-    const title = getMessage('torrentFileExists');
-    showNotification('exists-' + Date.now(), icon, title);
-  }
-
   torrentCompleteNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.complete;
     const statusText = getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;
@@ -614,13 +610,7 @@ let lastBadgeColor: string | null = null;
 function setBadgeBackgroundColor(color: string): void {
   if (color === lastBadgeColor) return;
   lastBadgeColor = color;
-  const colors = color.split(',').map((i) => parseFloat(i));
-  if (colors.length === 4) {
-    const alpha = colors.pop();
-    // Ensure minimum alpha so badge is always visible
-    colors.push(Math.round(255 * Math.max(alpha ?? 1, 0.1)));
-  }
-  chrome.action.setBadgeBackgroundColor({ color: colors as [number, number, number, number] });
+  chrome.action.setBadgeBackgroundColor({ color: badgeColorOf(color) });
 }
 
 declare const self: Window & { bg: Bg };

@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "יחס"
     },
-    "OV_COL_AVAIL": {
-        "message": "זמינות"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "זמין"
-    },
     "OV_COL_LABEL": {
         "message": "תווית"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "לא פעיל"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "ללא תווית"
     },
     "OV_FL_CHECKED": {
         "message": "נבדק"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "מחק .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "מחק נתונים"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "מחק .torrent + נתונים"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "לקוח"
+    },
     "PRS_COL_PORT": {
         "message": "פורט"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "הוסף"
-    },
-    "available": {
-        "message": "זמין"
     },
     "up": {
         "message": "למעלה"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "הקובץ גדול מדי"
     },
+    "privateRedirect": {
+        "message": "הקישור מוביל לכתובת ברשת פרטית, ולכן לא נפתח."
+    },
+    "backupTooBig": {
+        "message": "הגיבוי הזה גדול מדי לאחסון המקוון של הדפדפן. הגיבוי הקיים נשמר."
+    },
     "addInTorrentClient": {
         "message": "הוסף ל-Transmission"
-    },
-    "torrentFileExists": {
-        "message": "קובץ הטורנט כנראה כבר קיים!"
     },
     "currentDirectory": {
         "message": "תיקייה נוכחית"

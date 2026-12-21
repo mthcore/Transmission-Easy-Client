@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Poměr"
     },
-    "OV_COL_AVAIL": {
-        "message": "Dostupnost"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Dost."
-    },
     "OV_COL_LABEL": {
         "message": "Štítek"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Neaktivní"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Bez štítku"
     },
     "OV_FL_CHECKED": {
         "message": "Zkontrolováno"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Smazat .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Smazat data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Smazat .torrent + data"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klient"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Přidat"
-    },
-    "available": {
-        "message": "Dostupný"
     },
     "up": {
         "message": "Nahoru"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Soubor je příliš velký"
     },
+    "privateRedirect": {
+        "message": "Odkaz vede na adresu v soukromé síti, proto nebyl otevřen."
+    },
+    "backupTooBig": {
+        "message": "Tato záloha je pro online úložiště prohlížeče příliš velká. Stávající zůstala zachována."
+    },
     "addInTorrentClient": {
         "message": "Přidat do Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrent soubor pravděpodobně již existuje!"
     },
     "currentDirectory": {
         "message": "Aktuální složka"

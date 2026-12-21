@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -10,5 +9,4 @@ const PutUrlDialogStore = types.compose(
   })
 );
 
-export type IPutUrlDialogStore = Instance<typeof PutUrlDialogStore>;
 export default PutUrlDialogStore;

@@ -41,6 +41,12 @@ function draw(props: Record<string, unknown> = {}) {
 const cells = () => Array.from(document.querySelectorAll('tbody td')).map((c) => c.textContent);
 
 describe('TorrentDetailsPeersTab', () => {
+  it('names its columns in the language of the page', () => {
+    // The client column alone was written in English for every language
+    draw();
+    expect(screen.getByRole('columnheader', { name: 'PRS_COL_CLIENT' })).toBeInTheDocument();
+  });
+
   it('shows a peer, with a dash for a direction where nothing moves', () => {
     draw();
 

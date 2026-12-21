@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -21,5 +20,4 @@ const RenameDialogStore = types
     },
   }));
 
-export type IRenameDialogStore = Instance<typeof RenameDialogStore>;
 export default RenameDialogStore;

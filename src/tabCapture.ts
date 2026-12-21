@@ -17,7 +17,8 @@ import type { PageRequest } from './tools/pageRequest';
 declare global {
   interface Window {
     __tecContextTarget?: Element | null;
-    tabCapture?: boolean;
+    /** Whether the copy already listening still belongs to the running extension */
+    tabCapture?: () => boolean;
   }
 }
 
@@ -106,9 +107,21 @@ const leadsNowhere = (href: string): boolean =>
 // name ('null'): there the nonce alone tells the messages apart.
 const pageOrigin = location.origin === 'null' ? null : location.origin;
 
-!window.tabCapture &&
+function isListening(alive?: () => boolean): boolean {
+  try {
+    return Boolean(alive?.());
+  } catch {
+    return false;
+  }
+}
+
+// Once per page, and again after an update: the browser leaves the old copy
+// in the page with its extension gone, so its listener no longer answers.
+// Its own runtime loses its id then, which is what it is asked here.
+!isListening(window.tabCapture) &&
   (() => {
-    window.tabCapture = true;
+    const runtime = chrome.runtime;
+    window.tabCapture = () => Boolean(runtime?.id);
 
     chrome.runtime.onMessage.addListener(
       (

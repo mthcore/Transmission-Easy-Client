@@ -73,9 +73,15 @@ class DiskSpaceService {
     }
     this.lastCheck = Date.now();
     this.lastLimits = signature;
-    this.running = this.compare(path, limits).finally(() => {
-      this.running = null;
-    });
+    this.running = this.compare(path, limits)
+      .catch((err: unknown) => {
+        // Tried again at the next poll, not one interval later
+        this.lastCheck = 0;
+        throw err;
+      })
+      .finally(() => {
+        this.running = null;
+      });
     return this.running;
   }
 

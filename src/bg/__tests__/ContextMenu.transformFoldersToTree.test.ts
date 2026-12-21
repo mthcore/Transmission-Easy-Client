@@ -117,6 +117,13 @@ describe('ContextMenu tree view (transformFoldersToTree)', () => {
     it('renders a folder without any separator as a bare leaf', async () => {
       expect(await buildTree(['downloads'])).toEqual([leaf('downloads', 0, null)]);
     });
+
+    it('names the root folder, since the browser refuses an item without a title', async () => {
+      await buildTree(['/', '/data/movies']);
+      const titles = createdItems().map((item) => item.title);
+      expect(titles).toContain('/');
+      expect(titles.every((title) => typeof title === 'string' && title.length > 0)).toBe(true);
+    });
   });
 
   describe('grouping', () => {

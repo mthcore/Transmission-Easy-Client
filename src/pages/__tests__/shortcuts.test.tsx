@@ -176,6 +176,29 @@ describe('shortcuts — when they stand down', () => {
 
     expect((root.client as ReturnType<typeof client>).torrentsStop).not.toHaveBeenCalled();
   });
+
+  it('leaves Enter to a context menu item', async () => {
+    // "Verify" chosen with Enter also stopped the torrent it was verifying
+    await draw({ torrentList: { selectedIds: [1], toggleSelectAll: vi.fn() } });
+    const item = document.createElement('div');
+    item.setAttribute('role', 'menuitemcheckbox');
+    document.body.appendChild(item);
+
+    await press('Enter', { target: item });
+
+    expect((root.client as ReturnType<typeof client>).torrentsStop).not.toHaveBeenCalled();
+  });
+
+  it('leaves alone a key something else already handled', async () => {
+    await draw({ torrentList: { selectedIds: [1], toggleSelectAll: vi.fn() } });
+    const event = new KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true });
+    event.preventDefault();
+    await act(async () => {
+      document.body.dispatchEvent(event);
+    });
+
+    expect(root.createDialog).not.toHaveBeenCalled();
+  });
 });
 
 describe('shortcuts — acting on the selection', () => {

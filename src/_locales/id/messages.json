@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Rasio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Ketersediaan"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Ters."
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Tidak Aktif"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Tanpa Label"
     },
     "OV_FL_CHECKED": {
         "message": "Diperiksa"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Hapus .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Hapus Data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Hapus .torrent + Data"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klien"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Tambah"
-    },
-    "available": {
-        "message": "Tersedia"
     },
     "up": {
         "message": "Naik"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "File terlalu besar"
     },
+    "privateRedirect": {
+        "message": "Tautan mengarah ke alamat di jaringan pribadi, jadi tidak diikuti."
+    },
+    "backupTooBig": {
+        "message": "Cadangan ini terlalu besar untuk penyimpanan online browser. Cadangan yang sudah ada tetap disimpan."
+    },
     "addInTorrentClient": {
         "message": "Tambah di Transmission"
-    },
-    "torrentFileExists": {
-        "message": "File torrent mungkin sudah ada!"
     },
     "currentDirectory": {
         "message": "Direktori saat ini"

@@ -166,13 +166,16 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
   ),
 
   eta: ({ torrent }) => {
+    // No estimate is no news for a torrent that is not downloading: '∞' on
+    // every stopped or seeding row read as if each would take forever
+    const etaStr = torrent.eta >= 0 || torrent.isDownloading ? torrent.etaStr : '';
     const etaIdleStr = torrent.etaIdleStr;
     const title = etaIdleStr
-      ? `${torrent.etaStr} (${getMessage('DT_ETA_IDLE')}: ${etaIdleStr})`
-      : torrent.etaStr;
+      ? `${etaStr || '-'} (${getMessage('DT_ETA_IDLE')}: ${etaIdleStr})`
+      : etaStr;
     return (
       <td key="eta" className="eta">
-        <div title={title}>{torrent.etaStr}</div>
+        <div title={title}>{etaStr}</div>
       </td>
     );
   },

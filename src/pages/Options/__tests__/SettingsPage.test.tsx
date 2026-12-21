@@ -213,6 +213,18 @@ describe('settings page — the connection', () => {
     expect(toggle('useSSL')).not.toBeChecked();
   });
 
+  it('takes the port and path of a whole address from a reverse proxy', async () => {
+    // The port of the scheme is not in the text; 9091 was kept and failed
+    await draw();
+    type('PRS_COL_IP', 'https://nas.example.com/transmission/rpc');
+    fireEvent.blur(screen.getByLabelText('PRS_COL_IP'));
+
+    expect(screen.getByLabelText('PRS_COL_IP')).toHaveValue('nas.example.com');
+    expect(screen.getByLabelText('PRS_COL_PORT')).toHaveValue('443');
+    expect(screen.getByLabelText('rpcPath')).toHaveValue('/transmission/rpc');
+    expect(toggle('useSSL')).toBeChecked();
+  });
+
   it('shows the password on demand', async () => {
     await draw();
     expect(screen.getByLabelText('DLG_SETTINGS_4_CONN_18')).toHaveAttribute('type', 'password');

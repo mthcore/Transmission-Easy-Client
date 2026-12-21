@@ -59,7 +59,7 @@ interface Bg {
   // Nullable, as it really is. Bg builds the daemon before it ever builds this
   // class, so it is there in practice — but that was an unstated invariant
   // being held up by a cast, and a cast holds up everything else too.
-  daemon: { isActive: boolean; isBackedOff: boolean; start: () => void } | null;
+  daemon: { isActive: boolean; isBackedOff: boolean; start: (reached?: boolean) => void } | null;
   // The notifications, derived rather than restated: this class passes itself
   // straight through as the notifier, so a copy here was a second statement of
   // what TorrentService already declares.
@@ -89,7 +89,7 @@ class TransmissionClient {
         // A page reaching the daemon again ends a back-off, so background
         // polling returns to its configured period without waiting 15 minutes
         if (bg.daemon && (!bg.daemon.isActive || bg.daemon.isBackedOff)) {
-          bg.daemon.start();
+          bg.daemon.start(true);
         }
       },
       onTokenRefresh: (method) => {
@@ -112,13 +112,16 @@ class TransmissionClient {
       getShowNotifications: () => bgStore.requireConfig().showDownloadCompleteNotifications,
       // Only pay for trackerStats when a column that displays it is visible
       getNeedsTrackerStats: () => bgStore.requireConfig().needsTrackerStats,
+      isRetired: () => this.retired,
     });
 
     this.fileService = new FileService(this.transport);
 
-    this.settingsService = new SettingsService(this.transport, (settings) =>
-      bgStore.client.setSettings(settings)
-    );
+    // bgStore.client is read when the answer comes: by then it may be the
+    // store of the server that replaced this one
+    this.settingsService = new SettingsService(this.transport, (settings) => {
+      if (!this.retired) bgStore.client.setSettings(settings);
+    });
 
     this.seedTimeLimitService = new SeedTimeLimitService(
       this.transport,
@@ -134,6 +137,9 @@ class TransmissionClient {
       notifier: bg,
     });
   }
+
+  /** Set once another server took over: an answer still on its way is dropped */
+  private retired = false;
 
   private versionPromise: Promise<void> | null = null;
 
@@ -303,7 +309,15 @@ class TransmissionClient {
 
   // Settings operations
   updateSettings(): Promise<void> {
-    return this.settingsService.updateSettings();
+    const reading = this.settingsService.updateSettings();
+    // Until the version is known, a poll waits on this very read instead of
+    // sending a second one (ensureVersion)
+    if (this.transport.rpcVersion <= 0 && !this.versionPromise) {
+      this.versionPromise = reading.catch(() => {
+        this.versionPromise = null;
+      });
+    }
+    return reading;
   }
   getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number; totalSize?: number }> {
     return this.settingsService.getFreeSpace(path);
@@ -335,8 +349,9 @@ class TransmissionClient {
     return this.settingsService.portTest(ipProtocol);
   }
 
+  /** Called when another server takes over */
   destroy(): void {
-    // Cleanup
+    this.retired = true;
   }
 }
 

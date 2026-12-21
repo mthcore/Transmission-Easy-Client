@@ -275,7 +275,7 @@ describe('useTableHeadColumn — sorting', () => {
 
     act(() => result.current.handleSort(mouse(0)));
 
-    expect(onSort).toHaveBeenCalledWith(NAME, 0);
+    expect(onSort).toHaveBeenCalledWith(NAME, -1);
   });
 
   it('returns to ascending from descending', () => {

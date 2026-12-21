@@ -1,25 +1,9 @@
 import parseServerAddress from './parseServerAddress';
 import type { ServerConnection } from './serverUrl';
+import rpcPaths, { splitPath } from './rpcPaths';
 
 export const DEFAULT_PORT = 9091;
-export const DEFAULT_RPC_PATH = '/transmission/rpc';
-
-/** The RPC endpoints behind the path of a page: /transmission/web/ is the web interface */
-function rpcPaths(path: string): string[] {
-  let base = path.split(/[?#]/)[0].replace(/\/index\.html$/, '');
-  while (base.endsWith('/')) base = base.slice(0, -1);
-  if (base.endsWith('/web')) return [`${base.slice(0, -'/web'.length)}/rpc`];
-  if (!base) return [DEFAULT_RPC_PATH];
-  return base.endsWith('/rpc') ? [base] : [`${base}/rpc`, base];
-}
-
-/** 'https://nas:9091/web/' -> 'https://nas:9091' and '/web/', scheme or not */
-function splitPath(address: string): [origin: string, path: string] {
-  const scheme = /^[a-z][a-z0-9+.-]*:\/\//i.exec(address)?.[0] ?? '';
-  const start = address.slice(scheme.length).search(/[/?#]/);
-  if (start === -1) return [address, ''];
-  return [address.slice(0, scheme.length + start), address.slice(scheme.length + start)];
-}
+export { DEFAULT_RPC_PATH } from './rpcPaths';
 
 /**
  * The servers an address can stand for, the likeliest first. People paste what

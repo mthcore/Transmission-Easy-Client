@@ -86,6 +86,17 @@ describe('PutUrlDialog — sending a URL', () => {
     expect(client.sendFiles.mock.calls[0][0]).toHaveLength(1);
   });
 
+  it('sends each of several magnets pasted at once', () => {
+    // The field is one line: the browser joins the pasted lines with a space
+    const one = `magnet:?xt=urn:btih:${'a'.repeat(40)}`;
+    const two = `magnet:?xt=urn:btih:${'b'.repeat(40)}`;
+    open();
+    type(`${one} ${two}`);
+    submit();
+
+    expect(client.sendFiles.mock.calls[0][0]).toEqual([one, two]);
+  });
+
   it('closes once the request is on its way', () => {
     open();
     type('https://example.org/a.torrent');
@@ -163,7 +174,7 @@ describe('PutUrlDialog — choosing a folder', () => {
     open();
     type('https://example.org/a.torrent');
     fireEvent.change(document.querySelector('select[name="directory"]') as HTMLSelectElement, {
-      target: { value: '0' },
+      target: { value: 'path:/mnt/films' },
     });
     submit();
 

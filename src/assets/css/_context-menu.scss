@@ -63,6 +63,17 @@
   }
 }
 
+// Loading, or why the list is not there: words, not something to choose
+.context-menu-hint {
+  &,
+  &:hover {
+    cursor: default;
+    color: var(--text-muted);
+    background-color: transparent;
+    font-style: italic;
+  }
+}
+
 .context-menu-subtrigger {
   justify-content: space-between;
 

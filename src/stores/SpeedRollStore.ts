@@ -79,5 +79,4 @@ const SpeedRollStore = types
     };
   });
 
-export type ISpeedRollStore = Instance<typeof SpeedRollStore>;
 export default SpeedRollStore;

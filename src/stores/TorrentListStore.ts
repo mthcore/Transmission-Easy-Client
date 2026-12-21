@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { getRoot, types } from 'mobx-state-tree';
 import ListSelectStore from './ListSelectStore';
 import {
@@ -144,7 +143,13 @@ const TorrentListStore = types
             if (hideSeedingTorrents && torrent.isSeeding) {
               return false;
             }
-            if (hideFinishedTorrents && torrent.isFinished) {
+            // What the list calls finished: stopped with nothing left to get,
+            // or stopped by the daemon at its seeding limit. Transmission's
+            // own flag is only the second, so torrents shown as finished stayed
+            if (
+              hideFinishedTorrents &&
+              (torrent.isFinished || (torrent.isStopped && torrent.percentDone === 1))
+            ) {
               return false;
             }
             return true;
@@ -202,5 +207,4 @@ const TorrentListStore = types
     };
   });
 
-export type ITorrentListStore = Instance<typeof TorrentListStore>;
 export default TorrentListStore;

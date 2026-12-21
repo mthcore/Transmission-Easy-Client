@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Verhältnis"
     },
-    "OV_COL_AVAIL": {
-        "message": "Verfügbarkeit"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Verf."
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktiv"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Ohne Label"
     },
     "OV_FL_CHECKED": {
         "message": "Geprüft"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent löschen"
     },
-    "ML_DELETE_DATA": {
-        "message": "Daten löschen"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + Daten löschen"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Client"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Hinzufügen"
-    },
-    "available": {
-        "message": "Erreichbar"
     },
     "up": {
         "message": "Nach oben"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Datei ist zu groß"
     },
+    "privateRedirect": {
+        "message": "Der Link führt zu einer Adresse in einem privaten Netzwerk und wurde nicht geöffnet."
+    },
+    "backupTooBig": {
+        "message": "Diese Sicherung ist zu groß für den Online-Speicher des Browsers. Die vorhandene wurde behalten."
+    },
     "addInTorrentClient": {
         "message": "In Transmission hinzufügen"
-    },
-    "torrentFileExists": {
-        "message": "Torrent-Datei existiert wahrscheinlich bereits!"
     },
     "currentDirectory": {
         "message": "Aktuelles Verzeichnis"

@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Рейтинг"
     },
-    "OV_COL_AVAIL": {
-        "message": "Доступність"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Дост."
-    },
     "OV_COL_LABEL": {
         "message": "Мітка"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Неактивні"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Без мітки"
     },
     "OV_FL_CHECKED": {
         "message": "Перевірено"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Видалити .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Видалити дані"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Видалити .torrent + дані"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Клієнт"
+    },
     "PRS_COL_PORT": {
         "message": "Порт"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Додати"
-    },
-    "available": {
-        "message": "Доступний"
     },
     "up": {
         "message": "Вгору"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "Файл занадто великий"
     },
+    "privateRedirect": {
+        "message": "Посилання веде на адресу в приватній мережі, тому його не відкрито."
+    },
+    "backupTooBig": {
+        "message": "Ця резервна копія завелика для онлайн-сховища браузера. Попередню копію збережено."
+    },
     "addInTorrentClient": {
         "message": "Додати в Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Торент-файл ймовірно вже існує!"
     },
     "currentDirectory": {
         "message": "Поточна тека"

@@ -1,7 +1,6 @@
 import type { DragEvent, ChangeEvent } from 'react';
 import React, { useCallback, useState, useRef, useEffect } from 'react';
 import { observer } from 'mobx-react';
-import ComponentLoader from '../ComponentLoader';
 import showError from '../../tools/showError';
 import report from '../../tools/reportAction';
 import VisiblePage from '../VisiblePage';
@@ -13,6 +12,8 @@ import LabelSelect from '../LabelSelect';
 import logo from '../../assets/icons/icon_128.png';
 import { getMessage } from '../../tools/i18n';
 
+/** The graph and its canvas code load only when the setting shows it */
+const Graph = React.lazy(() => import('../Graph'));
 const Menu = observer(() => {
   const rootStore = useRootStore();
   const [showDropLayer, setShowDropLayer] = useState(false);
@@ -127,7 +128,7 @@ const Menu = observer(() => {
       // Same guard as the page-level shortcuts: opening a file picker on top of
       // a modal (and stacking a second dialog behind it) is never wanted
       if (rootStore?.dialogs.size) return;
-      if ((e.ctrlKey || e.metaKey) && e.key === 'o') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') {
         e.preventDefault();
         handleAddFile();
       }
@@ -198,7 +199,9 @@ const Menu = observer(() => {
   if (config.showSpeedGraph && client) {
     graph = (
       <VisiblePage>
-        <ComponentLoader load-page={'graph'} />
+        <React.Suspense fallback={null}>
+          <Graph />
+        </React.Suspense>
       </VisiblePage>
     );
   }

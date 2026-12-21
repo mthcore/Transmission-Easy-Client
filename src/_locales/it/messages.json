@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Rapporto"
     },
-    "OV_COL_AVAIL": {
-        "message": "Disponibilità"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Disp."
-    },
     "OV_COL_LABEL": {
         "message": "Etichetta"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inattivi"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Senza etichetta"
     },
     "OV_FL_CHECKED": {
         "message": "Verificato"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Elimina .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Elimina dati"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Elimina .torrent + dati"
     },
@@ -215,6 +203,9 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Client"
+    },
     "PRS_COL_PORT": {
         "message": "Porta"
     },
@@ -223,9 +214,6 @@
     },
     "add": {
         "message": "Aggiungi"
-    },
-    "available": {
-        "message": "Accessibile"
     },
     "up": {
         "message": "Sposta su"
@@ -245,11 +233,14 @@
     "fileSizeError": {
         "message": "File troppo grande"
     },
+    "privateRedirect": {
+        "message": "Il link porta a un indirizzo di una rete privata, quindi non è stato seguito."
+    },
+    "backupTooBig": {
+        "message": "Questo backup è troppo grande per lo spazio online del browser. Quello già presente è stato mantenuto."
+    },
     "addInTorrentClient": {
         "message": "Aggiungi in Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Il file torrent probabilmente esiste già!"
     },
     "currentDirectory": {
         "message": "Cartella corrente"

@@ -28,6 +28,9 @@ const GroupSubMenu = ({ loadGroups, onPick }: GroupSubMenuProps) => {
 
   const handleOpenChange = (open: boolean) => {
     if (!open || groups) return;
+    // Another try: the message about the last one goes, or it stays beside
+    // the list this one brings
+    setFailed(false);
     loadGroups().then(
       (list) => setGroups(list),
       () => setFailed(true)

@@ -341,6 +341,10 @@ class Bg {
         promise = this.whenReady().then(() => this.requireClient().getFileList(message.id));
         break;
       }
+      case 'getFileStates': {
+        promise = this.whenReady().then(() => this.requireClient().getFileStates(message.id));
+        break;
+      }
       case 'getPeers': {
         promise = this.whenReady().then(() => this.requireClient().getPeers(message.id));
         break;

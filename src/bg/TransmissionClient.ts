@@ -10,7 +10,7 @@ import TorrentService, {
   type TorrentAddOptions,
   type TorrentLimits,
 } from './TorrentService';
-import FileService, { type NormalizedFile } from './FileService';
+import FileService, { type FileStates, type NormalizedFile } from './FileService';
 import SettingsService, {
   type NormalizedSettings,
   type NormalizedBandwidthGroup,
@@ -299,6 +299,9 @@ class TransmissionClient {
   // File operations
   getFileList(id: TorrentId): Promise<NormalizedFile[]> {
     return this.fileService.getFileList(id);
+  }
+  getFileStates(id: TorrentId): Promise<FileStates> {
+    return this.fileService.getFileStates(id);
   }
   setPriority(id: TorrentId, level: number, idxs: number[]): Promise<unknown[]> {
     return this.fileService.setPriority(id, level, idxs);

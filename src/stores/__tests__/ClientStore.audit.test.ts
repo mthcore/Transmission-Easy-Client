@@ -327,6 +327,7 @@ describe('ClientStore — actions on the wire', () => {
 
   it.each([
     ['getTorrentFiles', 'getFileList'],
+    ['getTorrentFileStates', 'getFileStates'],
     ['getPeers', 'getPeers'],
     ['getTorrentDetails', 'getTorrentDetails'],
   ] as const)('%s returns the result as is, without resyncing', async (method, action) => {
@@ -393,7 +394,7 @@ describe('ClientStore — actions on the wire', () => {
  * whatever torrent held id 1 by then, and its indexes went to the first one.
  */
 describe('ClientStore — reads address torrents like writes do', () => {
-  it.each(['getTorrentFiles', 'getPeers', 'getTorrentDetails'] as const)(
+  it.each(['getTorrentFiles', 'getTorrentFileStates', 'getPeers', 'getTorrentDetails'] as const)(
     '%s sends the hash of a known torrent',
     async (method) => {
       const r = createRoot([makeTorrent({ id: 1, hashString: 'h1' })]);

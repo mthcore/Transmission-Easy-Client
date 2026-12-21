@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import type { FileStates } from '../../bg/FileService';
 import type { Instance } from 'mobx-state-tree';
 import { types, destroy } from 'mobx-state-tree';
 import FileListStore from '../FileListStore';
@@ -20,6 +21,7 @@ interface FileData {
 }
 
 const getTorrentFiles = vi.fn<(id: number) => Promise<FileData[]>>();
+const getTorrentFileStates = vi.fn<(id: number) => Promise<FileStates>>();
 
 const Root = types
   .model('Root', {
@@ -35,13 +37,15 @@ const Root = types
     fileList: types.maybe(FileListStore),
   })
   // What fetchFiles reads off the root
-  .volatile(() => ({ client: { getTorrentFiles } }));
+  .volatile(() => ({ client: { getTorrentFiles, getTorrentFileStates } }));
 
 let root: Instance<typeof Root> | null = null;
 afterEach(() => {
   if (root) destroy(root);
   root = null;
   getTorrentFiles.mockReset();
+  getTorrentFileStates.mockReset();
+  vi.useRealTimers();
 });
 
 const file = (name: string, size = 100, downloaded = 0): FileData => ({
@@ -193,5 +197,105 @@ describe('FileListStore — fetching', () => {
 
     expect(list.selectedIds.slice()).toEqual(['D/b']);
     expect(list.files[1].downloaded).toBe(60);
+  });
+});
+
+describe('FileListStore — the refresh of every second', () => {
+  const states = (downloaded: number[], rest: Partial<FileStates> = {}): FileStates => ({
+    downloaded,
+    priority: downloaded.map(() => 2),
+    wanted: downloaded.map(() => true),
+    ...rest,
+  });
+
+  it('receives the whole list first, then only what moved', async () => {
+    getTorrentFiles.mockResolvedValue([file('D/a'), file('D/b')]);
+    root = Root.create({ fileList: { id: 1 } });
+    const list = root.fileList!;
+    await list.refreshFiles();
+    expect(getTorrentFileStates).not.toHaveBeenCalled();
+    const [moving, idle] = list.files;
+
+    getTorrentFileStates.mockResolvedValue(states([40, 0]));
+    await list.refreshFiles();
+    expect(getTorrentFiles).toHaveBeenCalledTimes(1);
+    expect(list.files[0]).not.toBe(moving);
+    expect(list.files[0]).toMatchObject({ name: 'D/a', shortName: 'a', size: 100, downloaded: 40 });
+    expect(list.files[1]).toBe(idle);
+  });
+
+  it('follows a priority or an exclusion made elsewhere', async () => {
+    const list = await load([file('a'), file('b')]);
+    getTorrentFileStates.mockResolvedValue(
+      states([0, 0], { priority: [3, 2], wanted: [true, false] })
+    );
+    await list.refreshFiles();
+    expect(list.files.map(({ priority, wanted }) => [priority, wanted])).toEqual([
+      [3, true],
+      [2, false],
+    ]);
+  });
+
+  it('asks for the names again when the files are not the ones it lists', async () => {
+    const list = await load([]);
+    getTorrentFileStates.mockResolvedValue(states([0]));
+    getTorrentFiles.mockResolvedValue([file('a')]);
+    await list.refreshFiles();
+    expect(list.files.map(({ name }) => name)).toEqual(['a']);
+  });
+
+  it('asks for the names again after a minute, for a file renamed elsewhere', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const list = await load([file('a')]);
+    getTorrentFileStates.mockResolvedValue(states([0]));
+    getTorrentFiles.mockResolvedValue([file('renamed')]);
+    vi.setSystemTime(Date.now() + 59_000);
+    await list.refreshFiles();
+    expect(list.files[0].name).toBe('a');
+    vi.setSystemTime(Date.now() + 1000);
+    await list.refreshFiles();
+    expect(list.files[0].name).toBe('renamed');
+  });
+
+  it('does not lose a list asked for during a refresh', async () => {
+    const list = await load([file('a')]);
+    let finish: (value: FileStates) => void = () => {};
+    getTorrentFileStates.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    const refreshing = list.refreshFiles();
+    void list.refreshFiles();
+    expect(getTorrentFileStates).toHaveBeenCalledTimes(1);
+    // As after a rename
+    void list.fetchFiles();
+    finish(states([0]));
+    await refreshing;
+
+    getTorrentFiles.mockResolvedValue([file('renamed')]);
+    await list.refreshFiles();
+    expect(list.files[0].name).toBe('renamed');
+  });
+
+  it('keeps the files when the daemon does not answer', async () => {
+    const list = await load([file('a')]);
+    getTorrentFileStates.mockRejectedValueOnce(new Error('down'));
+    await list.refreshFiles();
+    expect(list.state).toBe('error');
+    expect(list.files).toHaveLength(1);
+
+    getTorrentFileStates.mockResolvedValueOnce(states([7]));
+    await list.refreshFiles();
+    expect(list.state).toBe('done');
+    expect(list.files[0].downloaded).toBe(7);
+  });
+
+  it('drops the answer that comes after the list was closed', async () => {
+    const tree = Root.create({ fileList: { id: 1 } });
+    getTorrentFiles.mockResolvedValue([file('a')]);
+    await tree.fileList!.fetchFiles();
+    let finish: (value: FileStates) => void = () => {};
+    getTorrentFileStates.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    const refreshing = tree.fileList!.refreshFiles();
+    destroy(tree);
+    finish(states([1]));
+    await expect(refreshing).resolves.toBeUndefined();
   });
 });

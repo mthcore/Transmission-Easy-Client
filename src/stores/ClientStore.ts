@@ -9,6 +9,7 @@ import { describeSetting } from '../protocol/settings';
 import getLogger from '../tools/getLogger';
 import { getRpcFeatures, type RpcFeatures } from '../tools/rpcCompat';
 import type { PeerData, TorrentDetailData } from '../bg/TorrentService';
+import type { FileStates } from '../bg/FileService';
 import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
 import type { SendFilesOptions } from '../types/messages';
 import normalizeDirectory from '../tools/normalizeDirectory';
@@ -433,6 +434,11 @@ const ClientStore = types
         return callApi<FileData[]>({ action: 'getFileList', id: stableId(id) }).then(
           ...exceptionLog()
         ) as Promise<FileData[]>;
+      },
+      getTorrentFileStates(id: number): Promise<FileStates> {
+        return callApi<FileStates>({ action: 'getFileStates', id: stableId(id) }).then(
+          ...exceptionLog()
+        ) as Promise<FileStates>;
       },
       getPeers(id: number): Promise<PeerData[]> {
         return callApi<PeerData[]>({ action: 'getPeers', id: stableId(id) }).then(

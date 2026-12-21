@@ -23,6 +23,7 @@ export type BgMessage =
   | SetPriorityMessage
   | SetWantedMessage
   | GetFileListMessage
+  | GetFileStatesMessage
   | GetPeersMessage
   // Speed settings
   | SpeedEnabledMessage
@@ -115,6 +116,11 @@ export interface SetWantedMessage {
 
 export interface GetFileListMessage {
   action: 'getFileList';
+  id: TorrentId;
+}
+
+export interface GetFileStatesMessage {
+  action: 'getFileStates';
   id: TorrentId;
 }
 

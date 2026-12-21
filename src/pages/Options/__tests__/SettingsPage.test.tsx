@@ -48,7 +48,15 @@ async function draw(path = '/', overrides?: Parameters<typeof fakeStore>[0]) {
   return store;
 }
 
-const click = (element: Element) => act(async () => void fireEvent.click(element));
+const click = (element: Element) =>
+  act(async () => {
+    fireEvent.click(element);
+    const href = element.getAttribute('href');
+    if (!href?.startsWith('#') || href === window.location.hash) return;
+    // A link is followed after the click, and the page is told after that
+    await vi.waitFor(() => expect(window.location.hash).toBe(href));
+    await new Promise((resolve) => setTimeout(resolve));
+  });
 const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const submit = (label: string) =>

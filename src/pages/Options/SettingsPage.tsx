@@ -7,7 +7,6 @@ import React, {
   type KeyboardEvent,
 } from 'react';
 import { observer } from 'mobx-react';
-import { HashRouter, NavLink, Navigate, useLocation } from 'react-router-dom';
 import useRootStore from '../../hooks/useRootStore';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useTheme } from '../../hooks/useTheme';
@@ -18,6 +17,7 @@ import { DraftContext, useDraft } from './settings/draftContext';
 import Icon from './settings/icons';
 import { CONNECTION_KEYS } from './settings/settingKeys';
 import Panel from './settings/Panel';
+import useRoute from './settings/useRoute';
 import { SECTIONS, panelKeys, searchSections, type SectionDef } from './settings/sections';
 import { getLanguage, getMessage } from '../../tools/i18n';
 
@@ -54,20 +54,21 @@ function useServerSettings(): [ServerState, () => void] {
 }
 
 interface MenuProps {
+  /** The open page */
+  current: SectionDef;
   /** Results come from every page, so none of them is the open one */
   searching: boolean;
   onNavigate: () => void;
 }
 
-const Menu = observer(({ searching, onNavigate }: MenuProps) => {
+const Menu = observer(({ current, searching, onNavigate }: MenuProps) => {
   const draft = useDraft();
-  const { pathname } = useLocation();
   const nav = useRef<HTMLElement>(null);
 
   // On a narrow window the tabs are one line that scrolls
   useEffect(() => {
     nav.current?.querySelector('.active')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
-  }, [pathname]);
+  }, [current]);
 
   const changes = (section: SectionDef): number => {
     const keys = new Set((section.panels?.(draft) ?? []).flatMap(panelKeys));
@@ -90,12 +91,12 @@ const Menu = observer(({ searching, onNavigate }: MenuProps) => {
             {SECTIONS.filter((section) => section.group === group).map((section) => {
               const count = changes(section);
               return (
-                <NavLink
+                <a
                   key={section.path}
-                  to={section.path}
-                  end
+                  href={'#' + section.path}
                   onClick={onNavigate}
-                  className={({ isActive }) => (isActive && !searching ? 'active' : '')}
+                  className={section === current && !searching ? 'active' : undefined}
+                  aria-current={section === current ? 'page' : undefined}
                 >
                   <span>{msg(section.title)}</span>{' '}
                   {count > 0 && (
@@ -103,7 +104,7 @@ const Menu = observer(({ searching, onNavigate }: MenuProps) => {
                       {count}
                     </span>
                   )}
-                </NavLink>
+                </a>
               );
             })}
           </div>
@@ -234,12 +235,11 @@ const SaveBar = observer(({ returning, onSave }: SaveBarProps) => {
 
 const SettingsView = observer(() => {
   const draft = useDraft();
-  const location = useLocation();
+  const { section, anchor } = useRoute();
   const [query, setQuery] = useState('');
   const [serverState, loadServer] = useServerSettings();
-  const returnTo = RETURN_TO[location.hash];
+  const returnTo = RETURN_TO[anchor];
 
-  const section = SECTIONS.find(({ path }) => path === location.pathname);
   const searching = query.trim() !== '';
 
   useEffect(() => {
@@ -271,14 +271,9 @@ const SettingsView = observer(() => {
     if (draft.dirty || returnTo) void save();
   };
 
-  if (!section) {
-    // What used to be one long page for the whole server is now four
-    return <Navigate to={location.pathname === '/server' ? '/downloads' : '/'} replace />;
-  }
-
   return (
     <div className="settings">
-      <Menu searching={searching} onNavigate={() => setQuery('')} />
+      <Menu current={section} searching={searching} onNavigate={() => setQuery('')} />
       <div className="page">
         {/* Not everything in there is an observer. The draft is kept above it */}
         <main key={getLanguage()} onKeyDown={handleKeyDown}>
@@ -328,9 +323,7 @@ const SettingsPage = () => {
 
   return (
     <DraftContext.Provider value={draft}>
-      <HashRouter>
-        <SettingsView />
-      </HashRouter>
+      <SettingsView />
     </DraftContext.Provider>
   );
 };

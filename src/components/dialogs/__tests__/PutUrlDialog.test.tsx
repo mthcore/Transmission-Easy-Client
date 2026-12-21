@@ -174,7 +174,7 @@ describe('PutUrlDialog — choosing a folder', () => {
     open();
     type('https://example.org/a.torrent');
     fireEvent.change(document.querySelector('select[name="directory"]') as HTMLSelectElement, {
-      target: { value: '0' },
+      target: { value: 'path:/mnt/films' },
     });
     submit();
 

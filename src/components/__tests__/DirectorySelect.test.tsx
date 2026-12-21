@@ -23,8 +23,8 @@ describe('DirectorySelect — what it offers', () => {
 
     expect(options()).toEqual([
       { value: '-1', text: 'defaultPath', group: false },
-      { value: '0', text: 'Films', group: false },
-      { value: '1', text: '/data/series/', group: false },
+      { value: 'path:/data/films', text: 'Films', group: false },
+      { value: 'path:/data/series/', text: '/data/series/', group: false },
       { value: 'path:/data/music', text: '/data/music', group: true },
     ]);
   });

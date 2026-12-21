@@ -24,30 +24,41 @@
 
 ## What it does
 
-**Add torrents**
+Transmission often runs on another machine: a NAS, a home server, a Raspberry Pi. This extension puts it one click
+away. You send it torrents from the page you are on, and a small window behind the browser's toolbar button shows
+where your downloads are and lets you manage them. The downloads themselves stay on your server.
 
-- Right-click a link, a magnet, a hash or a download button on a web page, then **Add in Transmission**.
-  It also works with links that do not end in `.torrent` and on sites you are signed in to.
-- From the popup: paste one or more links, magnets or hashes, or pick or drop `.torrent` files.
-- Choose the folder, the priority, the labels, and whether the torrent starts at once.
+### Add a torrent without leaving the page
 
-**Follow and sort them**
+1. Right-click the link or the download button on a website.
+2. Choose **Add in Transmission**.
+3. The torrent starts on your server. There is no file to save and open again.
 
-- Two layouts, classic and modern, each in light and dark.
-- Search, sort, and filter by state or by label.
-- Get a notification when a download completes or when the disk fills up.
+This works with magnets, with `.torrent` links, with download buttons, and on sites you are signed in to. You can also
+select a magnet or a hash in a text and right-click it.
 
-**Control each torrent**
+If you already have the link or the file, open the popup to paste one or more links, or drop `.torrent` files. For a
+link, you can choose the folder, the priority and the labels before the download starts.
 
-- Choose files and priorities, for one file or a whole folder.
-- Edit trackers, and set speed, peer and seeding limits.
-- Stop seeding after a given time, by tracker.
+### See where your downloads are
 
-**Control the server**
+Click the extension's button to see the progress and the speed of every torrent. Search by name, sort the list, or show
+only one state or one label. You do not have to keep it open: a notification tells you when a download completes, and
+another one can warn you when the disk fills up.
 
-- Limit a speed by clicking on it, or switch to the temporary limits.
-- Change the server settings without leaving the browser: queue, folders, network, schedule, scripts.
-- Back up your settings as text, or to your browser account.
+### Manage a torrent
+
+| You want to | What you can do |
+| --- | --- |
+| Download only a part | Untick the files or folders you do not need, or give some of them priority |
+| Keep some speed for the rest | Limit the speed of one torrent, or of the whole server |
+| Seed for just long enough | Stop at a ratio, or after a time that can differ for each tracker |
+| Keep things tidy | Rename, move to another folder, add labels, edit the trackers |
+
+### Change the settings of the server
+
+Folders, queue, network, speed schedule and scripts are changed from the extension's own settings page. You can also
+back up the settings of the extension, as text or in your browser account, and restore them on another computer.
 
 ## Install
 

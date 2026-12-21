@@ -38,7 +38,11 @@ function tidy(magnet: string): string {
  * is written as an entity, or as an escape when it sits in a script.
  */
 export function findMagnets(text: string): string[] {
-  const plain = text.replace(/&amp;|&#0*38;|&#x0*26;|\\u0026/gi, '&').replace(/\\u003d/gi, '=');
+  const plain = text
+    .replace(/&amp;|&#0*38;|&#x0*26;|\\u0026/gi, '&')
+    .replace(/\\u003d/gi, '=')
+    // JSON may escape the slashes of the trackers: "udp:\/\/tracker…"
+    .replace(/\\\//g, '/');
   const found = new Map<string, string>();
   for (const [match] of plain.matchAll(MAGNET)) {
     const magnet = tidy(match);

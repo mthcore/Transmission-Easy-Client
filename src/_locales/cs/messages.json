@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Poměr"
     },
-    "OV_COL_AVAIL": {
-        "message": "Dostupnost"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Dost."
-    },
     "OV_COL_LABEL": {
         "message": "Štítek"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Neaktivní"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Bez štítku"
     },
     "OV_FL_CHECKED": {
         "message": "Zkontrolováno"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Smazat .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Smazat data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Smazat .torrent + data"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Přidat"
-    },
-    "available": {
-        "message": "Dostupný"
     },
     "up": {
         "message": "Nahoru"

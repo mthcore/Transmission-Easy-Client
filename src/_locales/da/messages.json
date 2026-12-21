@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Forhold"
     },
-    "OV_COL_AVAIL": {
-        "message": "Tilgængelighed"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Tilg."
-    },
     "OV_COL_LABEL": {
         "message": "Mærkat"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Ingen mærkat"
     },
     "OV_FL_CHECKED": {
         "message": "Kontrolleret"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Slet .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Slet data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Slet .torrent + data"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Tilføj"
-    },
-    "available": {
-        "message": "Tilgængelig"
     },
     "up": {
         "message": "Op"

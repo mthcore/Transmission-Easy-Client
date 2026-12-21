@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Tỷ lệ"
     },
-    "OV_COL_AVAIL": {
-        "message": "Khả dụng"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "KD"
-    },
     "OV_COL_LABEL": {
         "message": "Nhãn"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Không hoạt động"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Không có nhãn"
     },
     "OV_FL_CHECKED": {
         "message": "Đã kiểm tra"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Xóa .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Xóa dữ liệu"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Xóa .torrent + dữ liệu"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Thêm"
-    },
-    "available": {
-        "message": "Có sẵn"
     },
     "up": {
         "message": "Lên"

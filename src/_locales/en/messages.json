@@ -72,13 +72,6 @@
     "OV_COL_SHARED": {
         "message": "Ratio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Availability"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Avail.",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -117,9 +110,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "No Label"
     },
     "OV_FL_CHECKED": {
         "message": "Checking",
@@ -183,9 +173,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Delete .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Delete Data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Delete .torrent + Data"
     },
@@ -236,10 +223,6 @@
     },
     "add": {
         "message": "Add"
-    },
-    "available": {
-        "message": "Accessible",
-        "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
         "message": "Move Up",

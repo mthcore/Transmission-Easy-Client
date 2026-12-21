@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Współczynnik"
     },
-    "OV_COL_AVAIL": {
-        "message": "Dostępność"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Dost."
-    },
     "OV_COL_LABEL": {
         "message": "Etykieta"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Nieaktywne"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Bez etykiety"
     },
     "OV_FL_CHECKED": {
         "message": "Sprawdzono"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Usuń .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Usuń dane"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Usuń .torrent + dane"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Dodaj"
-    },
-    "available": {
-        "message": "Dostępny"
     },
     "up": {
         "message": "W górę"

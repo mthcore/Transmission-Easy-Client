@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Arány"
     },
-    "OV_COL_AVAIL": {
-        "message": "Elérhetőség"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Elérh."
-    },
     "OV_COL_LABEL": {
         "message": "Címke"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktív"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Nincs címke"
     },
     "OV_FL_CHECKED": {
         "message": "Ellenőrizve"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent törlése"
     },
-    "ML_DELETE_DATA": {
-        "message": "Adatok törlése"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + adatok törlése"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Hozzáadás"
-    },
-    "available": {
-        "message": "Elérhető"
     },
     "up": {
         "message": "Fel"

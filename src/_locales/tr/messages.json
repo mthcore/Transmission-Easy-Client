@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Oran"
     },
-    "OV_COL_AVAIL": {
-        "message": "Erişilebilirlik"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Eriş."
-    },
     "OV_COL_LABEL": {
         "message": "Etiket"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Pasif"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Etiketsiz"
     },
     "OV_FL_CHECKED": {
         "message": "Kontrol edildi"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent sil"
     },
-    "ML_DELETE_DATA": {
-        "message": "Verileri sil"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + verileri sil"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Ekle"
-    },
-    "available": {
-        "message": "Erişilebilir"
     },
     "up": {
         "message": "Yukarı"

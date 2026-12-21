@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Raport"
     },
-    "OV_COL_AVAIL": {
-        "message": "Disponibilitate"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Disp."
-    },
     "OV_COL_LABEL": {
         "message": "Etichetă"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Fără etichetă"
     },
     "OV_FL_CHECKED": {
         "message": "Verificat"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Șterge .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Șterge datele"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Șterge .torrent + date"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Adaugă"
-    },
-    "available": {
-        "message": "Disponibil"
     },
     "up": {
         "message": "Sus"

@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Rasio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Ketersediaan"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Ters."
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Tidak Aktif"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Tanpa Label"
     },
     "OV_FL_CHECKED": {
         "message": "Diperiksa"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Hapus .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Hapus Data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Hapus .torrent + Data"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Tambah"
-    },
-    "available": {
-        "message": "Tersedia"
     },
     "up": {
         "message": "Naik"

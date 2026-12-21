@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "分享率"
     },
-    "OV_COL_AVAIL": {
-        "message": "可用性"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "可用"
-    },
     "OV_COL_LABEL": {
         "message": "標籤"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "非活動"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "無標籤"
     },
     "OV_FL_CHECKED": {
         "message": "已檢查"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "刪除 .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "刪除資料"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "刪除 .torrent + 資料"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "新增"
-    },
-    "available": {
-        "message": "可連線"
     },
     "up": {
         "message": "上移"

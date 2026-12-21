@@ -72,13 +72,6 @@
     "OV_COL_SHARED": {
         "message": "Ratio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Disponibilidad"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Disp.",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "Etiqueta"
     },
@@ -117,9 +110,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactivos"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Sin etiqueta"
     },
     "OV_FL_CHECKED": {
         "message": "Comprobado",
@@ -183,9 +173,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Eliminar .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Eliminar datos"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Eliminar .torrent + Datos"
     },
@@ -236,10 +223,6 @@
     },
     "add": {
         "message": "Agregar"
-    },
-    "available": {
-        "message": "Accesible",
-        "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
         "message": "Subir",

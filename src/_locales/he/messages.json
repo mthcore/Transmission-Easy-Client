@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "יחס"
     },
-    "OV_COL_AVAIL": {
-        "message": "זמינות"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "זמין"
-    },
     "OV_COL_LABEL": {
         "message": "תווית"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "לא פעיל"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "ללא תווית"
     },
     "OV_FL_CHECKED": {
         "message": "נבדק"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "מחק .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "מחק נתונים"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "מחק .torrent + נתונים"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "הוסף"
-    },
-    "available": {
-        "message": "זמין"
     },
     "up": {
         "message": "למעלה"

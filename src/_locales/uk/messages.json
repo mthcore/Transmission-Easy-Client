@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Рейтинг"
     },
-    "OV_COL_AVAIL": {
-        "message": "Доступність"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Дост."
-    },
     "OV_COL_LABEL": {
         "message": "Мітка"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Неактивні"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Без мітки"
     },
     "OV_FL_CHECKED": {
         "message": "Перевірено"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Видалити .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Видалити дані"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Видалити .torrent + дані"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Додати"
-    },
-    "available": {
-        "message": "Доступний"
     },
     "up": {
         "message": "Вгору"

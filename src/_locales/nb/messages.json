@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Forhold"
     },
-    "OV_COL_AVAIL": {
-        "message": "Tilgjengelighet"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Tilgj."
-    },
     "OV_COL_LABEL": {
         "message": "Etikett"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Ingen etikett"
     },
     "OV_FL_CHECKED": {
         "message": "Sjekket"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Slett .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Slett data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Slett .torrent + data"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "Legg til"
-    },
-    "available": {
-        "message": "Tilgjengelig"
     },
     "up": {
         "message": "Opp"

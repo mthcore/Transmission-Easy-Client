@@ -71,13 +71,6 @@
     "OV_COL_SHARED": {
         "message": "Коэффициент"
     },
-    "OV_COL_AVAIL": {
-        "message": "Доступность"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Доступ.",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "Метка"
     },
@@ -116,9 +109,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Неактивные"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Без метки"
     },
     "OV_FL_CHECKED": {
         "message": "Проверено",
@@ -183,9 +173,6 @@
         "message": "Только .torrent",
         "modifed": 1
     },
-    "ML_DELETE_DATA": {
-        "message": "Стереть загруженные файлы"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent и файл(ы)"
     },
@@ -237,10 +224,6 @@
     },
     "add": {
         "message": "Добавить"
-    },
-    "available": {
-        "message": "Доступно",
-        "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
         "message": "Вверх",
@@ -795,18 +778,6 @@
                 "content": "$1"
             }
         }
-    },
-    "OV_COL_DOWNSPD_SHORT": {
-        "message": "Загр. скор.",
-        "originalKey": "OV_COL_DOWNSPD"
-    },
-    "OV_COL_UPSPD_SHORT": {
-        "message": "Отд. скор.",
-        "originalKey": "OV_COL_UPSPD"
-    },
-    "OV_COL_SHARED_SHORT": {
-        "message": "Коэфф.",
-        "originalKey": "OV_COL_SHARED"
     },
     "folderAlreadyExists": {
         "message": "Эта папка уже есть в списке"

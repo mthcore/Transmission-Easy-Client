@@ -72,13 +72,6 @@
     "OV_COL_SHARED": {
         "message": "分享率"
     },
-    "OV_COL_AVAIL": {
-        "message": "健康度"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "健康",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "标签"
     },
@@ -117,9 +110,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "停止"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "其他"
     },
     "OV_FL_CHECKED": {
         "message": "已检查",
@@ -183,9 +173,6 @@
     "ML_DELETE_TORRENT": {
         "message": "删除 Torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "删除数据"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "删除 Torrent 和数据"
     },
@@ -236,10 +223,6 @@
     },
     "add": {
         "message": "添加"
-    },
-    "available": {
-        "message": "可存取",
-        "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
         "message": "上移",

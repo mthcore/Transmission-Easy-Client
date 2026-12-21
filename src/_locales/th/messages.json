@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "อัตราส่วน"
     },
-    "OV_COL_AVAIL": {
-        "message": "ความพร้อมใช้งาน"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "พร้อม"
-    },
     "OV_COL_LABEL": {
         "message": "ป้ายกำกับ"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "ไม่ได้ใช้งาน"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "ไม่มีป้ายกำกับ"
     },
     "OV_FL_CHECKED": {
         "message": "ตรวจสอบแล้ว"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "ลบ .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "ลบข้อมูล"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "ลบ .torrent + ข้อมูล"
     },
@@ -223,9 +211,6 @@
     },
     "add": {
         "message": "เพิ่ม"
-    },
-    "available": {
-        "message": "พร้อมใช้งาน"
     },
     "up": {
         "message": "ขึ้น"

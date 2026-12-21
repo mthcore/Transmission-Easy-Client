@@ -1,6 +1,7 @@
 import ConfigStore, { configKeys } from './ConfigStore';
 import { destroy, getSnapshot } from 'mobx-state-tree';
 import { isSeedTimeRule } from '../tools/seedTimeRules';
+import { numberSpec, type SettingKey } from '../pages/Options/settings/settingKeys';
 
 /**
  * Transient/local-only keys that never belong in a backup blob.
@@ -86,9 +87,28 @@ export function sanitizeRestoreConfig(config: Record<string, unknown>): {
       droppedKeys.push(key);
       continue;
     }
+    if (key === 'port' && !isPort(value)) {
+      droppedKeys.push(key);
+      continue;
+    }
     result[key] = key === 'seedTimeLimits' ? restoreSeedTimeRules(value as unknown[]) : value;
+    if (typeof value === 'number') result[key] = withinLimits(key, value);
   }
   return { config: result, droppedKeys };
+}
+
+const isPort = (value: unknown): boolean =>
+  Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 65535;
+
+/**
+ * Brought within what the settings page accepts: an interval of 0 would have
+ * the popup ask the daemon without a pause
+ */
+function withinLimits(key: string, value: number): number {
+  const spec = numberSpec(key as SettingKey);
+  if (!spec) return value;
+  const shown = Math.min(spec.max, Math.max(spec.min, value / spec.scale));
+  return spec.scale === 1 ? shown : Math.round(shown * spec.scale);
 }
 
 /**

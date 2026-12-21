@@ -157,3 +157,30 @@ describe('sanitizeRestoreConfig — value types', () => {
     expect(droppedKeys).toContain('_notifiedState');
   });
 });
+
+describe('sanitizeRestoreConfig — numbers', () => {
+  it('drops a port no address can hold, and reports it', () => {
+    for (const port of [0, 70000, 90.5]) {
+      const { config, droppedKeys } = sanitizeRestoreConfig({ port });
+      expect(config).toEqual({});
+      expect(droppedKeys).toEqual(['port']);
+    }
+    expect(sanitizeRestoreConfig({ port: 443 }).config).toEqual({ port: 443 });
+  });
+
+  it('brings a number within what the settings page accepts', () => {
+    const { config, droppedKeys } = sanitizeRestoreConfig({
+      uiUpdateInterval: 0,
+      backgroundUpdateInterval: 10 * 24 * 3600 * 1000,
+      diskLowPercent: 150,
+      diskCriticalPercent: 2,
+    });
+    expect(config).toEqual({
+      uiUpdateInterval: 100,
+      backgroundUpdateInterval: 1440 * 60000,
+      diskLowPercent: 99,
+      diskCriticalPercent: 2,
+    });
+    expect(droppedKeys).toEqual([]);
+  });
+});

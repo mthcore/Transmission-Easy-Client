@@ -25,15 +25,19 @@ interface GroupSubMenuProps {
 const GroupSubMenu = ({ loadGroups, onPick }: GroupSubMenuProps) => {
   const [groups, setGroups] = React.useState<{ name: string }[] | null>(null);
   const [failed, setFailed] = React.useState(false);
+  // Only the latest try speaks: an earlier one answering late would put its
+  // error beside the list a later one brought
+  const tries = React.useRef(0);
 
   const handleOpenChange = (open: boolean) => {
     if (!open || groups) return;
     // Another try: the message about the last one goes, or it stays beside
     // the list this one brings
     setFailed(false);
+    const attempt = ++tries.current;
     loadGroups().then(
-      (list) => setGroups(list),
-      () => setFailed(true)
+      (list) => attempt === tries.current && setGroups(list),
+      () => attempt === tries.current && setFailed(true)
     );
   };
 

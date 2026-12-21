@@ -395,6 +395,26 @@ describe('TransmissionClient — seed time limits', () => {
 });
 
 describe('TransmissionClient — replaced by another server', () => {
+  it('sends one session read when the page and the alarm both start', async () => {
+    // Bg reads the session as the client is made, and the woken alarm polls
+    // straight after: the poll waits on that read rather than sending its own
+    let release!: () => void;
+    spies.updateSettings.mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          release = resolve;
+        })
+    );
+    const client = new TransmissionClient(createBg());
+
+    const reading = client.updateSettings();
+    const polling = client.updateTorrents();
+    release();
+    await Promise.all([reading, polling]);
+
+    expect(spies.updateSettings).toHaveBeenCalledTimes(1);
+  });
+
   it('leaves the new server its settings when the old one answers late', () => {
     const bg = createBg();
     const client = new TransmissionClient(bg);

@@ -309,7 +309,15 @@ class TransmissionClient {
 
   // Settings operations
   updateSettings(): Promise<void> {
-    return this.settingsService.updateSettings();
+    const reading = this.settingsService.updateSettings();
+    // Until the version is known, a poll waits on this very read instead of
+    // sending a second one (ensureVersion)
+    if (this.transport.rpcVersion <= 0 && !this.versionPromise) {
+      this.versionPromise = reading.catch(() => {
+        this.versionPromise = null;
+      });
+    }
+    return reading;
   }
   getFreeSpace(path: string): Promise<{ path: string; sizeBytes: number; totalSize?: number }> {
     return this.settingsService.getFreeSpace(path);

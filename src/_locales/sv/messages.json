@@ -236,9 +236,6 @@
     "addInTorrentClient": {
         "message": "Lägg till i Transmission"
     },
-    "torrentFileExists": {
-        "message": "Torrentfilen finns förmodligen redan!"
-    },
     "currentDirectory": {
         "message": "Aktuell mapp"
     },

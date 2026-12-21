@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { flow, getRoot, isAlive, types, cast } from 'mobx-state-tree';
 import getLogger from '../tools/getLogger';
 import { formatBytes } from '../tools/format';
@@ -19,8 +18,6 @@ const DownloadDirStore = types
       },
     };
   });
-
-export type IDownloadDirStore = Instance<typeof DownloadDirStore>;
 
 const SpaceWatcherStore = types
   .model('SpaceWatcherStore', {
@@ -100,10 +97,6 @@ const SpaceWatcherStore = types
         }
       }),
     };
-  })
-  .views(() => {
-    return {};
   });
 
-export type ISpaceWatcherStore = Instance<typeof SpaceWatcherStore>;
 export default SpaceWatcherStore;

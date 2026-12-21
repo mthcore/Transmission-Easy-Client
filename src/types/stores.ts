@@ -60,7 +60,6 @@ export interface TorrentViews {
   readonly downloadSpeedStr: string;
   readonly etaStr: string;
   readonly etaIdleStr: string;
-  readonly metadataStatusStr: string;
   readonly uploadedStr: string;
   readonly sharedStr: string;
   readonly downloadedStr: string;

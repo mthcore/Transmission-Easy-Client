@@ -2,7 +2,6 @@ import type { Instance } from 'mobx-state-tree';
 import { getRoot, types, cast, type SnapshotIn } from 'mobx-state-tree';
 import SpeedRollStore from './SpeedRollStore';
 import { speedToStr, formatBytes } from '../tools/format';
-import type { ITorrentStore } from './TorrentStore';
 import TorrentStore from './TorrentStore';
 import callApi from '../tools/callApi';
 import { describeSetting } from '../protocol/settings';
@@ -186,14 +185,6 @@ const ClientStore = types
           }
           self.torrents.set(key, torrent as never);
         });
-      },
-      setTorrents(torrents: Map<string, ITorrentStore>) {
-        // MST cast issue - convert Map to plain object then cast
-        const torrentsObj: Record<string, ITorrentStore> = {};
-        torrents.forEach((torrent, key) => {
-          torrentsObj[key] = torrent;
-        });
-        self.torrents = cast(torrentsObj);
       },
       // A snapshot, not an instance: what actually arrives is the daemon's
       // session-get after normalisation, and MST builds the node from it. The

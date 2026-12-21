@@ -176,10 +176,6 @@ const TorrentStore = types
           return new Date(self.editDate * 1000).toLocaleString(getLocale());
         }
       },
-      get metadataStatusStr(): string {
-        if (self.metadataPercentComplete >= 1) return '';
-        return `${(self.metadataPercentComplete * 100).toFixed(0)}%`;
-      },
       get stateText(): string {
         // Metadata progress for magnets, but only while the torrent is
         // actually downloading: a stopped, queued or verify-waiting magnet

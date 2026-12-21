@@ -236,9 +236,6 @@
     "addInTorrentClient": {
         "message": "Hozzáadás a Transmissionhöz"
     },
-    "torrentFileExists": {
-        "message": "A torrent fájl valószínűleg már létezik!"
-    },
     "currentDirectory": {
         "message": "Jelenlegi mappa"
     },

@@ -254,9 +254,6 @@
     "addInTorrentClient": {
         "message": "Adicionar no Transmission"
     },
-    "torrentFileExists": {
-        "message": "Provavelmente, o arquivo torrent já existe!"
-    },
     "currentDirectory": {
         "message": "Diretório atual"
     },

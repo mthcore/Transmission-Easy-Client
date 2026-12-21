@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -13,5 +12,4 @@ const SpeedLimitDialogStore = types.compose(
   })
 );
 
-export type ISpeedLimitDialogStore = Instance<typeof SpeedLimitDialogStore>;
 export default SpeedLimitDialogStore;

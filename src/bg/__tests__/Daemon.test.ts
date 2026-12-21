@@ -69,26 +69,6 @@ describe('Daemon', () => {
     });
   });
 
-  describe('stop', () => {
-    it('sets isActive to false and clears alarm', () => {
-      const daemon = new Daemon(createMockBg());
-      daemon.start();
-      daemon.stop();
-      expect(daemon.isActive).toBe(false);
-      expect(chrome.alarms.clear).toHaveBeenCalledWith(ALARM_NAME);
-    });
-  });
-
-  describe('destroy', () => {
-    it('calls stop', () => {
-      const daemon = new Daemon(createMockBg());
-      daemon.start();
-      daemon.destroy();
-      expect(daemon.isActive).toBe(false);
-      expect(chrome.alarms.clear).toHaveBeenCalledWith(ALARM_NAME);
-    });
-  });
-
   describe('handleFire', () => {
     it('calls updateTorrents when client exists', async () => {
       const bg = createMockBg();

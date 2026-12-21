@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { getRoot, types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 import type { ITorrentStore } from './TorrentStore';
@@ -26,5 +25,4 @@ const TorrentDetailsDialogStore = types
     },
   }));
 
-export type ITorrentDetailsDialogStore = Instance<typeof TorrentDetailsDialogStore>;
 export default TorrentDetailsDialogStore;

@@ -72,10 +72,6 @@ function createTorrent(overrides: Partial<Torrent> = {}): Torrent {
     downloadSpeedStr: snapshot.downloadSpeed === 0 ? '' : '2 kB/s',
     etaStr: getEta(snapshot.eta),
     etaIdleStr: snapshot.etaIdle < 0 ? '' : getEta(snapshot.etaIdle),
-    metadataStatusStr:
-      snapshot.metadataPercentComplete >= 1
-        ? ''
-        : `${(snapshot.metadataPercentComplete * 100).toFixed(0)}%`,
     uploadedStr: '1 MB',
     sharedStr: (snapshot.shared / 1000).toFixed(2),
     downloadedStr: '2.5 MB',

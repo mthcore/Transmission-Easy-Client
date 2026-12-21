@@ -533,12 +533,6 @@ class Bg {
     showNotification('exists-' + torrent.id, icon, stripBidiControls(torrent.name), title);
   }
 
-  torrentExistsNotify(): void {
-    const icon = notificationIcons.error;
-    const title = getMessage('torrentFileExists');
-    showNotification('exists-' + Date.now(), icon, title);
-  }
-
   torrentCompleteNotify(torrent: TorrentInfo): void {
     const icon = notificationIcons.complete;
     const statusText = getMessage('OV_COL_STATUS') + ': ' + torrent.stateText;

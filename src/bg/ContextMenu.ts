@@ -374,10 +374,6 @@ class ContextMenu {
       });
     }
   }
-
-  destroy(): void {
-    // Cleanup
-  }
 }
 
 /**

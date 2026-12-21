@@ -254,9 +254,6 @@
     "addInTorrentClient": {
         "message": "添加到 Transmission"
     },
-    "torrentFileExists": {
-        "message": "该种子文件可能已存在！"
-    },
     "currentDirectory": {
         "message": "当前目录"
     },

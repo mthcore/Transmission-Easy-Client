@@ -89,9 +89,6 @@ const FileListStore = types
   })
   .views((self) => {
     return {
-      getFileById(name: string): IFileStore | undefined {
-        return resolveIdentifier(FileStore, self, name);
-      },
       get torrent(): ITorrentStore | undefined {
         const torrent = resolveIdentifier(TorrentStore, self, self.id);
         // After a daemon restart the id can belong to a DIFFERENT torrent. The

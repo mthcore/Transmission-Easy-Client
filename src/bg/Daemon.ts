@@ -148,20 +148,6 @@ class Daemon {
     });
     logger.info('Alarm created, period:', periodInMinutes, 'min');
   }
-
-  stop(force?: boolean): void {
-    if (!force) {
-      logger.info('Stop');
-    }
-    this.isActive = false;
-    this.isBackedOff = false;
-    chrome.alarms.clear(ALARM_NAME);
-  }
-
-  destroy(): void {
-    logger.info('Destroyed');
-    this.stop();
-  }
 }
 
 export { ALARM_NAME };

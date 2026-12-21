@@ -1,4 +1,3 @@
-import type { Instance } from 'mobx-state-tree';
 import { types } from 'mobx-state-tree';
 import BaseDialogStore from './BaseDialogStore';
 
@@ -28,5 +27,4 @@ const PutFilesDialogStore = types
     },
   }));
 
-export type IPutFilesDialogStore = Instance<typeof PutFilesDialogStore>;
 export default PutFilesDialogStore;

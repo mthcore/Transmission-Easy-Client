@@ -116,5 +116,5 @@ const ListSelectStore = types
     };
   });
 
-export type IListSelectStore = Instance<typeof ListSelectStore>;
+type IListSelectStore = Instance<typeof ListSelectStore>;
 export default ListSelectStore;

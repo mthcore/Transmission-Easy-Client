@@ -410,9 +410,6 @@ function moveColumn<T>(columns: T[], column: T, columnTarget: T): T[] {
 const configKeys = Object.keys(getPropertyMembers(ConfigStore).properties);
 
 export type IConfigStore = Instance<typeof ConfigStore>;
-export type IColumnStore = Instance<typeof ColumnStore>;
-export type IFolderStore = Instance<typeof FolderStore>;
-export type ISelectedLabelStore = Instance<typeof SelectedLabelStore>;
 export default ConfigStore;
 export {
   configKeys,

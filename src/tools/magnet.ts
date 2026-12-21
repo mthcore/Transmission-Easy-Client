@@ -58,7 +58,10 @@ export function magnetFromUrl(url: string): string | undefined {
   const direct = findMagnets(url)[0];
   try {
     for (const value of new URL(url).searchParams.values()) {
-      if (/^magnet:/i.test(value)) return findMagnets(value.replace(/\s/g, '+'))[0];
+      if (!/^magnet:/i.test(value)) continue;
+      const carried = findMagnets(value.replace(/\s/g, '+'))[0];
+      // Not encoded, the magnet's own '&' cut it into several parameters
+      return direct && carried && direct.startsWith(carried) ? direct : carried;
     }
     return direct ?? findMagnets(decodeURIComponent(url))[0];
   } catch {

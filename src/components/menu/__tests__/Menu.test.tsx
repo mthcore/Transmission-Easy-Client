@@ -10,7 +10,7 @@ vi.mock('../../../tools/showError', () => ({ default: showError }));
 vi.mock('../../SearchBox', () => ({ default: () => <div data-testid="search" /> }));
 vi.mock('../../SortMenu', () => ({ default: () => <div data-testid="sort" /> }));
 vi.mock('../../LabelSelect', () => ({ default: () => <div data-testid="labels" /> }));
-vi.mock('../../ComponentLoader', () => ({ default: () => <div data-testid="graph" /> }));
+vi.mock('../../Graph', () => ({ default: () => <div data-testid="graph" /> }));
 vi.mock('../../VisiblePage', () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
@@ -348,5 +348,16 @@ describe('Menu — before the config arrives', () => {
     const { container } = draw();
 
     expect(container.firstChild).toBeNull();
+  });
+});
+
+describe('Menu — speed graph', () => {
+  it('loads the graph only when the setting shows it', async () => {
+    draw();
+    expect(screen.queryByTestId('graph')).toBeNull();
+    cleanup();
+    store.config = { showSpeedGraph: true };
+    draw();
+    expect(await screen.findByTestId('graph')).toBeInTheDocument();
   });
 });

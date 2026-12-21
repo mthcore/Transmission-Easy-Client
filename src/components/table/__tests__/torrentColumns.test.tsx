@@ -292,6 +292,23 @@ describe('torrentColumnRenderers', () => {
       expect(cell).toHaveTextContent('∞');
     });
 
+    it.each([
+      ['stopped', 0],
+      ['seeding with no limit', 6],
+    ])('leaves the eta of a torrent %s empty', (_, statusCode) => {
+      const torrent = createTorrent({ eta: -1, statusCode });
+      const { cell } = renderCell('eta', createCtx({ torrent }));
+
+      expect(cell.textContent).toBe('');
+    });
+
+    it('still counts down a seeding torrent to its ratio', () => {
+      const torrent = createTorrent({ eta: 3600, statusCode: 6 });
+      const { cell } = renderCell('eta', createCtx({ torrent }));
+
+      expect(cell).toHaveTextContent('1h 0m');
+    });
+
     it('renders ? for the unknown sentinel (-2)', () => {
       const { cell } = renderCell('eta', createCtx({ torrent: createTorrent({ eta: -2 }) }));
 

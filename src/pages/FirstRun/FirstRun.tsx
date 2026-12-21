@@ -1,11 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-  type ReactNode,
-} from 'react';
+import React, { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import useRootStore from '../../hooks/useRootStore';
 import LanguageSelect from '../../components/LanguageSelect';
@@ -19,38 +12,23 @@ import { storageSet } from '../../tools/chromeStorage';
 import { getMessage } from '../../tools/i18n';
 import serverCandidates, { DEFAULT_PORT, DEFAULT_RPC_PATH } from '../../tools/serverCandidates';
 import type { ServerConnection } from '../../tools/serverUrl';
-import type { ProbeResult, ProbeStatus } from '../../types/probe';
-import Icon, { type IconName } from '../Options/settings/icons';
+import type { ProbeResult } from '../../types/probe';
+import Icon from '../Options/settings/icons';
 import { clearDraft, readDraft, saveDraft } from './draftAddress';
+import {
+  AccountScreen,
+  AddressScreen,
+  BackupScreen,
+  hostOf,
+  ReadyScreen,
+  type Account,
+  type Failure,
+} from './screens';
 
 const logger = getLogger('FirstRun');
 
 type Step = 'backup' | 'address' | 'account' | 'ready';
-type Failure =
-  Exclude<ProbeStatus, 'ok' | 'auth'> | 'missing' | 'account' | 'backup' | 'unexpected';
-
-interface Account {
-  login: string;
-  password: string;
-}
-
 type Backup = Record<string, unknown>;
-
-/** What each failure says, and what to do about it */
-const FAILURES: Record<Failure, { icon: IconName; title: string; hint?: string }> = {
-  unreachable: { icon: 'warning', title: 'setupUnreachable', hint: 'setupUnreachableHint' },
-  denied: { icon: 'ban', title: 'setupDenied', hint: 'setupDeniedHint' },
-  host: { icon: 'ban', title: 'setupHostRefused', hint: 'setupHostRefusedHint' },
-  notTransmission: {
-    icon: 'warning',
-    title: 'setupNotTransmission',
-    hint: 'setupNotTransmissionHint',
-  },
-  account: { icon: 'warning', title: 'setupWrongAccount', hint: 'setupWrongAccountHint' },
-  missing: { icon: 'warning', title: 'addressMissing' },
-  backup: { icon: 'warning', title: 'setupBackupFailed' },
-  unexpected: { icon: 'warning', title: 'unexpectedError' },
-};
 
 /** The online backup, if there is one with a server in it */
 async function findBackup(): Promise<Backup | null> {
@@ -80,13 +58,10 @@ const accountOf = (backup: Backup): Account | undefined =>
         password: (backup.password as string | undefined) ?? '',
       };
 
-const hostOf = ({ hostname, port }: ServerConnection): string =>
-  `${hostname.includes(':') ? `[${hostname}]` : hostname}:${port}`;
-
-const addressOf = (server: ServerConnection): string =>
-  `${server.ssl ? 'https' : 'http'}://${hostOf(server)}${
-    server.pathname === DEFAULT_RPC_PATH ? '' : server.pathname
-  }`;
+const addressOf = (server: ServerConnection): string => {
+  const path = server.pathname === DEFAULT_RPC_PATH ? '' : server.pathname;
+  return `${server.ssl ? 'https' : 'http'}://${hostOf(server)}${path}`;
+};
 
 const STEPS: { step: Step; title: string }[] = [
   { step: 'address', title: 'setupStepAddress' },
@@ -113,10 +88,11 @@ const Steps = ({ step }: { step: Step | null }) => {
       {STEPS.map(({ step: name, title }, index) => {
         const done = index < current;
         const active = index === current;
+        const state = done ? 'done' : '';
         return (
           <li
             key={name}
-            className={active ? 'active' : done ? 'done' : ''}
+            className={active ? 'active' : state}
             aria-current={active ? 'step' : undefined}
           >
             <b>{done ? <Icon name="tick" size={14} /> : index + 1}</b>
@@ -125,54 +101,6 @@ const Steps = ({ step }: { step: Step | null }) => {
         );
       })}
     </ol>
-  );
-};
-
-interface ScreenProps {
-  title: string;
-  intro: string;
-  children?: ReactNode;
-  /** At the end of the bar; the main button submits */
-  actions: ReactNode;
-  /** At its start */
-  aside?: ReactNode;
-  onSubmit: () => void;
-}
-
-const Screen = ({ title, intro, children, actions, aside, onSubmit }: ScreenProps) => (
-  <form
-    className="screen"
-    noValidate
-    onSubmit={(e: FormEvent) => {
-      e.preventDefault();
-      onSubmit();
-    }}
-  >
-    <div className="body">
-      <h1>{title}</h1>
-      <p className="lead">{intro}</p>
-      {children}
-    </div>
-    <div className="foot">
-      {aside}
-      <div className="actions">{actions}</div>
-    </div>
-  </form>
-);
-
-const FailureNote = ({ failure, https }: { failure: Failure | null; https?: boolean }) => {
-  if (!failure) return null;
-  const { icon, title, hint } = FAILURES[failure];
-  return (
-    <div className="note bad" id="setup-failure" role="alert">
-      <Icon name={icon} />
-      <div>
-        <strong>{getMessage(title)}</strong>
-        {hint && <p>{getMessage(hint)}</p>}
-        {/* The browser does not tell a refused certificate from a silent server */}
-        {failure === 'unreachable' && https && <p>{getMessage('setupCertificateHint')}</p>}
-      </div>
-    </div>
   );
 };
 
@@ -192,7 +120,6 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
   const [address, setAddress] = useState('');
   const [server, setServer] = useState<ServerConnection | null>(null);
   const [account, setAccount] = useState<Account>({ login: '', password: '' });
-  const [shown, setShown] = useState(false);
   const [keepBackup, setKeepBackup] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
@@ -362,217 +289,57 @@ const FirstRun = observer(({ onDone }: FirstRunProps) => {
       onDone();
     });
 
-  const mainButton = (label: string) => (
-    <button type="submit" className="button primary" disabled={busy}>
-      {busy && <span className="spinner" aria-hidden="true" />}
-      {getMessage(busy ? 'setupConnecting' : label)}
-    </button>
-  );
-  const button = (label: string, onClick: () => void) => (
-    <button type="button" className="button" onClick={onClick}>
-      {getMessage(label)}
-    </button>
-  );
-  const cancelButton = busy ? button('DLG_BTN_CANCEL', cancel) : null;
+  const typeAccount = (value: Partial<Account>) => {
+    setAccount({ ...account, ...value });
+    setFailure(null);
+  };
 
+  const shared = { busy, failure };
   let screen: ReactNode = null;
   if (step === 'backup' && backup) {
     screen = (
-      <Screen
-        key="backup"
-        title={getMessage('setupBackupTitle')}
-        intro={getMessage('setupBackupHint')}
+      <BackupScreen
+        {...shared}
+        server={serverOf(backup)}
+        hasAccount={Boolean(backup.password)}
+        onManual={() => go('address')}
         onSubmit={restore}
-        actions={
-          <>
-            {!busy && button('setupManual', () => go('address'))}
-            {mainButton('toRestore')}
-          </>
-        }
-      >
-        <ul className="card">
-          <li>
-            <span className="disc">
-              <Icon name="server" />
-            </span>
-            <div>
-              <strong>
-                <bdi dir="ltr">{hostOf(serverOf(backup))}</bdi>
-              </strong>
-              <p>{getMessage(backup.password ? 'setupBackupServer' : 'optServer')}</p>
-            </div>
-          </li>
-          <li>
-            <span className="disc">
-              <Icon name="sun" />
-            </span>
-            <div>
-              <strong>{getMessage('setupBackupPrefs')}</strong>
-              <p>{getMessage('setupBackupPrefsHint')}</p>
-            </div>
-          </li>
-        </ul>
-        <FailureNote failure={failure} />
-      </Screen>
+      />
     );
   } else if (step === 'address') {
     screen = (
-      <Screen
-        key="address"
-        title={getMessage('setupAddressTitle')}
-        intro={getMessage('setupAddressIntro')}
+      <AddressScreen
+        {...shared}
+        address={address}
+        onType={typeAddress}
+        onCancel={cancel}
+        onBackup={backup ? () => go('backup') : undefined}
         onSubmit={sendAddress}
-        aside={
-          !busy && (
-            <button type="button" className="link" onClick={() => chrome.runtime.openOptionsPage()}>
-              {getMessage('openOptions')}
-            </button>
-          )
-        }
-        actions={
-          <>
-            {cancelButton}
-            {!busy && backup && button('toRestore', () => go('backup'))}
-            {mainButton(failure && failure !== 'missing' ? 'errorRetry' : 'setupContinue')}
-          </>
-        }
-      >
-        <label htmlFor="setup-address">{getMessage('setupAddressLabel')}</label>
-        <div className={failure ? 'field invalid' : 'field'}>
-          <input
-            id="setup-address"
-            type="text"
-            dir="ltr"
-            placeholder="192.168.1.10:9091"
-            autoFocus
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            readOnly={busy}
-            aria-invalid={failure !== null}
-            aria-describedby={failure ? 'setup-failure' : 'setup-address-hint'}
-            value={address}
-            onChange={(e) => typeAddress(e.currentTarget.value)}
-          />
-        </div>
-        <p className="hint" id="setup-address-hint">
-          {getMessage('setupAddressHint')}
-        </p>
-        <FailureNote failure={failure} https={/^\s*https:/i.test(address)} />
-      </Screen>
+      />
     );
   } else if (step === 'account' && server) {
-    const type = (value: Partial<Account>) => {
-      setAccount({ ...account, ...value });
-      setFailure(null);
-    };
-    const toggleName = getMessage(shown ? 'hidePassword' : 'showPassword');
-    const refused = failure === 'account';
-    const field = refused ? 'field invalid' : 'field';
-    const described = failure ? 'setup-failure' : undefined;
     screen = (
-      <Screen
-        key="account"
-        title={getMessage('setupAccountTitle')}
-        intro={getMessage('setupAccountHint', hostOf(server))}
+      <AccountScreen
+        {...shared}
+        server={server}
+        account={account}
+        onType={typeAccount}
+        onCancel={cancel}
+        onBack={() => go('address')}
         onSubmit={sendAccount}
-        actions={
-          <>
-            {cancelButton ?? button('setupBack', () => go('address'))}
-            {mainButton('setupConnect')}
-          </>
-        }
-      >
-        <label htmlFor="setup-login">{getMessage('DLG_SETTINGS_4_CONN_16')}</label>
-        <div className={field}>
-          <input
-            id="setup-login"
-            type="text"
-            autoFocus
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            readOnly={busy}
-            aria-invalid={refused}
-            aria-describedby={described}
-            value={account.login}
-            onChange={(e) => type({ login: e.currentTarget.value })}
-          />
-        </div>
-        <label htmlFor="setup-password">{getMessage('DLG_SETTINGS_4_CONN_18')}</label>
-        <div className={field}>
-          <input
-            id="setup-password"
-            type={shown ? 'text' : 'password'}
-            autoComplete="off"
-            spellCheck={false}
-            readOnly={busy}
-            aria-invalid={refused}
-            aria-describedby={described}
-            value={account.password}
-            onChange={(e) => type({ password: e.currentTarget.value })}
-          />
-          <button
-            type="button"
-            className="eye"
-            aria-label={toggleName}
-            title={toggleName}
-            onClick={() => setShown(!shown)}
-          >
-            <Icon name={shown ? 'eyeOff' : 'eye'} size={18} />
-          </button>
-        </div>
-        <FailureNote failure={failure} />
-        {!server.ssl && (
-          <div className="note">
-            <Icon name="warning" />
-            <p>{getMessage('warningBasicAuthNoSsl')}</p>
-          </div>
-        )}
-      </Screen>
+      />
     );
   } else if (step === 'ready' && server) {
     screen = (
-      <Screen
-        key="ready"
-        title={getMessage('setupReadyTitle')}
-        intro={getMessage('setupReadyHint', hostOf(server))}
+      <ReadyScreen
+        {...shared}
+        server={server}
+        layout={config.layout}
+        onLayout={(layout) => report(config.setOptions({ layout }))}
+        keepBackup={keepBackup}
+        onKeepBackup={setKeepBackup}
         onSubmit={finish}
-        actions={
-          <button type="submit" className="button primary" disabled={busy} autoFocus>
-            {getMessage('setupOpenList')}
-          </button>
-        }
-      >
-        <div className="layouts" role="radiogroup" aria-label={getMessage('layout')}>
-          {(['classic', 'modern'] as const).map((layout) => (
-            <label key={layout} className={config.layout === layout ? 'picked' : ''}>
-              <span className={`shot ${layout}`} />
-              <span className="name">
-                <input
-                  type="radio"
-                  name="layout"
-                  checked={config.layout === layout}
-                  onChange={() => report(config.setOptions({ layout }))}
-                />
-                {getMessage(layout === 'classic' ? 'layoutClassic' : 'layoutModern')}
-              </span>
-            </label>
-          ))}
-        </div>
-        <label className="keep">
-          <input
-            type="checkbox"
-            checked={keepBackup}
-            onChange={(e) => setKeepBackup(e.currentTarget.checked)}
-          />
-          <span>
-            {getMessage('setupKeepBackup')}
-            <small>{getMessage('setupKeepBackupHint')}</small>
-          </span>
-        </label>
-        <FailureNote failure={failure} />
-      </Screen>
+      />
     );
   }
 

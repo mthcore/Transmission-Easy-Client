@@ -21,6 +21,7 @@ import {
   type SettingAction,
 } from '../protocol/settings';
 import { getLanguage, getMessage, loadLanguage } from '../tools/i18n';
+import { badgeColorOf } from '../tools/badgeColor';
 
 const logger = getLogger('background');
 
@@ -609,13 +610,7 @@ let lastBadgeColor: string | null = null;
 function setBadgeBackgroundColor(color: string): void {
   if (color === lastBadgeColor) return;
   lastBadgeColor = color;
-  const colors = color.split(',').map((i) => parseFloat(i));
-  if (colors.length === 4) {
-    const alpha = colors.pop();
-    // Ensure minimum alpha so badge is always visible
-    colors.push(Math.round(255 * Math.max(alpha ?? 1, 0.1)));
-  }
-  chrome.action.setBadgeBackgroundColor({ color: colors as [number, number, number, number] });
+  chrome.action.setBadgeBackgroundColor({ color: badgeColorOf(color) });
 }
 
 declare const self: Window & { bg: Bg };
